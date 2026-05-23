@@ -1,0 +1,52 @@
+{
+  "communication-feca3292": {
+    "resourceType": "Communication",
+    "status": "preparation",
+    "medium": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationMode",
+            "code": "WRITTEN",
+            "display": "whatsapp"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-79163c7f"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-5f02a0ec-29dc-47d1-b5db-7b01f98c617b"
+    },
+    "payload": [
+      {
+        "contentString": "http://127.0.0.1:49703/healther/opd/intake?token=eyJlbmNvdW50ZXJJZCI6Im9wZC01ZjAyYTBlYy0yOWRjLTQ3ZDEtYjVkYi03YjAxZjk4YzYxN2IiLCJwYXRpZW50SWQiOiJwYXQtNzkxNjNjN2YiLCJpYXQiOjE3Nzg5NDAxNjAyODIsImV4cCI6MTc3OTU0NDk2MDI4Miwibm9uY2UiOiI4NDM5MzgxNDBlMjgifQ.6f08bf26848e51e0b7fd19f28d559441c60d92c056b7e59014b5098086580d4f"
+      }
+    ],
+    "sent": "2026-05-16T14:02:40.283Z",
+    "_healther": {
+      "kind": "intake_invitation",
+      "token": "eyJlbmNvdW50ZXJJZCI6Im9wZC01ZjAyYTBlYy0yOWRjLTQ3ZDEtYjVkYi03YjAxZjk4YzYxN2IiLCJwYXRpZW50SWQiOiJwYXQtNzkxNjNjN2YiLCJpYXQiOjE3Nzg5NDAxNjAyODIsImV4cCI6MTc3OTU0NDk2MDI4Miwibm9uY2UiOiI4NDM5MzgxNDBlMjgifQ.6f08bf26848e51e0b7fd19f28d559441c60d92c056b7e59014b5098086580d4f",
+      "link": "http://127.0.0.1:49703/healther/opd/intake?token=eyJlbmNvdW50ZXJJZCI6Im9wZC01ZjAyYTBlYy0yOWRjLTQ3ZDEtYjVkYi03YjAxZjk4YzYxN2IiLCJwYXRpZW50SWQiOiJwYXQtNzkxNjNjN2YiLCJpYXQiOjE3Nzg5NDAxNjAyODIsImV4cCI6MTc3OTU0NDk2MDI4Miwibm9uY2UiOiI4NDM5MzgxNDBlMjgifQ.6f08bf26848e51e0b7fd19f28d559441c60d92c056b7e59014b5098086580d4f",
+      "deferred": true
+    },
+    "id": "communication-feca3292",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:02:40.283Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "communication-feca3292"
+      }
+    ],
+    "_opdSlug": "communication-feca3292",
+    "extension": [
+      {
+        "url": "http://healther.io/fhir/StructureDefinition/opd-healther",
+        "valueString": "{\"kind\":\"intake_invitation\",\"token\":\"eyJlbmNvdW50ZXJJZCI6Im9wZC01ZjAyYTBlYy0yOWRjLTQ3ZDEtYjVkYi03YjAxZjk4YzYxN2IiLCJwYXRpZW50SWQiOiJwYXQtNzkxNjNjN2YiLCJpYXQiOjE3Nzg5NDAxNjAyODIsImV4cCI6MTc3OTU0NDk2MDI4Miwibm9uY2UiOiI4NDM5MzgxNDBlMjgifQ.6f08bf26848e51e0b7fd19f28d559441c60d92c056b7e59014b5098086580d4f\",\"link\":\"http://127.0.0.1:49703/healther/opd/intake?token=eyJlbmNvdW50ZXJJZCI6Im9wZC01ZjAyYTBlYy0yOWRjLTQ3ZDEtYjVkYi03YjAxZjk4YzYxN2IiLCJwYXRpZW50SWQiOiJwYXQtNzkxNjNjN2YiLCJpYXQiOjE3Nzg5NDAxNjAyODIsImV4cCI6MTc3OTU0NDk2MDI4Miwibm9uY2UiOiI4NDM5MzgxNDBlMjgifQ.6f08bf26848e51e0b7fd19f28d559441c60d92c056b7e59014b5098086580d4f\",\"deferred\":true}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  html, body { margin:0; padding:24px; background:#FFFFFF; font-family:var(--font-sans); }
+  .label { font:500 11px/1 var(--font-sans); letter-spacing:0.08em; text-transform:uppercase; color:#7A8896; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns: repeat(3, max-content); gap:10px 14px; align-items:center; }
+  .state {
+    display:inline-flex; align-items:center; gap:6px;
+    height:26px; padding:0 10px; border-radius:999px;
+    font:600 12px/1 var(--font-sans);
+    white-space:nowrap;
+  }
+  .dot { width:7px; height:7px; border-radius:50%; }
+  @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+</style></head>
+<body>
+  <div class="label">OPD encounter state badges</div>
+  <div class="grid">
+    <span class="state" style="background:#F3F5F7; color:#7A8896;">Not started</span>
+    <span class="state" style="background:#FEF7EC; color:#8B5A0B;">In progress</span>
+    <span class="state" style="background:#E8F1FB; color:#2D6FBF;">Submitted</span>
+
+    <span class="state" style="background:#EAF6F0; color:#0E5E3A;">✓ Ready</span>
+    <span class="state" style="background:#D6EDF5; color:#0A5570;"><span class="dot" style="background:#0F6D8C; animation:pulse-dot 1.2s infinite;"></span> In consult</span>
+    <span class="state" style="background:#CBE8D7; color:#0E5E3A;">Prescribed</span>
+
+    <span class="state" style="background:#F3F5F7; color:#7A8896;">Completed</span>
+    <span class="state" style="background:#F3F5F7; color:#7A8896;">Abandoned</span>
+    <span class="state" style="background:#F3F5F7; color:#7A8896;">Expired</span>
+  </div>
+</body></html>

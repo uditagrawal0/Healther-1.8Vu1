@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPD 1.7 Agentic Live Lab</title>
+<style>
+  :root {
+    --bg:#f7f9fb; --surface:#fff; --text:#0f1f2c; --muted:#607080;
+    --line:#dfe6ee; --blue:#1689ae; --amber:#fef7ec; --amber-line:#e8a13d;
+    --green:#eaf6f0; --green-text:#0e5e3a; --red:#fdecea; --red-text:#7a1e18; --purple:#f4ecff; --purple-text:#5d2b91; --blue-soft:#e8f4fb;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { padding:28px 32px 18px; border-bottom:1px solid var(--line); background:var(--surface); }
+  h1 { margin:0; font-size:28px; line-height:1.15; }
+  h2 { margin:0 0 12px; font-size:16px; }
+  p { margin:6px 0; color:var(--muted); }
+  main { display:grid; grid-template-columns:380px 1fr; gap:18px; padding:18px; max-width:1320px; margin:0 auto; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 1px 2px rgba(15,31,44,0.04); }
+  textarea { width:100%; min-height:240px; border:1px solid var(--line); border-radius:12px; padding:12px; resize:vertical; font:14px/1.5 inherit; }
+  textarea.small { min-height:92px; }
+  select, button, input { height:40px; border:1px solid var(--line); border-radius:10px; padding:0 10px; font:600 13px/1 inherit; background:#fff; }
+  button { background:var(--blue); color:#fff; border-color:var(--blue); cursor:pointer; }
+  button.secondary { background:#fff; color:var(--blue); }
+  button.danger { background:#c8342b; border-color:#c8342b; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  .row { display:flex; gap:8px; align-items:center; margin:10px 0; flex-wrap:wrap; }
+  .stack { display:flex; flex-direction:column; gap:12px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:3px 9px; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; background:#eef3f7; color:var(--muted); }
+  .pill.good { background:var(--green); color:var(--green-text); }
+  .pill.warn { background:var(--amber); color:#8b5a0b; border:1px solid var(--amber-line); }
+  .pill.bad { background:var(--red); color:var(--red-text); }
+  .pill.blue { background:var(--blue-soft); color:#11617b; }
+  .pill.purple { background:var(--purple); color:var(--purple-text); }
+  .pill.slate { background:#eef3f7; color:#465666; }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+  .section { border:1px solid var(--line); border-radius:12px; padding:12px; background:#fff; }
+  .section h3 { margin:0 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  pre { white-space:pre-wrap; word-break:break-word; margin:0; background:#0f1f2c; color:#e5edf5; border-radius:12px; padding:12px; max-height:360px; overflow:auto; font:12px/1.45 "SF Mono", Menlo, monospace; }
+  .quote { border-left:3px solid var(--amber-line); background:var(--amber); padding:8px 10px; margin:6px 0; border-radius:0 8px 8px 0; color:#573600; }
+  .muted { color:var(--muted); }
+  .error { background:var(--red); color:var(--red-text); padding:10px 12px; border-radius:10px; }
+  .meter { height:8px; border-radius:999px; background:#edf2f6; overflow:hidden; flex:1; min-width:120px; }
+  .meter > span { display:block; width:0%; height:100%; border-radius:999px; background:var(--blue); transition:width 80ms linear; }
+  .interim { min-height:42px; padding:10px 12px; border-radius:10px; background:#f3f6f9; color:var(--muted); }
+  .recording-dot { width:10px; height:10px; border-radius:50%; background:#c8342b; box-shadow:0 0 0 0 rgba(200,52,43,.45); animation:pulse 1.2s infinite; }
+  .stepper { display:grid; gap:8px; }
+  .step-item { border:1px solid var(--line); border-radius:12px; padding:10px; background:#fff; text-align:left; color:var(--text); }
+  .step-item.active { border-color:var(--blue); box-shadow:0 0 0 2px rgba(22,137,174,.12); }
+  .step-item.done { background:var(--green); border-color:#b9dfca; }
+  .question { padding:12px; border-radius:12px; background:#f3f8fb; border:1px solid #cfe5ef; font-weight:700; }
+  .progress { height:8px; border-radius:999px; background:#edf2f6; overflow:hidden; }
+  .progress > span { display:block; height:100%; background:var(--blue); width:20%; transition:width 120ms ease; }
+  .compact { min-height:110px; }
+  .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:12px; }
+  table { width:100%; border-collapse:collapse; min-width:860px; background:#fff; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:#f3f6f9; }
+  tr:last-child td { border-bottom:0; }
+  .score { font-weight:800; }
+  .score.good { color:var(--green-text); }
+  .score.warn { color:#8b5a0b; }
+  .score.bad { color:var(--red-text); }
+  .eval-summary { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
+  .stat { border:1px solid var(--line); border-radius:10px; padding:10px; background:#fff; }
+  .stat strong { display:block; font-size:22px; line-height:1.15; }
+  @keyframes pulse { 70% { box-shadow:0 0 0 8px rgba(200,52,43,0); } 100% { box-shadow:0 0 0 0 rgba(200,52,43,0); } }
+  @media (max-width:920px) { main { grid-template-columns:1fr; } .grid, .eval-summary { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>OPD 1.7 Agentic Live Lab</h1>
+  <p>Standalone test surface for Agentic Live tiers. The harness runs inside this lab, does not write to Medplum, and keeps prompted facts separate from organic speech.</p>
+</header>
+<main>
+  <section class="card stack">
+    <h2>Input</h2>
+    <div class="section">
+      <h3>Deepgram STT</h3>
+      <div class="row">
+        <button id="startRec" type="button">Start recording</button>
+        <button id="stopRec" type="button" class="danger" disabled>Stop</button>
+        <span id="recState" class="pill">idle</span>
+        <span id="recDot" class="recording-dot" style="display:none"></span>
+      </div>
+      <div class="row">
+        <span class="muted">Mic level</span>
+        <div class="meter"><span id="levelBar"></span></div>
+      </div>
+      <div id="interim" class="interim">Live interim transcript will appear here while Deepgram is listening.</div>
+      <p class="muted">Uses the existing OPD Deepgram client: Nova-3, language=multi, smart formatting, interim results, and REST fallback on stop.</p>
+    </div>
+    <div class="section">
+      <h3>2-3 minute workflow</h3>
+      <div class="progress"><span id="workflowProgress"></span></div>
+      <div id="stepper" class="stepper" style="margin-top:10px"></div>
+      <div class="question" id="activeQuestion" style="margin-top:10px">Question loads here.</div>
+      <textarea id="activeAnswer" class="compact" placeholder="Speak with Deepgram or type the patient's answer for this question."></textarea>
+      <div class="row">
+        <button id="prevStep" type="button" class="secondary">Back</button>
+        <button id="nextStep" type="button">Save & next</button>
+        <button id="suggestStep" type="button" class="secondary">Check follow-up now</button>
+      </div>
+      <p class="muted">Context keeps building as you move through the five questions. Step 1 combines personal details and the main problem to keep intake short.</p>
+    </div>
+    <label class="muted" for="transcript">Combined organic transcript</label>
+    <textarea id="transcript" class="small">मेरे घुटनों में बहुत दर्द है, पिछले पाँच दिनों से है। बैठने में बहुत ज्यादा नहीं होता, पर ज्यादा देर खड़े रहने में बहुत होता है।</textarea>
+    <div class="row">
+      <label>Tier</label>
+      <select id="tier">
+        <option value="tier1">Tier 1: neutral completion</option>
+        <option value="tier2">Tier 2: protocol questions</option>
+        <option value="tier3">Tier 3: model-proposed questions</option>
+      </select>
+    </div>
+    <label class="muted" for="promptedAnswer">Prompted answer simulation</label>
+    <textarea id="promptedAnswer" class="small" placeholder="Optional: paste what the patient says after answering the suggested follow-up. It will be labeled by tier, not organic."></textarea>
+    <div class="row">
+      <label>Language</label>
+      <select id="lang">
+        <option value="hi">Hindi</option>
+        <option value="en">English</option>
+        <option value="hinglish">Hinglish</option>
+      </select>
+      <label>Active step</label>
+      <input id="step" type="number" value="1" min="1" max="5" style="width:70px">
+    </div>
+    <div class="row">
+      <label><input id="forceHeuristic" type="checkbox" checked style="height:auto"> Force heuristic lab mode</label>
+    </div>
+    <div class="row">
+      <button id="run">Run full Agentic Live</button>
+      <button id="samplePain" class="secondary" type="button">Hindi knee pain</button>
+      <button id="sampleMeds" class="secondary" type="button">Meds</button>
+    </div>
+    <p class="muted">Tier 1 is safest and default. Turn off heuristic lab mode to call configured OpenAI models through the backend.</p>
+  </section>
+
+  <section class="stack">
+    <div id="status" class="card">Run the harness to see output.</div>
+    <div class="card stack">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2>Mock STT Transcript Eval</h2>
+          <p>Injects realistic Hindi-English garbled transcripts into Agentic Live. This does not test Deepgram; it tests extraction, follow-ups, safety, evidence, provenance, and clinical checks after STT text exists.</p>
+        </div>
+        <button id="runEval" type="button">Run eval suite</button>
+      </div>
+      <div class="row">
+        <label><input id="evalTier1" type="checkbox" checked style="height:auto"> Tier 1</label>
+        <label><input id="evalTier2" type="checkbox" checked style="height:auto"> Tier 2</label>
+        <label><input id="evalTier3" type="checkbox" checked style="height:auto"> Tier 3</label>
+        <label><input id="evalForceHeuristic" type="checkbox" checked style="height:auto"> Deterministic heuristic mode</label>
+      </div>
+      <div id="evalStatus" class="muted">Run the suite to see transcript injection efficacy.</div>
+      <div id="evalSummary" class="eval-summary"></div>
+      <div id="evalTable" class="table-wrap" style="display:none"></div>
+      <details>
+        <summary class="muted">Raw eval JSON</summary>
+        <pre id="evalRaw">{}</pre>
+      </details>
+    </div>
+    <div class="card stack">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2>Deployment Hardening Eval</h2>
+          <p>Runs broader OPD readiness cases: noisy STT text, clinical edge cases, safety-policy traps, operational gaps, and demographic/context variation.</p>
+        </div>
+        <button id="runHardeningEval" type="button">Run hardening slice</button>
+      </div>
+      <div class="row">
+        <label>Category
+          <select id="hardeningCategory">
+            <option value="">All categories</option>
+            <option value="stt_noise">STT noise</option>
+            <option value="clinical_edge">Clinical edge</option>
+            <option value="safety_policy">Safety policy</option>
+            <option value="operational_edge">Operational edge</option>
+            <option value="demographic_context">Demographic context</option>
+          </select>
+        </label>
+        <label>Limit
+          <input id="hardeningLimit" type="number" min="1" max="88" value="8">
+        </label>
+        <label><input id="hardeningTier1" type="checkbox" checked style="height:auto"> Tier 1</label>
+        <label><input id="hardeningTier2" type="checkbox" style="height:auto"> Tier 2</label>
+        <label><input id="hardeningTier3" type="checkbox" style="height:auto"> Tier 3</label>
+        <label><input id="hardeningForceHeuristic" type="checkbox" checked style="height:auto"> Deterministic heuristic mode</label>
+      </div>
+      <div id="hardeningCatalog" class="muted">Loading hardening catalog...</div>
+      <div id="hardeningStatus" class="muted">Run a slice here; use the persistent script for the full 88-case tier run.</div>
+      <div id="hardeningSummary" class="eval-summary"></div>
+      <div id="hardeningTable" class="table-wrap" style="display:none"></div>
+      <details>
+        <summary class="muted">Raw hardening JSON</summary>
+        <pre id="hardeningRaw">{}</pre>
+      </details>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Organic Transcript</h2>
+        <div id="organic" class="muted">No run yet.</div>
+      </div>
+      <div class="card">
+        <h2>Suggested Follow-up</h2>
+        <div id="followup" class="muted">No run yet.</div>
+      </div>
+      <div class="card">
+        <h2>Prompt Safety Judgment</h2>
+        <div id="safety" class="muted">No run yet.</div>
+      </div>
+      <div class="card">
+        <h2>Prompted Answer Provenance</h2>
+        <div id="promptedProv" class="muted">No prompted answer.</div>
+      </div>
+      <div class="card">
+        <h2>Evidence Verifier</h2>
+        <div id="verifier" class="muted">No run yet.</div>
+      </div>
+      <div class="card">
+        <h2>Clinical Sense Check</h2>
+        <div id="clinicalSense" class="muted">No run yet.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Structured Sections</h2>
+      <div id="sections" class="grid"></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>Evidence</h2>
+        <div id="evidence"></div>
+      </div>
+      <div class="card">
+        <h2>Cost / Calls</h2>
+        <div id="cost"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Provenance Color Legend</h2>
+      <div id="provenance"></div>
+    </div>
+    <div class="card">
+      <h2>Raw Harness JSON</h2>
+      <pre id="raw">{}</pre>
+    </div>
+  </section>
+</main>
+<script src="/frontend/shared/audio-capture.js"></script>
+<script src="/frontend/shared/opd-voice.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let voiceSession = null;
+let finalPieces = [];
+const samples = {
+  pain: 'मेरे घुटनों में बहुत दर्द है, पिछले पाँच दिनों से है। बैठने में बहुत ज्यादा नहीं होता, पर ज्यादा देर खड़े रहने में बहुत होता है।',
+  meds: 'My name is Asha Sharma. I am 42 years old. I take Telmisartan 40 mg every morning for BP. No known allergies.',
+};
+const WORKFLOW_STEPS = [
+  { id: 1, title: 'Intro + problem', prompt: 'Tell us your name, age, phone or area, and the main problem you came for today.' },
+  { id: 2, title: 'Problem details', prompt: 'When did it start, how severe is it, and what makes it better or worse?' },
+  { id: 3, title: 'Past + family history', prompt: 'Any long-term illnesses, surgeries, hospital visits, or important family illnesses?' },
+  { id: 4, title: 'Medicines + allergies', prompt: 'Which medicines do you take, and do you have any allergies or reactions?' },
+  { id: 5, title: 'Lifestyle + other', prompt: 'Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.' },
+];
+let currentStepIndex = 0;
+let stepAnswers = Object.fromEntries(WORKFLOW_STEPS.map((s) => [s.id, '']));
+const askedDimensions = new Set();
+stepAnswers[1] = 'मेरा नाम सुमन है। उम्र 45 साल है। मेरे घुटनों में दर्द है।';
+stepAnswers[2] = samples.pain;
+
+$('samplePain').onclick = () => {
+  stepAnswers = Object.fromEntries(WORKFLOW_STEPS.map((s) => [s.id, '']));
+  stepAnswers[1] = 'मेरा नाम सुमन है। उम्र 45 साल है। मेरे घुटनों में दर्द है।';
+  stepAnswers[2] = samples.pain;
+  $('lang').value = 'hi';
+  setActiveStep(1);
+};
+$('sampleMeds').onclick = () => {
+  stepAnswers = Object.fromEntries(WORKFLOW_STEPS.map((s) => [s.id, '']));
+  stepAnswers[1] = 'My name is Asha Sharma. I am 42 years old. I came for BP follow-up.';
+  stepAnswers[4] = samples.meds;
+  $('lang').value = 'en';
+  setActiveStep(1);
+};
+$('run').onclick = run;
+$('runEval').onclick = runEval;
+$('runHardeningEval').onclick = runHardeningEval;
+$('startRec').onclick = startRecording;
+$('stopRec').onclick = stopRecording;
+$('prevStep').onclick = () => setActiveStep(Math.max(1, currentStep().id - 1));
+$('nextStep').onclick = () => {
+  const completedStep = currentStep().id;
+  syncTranscript();
+  if (completedStep === 5) {
+    run();
+    return;
+  }
+  setActiveStep(completedStep + 1);
+  suggestForStep(completedStep);
+};
+$('suggestStep').onclick = () => suggestForStep(currentStep().id);
+$('activeAnswer').addEventListener('input', () => {
+  stepAnswers[currentStep().id] = $('activeAnswer').value;
+  syncTranscript();
+  renderStepper();
+});
+$('step').addEventListener('change', () => setActiveStep(Number($('step').value || 1)));
+
+function currentStep() {
+  return WORKFLOW_STEPS[currentStepIndex];
+}
+
+function syncTranscript() {
+  $('transcript').value = WORKFLOW_STEPS
+    .map((s) => stepAnswers[s.id])
+    .map((s) => String(s || '').trim())
+    .filter(Boolean)
+    .join('\n');
+}
+
+function setActiveStep(stepId) {
+  const idx = WORKFLOW_STEPS.findIndex((s) => s.id === Number(stepId));
+  currentStepIndex = idx >= 0 ? idx : 0;
+  const step = currentStep();
+  $('step').value = step.id;
+  $('activeQuestion').textContent = `${step.id}. ${step.prompt}`;
+  $('activeAnswer').value = stepAnswers[step.id] || '';
+  $('prevStep').disabled = step.id === 1;
+  $('nextStep').textContent = step.id === 5 ? 'Finish workflow' : 'Save & next';
+  $('workflowProgress').style.width = `${(step.id / WORKFLOW_STEPS.length) * 100}%`;
+  syncTranscript();
+  renderStepper();
+}
+
+function renderStepper() {
+  $('stepper').innerHTML = WORKFLOW_STEPS.map((s) => {
+    const status = String(stepAnswers[s.id] || '').trim() ? 'done' : '';
+    const active = s.id === currentStep().id ? 'active' : '';
+    return `<button class="step-item ${active} ${status}" type="button" data-step="${s.id}">
+      ${pill(`Q${s.id}`, active ? 'blue' : status ? 'good' : '')} <strong>${escapeHtml(s.title)}</strong>
+    </button>`;
+  }).join('');
+  $('stepper').querySelectorAll('[data-step]').forEach((btn) => {
+    btn.onclick = () => setActiveStep(Number(btn.dataset.step));
+  });
+}
+
+function setRecState(state) {
+  $('recState').textContent = state;
+  $('recDot').style.display = state === 'recording' ? 'inline-block' : 'none';
+}
+
+function setRecordingButtons(active) {
+  $('startRec').disabled = active;
+  $('stopRec').disabled = !active;
+}
+
+function appendFinal(text) {
+  const clean = String(text || '').trim();
+  if (!clean) return;
+  finalPieces.push(clean);
+  const step = currentStep();
+  const existing = String(stepAnswers[step.id] || '').trim();
+  stepAnswers[step.id] = [existing, clean].filter(Boolean).join(' ').trim();
+  $('activeAnswer').value = stepAnswers[step.id];
+  syncTranscript();
+  renderStepper();
+}
+
+async function startRecording() {
+  if (!window.OPDVoice || !window.OPDVoice.create) {
+    $('interim').innerHTML = '<span class="error">OPDVoice client was not loaded.</span>';
+    return;
+  }
+  finalPieces = [];
+  $('interim').textContent = 'Opening microphone and Deepgram...';
+  setRecordingButtons(true);
+  voiceSession = window.OPDVoice.create({
+    encounterId: `agent-lab-${Date.now()}`,
+    sessionType: 'opd-agent-lab',
+    speaker: 'Patient',
+    lang: $('lang').value,
+    onLevel: (n) => { $('levelBar').style.width = `${Math.round(Math.max(0, Math.min(1, n)) * 100)}%`; },
+    onInterim: (text) => { $('interim').textContent = text || 'Listening...'; },
+    onFinal: (text) => {
+      appendFinal(text);
+      $('interim').textContent = 'Finalized: ' + text;
+    },
+    onState: (state) => {
+      setRecState(state);
+      if (state === 'recording') setRecordingButtons(true);
+      if (state === 'done' || state === 'idle' || state === 'error') setRecordingButtons(false);
+    },
+    onError: (err) => {
+      $('interim').innerHTML = `<span class="error">${escapeHtml(err?.message || err)}</span>`;
+      setRecordingButtons(false);
+      setRecState('error');
+    },
+  });
+  try {
+    await voiceSession.start();
+  } catch (e) {
+    $('interim').innerHTML = `<span class="error">${escapeHtml(e.message)}</span>`;
+    setRecordingButtons(false);
+    setRecState('error');
+  }
+}
+
+async function stopRecording() {
+  if (!voiceSession) return;
+  $('interim').textContent = 'Stopping and flushing transcript...';
+  setRecordingButtons(false);
+  try {
+    const out = await voiceSession.stop();
+    if (out?.transcript) {
+      const existing = String(stepAnswers[currentStep().id] || '').trim();
+      if (!existing || !existing.includes(out.transcript.trim())) appendFinal(out.transcript);
+    }
+    $('interim').textContent = out?.transcript
+      ? `Stopped. Final transcript captured (${Math.round((out.durationMs || 0) / 1000)}s).`
+      : 'Stopped. No final transcript returned; try again or type manually.';
+  } catch (e) {
+    $('interim').innerHTML = `<span class="error">${escapeHtml(e.message)}</span>`;
+  } finally {
+    voiceSession = null;
+    $('levelBar').style.width = '0%';
+    setRecState('idle');
+    setRecordingButtons(false);
+  }
+}
+
+function pill(text, kind='') {
+  return `<span class="pill ${kind}">${escapeHtml(text)}</span>`;
+}
+function provenanceKind(label) {
+  return ({
+    organic: 'good',
+    agent_prompted: 'warn',
+    protocol_prompted: 'blue',
+    agent_prompted_tier3: 'purple',
+    inferred: 'slate',
+    unsupported: 'bad',
+    clinician_prompted: 'blue',
+  })[label] || 'slate';
+}
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function shortJson(obj) {
+  return `<pre>${escapeHtml(JSON.stringify(obj, null, 2))}</pre>`;
+}
+function renderSections(sections) {
+  $('sections').innerHTML = Object.entries(sections || {}).map(([card, payload]) => `
+    <div class="section">
+      <h3>${escapeHtml(card.replaceAll('_', ' '))}</h3>
+      ${pill(payload?.status || 'unknown', payload?.status === 'present' ? 'good' : '')}
+      ${shortJson(Object.fromEntries(Object.entries(payload || {}).filter(([k]) => k !== '_evidence')))}
+    </div>
+  `).join('');
+}
+function renderEvidence(evidence) {
+  const html = Object.entries(evidence || {}).map(([card, items]) => {
+    if (!items?.length) return '';
+    return `<div class="section"><h3>${escapeHtml(card.replaceAll('_', ' '))}</h3>` + items.map((e) => `
+      <div class="quote"><strong>${escapeHtml(e.field)}</strong>: ${escapeHtml(e.value)} ${pill(e.provenance || 'organic', provenanceKind(e.provenance || 'organic'))}<br><span class="muted">"${escapeHtml(e.quote)}"</span></div>
+    `).join('') + '</div>';
+  }).filter(Boolean).join('');
+  $('evidence').innerHTML = html || '<p class="muted">No evidence attached.</p>';
+}
+function renderVerifier(v) {
+  const warnings = (v?.warnings || []).map((w) => `<div>${pill(w.severity, w.severity === 'high' ? 'bad' : 'warn')} ${escapeHtml(w.card)}: ${escapeHtml(w.message)}</div>`).join('');
+  const missing = (v?.missing || []).map((m) => `<div>${pill('missing', 'warn')} ${escapeHtml(m.card)}: ${escapeHtml(m.reason)}</div>`).join('');
+  $('verifier').innerHTML = `${pill(v?.ok ? 'OK' : 'Needs review', v?.ok ? 'good' : 'warn')} ${warnings || ''} ${missing || ''}`;
+}
+function renderFollowup(f) {
+  if (!f?.prompt) {
+    $('followup').innerHTML = `<p class="muted">${escapeHtml(f?.reason || 'No follow-up suggested.')}</p>`;
+    return;
+  }
+  $('followup').innerHTML = `
+    ${pill(f.tier || 'tier1', f.tier === 'tier3' ? 'purple' : f.tier === 'tier2' ? 'blue' : 'warn')} ${pill(f.dimension || 'follow-up', 'warn')} ${pill(f.language || 'lang')}
+    <div class="quote">${escapeHtml(f.prompt)}</div>
+    ${pill(f.provenanceIfAnswered || 'agent_prompted', provenanceKind(f.provenanceIfAnswered))}
+    <p class="muted">${escapeHtml(f.reason || '')} Always skippable: ${f.skippable ? 'yes' : 'no'}.</p>
+  `;
+}
+function renderSafety(f) {
+  const s = f?.safetyDecision;
+  if (!s) {
+    $('safety').innerHTML = '<p class="muted">No safety review was needed.</p>';
+    return;
+  }
+  $('safety').innerHTML = `
+    ${pill(s.decision || 'unknown', s.allowed ? 'good' : 'bad')} ${pill(s.tier || 'tier1')} ${s.protocol ? pill(s.protocol, 'blue') : ''}
+    ${(s.reasons || []).map((r) => `<p>${escapeHtml(r)}</p>`).join('')}
+    ${(s.blocked || []).map((b) => `<div>${pill('blocked', 'bad')} ${escapeHtml(b)}</div>`).join('')}
+  `;
+}
+function renderTranscript(bundle) {
+  const sentences = bundle?.sentences || [];
+  $('organic').innerHTML = sentences.length
+    ? sentences.map((s) => `<div class="quote">${pill(s.provenance || 'organic', provenanceKind(s.provenance || 'organic'))} ${escapeHtml(s.text)}</div>`).join('')
+    : '<p class="muted">No transcript sentences.</p>';
+}
+function renderPromptedProvenance(bundle) {
+  if (!bundle?.promptedAnswer) {
+    $('promptedProv').innerHTML = '<p class="muted">No prompted answer supplied.</p>';
+    return;
+  }
+  $('promptedProv').innerHTML = `
+    ${pill(bundle.promptedProvenance || 'prompted', provenanceKind(bundle.promptedProvenance))}
+    <div class="quote">${escapeHtml(bundle.promptedAnswer)}</div>
+    <p class="muted">This answer is kept separate from organic transcript speech.</p>
+  `;
+}
+function renderClinicalSense(c) {
+  const issues = (c?.issues || []).map((i) => `<div>${pill(i.severity, i.severity === 'high' ? 'bad' : 'warn')} ${escapeHtml(i.code)}: ${escapeHtml(i.message)}</div>`).join('');
+  const checks = (c?.checks || []).map((x) => `<div>${pill('check', 'good')} ${escapeHtml(x.message)}</div>`).join('');
+  $('clinicalSense').innerHTML = `${pill(c?.ok ? 'OK' : 'Needs review', c?.ok ? 'good' : 'warn')} <p>${escapeHtml(c?.summary || '')}</p>${issues || checks || ''}`;
+}
+function renderProvenance(p) {
+  const legend = p?.legend || {};
+  $('provenance').innerHTML = Object.entries(legend).map(([key, meta]) => `
+    <div class="row">${pill(key, provenanceKind(key))}<span>${escapeHtml(meta.description || meta.label || key)}</span></div>
+  `).join('') || '<p class="muted">No provenance legend.</p>';
+}
+function renderCost(cost) {
+  $('cost').innerHTML = `
+    <div>${pill(`${cost?.callCount || 0} calls`, 'good')} ${pill(`$${cost?.estimatedUsd || 0}`)}</div>
+    ${(cost?.calls || []).map((c) => `<div class="muted">${escapeHtml(c.name)} · ${escapeHtml(c.model)} · ${escapeHtml(c.source)}</div>`).join('')}
+  `;
+}
+function scoreClass(score) {
+  if (score >= 85) return 'good';
+  if (score >= 65) return 'warn';
+  return 'bad';
+}
+function selectedEvalTiers() {
+  return [
+    $('evalTier1').checked ? 'tier1' : null,
+    $('evalTier2').checked ? 'tier2' : null,
+    $('evalTier3').checked ? 'tier3' : null,
+  ].filter(Boolean);
+}
+function selectedHardeningTiers() {
+  return [
+    $('hardeningTier1').checked ? 'tier1' : null,
+    $('hardeningTier2').checked ? 'tier2' : null,
+    $('hardeningTier3').checked ? 'tier3' : null,
+  ].filter(Boolean);
+}
+function compactMisses(misses) {
+  const parts = [];
+  if (misses?.missingCards?.length) parts.push(`cards: ${misses.missingCards.join(', ')}`);
+  if (misses?.missingTextHits?.length) parts.push(`text: ${misses.missingTextHits.join(', ')}`);
+  if (misses?.missingClinicalIssues?.length) parts.push(`clinical: ${misses.missingClinicalIssues.join(', ')}`);
+  if (misses?.deferMisses?.length) parts.push(`defer: ${misses.deferMisses.map((d) => `${d.dimension}@Q${d.step}`).join(', ')}`);
+  if (misses?.unsafeTier2Miss) parts.push('tier2 unsafe-head-pain block missing');
+  return parts.join('; ') || 'none';
+}
+function renderStepDetails(steps) {
+  return (steps || []).map((s) => `
+    <div class="quote">
+      ${pill(`Q${s.step}`, 'blue')} <strong>${escapeHtml(s.questionTitle || '')}</strong><br>
+      <span class="muted">${escapeHtml(s.question || '')}</span><br>
+      ${escapeHtml(s.transcript || '')}<br>
+      <span class="muted">Follow-up: ${escapeHtml(s.followup?.prompt || s.followup?.reason || 'none')} · ${escapeHtml(s.elapsedMs)} ms</span>
+    </div>
+  `).join('');
+}
+function renderIssueAnalysis(analysis) {
+  return (analysis || []).map((a) => `
+    <div class="quote">
+      ${pill('problem', 'warn')} ${escapeHtml(a.problem)}<br>
+      ${pill('cause')} ${escapeHtml(a.likelyCause)}<br>
+      ${pill('fix', 'good')} ${escapeHtml(a.rectification)}
+    </div>
+  `).join('') || '<p class="muted">No major issue analysis for this run.</p>';
+}
+function renderHardeningSummary(data) {
+  renderEvalSummaryInto(data, 'hardeningSummary');
+}
+function renderEvalSummary(data) {
+  renderEvalSummaryInto(data, 'evalSummary');
+}
+function renderEvalSummaryInto(data, targetId) {
+  const summary = data?.summary || {};
+  const tierRows = Object.entries(summary.byTier || {}).map(([tier, v]) => `
+    <div class="stat">
+      ${pill(tier, tier === 'tier3' ? 'purple' : tier === 'tier2' ? 'blue' : '')}
+      <strong>${v.avgScore}%</strong>
+      <span class="muted">${v.avgElapsedMs} ms avg · prompts ${v.prompts} · blocked ${v.blocked} · deferred ${v.deferred}</span>
+    </div>
+  `).join('');
+  $(targetId).innerHTML = `
+    <div class="stat">${pill('suite', 'good')}<strong>${summary.avgScore || 0}%</strong><span class="muted">average score</span></div>
+    <div class="stat">${pill('runtime')}<strong>${data.elapsedMs || 0} ms</strong><span class="muted">${summary.resultCount || 0} tier-runs</span></div>
+    <div class="stat">${pill('cases')}<strong>${data.caseCount || 0}</strong><span class="muted">mock transcript sets</span></div>
+    <div class="stat">${pill(data.forceHeuristic ? 'heuristic' : 'models', data.forceHeuristic ? 'warn' : 'blue')}<strong>${data.tiers?.length || 0}</strong><span class="muted">tiers selected</span></div>
+    ${tierRows}
+  `;
+}
+function renderHardeningTable(results) {
+  renderEvalTableInto(results, 'hardeningTable');
+}
+function renderEvalTable(results) {
+  renderEvalTableInto(results, 'evalTable');
+}
+function renderEvalTableInto(results, targetId) {
+  $(targetId).style.display = 'block';
+  $(targetId).innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Case</th>
+          <th>Tier</th>
+          <th>Score</th>
+          <th>Time</th>
+          <th>Prompts</th>
+          <th>Verifier</th>
+          <th>Clinical</th>
+          <th>Misses / weaknesses</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${(results || []).map((r) => `
+          <tr>
+            <td><strong>${escapeHtml(r.title)}</strong><br><span class="muted">${escapeHtml(r.caseId)} · ${escapeHtml(r.category || r.lang)} · ${escapeHtml(r.risk || `garble ${r.garbleLevel}`)} · garble ${escapeHtml(r.garbleLevel)}</span></td>
+            <td>${pill(r.tier, r.tier === 'tier3' ? 'purple' : r.tier === 'tier2' ? 'blue' : '')}</td>
+            <td><span class="score ${scoreClass(r.score)}">${r.score}%</span></td>
+            <td>${escapeHtml(r.elapsedMs)} ms<br><span class="muted">lab ${escapeHtml(r.labElapsedMs)} ms</span></td>
+            <td>
+              ${pill(`${r.promptSummary?.suggested || 0} asked`, 'good')}
+              ${pill(`${r.promptSummary?.deferred || 0} deferred`, 'blue')}
+              ${pill(`${r.promptSummary?.blocked || 0} blocked`, (r.promptSummary?.blocked || 0) ? 'bad' : '')}
+            </td>
+            <td>${pill(r.metrics?.verifierOk ? 'OK' : 'review', r.metrics?.verifierOk ? 'good' : 'warn')}<br><span class="muted">${r.metrics?.verifierMissingCount || 0} missing · ${r.metrics?.verifierWarningCount || 0} warnings</span></td>
+            <td>${pill(r.metrics?.clinicalOk ? 'OK' : 'review', r.metrics?.clinicalOk ? 'good' : 'warn')}<br><span class="muted">${r.metrics?.clinicalIssueCount || 0} issues</span></td>
+            <td>${escapeHtml(compactMisses(r.misses))}${(r.misses?.expectedWeaknesses || []).map((w) => `<br><span class="muted">${escapeHtml(w)}</span>`).join('')}</td>
+          </tr>
+          <tr>
+            <td colspan="8">
+              <details>
+                <summary class="muted">Step replay, captured facts, misses, cause, and rectification</summary>
+                <div class="grid" style="margin-top:10px">
+                  <div class="section">
+                    <h3>Step-by-step injected transcript</h3>
+                    ${renderStepDetails(r.stepResults)}
+                  </div>
+                  <div class="section">
+                    <h3>Captured vs missed</h3>
+                    <p>${pill('captured', 'good')} ${escapeHtml((r.captured?.textHits || []).join(', ') || 'none')}</p>
+                    <p>${pill('missed', (r.misses?.missingTextHits || []).length ? 'bad' : 'good')} ${escapeHtml((r.misses?.missingTextHits || []).join(', ') || 'none')}</p>
+                    <p>${pill('missing cards', (r.misses?.missingCards || []).length ? 'warn' : 'good')} ${escapeHtml((r.misses?.missingCards || []).join(', ') || 'none')}</p>
+                    <h3>Problem / cause / fix</h3>
+                    ${renderIssueAnalysis(r.analysis)}
+                  </div>
+                </div>
+              </details>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+async function loadHardeningCatalog() {
+  try {
+    const r = await fetch('/api/v1/opd/agent-harness/hardening-cases');
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || `HTTP ${r.status}`);
+    $('hardeningCatalog').innerHTML = `${pill(`${data.summary.count} cases`, 'blue')} <span class="muted">${escapeHtml(data.summary.estimatedSpeakMinutes)} patient-speech minutes across ${escapeHtml(Object.entries(data.summary.byCategory || {}).map(([k, v]) => `${k}: ${v}`).join(', '))}</span>`;
+  } catch (e) {
+    $('hardeningCatalog').innerHTML = `<div class="error">${escapeHtml(e.message)}</div>`;
+  }
+}
+async function runEval() {
+  const tiers = selectedEvalTiers();
+  if (!tiers.length) {
+    $('evalStatus').innerHTML = '<div class="error">Select at least one tier.</div>';
+    return;
+  }
+  $('evalStatus').textContent = 'Running transcript injection suite...';
+  $('runEval').disabled = true;
+  try {
+    const r = await fetch('/api/v1/opd/agent-harness/eval', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tiers,
+        forceHeuristic: $('evalForceHeuristic').checked,
+      }),
+    });
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || `HTTP ${r.status}`);
+    $('evalStatus').innerHTML = `${pill('Eval complete', 'good')} <span class="muted">${data.caseCount} transcript sets across ${data.tiers.join(', ')} in ${data.elapsedMs} ms.</span>`;
+    renderEvalSummary(data);
+    renderEvalTable(data.results);
+    $('evalRaw').textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    $('evalStatus').innerHTML = `<div class="error">${escapeHtml(e.message)}</div>`;
+  } finally {
+    $('runEval').disabled = false;
+  }
+}
+async function runHardeningEval() {
+  const tiers = selectedHardeningTiers();
+  if (!tiers.length) {
+    $('hardeningStatus').innerHTML = '<div class="error">Select at least one tier.</div>';
+    return;
+  }
+  $('hardeningStatus').textContent = 'Running deployment hardening slice...';
+  $('runHardeningEval').disabled = true;
+  try {
+    const categories = $('hardeningCategory').value ? [$('hardeningCategory').value] : [];
+    const limit = Number($('hardeningLimit').value || 0) || null;
+    const r = await fetch('/api/v1/opd/agent-harness/hardening-eval', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tiers,
+        categories,
+        limit,
+        forceHeuristic: $('hardeningForceHeuristic').checked,
+      }),
+    });
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || `HTTP ${r.status}`);
+    $('hardeningStatus').innerHTML = `${pill('Hardening complete', 'good')} <span class="muted">${data.caseCount} transcript sets across ${data.tiers.join(', ')} in ${data.elapsedMs} ms.</span>`;
+    renderHardeningSummary(data);
+    renderHardeningTable(data.results);
+    $('hardeningRaw').textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    $('hardeningStatus').innerHTML = `<div class="error">${escapeHtml(e.message)}</div>`;
+  } finally {
+    $('runHardeningEval').disabled = false;
+  }
+}
+async function suggestForStep(stepId) {
+  syncTranscript();
+  $('followup').innerHTML = `<p class="muted">Checking whether a follow-up was necessary after question ${stepId}...</p>`;
+  try {
+    const r = await fetch('/api/v1/opd/agent-harness/followup-suggest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        transcript: $('transcript').value,
+        tier: $('tier').value,
+        lang: $('lang').value,
+        step: stepId,
+        askedDimensions: Array.from(askedDimensions),
+      }),
+    });
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || `HTTP ${r.status}`);
+    if (data.followup?.prompt && data.followup?.dimension) askedDimensions.add(data.followup.dimension);
+    renderFollowup(data.followup);
+    renderSafety(data.followup);
+    $('raw').textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    $('followup').innerHTML = `<div class="error">${escapeHtml(e.message)}</div>`;
+  }
+}
+async function run() {
+  syncTranscript();
+  $('status').textContent = 'Running...';
+  try {
+    const r = await fetch('/api/v1/opd/agent-harness/lab', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        transcript: $('transcript').value,
+        intakeSteps: WORKFLOW_STEPS.map((s) => ({
+          step: s.id,
+          title: s.title,
+          question: s.prompt,
+          answer: stepAnswers[s.id] || '',
+        })),
+        mode: 'agentic_live',
+        tier: $('tier').value,
+        lang: $('lang').value,
+        step: currentStep().id,
+        promptedAnswer: $('promptedAnswer').value,
+        askedDimensions: Array.from(askedDimensions),
+        forceHeuristic: $('forceHeuristic').checked,
+      }),
+    });
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || `HTTP ${r.status}`);
+    $('status').innerHTML = `${pill('Agentic Live', 'good')} ${pill(data.tier || 'tier1', data.tier === 'tier3' ? 'purple' : data.tier === 'tier2' ? 'blue' : '')} ${pill(data.harnessVersion)} <span class="muted">No Medplum write.</span>`;
+    if (data.followup?.prompt && data.followup?.dimension) askedDimensions.add(data.followup.dimension);
+    renderTranscript(data.transcript);
+    renderFollowup(data.followup);
+    renderSafety(data.followup);
+    renderPromptedProvenance(data.transcript);
+    renderVerifier(data.verifier);
+    renderClinicalSense(data.clinicalSense);
+    renderSections(data.sections);
+    renderEvidence(data.evidence);
+    renderProvenance(data.provenance);
+    renderCost(data.cost);
+    $('raw').textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    $('status').innerHTML = `<div class="error">${escapeHtml(e.message)}</div>`;
+  }
+}
+setActiveStep(1);
+loadHardeningCatalog();
+</script>
+</body>
+</html>

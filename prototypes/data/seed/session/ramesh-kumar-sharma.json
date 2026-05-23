@@ -1,0 +1,3817 @@
+[
+  {
+    "id": "b0faf869-d0e5-4601-ac03-9873d5b796e5",
+    "kind": "composition",
+    "at": "2026-04-20T14:19:47.811Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "local-1u5c8m0ikd1",
+    "provenanceId": null,
+    "typeLabel": "Event summary",
+    "typeIcon": "stethoscope",
+    "title": "Morning round · Event summary",
+    "summary": "Yeah, this is the test. The patient is saved and everything. His heartbeat is 85. He had his medicine two hours ago. The vitals are stable. Check again in two hours. ",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 symptoms",
+        "icon": "thermometer",
+        "variant": "neutral"
+      }
+    ],
+    "meta": {
+      "text": "Dr. Arvind Sharma · signed 19:49",
+      "avatar": "DA",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "3c82eb34-dbe1-4759-8751-27e648dcdf9d",
+    "kind": "symptom",
+    "name": "Productive cough",
+    "text": "Productive cough · improving",
+    "compositionId": "local-1u5c8m0ikd1",
+    "at": "2026-04-20T14:19:47.811Z"
+  },
+  {
+    "id": "a0c11240-696e-4a4c-8b52-ec663c76fff7",
+    "kind": "composition",
+    "at": "2026-04-25T11:04:58.330Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "25e19b22-c873-437c-be36-cba9213df23e",
+    "provenanceId": "75b91b4c-8a38-4710-92e7-a11ea086e735",
+    "typeLabel": "Event summary",
+    "typeIcon": "stethoscope",
+    "title": "Round Day 3 · smoke test",
+    "summary": "Round on Day 3. BP improving. Continuing antibiotics.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "3 vitals",
+        "icon": "activity",
+        "variant": "verified"
+      },
+      {
+        "label": "2 meds",
+        "icon": "pill",
+        "variant": "warning"
+      },
+      {
+        "label": "1 symptoms",
+        "icon": "thermometer",
+        "variant": "neutral"
+      },
+      {
+        "label": "Plan updated",
+        "icon": "clipboard",
+        "variant": "info"
+      }
+    ],
+    "meta": {
+      "text": "Dr Arvind Sharma · signed 16:34",
+      "avatar": "DA",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "df95fd3f-0f8f-4966-908b-660019652ff2",
+    "kind": "observation",
+    "vitalKind": "bp",
+    "kindHint": "Blood pressure",
+    "label": "Blood pressure",
+    "value": 120,
+    "valueDiastolic": 80,
+    "unit": "mmHg",
+    "text": "BP 120/80",
+    "compositionId": "25e19b22-c873-437c-be36-cba9213df23e",
+    "at": "2026-04-25T11:04:58.330Z"
+  },
+  {
+    "id": "7063b6fc-0cc9-4d36-b5cb-d4d4d8e14c50",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 92,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "HR 92",
+    "compositionId": "25e19b22-c873-437c-be36-cba9213df23e",
+    "at": "2026-04-25T11:04:58.330Z"
+  },
+  {
+    "id": "e678d14b-d937-49c2-a698-87e7938e4550",
+    "kind": "observation",
+    "vitalKind": "spo2",
+    "kindHint": "SpO₂",
+    "label": "SpO₂",
+    "value": 96,
+    "valueDiastolic": null,
+    "unit": "%",
+    "text": "SpO2 96%",
+    "compositionId": "25e19b22-c873-437c-be36-cba9213df23e",
+    "at": "2026-04-25T11:04:58.330Z"
+  },
+  {
+    "id": "bf5e536d-e987-4087-aa25-14ff583f03de",
+    "kind": "symptom",
+    "name": "cough",
+    "severity": 4,
+    "onset": "since 2 days",
+    "text": "cough since 2 days",
+    "compositionId": "25e19b22-c873-437c-be36-cba9213df23e",
+    "at": "2026-04-25T11:04:58.330Z"
+  },
+  {
+    "id": "232add1e-46c7-491c-b9f0-b23c55e9584a",
+    "kind": "medication",
+    "name": "paracetamol",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "TDS",
+    "action": "continue",
+    "instruction": "500 mg · oral · TDS",
+    "text": "Continue paracetamol 500 mg PO TDS",
+    "compositionId": "25e19b22-c873-437c-be36-cba9213df23e",
+    "at": "2026-04-25T11:04:58.330Z"
+  },
+  {
+    "id": "f5e97083-5506-4cf4-b568-549966f602d5",
+    "kind": "medication",
+    "name": "amoxicillin",
+    "dose": "1 g",
+    "route": "iv",
+    "frequency": "BD",
+    "action": "start",
+    "instruction": "1 g · iv · BD",
+    "text": "Start amoxicillin 1 g IV BD",
+    "compositionId": "25e19b22-c873-437c-be36-cba9213df23e",
+    "at": "2026-04-25T11:04:58.330Z"
+  },
+  {
+    "id": "c3158031-f2df-4ccd-bb70-79eb361e4c0f",
+    "kind": "plan",
+    "text": "Repeat CBC",
+    "dueIn": "6 h",
+    "category": "test",
+    "compositionId": "25e19b22-c873-437c-be36-cba9213df23e",
+    "at": "2026-04-25T11:04:58.330Z"
+  },
+  {
+    "id": "7b040fb9-3e31-41e5-a29c-a3c7fb597729",
+    "kind": "plan",
+    "text": "Chest x-ray PA view",
+    "dueIn": "today",
+    "category": "imaging",
+    "compositionId": "25e19b22-c873-437c-be36-cba9213df23e",
+    "at": "2026-04-25T11:04:58.330Z"
+  },
+  {
+    "id": "2ab22977-ea1c-4ba8-9993-da2cde1bf131",
+    "kind": "note",
+    "at": "2026-04-25T11:44:27.965Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "0c754e08-c5ca-4510-b7f9-a8dde81f109c",
+    "author": "Dr. Test User",
+    "label": "Quick note",
+    "title": "Family informed about discharge plan; patient cheerful",
+    "text": "Family informed about discharge plan; patient cheerful.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "Quick note",
+        "icon": "sticky-note",
+        "variant": "neutral"
+      }
+    ],
+    "meta": {
+      "text": "Dr. Test User · 17:14",
+      "avatar": "DT"
+    }
+  },
+  {
+    "id": "d4b238aa-8efa-4804-8e70-208be0443c0b",
+    "kind": "composition",
+    "at": "2026-04-26T12:57:04.485Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "525c766b-6ef0-4a28-8e64-bcb14433c76a",
+    "provenanceId": "920a1f53-724c-499e-ab84-4215a5b4aa3d",
+    "typeLabel": "Event summary",
+    "typeIcon": "stethoscope",
+    "title": "Diagnostic round",
+    "summary": "Round on Day 4. BP 118/76, HR 84. Continue amoxicillin.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "2 vitals",
+        "icon": "activity",
+        "variant": "verified"
+      },
+      {
+        "label": "1 meds",
+        "icon": "pill",
+        "variant": "warning"
+      },
+      {
+        "label": "1 symptoms",
+        "icon": "thermometer",
+        "variant": "neutral"
+      },
+      {
+        "label": "Plan updated",
+        "icon": "clipboard",
+        "variant": "info"
+      }
+    ],
+    "meta": {
+      "text": "Dr. Diagnostic Test · signed 18:27",
+      "avatar": "DD",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "c7f2d2df-06ec-4ce3-ba1c-2bde70cba7c7",
+    "kind": "observation",
+    "vitalKind": "bp",
+    "kindHint": "Blood pressure",
+    "label": "Blood pressure",
+    "value": 118,
+    "valueDiastolic": 76,
+    "unit": "mmHg",
+    "text": "Blood pressure: 118/76 mmHg",
+    "compositionId": "525c766b-6ef0-4a28-8e64-bcb14433c76a",
+    "at": "2026-04-26T12:57:04.485Z"
+  },
+  {
+    "id": "6a6fe832-a6c7-4207-87bd-e4c4dfb2d1f1",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 84,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "Heart rate: 84 bpm",
+    "compositionId": "525c766b-6ef0-4a28-8e64-bcb14433c76a",
+    "at": "2026-04-26T12:57:04.485Z"
+  },
+  {
+    "id": "8adabe42-c831-4380-b80c-110d4f891112",
+    "kind": "symptom",
+    "name": "productive cough",
+    "severity": 3,
+    "onset": null,
+    "text": "productive cough",
+    "compositionId": "525c766b-6ef0-4a28-8e64-bcb14433c76a",
+    "at": "2026-04-26T12:57:04.485Z"
+  },
+  {
+    "id": "7a973b39-f447-469e-87d4-bec423bd1810",
+    "kind": "medication",
+    "name": "amoxicillin",
+    "dose": "1 g",
+    "route": "IV",
+    "frequency": "BD",
+    "action": "continue",
+    "instruction": "1 g · IV · BD",
+    "text": "amoxicillin · 1 g · IV · BD",
+    "compositionId": "525c766b-6ef0-4a28-8e64-bcb14433c76a",
+    "at": "2026-04-26T12:57:04.485Z"
+  },
+  {
+    "id": "969c6e7e-a405-469b-a53d-c07f24ed3f2c",
+    "kind": "plan",
+    "text": "Chest x-ray PA view",
+    "dueIn": "tomorrow",
+    "category": "imaging",
+    "compositionId": "525c766b-6ef0-4a28-8e64-bcb14433c76a",
+    "at": "2026-04-26T12:57:04.485Z"
+  },
+  {
+    "id": "9a069193-dff9-4de6-a2ee-c658328408d0",
+    "kind": "note",
+    "at": "2026-04-26T13:26:55.274Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "296fa077-9e82-4383-8ba0-aae36185e754",
+    "author": "Dr. Arvind Sharma",
+    "label": "Quick note",
+    "title": "V5 smoke test note from CLI",
+    "text": "V5 smoke test note from CLI",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "Quick note",
+        "icon": "sticky-note",
+        "variant": "neutral"
+      }
+    ],
+    "meta": {
+      "text": "Dr. Arvind Sharma · 18:56",
+      "avatar": "DA"
+    }
+  },
+  {
+    "id": "308f887d-acbc-4fd8-bc68-ef990877b031",
+    "kind": "composition",
+    "category": "rounds",
+    "at": "2026-04-26T22:31:07.028Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "3246f871-aec6-4b44-be4b-a099462ef784",
+    "provenanceId": "7cf033f6-9b79-49bc-9ca4-cb86b6521bec",
+    "typeLabel": "Discharge summary",
+    "typeIcon": "log-out",
+    "title": "Patient discharged",
+    "summary": "Smoke test discharge note",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "Discharge",
+        "icon": "log-out",
+        "variant": "verified"
+      }
+    ],
+    "meta": {
+      "text": "Dr. Smoke Test · 04:01",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "412ace1a-bcfd-4e97-acdd-ded5e16b8f18",
+    "kind": "composition",
+    "at": "2026-04-26T22:53:27.789Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "31d1a48b-9869-4429-b169-bef568398a76",
+    "provenanceId": "04025747-3c8f-4892-9338-66863f6e9882",
+    "typeLabel": "Round",
+    "typeIcon": "stethoscope",
+    "title": "V6 chip-expand smoke",
+    "summary": "Patient stable. Started him on pentacid 40 mg IV BD.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "3 vitals",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "2 symptoms",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      },
+      {
+        "label": "1 plan item",
+        "icon": "clipboard",
+        "variant": "info",
+        "category": "plan"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "thermometer",
+          "label": "Temp 38.2 °C",
+          "variant": "verified"
+        },
+        {
+          "icon": "heart-pulse",
+          "label": "HR 102 bpm",
+          "variant": "verified"
+        },
+        {
+          "icon": "gauge",
+          "label": "BP 118/76 mmHg",
+          "variant": "verified"
+        }
+      ],
+      "meds": [
+        {
+          "icon": "pill",
+          "label": "Pantocid 40 mg IV BD",
+          "sub": "start",
+          "variant": "verified"
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "wind",
+          "label": "Productive cough",
+          "sub": "Severity 4/10",
+          "variant": "neutral"
+        },
+        {
+          "icon": "thermometer",
+          "label": "Fever",
+          "sub": "Severity 6/10",
+          "variant": "neutral"
+        }
+      ],
+      "plan": [
+        {
+          "icon": "microscope",
+          "label": "Repeat CBC tomorrow",
+          "sub": "tomorrow morning",
+          "variant": "info"
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Smoke · signed 04:23",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "17e4a19f-47f4-4020-9149-ece60d8d15a1",
+    "kind": "observation",
+    "vitalKind": "temp",
+    "kindHint": "Temperature",
+    "label": "Temperature",
+    "value": 38.2,
+    "valueDiastolic": null,
+    "unit": "°C",
+    "text": "Temp 38.2 °C",
+    "compositionId": "31d1a48b-9869-4429-b169-bef568398a76",
+    "at": "2026-04-26T22:53:27.789Z",
+    "observationId": "a439ce49-62ba-4f2b-8467-69b0c9d7b8fe"
+  },
+  {
+    "id": "a90fc4f1-2f93-4035-aecf-aa39b84d43a4",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 102,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "HR 102 bpm",
+    "compositionId": "31d1a48b-9869-4429-b169-bef568398a76",
+    "at": "2026-04-26T22:53:27.789Z",
+    "observationId": "487d7701-04ed-474b-94d6-3bfbfd98d088"
+  },
+  {
+    "id": "67c14733-f0fc-48c8-b584-5d4f0a51a0c5",
+    "kind": "observation",
+    "vitalKind": "bp",
+    "kindHint": "Blood pressure",
+    "label": "Blood pressure",
+    "value": 118,
+    "valueDiastolic": 76,
+    "unit": "mmHg",
+    "text": "BP 118/76 mmHg",
+    "compositionId": "31d1a48b-9869-4429-b169-bef568398a76",
+    "at": "2026-04-26T22:53:27.789Z",
+    "observationId": "57fa9d8e-637b-4659-899c-5b637517b555"
+  },
+  {
+    "id": "5d44f74c-5c32-427a-86ef-32bce302f1fa",
+    "kind": "symptom",
+    "name": "productive cough",
+    "severity": 4,
+    "onset": "2 days",
+    "text": "Productive cough",
+    "compositionId": "31d1a48b-9869-4429-b169-bef568398a76",
+    "at": "2026-04-26T22:53:27.789Z",
+    "observationId": "12fd1b3b-6a68-44f8-a0be-50c8e26c814d"
+  },
+  {
+    "id": "4679598f-ea40-4d0a-a81a-158bd3a6096c",
+    "kind": "symptom",
+    "name": "fever",
+    "severity": 6,
+    "onset": "2 days",
+    "text": "Fever",
+    "compositionId": "31d1a48b-9869-4429-b169-bef568398a76",
+    "at": "2026-04-26T22:53:27.789Z",
+    "observationId": "4101af76-53cf-4c1f-913c-feba9ae5080e"
+  },
+  {
+    "id": "adaf8abb-fe69-4424-bd91-bda4f1b4b059",
+    "kind": "medication",
+    "name": "Pantocid",
+    "dose": "40 mg",
+    "route": "iv",
+    "frequency": "BD",
+    "action": "start",
+    "instruction": "40 mg · iv · BD",
+    "text": "Pantocid 40 mg IV BD",
+    "compositionId": "31d1a48b-9869-4429-b169-bef568398a76",
+    "at": "2026-04-26T22:53:27.789Z",
+    "medicationStatementId": "1b08e37a-879d-4216-a251-5fba504adf45"
+  },
+  {
+    "id": "4a3fa563-bca8-48fb-a7f6-c13fb1e51451",
+    "kind": "plan",
+    "text": "Repeat CBC tomorrow",
+    "dueIn": "tomorrow morning",
+    "category": "test",
+    "compositionId": "31d1a48b-9869-4429-b169-bef568398a76",
+    "at": "2026-04-26T22:53:27.789Z",
+    "carePlanId": "68499f85-5b56-48db-9015-bca8bd2b2dea",
+    "carePlanActivityIndex": 0
+  },
+  {
+    "id": "0ba2c02e-0b75-428e-8535-fcfdfaabfb08",
+    "kind": "composition",
+    "at": "2026-04-26T22:56:37.953Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "56ea105f-94fa-45a4-9b73-431da9520105",
+    "provenanceId": "75136cd2-3983-4136-a68e-e1d2e4e56b8f",
+    "typeLabel": "Round",
+    "typeIcon": "stethoscope",
+    "title": "V6 final smoke",
+    "summary": "Started him on pentacid 40 mg IV BD. Productive cough, fever.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "3 vitals",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "3 symptoms",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      },
+      {
+        "label": "1 plan item",
+        "icon": "clipboard",
+        "variant": "info",
+        "category": "plan"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "thermometer",
+          "label": "Temp 38.2 °C",
+          "variant": "verified"
+        },
+        {
+          "icon": "heart-pulse",
+          "label": "HR 102 bpm",
+          "variant": "verified"
+        },
+        {
+          "icon": "droplets",
+          "label": "SpO2 94 %",
+          "variant": "verified"
+        }
+      ],
+      "meds": [
+        {
+          "icon": "pill",
+          "label": "Pantocid 40 mg IV BD",
+          "sub": "start",
+          "variant": "verified"
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "wind",
+          "label": "Productive cough",
+          "sub": "Severity 4/10",
+          "variant": "neutral"
+        },
+        {
+          "icon": "thermometer",
+          "label": "Fever",
+          "sub": "Severity 6/10",
+          "variant": "neutral"
+        },
+        {
+          "icon": "heart-crack",
+          "label": "Chest pain",
+          "sub": "Severity 3/10",
+          "variant": "verified"
+        }
+      ],
+      "plan": [
+        {
+          "icon": "microscope",
+          "label": "Repeat CBC tomorrow",
+          "sub": "tomorrow morning",
+          "variant": "info"
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Smoke · signed 04:26",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "3dae0405-1993-4619-b221-596f569ebe93",
+    "kind": "observation",
+    "vitalKind": "temp",
+    "kindHint": "Temperature",
+    "label": "Temperature",
+    "value": 38.2,
+    "valueDiastolic": null,
+    "unit": "°C",
+    "text": "Temp 38.2 °C",
+    "compositionId": "56ea105f-94fa-45a4-9b73-431da9520105",
+    "at": "2026-04-26T22:56:37.953Z",
+    "observationId": "7a3c2c47-2787-4585-92ef-c4181736fd8f"
+  },
+  {
+    "id": "9a6e7df2-450d-471f-b701-5074c07ecfce",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 102,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "HR 102 bpm",
+    "compositionId": "56ea105f-94fa-45a4-9b73-431da9520105",
+    "at": "2026-04-26T22:56:37.953Z",
+    "observationId": "fb2c1b63-0c93-4af4-88f5-7e17f333d660"
+  },
+  {
+    "id": "b73c3ff2-3bb8-42f0-af4f-435831e4c840",
+    "kind": "observation",
+    "vitalKind": "spo2",
+    "kindHint": "SpO₂",
+    "label": "SpO₂",
+    "value": 94,
+    "valueDiastolic": null,
+    "unit": "%",
+    "text": "SpO2 94 %",
+    "compositionId": "56ea105f-94fa-45a4-9b73-431da9520105",
+    "at": "2026-04-26T22:56:37.953Z",
+    "observationId": "2133cf4a-9e5e-4cbb-be85-764da9d461f5"
+  },
+  {
+    "id": "5020ba51-2054-4ae4-83e7-1990e5e9386c",
+    "kind": "symptom",
+    "name": "productive cough",
+    "severity": 4,
+    "onset": "2 days",
+    "text": "Productive cough",
+    "compositionId": "56ea105f-94fa-45a4-9b73-431da9520105",
+    "at": "2026-04-26T22:56:37.953Z",
+    "observationId": "88e02c3b-06b0-4e4e-9a38-9c988b89eda0"
+  },
+  {
+    "id": "47d5af2e-1c8f-46a2-b28b-6b9ec0df5bfe",
+    "kind": "symptom",
+    "name": "fever",
+    "severity": 6,
+    "onset": "2 days",
+    "text": "Fever",
+    "compositionId": "56ea105f-94fa-45a4-9b73-431da9520105",
+    "at": "2026-04-26T22:56:37.953Z",
+    "observationId": "ba156f9d-476f-40d9-906b-2dae33b1a042"
+  },
+  {
+    "id": "4feab59b-cbc8-40e4-9770-b17df25a059c",
+    "kind": "symptom",
+    "name": "chest pain",
+    "severity": 3,
+    "onset": "this morning",
+    "text": "Chest pain",
+    "compositionId": "56ea105f-94fa-45a4-9b73-431da9520105",
+    "at": "2026-04-26T22:56:37.953Z",
+    "observationId": "4f9776a4-a9d2-4630-8ae4-b23e6c2bc160"
+  },
+  {
+    "id": "1306d878-80a1-4b00-9af8-6782cc0f0278",
+    "kind": "medication",
+    "name": "Pantocid",
+    "dose": "40 mg",
+    "route": "iv",
+    "frequency": "bd",
+    "action": "start",
+    "instruction": "40 mg · iv · bd",
+    "text": "Pantocid 40 mg IV BD",
+    "compositionId": "56ea105f-94fa-45a4-9b73-431da9520105",
+    "at": "2026-04-26T22:56:37.953Z",
+    "medicationStatementId": "88806698-3ec6-4827-b52b-bd66f9135788"
+  },
+  {
+    "id": "da4dc80b-102b-4b4e-8532-43a8f90334c1",
+    "kind": "plan",
+    "text": "Repeat CBC tomorrow",
+    "dueIn": "tomorrow morning",
+    "category": "test",
+    "compositionId": "56ea105f-94fa-45a4-9b73-431da9520105",
+    "at": "2026-04-26T22:56:37.953Z",
+    "carePlanId": "c436ab53-88b5-41ac-8600-45765f90a966",
+    "carePlanActivityIndex": 0
+  },
+  {
+    "id": "e8048229-13b7-4d45-a311-a18a85afc5cc",
+    "kind": "composition",
+    "at": "2026-04-26T23:16:17.628Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "92446c8f-7bea-405e-a707-df4be1c584fb",
+    "provenanceId": "3905a8f3-6d2e-4217-841d-321eaafd9d60",
+    "typeLabel": "V8 Round A",
+    "typeIcon": "stethoscope",
+    "title": "V8 Round A",
+    "summary": "Heart rate 93 bpm. BP 130 over 85. Cough reduced. Started him on Pantocid 40 mg IV BD.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "2 vitals",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 symptom",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "heart-pulse",
+          "label": "Heart rate 93 bpm",
+          "variant": "verified"
+        },
+        {
+          "icon": "gauge",
+          "label": "BP 130 over 85",
+          "variant": "verified"
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Started him on Pantocid 40 mg IV BD",
+          "sub": "start",
+          "variant": "verified"
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "wind",
+          "label": "Cough reduced",
+          "sub": "Severity 3/10",
+          "variant": "verified"
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Smoke V8 · signed 04:46",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "995ec0a6-252c-4c6b-b1e4-43420e66726f",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 93,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "Heart rate 93 bpm",
+    "compositionId": "92446c8f-7bea-405e-a707-df4be1c584fb",
+    "at": "2026-04-26T23:16:17.628Z",
+    "observationId": "04ca18ac-1cf2-4728-ab48-95b9fba3520a"
+  },
+  {
+    "id": "c3034cdf-5754-4dd4-8c51-b0942dacc934",
+    "kind": "observation",
+    "vitalKind": "bp",
+    "kindHint": "Blood pressure",
+    "label": "Blood pressure",
+    "value": 130,
+    "valueDiastolic": 85,
+    "unit": "mmHg",
+    "text": "BP 130 over 85",
+    "compositionId": "92446c8f-7bea-405e-a707-df4be1c584fb",
+    "at": "2026-04-26T23:16:17.628Z",
+    "observationId": "f6c87b21-ecff-489f-a816-a96379654a89"
+  },
+  {
+    "id": "b5ab4210-f03e-4a02-9d25-8e32b542bb67",
+    "kind": "symptom",
+    "name": "cough",
+    "severity": 3,
+    "onset": null,
+    "text": "Cough reduced",
+    "compositionId": "92446c8f-7bea-405e-a707-df4be1c584fb",
+    "at": "2026-04-26T23:16:17.628Z",
+    "observationId": "2fd2a6f3-e00a-4c32-ad45-cd8db3b06972"
+  },
+  {
+    "id": "7dc606f3-fcef-4297-a9db-e092dacbad53",
+    "kind": "medication",
+    "name": "Pantocid",
+    "dose": "40 mg",
+    "route": "iv",
+    "frequency": "bd",
+    "action": "start",
+    "instruction": "40 mg · iv · bd",
+    "text": "Started him on Pantocid 40 mg IV BD",
+    "canonicalText": "Pantocid 40 mg IV BD",
+    "compositionId": "92446c8f-7bea-405e-a707-df4be1c584fb",
+    "at": "2026-04-26T23:16:17.628Z",
+    "medicationStatementId": "8c1b50cd-4f73-4dc6-a525-073a271de7fa"
+  },
+  {
+    "id": "381f73fe-12a3-4669-9f7d-aac9430ff99d",
+    "kind": "composition",
+    "at": "2026-04-26T23:16:24.607Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "4e74cff2-25d0-4f8e-93dc-69df7c49594f",
+    "provenanceId": "0d24d480-1990-4da8-9f7e-3231a240a5df",
+    "typeLabel": "V8 Round B",
+    "typeIcon": "stethoscope",
+    "title": "V8 Round B",
+    "summary": "Patient stable. Pulse 88. Temperature 99.4 F. SpO2 96%. Stop Heparin. Continue Aspirin 75 mg OD. Plan: discharge tomorrow.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "3 vitals",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "2 meds",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 plan item",
+        "icon": "clipboard",
+        "variant": "info",
+        "category": "plan"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "heart-pulse",
+          "label": "Pulse 88 bpm",
+          "variant": "verified"
+        },
+        {
+          "icon": "thermometer",
+          "label": "Temperature 99.4 °F",
+          "variant": "verified"
+        },
+        {
+          "icon": "droplets",
+          "label": "SpO2 96%",
+          "variant": "verified"
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-stop",
+          "label": "Stop Heparin",
+          "sub": "stop",
+          "variant": "critical"
+        },
+        {
+          "icon": "pill",
+          "label": "Continue Aspirin 75 mg OD",
+          "sub": null,
+          "variant": "neutral"
+        }
+      ],
+      "plan": [
+        {
+          "icon": "log-out",
+          "label": "Discharge",
+          "sub": "tomorrow",
+          "variant": "info"
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Smoke V8 · signed 04:46",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "cd63944b-374e-451b-a6e8-218df18085c8",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 88,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "Pulse 88 bpm",
+    "compositionId": "4e74cff2-25d0-4f8e-93dc-69df7c49594f",
+    "at": "2026-04-26T23:16:24.607Z",
+    "observationId": "d0030dc8-ede0-4c16-b388-be82c5812479"
+  },
+  {
+    "id": "451a4b3c-4e62-4222-a720-cb146146589b",
+    "kind": "observation",
+    "vitalKind": "temp",
+    "kindHint": "Temperature",
+    "label": "Temperature",
+    "value": 99.4,
+    "valueDiastolic": null,
+    "unit": "°F",
+    "text": "Temperature 99.4 °F",
+    "compositionId": "4e74cff2-25d0-4f8e-93dc-69df7c49594f",
+    "at": "2026-04-26T23:16:24.607Z",
+    "observationId": "9f6f4c39-ca1e-46fd-9388-baecaeece4a2"
+  },
+  {
+    "id": "526dbfb2-a63f-4d66-9501-9bc141cfc2b6",
+    "kind": "observation",
+    "vitalKind": "spo2",
+    "kindHint": "SpO₂",
+    "label": "SpO₂",
+    "value": 96,
+    "valueDiastolic": null,
+    "unit": "%",
+    "text": "SpO2 96%",
+    "compositionId": "4e74cff2-25d0-4f8e-93dc-69df7c49594f",
+    "at": "2026-04-26T23:16:24.607Z",
+    "observationId": "3326fa99-0408-4305-aeb8-4d5be8194bc7"
+  },
+  {
+    "id": "bfc2e464-0a5d-4ac5-b287-89820e031d91",
+    "kind": "medication",
+    "name": "Heparin",
+    "dose": null,
+    "route": null,
+    "frequency": null,
+    "action": "stop",
+    "instruction": "",
+    "text": "Stop Heparin",
+    "canonicalText": "Heparin",
+    "compositionId": "4e74cff2-25d0-4f8e-93dc-69df7c49594f",
+    "at": "2026-04-26T23:16:24.607Z",
+    "medicationStatementId": "e01e50bc-414d-48ca-a647-51325a994830"
+  },
+  {
+    "id": "1cccf3ba-bbe9-4c87-b52d-7b8d19275e2a",
+    "kind": "medication",
+    "name": "Aspirin",
+    "dose": "75 mg",
+    "route": null,
+    "frequency": "OD",
+    "action": "continue",
+    "instruction": "75 mg · OD",
+    "text": "Continue Aspirin 75 mg OD",
+    "canonicalText": "Aspirin 75 mg OD",
+    "compositionId": "4e74cff2-25d0-4f8e-93dc-69df7c49594f",
+    "at": "2026-04-26T23:16:24.607Z",
+    "medicationStatementId": "159f0559-c85f-407d-98d2-60febfeee801"
+  },
+  {
+    "id": "b5b16517-232a-4783-b4b9-5b245ec7689f",
+    "kind": "plan",
+    "text": "Discharge",
+    "dueIn": "tomorrow",
+    "category": "discharge",
+    "compositionId": "4e74cff2-25d0-4f8e-93dc-69df7c49594f",
+    "at": "2026-04-26T23:16:24.607Z",
+    "carePlanId": "a7632c38-f404-406f-b32c-a9ba5d6969b5",
+    "carePlanActivityIndex": 0
+  },
+  {
+    "id": "973bfb20-da19-47f9-a955-04054a409e3a",
+    "kind": "composition",
+    "at": "2026-04-26T23:18:27.433Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "5dc9e1ce-80af-4398-a94a-dee8a4069544",
+    "provenanceId": "311ada16-4e41-4400-b757-d0138cce98f7",
+    "typeLabel": "V8 Round A",
+    "typeIcon": "stethoscope",
+    "title": "V8 Round A",
+    "summary": "Heart rate 93 bpm. BP 130 over 85. Cough reduced. Started him on Pantocid 40 mg IV BD.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "2 vitals",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 symptom",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "heart-pulse",
+          "label": "Heart rate 93 bpm",
+          "variant": "verified"
+        },
+        {
+          "icon": "gauge",
+          "label": "BP 130 over 85",
+          "variant": "verified"
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Started him on Pantocid 40 mg IV BD",
+          "sub": "start",
+          "variant": "verified"
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "wind",
+          "label": "Cough reduced",
+          "sub": "Severity 3/10",
+          "variant": "verified"
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Smoke V8 · signed 04:48",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "8fb45064-e605-4d53-b2b8-c5ee99cd353b",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 93,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "Heart rate 93 bpm",
+    "compositionId": "5dc9e1ce-80af-4398-a94a-dee8a4069544",
+    "at": "2026-04-26T23:18:27.433Z",
+    "observationId": "1ac20f3f-db83-4c62-9b25-e853e2f5cd32"
+  },
+  {
+    "id": "72cbbf22-fc89-4efe-80a2-128a4234b923",
+    "kind": "observation",
+    "vitalKind": "bp",
+    "kindHint": "Blood pressure",
+    "label": "Blood pressure",
+    "value": 130,
+    "valueDiastolic": 85,
+    "unit": "mmHg",
+    "text": "BP 130 over 85",
+    "compositionId": "5dc9e1ce-80af-4398-a94a-dee8a4069544",
+    "at": "2026-04-26T23:18:27.433Z",
+    "observationId": "69abda65-fc37-424a-beb4-658202b08000"
+  },
+  {
+    "id": "e3b401c4-872d-4922-80c0-a10f46d41001",
+    "kind": "symptom",
+    "name": "cough",
+    "severity": 3,
+    "onset": null,
+    "text": "Cough reduced",
+    "compositionId": "5dc9e1ce-80af-4398-a94a-dee8a4069544",
+    "at": "2026-04-26T23:18:27.433Z",
+    "observationId": "367aecf7-b00c-4480-89ce-7d00cff18293"
+  },
+  {
+    "id": "acbd97f1-4979-4521-9eae-6f2ac2497e6f",
+    "kind": "medication",
+    "name": "Pantocid",
+    "dose": "40 mg",
+    "route": "iv",
+    "frequency": "bd",
+    "action": "start",
+    "instruction": "40 mg · iv · bd",
+    "text": "Started him on Pantocid 40 mg IV BD",
+    "canonicalText": "Pantocid 40 mg IV BD",
+    "compositionId": "5dc9e1ce-80af-4398-a94a-dee8a4069544",
+    "at": "2026-04-26T23:18:27.433Z",
+    "medicationStatementId": "181cb54d-d7f8-44ba-ac08-4fa3f1b550a6"
+  },
+  {
+    "id": "43027d0b-6a13-4d6d-856a-5d9a3ce6d203",
+    "kind": "composition",
+    "at": "2026-04-26T23:18:34.245Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "0d7b3c34-d030-4f38-88a8-6681b0452eca",
+    "provenanceId": "8c32c67c-d82d-4cb9-ade6-a19ed7014af4",
+    "typeLabel": "V8 Round B",
+    "typeIcon": "stethoscope",
+    "title": "V8 Round B",
+    "summary": "Patient stable. Pulse 88. Temperature 99.4 F. SpO2 96%. Stop Heparin. Continue Aspirin 75 mg OD. Plan: discharge tomorrow.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "3 vitals",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "2 meds",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 plan item",
+        "icon": "clipboard",
+        "variant": "info",
+        "category": "plan"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "heart-pulse",
+          "label": "Pulse 88 bpm",
+          "variant": "verified"
+        },
+        {
+          "icon": "thermometer",
+          "label": "Temperature 99.4 °F",
+          "variant": "verified"
+        },
+        {
+          "icon": "droplets",
+          "label": "SpO2 96%",
+          "variant": "verified"
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-stop",
+          "label": "Stop Heparin",
+          "sub": "stop",
+          "variant": "critical"
+        },
+        {
+          "icon": "pill",
+          "label": "Continue Aspirin 75 mg OD",
+          "sub": null,
+          "variant": "neutral"
+        }
+      ],
+      "plan": [
+        {
+          "icon": "log-out",
+          "label": "Discharge",
+          "sub": "tomorrow",
+          "variant": "info"
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Smoke V8 · signed 04:48",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "597fb74c-6582-4e5e-b682-cafd69980dbe",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 88,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "Pulse 88 bpm",
+    "compositionId": "0d7b3c34-d030-4f38-88a8-6681b0452eca",
+    "at": "2026-04-26T23:18:34.245Z",
+    "observationId": "bd1820e0-4851-4c42-8ea5-28bd5c46a150"
+  },
+  {
+    "id": "e1e698e0-7017-4941-acf0-bcbe2b0f079d",
+    "kind": "observation",
+    "vitalKind": "temp",
+    "kindHint": "Temperature",
+    "label": "Temperature",
+    "value": 99.4,
+    "valueDiastolic": null,
+    "unit": "°F",
+    "text": "Temperature 99.4 °F",
+    "compositionId": "0d7b3c34-d030-4f38-88a8-6681b0452eca",
+    "at": "2026-04-26T23:18:34.245Z",
+    "observationId": "dbd3dc88-9874-4675-8b46-2a437147470c"
+  },
+  {
+    "id": "5f2e7b6f-ea30-40ff-b370-84cdf91f8fe2",
+    "kind": "observation",
+    "vitalKind": "spo2",
+    "kindHint": "SpO₂",
+    "label": "SpO₂",
+    "value": 96,
+    "valueDiastolic": null,
+    "unit": "%",
+    "text": "SpO2 96%",
+    "compositionId": "0d7b3c34-d030-4f38-88a8-6681b0452eca",
+    "at": "2026-04-26T23:18:34.245Z",
+    "observationId": "040048fc-2191-4d39-9efe-67b2e704de73"
+  },
+  {
+    "id": "1fcb6120-b83c-4e59-b976-9972a5fd0b3d",
+    "kind": "medication",
+    "name": "Heparin",
+    "dose": null,
+    "route": null,
+    "frequency": null,
+    "action": "stop",
+    "instruction": "",
+    "text": "Stop Heparin",
+    "canonicalText": "Heparin",
+    "compositionId": "0d7b3c34-d030-4f38-88a8-6681b0452eca",
+    "at": "2026-04-26T23:18:34.245Z",
+    "medicationStatementId": "2cc70d07-5d90-4be2-8d1b-a0ac220b00d2"
+  },
+  {
+    "id": "42665d01-2f28-4964-90ca-737d1776f282",
+    "kind": "medication",
+    "name": "Aspirin",
+    "dose": "75 mg",
+    "route": null,
+    "frequency": "OD",
+    "action": "continue",
+    "instruction": "75 mg · OD",
+    "text": "Continue Aspirin 75 mg OD",
+    "canonicalText": "Aspirin 75 mg OD",
+    "compositionId": "0d7b3c34-d030-4f38-88a8-6681b0452eca",
+    "at": "2026-04-26T23:18:34.245Z",
+    "medicationStatementId": "16c82932-2e70-4ab1-bb10-5275dbf4917a"
+  },
+  {
+    "id": "fff561f0-56b2-4c2c-9103-ff2a2173c8b0",
+    "kind": "plan",
+    "text": "Discharge",
+    "dueIn": "tomorrow",
+    "category": "discharge",
+    "compositionId": "0d7b3c34-d030-4f38-88a8-6681b0452eca",
+    "at": "2026-04-26T23:18:34.245Z",
+    "carePlanId": "e3a25615-0e2e-41b8-9fe2-1fef914b4440",
+    "carePlanActivityIndex": 0
+  },
+  {
+    "id": "7e6f2db3-2173-4758-8566-4d8bd06b7085",
+    "kind": "composition",
+    "at": "2026-04-28T12:08:16.713Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "d350119a-df27-4b1b-82d3-ee2c24adf033",
+    "provenanceId": "ea44a966-739a-4c9f-bc42-daf56c2d6962",
+    "fhirResourceType": "Composition",
+    "fhirId": "d350119a-df27-4b1b-82d3-ee2c24adf033",
+    "typeLabel": "Event summary",
+    "typeIcon": "stethoscope",
+    "title": "Morning round",
+    "summary": "Round narrative.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 vital",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 symptom",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      },
+      {
+        "label": "1 plan item",
+        "icon": "clipboard",
+        "variant": "info",
+        "category": "plan"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "gauge",
+          "label": "BP 120/80 mmHg",
+          "variant": "verified"
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Started Paracetamol 500 mg PO TDS · for fever",
+          "sub": "start · PRN",
+          "variant": "verified"
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "wind",
+          "label": "productive cough",
+          "sub": "Severity 4/10",
+          "variant": "neutral"
+        }
+      ],
+      "plan": [
+        {
+          "icon": "calendar-clock",
+          "label": "Reassess in 6h",
+          "sub": "6h",
+          "variant": "info"
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr Test · signed 17:38",
+      "avatar": "DT",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "5cc5ca6c-ac57-47a8-b8e2-2734901ff25b",
+    "kind": "observation",
+    "vitalKind": "bp",
+    "kindHint": "Blood pressure",
+    "label": "Blood pressure",
+    "value": 120,
+    "valueDiastolic": 80,
+    "unit": "mmHg",
+    "text": "BP 120/80 mmHg",
+    "effectiveAt": null,
+    "compositionId": "d350119a-df27-4b1b-82d3-ee2c24adf033",
+    "at": "2026-04-28T12:08:16.713Z",
+    "observationId": "a746f157-c6c1-4478-9048-bbc10fcfeee2"
+  },
+  {
+    "id": "c3320868-5269-4057-9b02-166a2a433cf5",
+    "kind": "symptom",
+    "name": "cough",
+    "severity": 4,
+    "onset": "2 days",
+    "text": "productive cough",
+    "effectiveAt": null,
+    "compositionId": "d350119a-df27-4b1b-82d3-ee2c24adf033",
+    "at": "2026-04-28T12:08:16.713Z",
+    "observationId": "a8eb2391-1760-493f-8bbf-cee26c6de27e"
+  },
+  {
+    "id": "cb95bca4-656e-43b4-9eb4-cefb9ead1151",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "start",
+    "condition": "for fever",
+    "instruction": "500 mg · PO · TDS",
+    "text": "Started Paracetamol 500 mg PO TDS",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": null,
+    "compositionId": "d350119a-df27-4b1b-82d3-ee2c24adf033",
+    "at": "2026-04-28T12:08:16.713Z",
+    "medicationStatementId": "446ab182-6c0f-47a2-b05c-b4133807af39"
+  },
+  {
+    "id": "8672ba07-ecd0-4dfb-8085-dcffef34e992",
+    "kind": "plan",
+    "text": "Reassess in 6h",
+    "dueIn": "6h",
+    "category": "follow-up",
+    "compositionId": "d350119a-df27-4b1b-82d3-ee2c24adf033",
+    "at": "2026-04-28T12:08:16.713Z",
+    "carePlanId": "a25ce20a-2f1e-462c-95c5-442defbc5ec9",
+    "carePlanActivityIndex": 0
+  },
+  {
+    "id": "f2125cbf-bf60-425b-ad9c-143fcd9741f6",
+    "kind": "composition",
+    "at": "2026-04-28T12:12:09.341Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "304eba0e-68f5-4907-8d84-02f44887b229",
+    "provenanceId": "d70a9f61-d730-4f1a-94f9-9cfeef377332",
+    "fhirResourceType": "Composition",
+    "fhirId": "304eba0e-68f5-4907-8d84-02f44887b229",
+    "typeLabel": "Event summary",
+    "typeIcon": "stethoscope",
+    "title": "Structured test",
+    "summary": "Round narrative.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 vital",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 symptom",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      },
+      {
+        "label": "1 plan item",
+        "icon": "clipboard",
+        "variant": "info",
+        "category": "plan"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "gauge",
+          "label": "BP 120/80 mmHg",
+          "variant": "verified",
+          "structured": {
+            "kind": "bp",
+            "value": 120,
+            "valueDiastolic": 80,
+            "unit": "mmHg"
+          }
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Started Paracetamol 500 mg PO TDS · fever",
+          "sub": "start · PRN",
+          "variant": "verified",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "start",
+            "condition": "fever"
+          }
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "wind",
+          "label": "productive cough",
+          "sub": "Severity 7/10",
+          "variant": "warning",
+          "structured": {
+            "name": "cough",
+            "severity": 7,
+            "onset": "2 days"
+          }
+        }
+      ],
+      "plan": [
+        {
+          "icon": "calendar-clock",
+          "label": "Reassess in 6h",
+          "sub": "6h",
+          "variant": "info",
+          "structured": {
+            "text": "Reassess in 6h",
+            "dueIn": "6h",
+            "category": "follow-up"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr Test · signed 17:42",
+      "avatar": "DT",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "a2d8c95f-84ff-4e02-b058-0556641191f2",
+    "kind": "observation",
+    "vitalKind": "bp",
+    "kindHint": "Blood pressure",
+    "label": "Blood pressure",
+    "value": 120,
+    "valueDiastolic": 80,
+    "unit": "mmHg",
+    "text": "BP 120/80 mmHg",
+    "effectiveAt": null,
+    "compositionId": "304eba0e-68f5-4907-8d84-02f44887b229",
+    "at": "2026-04-28T12:12:09.341Z",
+    "observationId": "2b22d11c-a795-4407-8cd7-e3d8c6930e66"
+  },
+  {
+    "id": "0c0be233-f4cc-49cd-9e3d-3156fcea0001",
+    "kind": "symptom",
+    "name": "cough",
+    "severity": 7,
+    "onset": "2 days",
+    "text": "productive cough",
+    "effectiveAt": null,
+    "compositionId": "304eba0e-68f5-4907-8d84-02f44887b229",
+    "at": "2026-04-28T12:12:09.341Z",
+    "observationId": "3168560b-8634-470c-a19f-d8c0beeaa56b"
+  },
+  {
+    "id": "a62fc4f9-5d72-4ee8-9183-b511a33d9a39",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "start",
+    "condition": "fever",
+    "instruction": "500 mg · PO · TDS",
+    "text": "Started Paracetamol 500 mg PO TDS",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": null,
+    "compositionId": "304eba0e-68f5-4907-8d84-02f44887b229",
+    "at": "2026-04-28T12:12:09.341Z",
+    "medicationStatementId": "6b29ed09-e3fe-456c-8236-c2a25acc4029"
+  },
+  {
+    "id": "29b9c489-05d8-49c9-906b-0bf3042cfaf5",
+    "kind": "plan",
+    "text": "Reassess in 6h",
+    "dueIn": "6h",
+    "category": "follow-up",
+    "compositionId": "304eba0e-68f5-4907-8d84-02f44887b229",
+    "at": "2026-04-28T12:12:09.341Z",
+    "carePlanId": "be8ba486-69d5-465a-9b65-ff9e7e4089ab",
+    "carePlanActivityIndex": 0
+  },
+  {
+    "id": "3cda65fa-3bca-47c9-bc07-a11d7648af03",
+    "kind": "composition",
+    "at": "2026-04-28T12:12:34.430Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "a0d0368c-98a2-4a61-877c-696b4c04d9d4",
+    "provenanceId": "36d1d7dc-825a-4041-bc72-1f6637c78760",
+    "fhirResourceType": "Composition",
+    "fhirId": "a0d0368c-98a2-4a61-877c-696b4c04d9d4",
+    "typeLabel": "Event summary",
+    "typeIcon": "stethoscope",
+    "title": "Structured test",
+    "summary": "Round narrative.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 vital",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 symptom",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      },
+      {
+        "label": "1 plan item",
+        "icon": "clipboard",
+        "variant": "info",
+        "category": "plan"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "gauge",
+          "label": "BP 120/80 mmHg",
+          "variant": "verified",
+          "structured": {
+            "kind": "bp",
+            "value": 120,
+            "valueDiastolic": 80,
+            "unit": "mmHg"
+          }
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Started Paracetamol · fever",
+          "sub": "start · PRN",
+          "variant": "verified",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "start",
+            "condition": "fever"
+          }
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "wind",
+          "label": "productive cough",
+          "sub": "Severity 7/10",
+          "variant": "warning",
+          "structured": {
+            "name": "cough",
+            "severity": 7,
+            "onset": "2 days"
+          }
+        }
+      ],
+      "plan": [
+        {
+          "icon": "calendar-clock",
+          "label": "Reassess in 6h",
+          "sub": "6h",
+          "variant": "info",
+          "structured": {
+            "text": "Reassess in 6h",
+            "dueIn": "6h",
+            "category": "follow-up"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr Test · signed 17:42",
+      "avatar": "DT",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "2b61dc41-be44-4ece-a03e-e936dd4a7a09",
+    "kind": "observation",
+    "vitalKind": "bp",
+    "kindHint": "Blood pressure",
+    "label": "Blood pressure",
+    "value": 120,
+    "valueDiastolic": 80,
+    "unit": "mmHg",
+    "text": "BP 120/80 mmHg",
+    "effectiveAt": null,
+    "compositionId": "a0d0368c-98a2-4a61-877c-696b4c04d9d4",
+    "at": "2026-04-28T12:12:34.430Z",
+    "observationId": "00c61cf1-9f5c-4179-9660-b2b71f10d173"
+  },
+  {
+    "id": "ee795a2a-2846-4caa-b526-bc4fbf14f653",
+    "kind": "symptom",
+    "name": "cough",
+    "severity": 7,
+    "onset": "2 days",
+    "text": "productive cough",
+    "effectiveAt": null,
+    "compositionId": "a0d0368c-98a2-4a61-877c-696b4c04d9d4",
+    "at": "2026-04-28T12:12:34.430Z",
+    "observationId": "ccd6ab64-f8da-44d2-a0fc-3d8ef0df7ea1"
+  },
+  {
+    "id": "fdec6866-20d9-45db-9874-35afcda2e74f",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "start",
+    "condition": "fever",
+    "instruction": "500 mg · PO · TDS",
+    "text": "Started Paracetamol",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": null,
+    "compositionId": "a0d0368c-98a2-4a61-877c-696b4c04d9d4",
+    "at": "2026-04-28T12:12:34.430Z",
+    "medicationStatementId": "bfa7a407-f761-4a38-94d2-73cf099f2b81"
+  },
+  {
+    "id": "b33808b5-82fa-428e-bc20-346477e83886",
+    "kind": "plan",
+    "text": "Reassess in 6h",
+    "dueIn": "6h",
+    "category": "follow-up",
+    "compositionId": "a0d0368c-98a2-4a61-877c-696b4c04d9d4",
+    "at": "2026-04-28T12:12:34.430Z",
+    "carePlanId": "a3725abf-7005-4de0-b553-3a08652608dc",
+    "carePlanActivityIndex": 0
+  },
+  {
+    "id": "18285be2-0561-4663-b9ce-50fa42e3ad85",
+    "kind": "composition",
+    "at": "2026-04-28T12:29:21.431Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "7c9d33d5-5756-44d8-b307-73fbb3ecd3e0",
+    "provenanceId": "88608cab-4c29-4263-90bc-9df54299938f",
+    "fhirResourceType": "Composition",
+    "fhirId": "7c9d33d5-5756-44d8-b307-73fbb3ecd3e0",
+    "typeLabel": "Event summary",
+    "typeIcon": "stethoscope",
+    "title": "Med-class test",
+    "summary": "narrative",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 vital",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 retroactive",
+        "icon": "clock",
+        "variant": "neutral",
+        "category": null
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "gauge",
+          "label": "BP 120/80 mmHg",
+          "variant": "verified",
+          "structured": {
+            "kind": "bp",
+            "value": 120,
+            "valueDiastolic": 80,
+            "unit": "mmHg"
+          }
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "I am starting her on Paracetamol 500 mg PO TDS for fever · fever",
+          "sub": "start · PRN",
+          "variant": "verified",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "start",
+            "condition": "fever",
+            "medClass": "prescribed",
+            "actor": "Dr Mehta",
+            "when": null,
+            "natural": "I am starting her on Paracetamol 500 mg PO TDS for fever"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr Test · signed 17:59",
+      "avatar": "DT",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "9ce9f070-1dbb-4359-a239-c19a840745c8",
+    "kind": "observation",
+    "vitalKind": "bp",
+    "kindHint": "Blood pressure",
+    "label": "Blood pressure",
+    "value": 120,
+    "valueDiastolic": 80,
+    "unit": "mmHg",
+    "text": "BP 120/80 mmHg",
+    "effectiveAt": null,
+    "compositionId": "7c9d33d5-5756-44d8-b307-73fbb3ecd3e0",
+    "at": "2026-04-28T12:29:21.431Z",
+    "observationId": "0a77c50b-21e1-4ded-8e51-7157f941887f"
+  },
+  {
+    "id": "7f993fb7-043d-4b81-a986-bdb23648e84c",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "start",
+    "condition": "fever",
+    "instruction": "500 mg · PO · TDS",
+    "text": "I am starting her on Paracetamol 500 mg PO TDS for fever",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": null,
+    "compositionId": "7c9d33d5-5756-44d8-b307-73fbb3ecd3e0",
+    "at": "2026-04-28T12:29:21.431Z",
+    "medicationStatementId": "312fcd82-7d3f-44d5-807b-cd1d31f4d7fd"
+  },
+  {
+    "id": "9498bf50-40e5-462a-8fc4-9a3d1a4d799b",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": null,
+    "action": "continue",
+    "condition": null,
+    "instruction": "500 mg · PO",
+    "text": "Sister gave 500 mg Paracetamol at 9 am",
+    "canonicalText": "Paracetamol 500 mg PO",
+    "effectiveAt": "2026-04-28T03:30:00.000Z",
+    "compositionId": "7c9d33d5-5756-44d8-b307-73fbb3ecd3e0",
+    "at": "2026-04-28T03:30:00.000Z",
+    "medicationStatementId": "35fc9dc2-c0b1-439f-a080-697e730b7c5b"
+  },
+  {
+    "id": "4b64a61a-7bda-4e25-8281-e858a1359451",
+    "kind": "composition",
+    "at": "2026-04-28T12:31:29.367Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "9dc6c9e0-3785-4245-82d6-d428cb0529ec",
+    "provenanceId": "fcf9841b-14bf-4d4d-be2f-157fe2b43394",
+    "fhirResourceType": "Composition",
+    "fhirId": "9dc6c9e0-3785-4245-82d6-d428cb0529ec",
+    "typeLabel": "Event summary",
+    "typeIcon": "stethoscope",
+    "title": "Med-class test 2",
+    "summary": "narrative",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 vital",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "thermometer",
+          "label": "Temperature 99.4 °F",
+          "variant": "verified",
+          "structured": {
+            "kind": "temp",
+            "value": 99.4,
+            "valueDiastolic": null,
+            "unit": "°F"
+          }
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Starting Paracetamol 500 mg PO TDS for fever · fever",
+          "sub": "start · PRN",
+          "variant": "verified",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "start",
+            "condition": "fever",
+            "medClass": "prescribed",
+            "actor": "Dr Mehta",
+            "when": null,
+            "natural": "Starting Paracetamol 500 mg PO TDS for fever"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr Test · signed 18:01",
+      "avatar": "DT",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "75d2486b-74e7-46aa-8459-3656c07c118c",
+    "kind": "observation",
+    "vitalKind": "temp",
+    "kindHint": "Temperature",
+    "label": "Temperature",
+    "value": 99.4,
+    "valueDiastolic": null,
+    "unit": "°F",
+    "text": "Temperature 99.4 °F",
+    "effectiveAt": null,
+    "compositionId": "9dc6c9e0-3785-4245-82d6-d428cb0529ec",
+    "at": "2026-04-28T12:31:29.367Z",
+    "observationId": "b3cb2e78-525c-4aa4-bb22-91b711766af3"
+  },
+  {
+    "id": "bc01e1d1-808c-4784-85d7-1ab9614dd9c8",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "start",
+    "condition": "fever",
+    "instruction": "500 mg · PO · TDS",
+    "text": "Starting Paracetamol 500 mg PO TDS for fever",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": null,
+    "compositionId": "9dc6c9e0-3785-4245-82d6-d428cb0529ec",
+    "at": "2026-04-28T12:31:29.367Z",
+    "medicationStatementId": "01672bed-af0d-43c9-bc2b-83bdb8bdd51a"
+  },
+  {
+    "id": "9341445c-92d1-4da3-b9cc-88ffffe15097",
+    "kind": "note",
+    "at": "2026-04-28T15:19:32.347Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "6e0134ed-1e91-432d-a4b0-3eea110216e8",
+    "fhirResourceType": "Composition",
+    "fhirId": "6e0134ed-1e91-432d-a4b0-3eea110216e8",
+    "author": "Dr. Arvind Sharma",
+    "label": "Quick note",
+    "title": "Patient has fever 100",
+    "text": "Patient has fever 100.4 F and productive cough since 2 days. Started Paracetamol 500 mg PO TDS. Pain 6 out of 10. Nurse gave the morning dose at 8 am.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "2 vitals",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "2 symptoms",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      },
+      {
+        "label": "1 retroactive",
+        "icon": "clock",
+        "variant": "neutral",
+        "category": null
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "thermometer",
+          "label": "fever 100.4 F",
+          "variant": "verified",
+          "structured": {
+            "kind": "temp",
+            "value": 100.4,
+            "valueDiastolic": null,
+            "unit": "°F"
+          }
+        },
+        {
+          "icon": "target",
+          "label": "Pain 6 out of 10",
+          "variant": "verified",
+          "structured": {
+            "kind": "pain",
+            "value": 6,
+            "valueDiastolic": null,
+            "unit": "score"
+          }
+        }
+      ],
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Started Paracetamol 500 mg PO TDS",
+          "sub": "start",
+          "variant": "verified",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "start",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": null,
+            "natural": "Started Paracetamol 500 mg PO TDS"
+          }
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "thermometer",
+          "label": "fever 100.4 F",
+          "sub": "Severity 5/10",
+          "variant": "neutral",
+          "structured": {
+            "name": "fever",
+            "severity": 5,
+            "onset": "since 2 days"
+          }
+        },
+        {
+          "icon": "wind",
+          "label": "productive cough since 2 days",
+          "sub": "Severity 5/10",
+          "variant": "neutral",
+          "structured": {
+            "name": "productive cough",
+            "severity": 5,
+            "onset": "since 2 days"
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Arvind Sharma · 20:49",
+      "avatar": "DA"
+    }
+  },
+  {
+    "id": "bcdfaaaa-fe4f-472b-b4bb-f7abeb401771",
+    "kind": "observation",
+    "vitalKind": "temp",
+    "kindHint": "Temperature",
+    "label": "Temperature",
+    "value": 100.4,
+    "valueDiastolic": null,
+    "unit": "°F",
+    "text": "fever 100.4 F",
+    "effectiveAt": null,
+    "compositionId": "6e0134ed-1e91-432d-a4b0-3eea110216e8",
+    "at": "2026-04-28T15:19:32.347Z",
+    "observationId": "993bb310-b381-4ade-93e3-d5d4cc49d05a"
+  },
+  {
+    "id": "18f5e2cc-23c2-4a87-a0d0-819b312c107c",
+    "kind": "observation",
+    "vitalKind": "pain",
+    "kindHint": "Pain",
+    "label": "Pain",
+    "value": 6,
+    "valueDiastolic": null,
+    "unit": "score",
+    "text": "Pain 6 out of 10",
+    "effectiveAt": null,
+    "compositionId": "6e0134ed-1e91-432d-a4b0-3eea110216e8",
+    "at": "2026-04-28T15:19:32.347Z",
+    "observationId": "d81309ce-7b06-4591-a8ff-4e002a3c94c5"
+  },
+  {
+    "id": "0055d8d5-71e0-439f-8b7e-073cbd193799",
+    "kind": "symptom",
+    "name": "fever",
+    "severity": 5,
+    "onset": "since 2 days",
+    "text": "fever 100.4 F",
+    "effectiveAt": null,
+    "compositionId": "6e0134ed-1e91-432d-a4b0-3eea110216e8",
+    "at": "2026-04-28T15:19:32.347Z",
+    "observationId": "d5bf8619-f3c8-4c17-893a-483deeda8e6a"
+  },
+  {
+    "id": "c1cbb424-f999-4487-8b0e-2f0e797644e7",
+    "kind": "symptom",
+    "name": "productive cough",
+    "severity": 5,
+    "onset": "since 2 days",
+    "text": "productive cough since 2 days",
+    "effectiveAt": null,
+    "compositionId": "6e0134ed-1e91-432d-a4b0-3eea110216e8",
+    "at": "2026-04-28T15:19:32.347Z",
+    "observationId": "02a69e79-67ad-4a36-9aa5-934571ed7198"
+  },
+  {
+    "id": "4e704fea-88c2-481e-92e8-67589cc4b7a8",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "start",
+    "condition": null,
+    "instruction": "500 mg · PO · TDS",
+    "text": "Started Paracetamol 500 mg PO TDS",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": null,
+    "compositionId": "6e0134ed-1e91-432d-a4b0-3eea110216e8",
+    "at": "2026-04-28T15:19:32.347Z",
+    "medicationStatementId": "13b17188-891c-42b3-adee-12ba317705e8"
+  },
+  {
+    "id": "9004ea51-39f4-44cd-9536-960eba66d4b3",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": null,
+    "action": "continue",
+    "condition": null,
+    "instruction": "500 mg · PO",
+    "text": "Paracetamol 500 mg PO",
+    "canonicalText": "Paracetamol 500 mg PO",
+    "effectiveAt": "2026-04-28T08:00:00.000Z",
+    "compositionId": "6e0134ed-1e91-432d-a4b0-3eea110216e8",
+    "at": "2026-04-28T08:00:00.000Z",
+    "medicationStatementId": "7e5cf0fc-1857-458a-bfdb-bcdb5374e6e4"
+  },
+  {
+    "id": "6ed22a55-eed9-435d-8cc9-d8b9e03d5c0f",
+    "kind": "note",
+    "at": "2026-04-28T15:20:18.553Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "c610c969-6611-41c2-8adb-99d90af9b72c",
+    "fhirResourceType": "Composition",
+    "fhirId": "c610c969-6611-41c2-8adb-99d90af9b72c",
+    "author": "Dr. Arvind Sharma",
+    "label": "Quick note",
+    "title": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever",
+    "text": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever. Sister Anu administered the morning dose at 8 am.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 retroactive",
+        "icon": "clock",
+        "variant": "neutral",
+        "category": null
+      }
+    ],
+    "details": {
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever · for fever",
+          "sub": "start · PRN",
+          "variant": "verified",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "oral",
+            "frequency": "TDS",
+            "action": "start",
+            "condition": "for fever",
+            "medClass": "prescribed",
+            "actor": "Dr Mehta",
+            "when": null,
+            "natural": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Arvind Sharma · 20:50",
+      "avatar": "DA"
+    }
+  },
+  {
+    "id": "c83c8282-6ac4-4fb1-a544-33242e3405a6",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": "TDS",
+    "action": "start",
+    "condition": "for fever",
+    "instruction": "500 mg · oral · TDS",
+    "text": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever",
+    "canonicalText": "Paracetamol 500 mg ORAL TDS",
+    "effectiveAt": null,
+    "compositionId": "c610c969-6611-41c2-8adb-99d90af9b72c",
+    "at": "2026-04-28T15:20:18.553Z",
+    "medicationStatementId": "ef01f669-4b27-46d4-abb0-4681585c6aef"
+  },
+  {
+    "id": "d82476a2-c70a-4f9f-acc1-f884fdcbc41a",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "oral",
+    "frequency": null,
+    "action": "continue",
+    "condition": null,
+    "instruction": "500 mg · oral",
+    "text": "Paracetamol 500 mg ORAL",
+    "canonicalText": "Paracetamol 500 mg ORAL",
+    "effectiveAt": "2026-04-28T08:00:00.000Z",
+    "compositionId": "c610c969-6611-41c2-8adb-99d90af9b72c",
+    "at": "2026-04-28T08:00:00.000Z",
+    "medicationStatementId": "df189645-318b-4a00-bd13-859921b31d24"
+  },
+  {
+    "id": "b7819060-b590-47ab-a044-239e57a1a6b7",
+    "kind": "note",
+    "at": "2026-04-28T15:22:10.642Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "2c6ceffa-efa4-4e55-91fd-17516ca4a801",
+    "fhirResourceType": "Composition",
+    "fhirId": "2c6ceffa-efa4-4e55-91fd-17516ca4a801",
+    "author": "Dr. Arvind Sharma",
+    "label": "Quick note",
+    "title": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever",
+    "text": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever. Sister Anu administered the morning dose at 8 am.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 retroactive",
+        "icon": "clock",
+        "variant": "neutral",
+        "category": null
+      }
+    ],
+    "details": {
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever · for fever",
+          "sub": "start · PRN",
+          "variant": "verified",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "start",
+            "condition": "for fever",
+            "medClass": "prescribed",
+            "actor": "Dr Mehta",
+            "when": null,
+            "natural": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Arvind Sharma · 20:52",
+      "avatar": "DA"
+    }
+  },
+  {
+    "id": "a626e0b7-9be7-4795-a514-db29da345e13",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "start",
+    "condition": "for fever",
+    "medClass": "prescribed",
+    "actor": "Dr Mehta",
+    "instruction": "500 mg · PO · TDS",
+    "text": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": null,
+    "compositionId": "2c6ceffa-efa4-4e55-91fd-17516ca4a801",
+    "at": "2026-04-28T15:22:10.642Z",
+    "medicationStatementId": "0c289ac3-3826-4cbe-a2cc-773e7cdefde4"
+  },
+  {
+    "id": "dc7ff5e1-1724-40c5-a517-5af35f26804f",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": null,
+    "action": "continue",
+    "condition": null,
+    "medClass": "administered",
+    "actor": "Sister Anu",
+    "instruction": "500 mg · PO",
+    "text": "Paracetamol 500 mg PO",
+    "canonicalText": "Paracetamol 500 mg PO",
+    "effectiveAt": "2026-04-28T08:00:00.000Z",
+    "compositionId": "2c6ceffa-efa4-4e55-91fd-17516ca4a801",
+    "at": "2026-04-28T08:00:00.000Z",
+    "medicationStatementId": "62194768-02b4-405d-8d9d-4f2a7dd21b19"
+  },
+  {
+    "id": "57b251c0-0ec4-4695-bc9c-56081798a526",
+    "kind": "note",
+    "at": "2026-04-28T15:23:36.514Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "105f9ca3-94e1-4336-b12c-7adf26d87697",
+    "fhirResourceType": "Composition",
+    "fhirId": "105f9ca3-94e1-4336-b12c-7adf26d87697",
+    "author": "Dr. Arvind Sharma",
+    "label": "Quick note",
+    "title": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever",
+    "text": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever. Sister Anu administered the morning dose at 8 am.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 retroactive",
+        "icon": "clock",
+        "variant": "neutral",
+        "category": null
+      }
+    ],
+    "details": {
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever · for fever",
+          "sub": "start · PRN",
+          "variant": "verified",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "start",
+            "condition": "for fever",
+            "medClass": "prescribed",
+            "actor": "Dr Mehta",
+            "when": null,
+            "natural": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Arvind Sharma · 20:53",
+      "avatar": "DA"
+    }
+  },
+  {
+    "id": "02aa1b76-8a13-4b4e-8b17-537d3abe2f06",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "start",
+    "condition": "for fever",
+    "medClass": "prescribed",
+    "actor": "Dr Mehta",
+    "instruction": "500 mg · PO · TDS",
+    "text": "Dr Mehta prescribed Paracetamol 500 mg PO TDS for fever",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": null,
+    "compositionId": "105f9ca3-94e1-4336-b12c-7adf26d87697",
+    "at": "2026-04-28T15:23:36.514Z",
+    "medicationStatementId": "d0700efc-cf3b-4326-8d65-21d949cb9398"
+  },
+  {
+    "id": "270281d6-8c14-41b0-bfa6-2679bcabba06",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": null,
+    "action": "continue",
+    "condition": null,
+    "medClass": "administered",
+    "actor": "Sister Anu",
+    "instruction": "500 mg · PO",
+    "text": "Paracetamol 500 mg PO",
+    "canonicalText": "Paracetamol 500 mg PO",
+    "effectiveAt": "2026-04-28T08:00:00.000Z",
+    "compositionId": "105f9ca3-94e1-4336-b12c-7adf26d87697",
+    "at": "2026-04-28T08:00:00.000Z",
+    "medicationStatementId": "730b4f80-7a8e-4644-8b1b-fa72faf6ff6e"
+  },
+  {
+    "id": "01b9e791-8a95-4d6a-8fe3-6a25d0f74d4f",
+    "kind": "note",
+    "at": "2026-04-28T15:24:12.816Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "e655ad4f-0092-497e-8484-21bc3952eeef",
+    "fhirResourceType": "Composition",
+    "fhirId": "e655ad4f-0092-497e-8484-21bc3952eeef",
+    "author": "Dr. Arvind Sharma",
+    "label": "Quick note",
+    "title": "QQNOTE: Dr Sharma is starting Crocin 650 mg PO BD for ongoing fever",
+    "text": "QQNOTE: Dr Sharma is starting Crocin 650 mg PO BD for ongoing fever. Sister Priya gave the dose at 7 am.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 retroactive",
+        "icon": "clock",
+        "variant": "neutral",
+        "category": null
+      }
+    ],
+    "details": {
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Dr Sharma is starting Crocin 650 mg PO BD for ongoing fever",
+          "sub": "start",
+          "variant": "verified",
+          "structured": {
+            "name": "Crocin",
+            "dose": "650 mg",
+            "route": "PO",
+            "frequency": "BD",
+            "action": "start",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": "Dr Sharma",
+            "when": null,
+            "natural": "Dr Sharma is starting Crocin 650 mg PO BD for ongoing fever."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Arvind Sharma · 20:54",
+      "avatar": "DA"
+    }
+  },
+  {
+    "id": "5996076b-9385-4843-95da-fcaa7fb8bc57",
+    "kind": "medication",
+    "name": "Crocin",
+    "dose": "650 mg",
+    "route": "PO",
+    "frequency": "BD",
+    "action": "start",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": "Dr Sharma",
+    "instruction": "650 mg · PO · BD",
+    "text": "Dr Sharma is starting Crocin 650 mg PO BD for ongoing fever",
+    "canonicalText": "Crocin 650 mg PO BD",
+    "effectiveAt": null,
+    "compositionId": "e655ad4f-0092-497e-8484-21bc3952eeef",
+    "at": "2026-04-28T15:24:12.816Z",
+    "medicationStatementId": "20acbef9-a854-4d57-9f89-af8e14a2f866"
+  },
+  {
+    "id": "9dab7094-689c-4135-aa93-8e67a65f067a",
+    "kind": "medication",
+    "name": "Crocin",
+    "dose": "650 mg",
+    "route": "PO",
+    "frequency": null,
+    "action": "continue",
+    "condition": null,
+    "medClass": "administered",
+    "actor": "Sister Priya",
+    "instruction": "650 mg · PO",
+    "text": "Crocin 650 mg PO",
+    "canonicalText": "Crocin 650 mg PO",
+    "effectiveAt": "2026-04-28T07:00:00.000Z",
+    "compositionId": "e655ad4f-0092-497e-8484-21bc3952eeef",
+    "at": "2026-04-28T07:00:00.000Z",
+    "medicationStatementId": "3c533f9d-6a19-4a61-a707-b0533bd1d998"
+  },
+  {
+    "id": "c1d643ce-38f2-4d41-ab07-c8b4c5c82688",
+    "kind": "note",
+    "at": "2026-04-28T15:24:51.375Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "f00f3515-ed4a-48c1-9c63-e262cf93f940",
+    "fhirResourceType": "Composition",
+    "fhirId": "f00f3515-ed4a-48c1-9c63-e262cf93f940",
+    "author": "Dr. Arvind Sharma",
+    "label": "Quick note",
+    "title": "AAAUNIQUE: Dr Sharma is starting Augmentin 625 mg PO BD for chest infection",
+    "text": "AAAUNIQUE: Dr Sharma is starting Augmentin 625 mg PO BD for chest infection. Sister Priya gave the dose at 7 am.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 retroactive",
+        "icon": "clock",
+        "variant": "neutral",
+        "category": null
+      }
+    ],
+    "details": {
+      "meds": [
+        {
+          "icon": "circle-play",
+          "label": "Dr Sharma is starting Augmentin 625 mg PO BD for chest infection",
+          "sub": "start",
+          "variant": "verified",
+          "structured": {
+            "name": "Augmentin",
+            "dose": "625 mg",
+            "route": "PO",
+            "frequency": "BD",
+            "action": "start",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": "Dr Sharma",
+            "when": null,
+            "natural": "Dr Sharma is starting Augmentin 625 mg PO BD for chest infection."
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Arvind Sharma · 20:54",
+      "avatar": "DA"
+    }
+  },
+  {
+    "id": "053ed487-91c9-4b62-aded-950e6d384a2f",
+    "kind": "medication",
+    "name": "Augmentin",
+    "dose": "625 mg",
+    "route": "PO",
+    "frequency": "BD",
+    "action": "start",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": "Dr Sharma",
+    "instruction": "625 mg · PO · BD",
+    "text": "Dr Sharma is starting Augmentin 625 mg PO BD for chest infection",
+    "canonicalText": "Augmentin 625 mg PO BD",
+    "effectiveAt": null,
+    "compositionId": "f00f3515-ed4a-48c1-9c63-e262cf93f940",
+    "at": "2026-04-28T15:24:51.375Z",
+    "medicationStatementId": "42c8cbce-d09b-42ca-8bc1-1e28b11badf1"
+  },
+  {
+    "id": "9e3b44dd-0154-4fb3-aa7a-63cde5171910",
+    "kind": "medication",
+    "name": "Augmentin",
+    "dose": "625 mg",
+    "route": "PO",
+    "frequency": null,
+    "action": "continue",
+    "condition": null,
+    "medClass": "administered",
+    "actor": "Sister Priya",
+    "instruction": "625 mg · PO",
+    "text": "Augmentin 625 mg PO",
+    "canonicalText": "Augmentin 625 mg PO",
+    "effectiveAt": "2026-04-28T07:00:00.000Z",
+    "compositionId": "f00f3515-ed4a-48c1-9c63-e262cf93f940",
+    "at": "2026-04-28T07:00:00.000Z",
+    "medicationStatementId": "657ec0d2-1ef9-4aab-b837-a1e784554374"
+  },
+  {
+    "id": "9d2bf8ec-d737-4e24-82be-adcb22848569",
+    "kind": "composition",
+    "at": "2026-05-03T17:35:05.606Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "1835e4d8-6ca8-4a76-a2ab-31ee8b41ca62",
+    "provenanceId": "ba7ff662-0589-4d80-96ac-e0fedd62e06b",
+    "fhirResourceType": "Composition",
+    "fhirId": "1835e4d8-6ca8-4a76-a2ab-31ee8b41ca62",
+    "typeLabel": "Round",
+    "typeIcon": "stethoscope",
+    "title": "Smoke V11",
+    "summary": "Smoke draft from V11 verify (signed)",
+    "state": "verified",
+    "chips": [],
+    "details": null,
+    "meta": {
+      "text": "Dr. Smoke · signed 23:05",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    }
+  },
+  {
+    "id": "ee22e893-6411-49a9-9374-91893618582e",
+    "kind": "observation",
+    "vitalKind": "temp",
+    "kindHint": "Temperature",
+    "label": "Temperature",
+    "value": 38.6,
+    "valueDiastolic": null,
+    "unit": "C",
+    "text": "Temp 38.6",
+    "effectiveAt": null,
+    "compositionId": "cfa73204-a592-4077-af83-9c7227a6ce26",
+    "at": "2026-05-03T23:14:21.448Z",
+    "sourceFile": {
+      "name": "rx-photo-1.png",
+      "mimetype": "image/png",
+      "url": "/uploads/rx-photo-1.png",
+      "documentReferenceId": "docref-1"
+    }
+  },
+  {
+    "id": "7382e80e-7ef8-438e-992a-4b9f1599789f",
+    "kind": "symptom",
+    "name": "Cough",
+    "severity": 4,
+    "onset": null,
+    "text": "Cough",
+    "effectiveAt": null,
+    "compositionId": "cfa73204-a592-4077-af83-9c7227a6ce26",
+    "at": "2026-05-03T23:14:21.448Z",
+    "sourceFile": {
+      "name": "rx-photo-1.png",
+      "mimetype": "image/png",
+      "url": "/uploads/rx-photo-1.png",
+      "documentReferenceId": "docref-1"
+    }
+  },
+  {
+    "id": "4039391f-9131-4c71-9440-3593236dc722",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "650 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "continue",
+    "condition": "for fever",
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "650 mg · PO · TDS",
+    "text": "Paracetamol 650 mg PO TDS",
+    "canonicalText": "Paracetamol 650 mg PO TDS",
+    "effectiveAt": null,
+    "compositionId": "cfa73204-a592-4077-af83-9c7227a6ce26",
+    "at": "2026-05-03T23:14:21.448Z",
+    "sourceFile": {
+      "name": "rx-photo-1.png",
+      "mimetype": "image/png",
+      "url": "/uploads/rx-photo-1.png",
+      "documentReferenceId": "docref-1"
+    }
+  },
+  {
+    "id": "585cd39a-8a0c-435e-bb18-a31d6f2836a7",
+    "kind": "composition",
+    "state": "draft",
+    "at": "2026-05-03T23:14:25.208Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "b6d9195e-1387-4149-95fb-1f15eec49d38",
+    "encounterId": null,
+    "title": "Uploaded cxr-report.pdf",
+    "summary": "Chest X-ray report: bilateral infiltrates suggestive of pneumonia.",
+    "typeLabel": "Uploaded clinical note",
+    "typeIcon": "file-text",
+    "author": "Healther AI assistant",
+    "source": "medplum",
+    "translated": false,
+    "sourceFile": {
+      "name": "cxr-report.pdf",
+      "mimetype": "application/pdf",
+      "url": "/uploads/cxr.pdf",
+      "documentReferenceId": "docref-2"
+    }
+  },
+  {
+    "id": "5cdd9560-6369-4264-b5da-6f139b764925",
+    "kind": "plan",
+    "text": "Follow up CXR in 48h",
+    "dueIn": null,
+    "category": "imaging",
+    "compositionId": "b6d9195e-1387-4149-95fb-1f15eec49d38",
+    "at": "2026-05-03T23:14:25.208Z",
+    "sourceFile": {
+      "name": "cxr-report.pdf",
+      "mimetype": "application/pdf",
+      "url": "/uploads/cxr.pdf",
+      "documentReferenceId": "docref-2"
+    }
+  },
+  {
+    "id": "4f7efd17-5709-4364-822e-8b0233612b8e",
+    "kind": "composition",
+    "at": "2026-05-03T23:14:30.570Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "cfa73204-a592-4077-af83-9c7227a6ce26",
+    "provenanceId": "128a8768-5c71-423c-9e70-0e82679f6ea4",
+    "fhirResourceType": "Composition",
+    "fhirId": "cfa73204-a592-4077-af83-9c7227a6ce26",
+    "typeLabel": "Uploaded clinical note",
+    "typeIcon": "file-text",
+    "title": "Uploaded rx-photo-1.png",
+    "summary": "Patient on Paracetamol 650 mg PO TDS for fever. Cough present.",
+    "state": "verified",
+    "chips": [],
+    "details": null,
+    "meta": {
+      "text": "Dr. Smoke · signed 04:44",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    },
+    "sourceFile": {
+      "name": "rx-photo-1.png",
+      "mimetype": "image/png",
+      "url": "/uploads/rx-photo-1.png",
+      "documentReferenceId": "docref-1"
+    }
+  },
+  {
+    "id": "8c943d89-f7e2-46c1-a5dc-006da540831b",
+    "kind": "composition",
+    "at": "2026-05-03T23:16:05.999Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "0430168e-5a65-4b70-90b9-5bf6ecc238da",
+    "provenanceId": "b79a51f0-77fb-4197-9e05-349c083fa97e",
+    "fhirResourceType": "Composition",
+    "fhirId": "0430168e-5a65-4b70-90b9-5bf6ecc238da",
+    "typeLabel": "Uploaded clinical note",
+    "typeIcon": "file-text",
+    "title": "Uploaded v115-smoke.png",
+    "summary": "V11.5 smoke. Patient on Augmentin 625 mg PO BD. Wheeze.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 vital",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "1 symptom",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "heart-pulse",
+          "label": "HR 102",
+          "variant": "verified",
+          "structured": {
+            "kind": "hr",
+            "value": 102,
+            "valueDiastolic": null,
+            "unit": "bpm"
+          }
+        }
+      ],
+      "meds": [
+        {
+          "icon": "pill",
+          "label": "Augmentin 625 mg PO BD",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Augmentin",
+            "dose": "625 mg",
+            "route": "PO",
+            "frequency": "BD",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": null,
+            "natural": null
+          }
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "cloud-fog",
+          "label": "Wheeze",
+          "sub": "Severity 3/10",
+          "variant": "verified",
+          "structured": {
+            "name": "Wheeze",
+            "severity": 3,
+            "onset": null
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Smoke · signed 04:46",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    },
+    "sourceFile": {
+      "name": "v115-smoke.png",
+      "mimetype": "image/png",
+      "url": "/uploads/v115-smoke.png",
+      "documentReferenceId": "docref-v115"
+    }
+  },
+  {
+    "id": "0b32837a-8c1b-4dbc-9d41-85a136580f02",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 102,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "HR 102",
+    "effectiveAt": null,
+    "compositionId": "0430168e-5a65-4b70-90b9-5bf6ecc238da",
+    "at": "2026-05-03T23:16:05.999Z",
+    "sourceFile": {
+      "name": "v115-smoke.png",
+      "mimetype": "image/png",
+      "url": "/uploads/v115-smoke.png",
+      "documentReferenceId": "docref-v115"
+    },
+    "observationId": "dfde9c35-05d8-4b6e-a18a-63202cceeeaf"
+  },
+  {
+    "id": "cbb96024-f8f6-4568-80ee-4b406dfb7cbb",
+    "kind": "symptom",
+    "name": "Wheeze",
+    "severity": 3,
+    "onset": null,
+    "text": "Wheeze",
+    "effectiveAt": null,
+    "compositionId": "0430168e-5a65-4b70-90b9-5bf6ecc238da",
+    "at": "2026-05-03T23:16:05.999Z",
+    "sourceFile": {
+      "name": "v115-smoke.png",
+      "mimetype": "image/png",
+      "url": "/uploads/v115-smoke.png",
+      "documentReferenceId": "docref-v115"
+    },
+    "observationId": "13cef580-50e5-405b-a349-e18a8dcd1add"
+  },
+  {
+    "id": "62907837-ad13-45bd-9e89-f4e9fe172581",
+    "kind": "medication",
+    "name": "Augmentin",
+    "dose": "625 mg",
+    "route": "PO",
+    "frequency": "BD",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "625 mg · PO · BD",
+    "text": "Augmentin 625 mg PO BD",
+    "canonicalText": "Augmentin 625 mg PO BD",
+    "effectiveAt": null,
+    "compositionId": "0430168e-5a65-4b70-90b9-5bf6ecc238da",
+    "at": "2026-05-03T23:16:05.999Z",
+    "sourceFile": {
+      "name": "v115-smoke.png",
+      "mimetype": "image/png",
+      "url": "/uploads/v115-smoke.png",
+      "documentReferenceId": "docref-v115"
+    },
+    "medicationStatementId": "51cfee59-4b96-41cf-ae18-33fd0d5cc6e5"
+  },
+  {
+    "id": "d107b3d8-6abb-41d1-9d03-dff514e39d9b",
+    "kind": "composition",
+    "state": "draft",
+    "at": "2026-05-03T23:16:53.666Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "58c49c31-8e42-4fe0-a89f-c96a20286786",
+    "encounterId": null,
+    "title": "Uploaded tracer.png",
+    "summary": "Tracer file. Pulse 88. Crocin 500.",
+    "typeLabel": "Uploaded clinical note",
+    "typeIcon": "file-text",
+    "author": "Healther AI assistant",
+    "source": "medplum",
+    "translated": false,
+    "sourceFile": {
+      "name": "tracer.png",
+      "mimetype": "image/png",
+      "url": "/u/tracer.png",
+      "documentReferenceId": null
+    }
+  },
+  {
+    "id": "dfc9c7d0-aab4-42ed-ba5d-0b514d7fd967",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 88,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "HR 88",
+    "effectiveAt": null,
+    "compositionId": "58c49c31-8e42-4fe0-a89f-c96a20286786",
+    "at": "2026-05-03T23:16:53.666Z",
+    "state": "draft",
+    "sourceFile": {
+      "name": "tracer.png",
+      "mimetype": "image/png",
+      "url": "/u/tracer.png",
+      "documentReferenceId": null
+    }
+  },
+  {
+    "id": "ba093c07-8323-4b1c-953c-581e407f452c",
+    "kind": "medication",
+    "name": "Crocin",
+    "dose": "500 mg",
+    "route": null,
+    "frequency": null,
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "500 mg",
+    "text": "Crocin 500 mg",
+    "canonicalText": "Crocin 500 mg",
+    "effectiveAt": null,
+    "compositionId": "58c49c31-8e42-4fe0-a89f-c96a20286786",
+    "at": "2026-05-03T23:16:53.666Z",
+    "state": "draft",
+    "sourceFile": {
+      "name": "tracer.png",
+      "mimetype": "image/png",
+      "url": "/u/tracer.png",
+      "documentReferenceId": null
+    }
+  },
+  {
+    "id": "6e7103d5-f7b7-49f5-81d6-853c6c5b8102",
+    "kind": "composition",
+    "at": "2026-05-03T23:18:47.523Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "f4eb2e30-804a-4e9b-8b70-79497364077f",
+    "provenanceId": "ab5ee509-a720-4d73-b41b-d96d8bc31fab",
+    "fhirResourceType": "Composition",
+    "fhirId": "f4eb2e30-804a-4e9b-8b70-79497364077f",
+    "typeLabel": "Uploaded clinical note",
+    "typeIcon": "file-text",
+    "title": "Uploaded final-smoke-2.png",
+    "summary": "Final smoke 2. HR 96. Crocin 500.",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "1 vital",
+        "icon": "gauge",
+        "variant": "verified",
+        "category": "vitals"
+      },
+      {
+        "label": "1 med",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      }
+    ],
+    "details": {
+      "vitals": [
+        {
+          "icon": "heart-pulse",
+          "label": "HR 96",
+          "variant": "verified",
+          "structured": {
+            "kind": "hr",
+            "value": 96,
+            "valueDiastolic": null,
+            "unit": "bpm"
+          }
+        }
+      ],
+      "meds": [
+        {
+          "icon": "pill",
+          "label": "Crocin 500 mg",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Crocin",
+            "dose": "500 mg",
+            "route": null,
+            "frequency": null,
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": null,
+            "natural": null
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr. Smoke · signed 04:48",
+      "avatar": "DS",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    },
+    "sourceFile": {
+      "name": "final-smoke-2.png",
+      "mimetype": "image/png",
+      "url": "/u/final-smoke-2.png",
+      "documentReferenceId": null
+    }
+  },
+  {
+    "id": "c5c389c9-43b5-4769-992d-685ff0059c26",
+    "kind": "observation",
+    "vitalKind": "hr",
+    "kindHint": "Heart rate",
+    "label": "Heart rate",
+    "value": 96,
+    "valueDiastolic": null,
+    "unit": "bpm",
+    "text": "HR 96",
+    "effectiveAt": null,
+    "compositionId": "f4eb2e30-804a-4e9b-8b70-79497364077f",
+    "at": "2026-05-03T23:18:47.523Z",
+    "sourceFile": {
+      "name": "final-smoke-2.png",
+      "mimetype": "image/png",
+      "url": "/u/final-smoke-2.png",
+      "documentReferenceId": null
+    },
+    "observationId": "1490669d-197a-4432-b23b-2a1769a72719"
+  },
+  {
+    "id": "6397faa6-058c-483b-8a42-6ce76ce094be",
+    "kind": "medication",
+    "name": "Crocin",
+    "dose": "500 mg",
+    "route": null,
+    "frequency": null,
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "500 mg",
+    "text": "Crocin 500 mg",
+    "canonicalText": "Crocin 500 mg",
+    "effectiveAt": null,
+    "compositionId": "f4eb2e30-804a-4e9b-8b70-79497364077f",
+    "at": "2026-05-03T23:18:47.523Z",
+    "sourceFile": {
+      "name": "final-smoke-2.png",
+      "mimetype": "image/png",
+      "url": "/u/final-smoke-2.png",
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "c9f3deac-4d41-42ef-b59a-f846fc2ccff3"
+  },
+  {
+    "id": "6886ed9d-c620-4067-9cf6-95b1409280ad",
+    "kind": "composition",
+    "at": "2024-05-24T00:00:00.000Z",
+    "effectiveAt": "2024-05-24T00:00:00.000Z",
+    "documentDate": "2024-05-24T00:00:00.000Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "aae23de3-cabb-4067-b106-cc2511e5e555",
+    "provenanceId": "3069ea17-45b4-41a4-9e12-23172647f3cc",
+    "fhirResourceType": "Composition",
+    "fhirId": "aae23de3-cabb-4067-b106-cc2511e5e555",
+    "typeLabel": "Uploaded clinical note",
+    "typeIcon": "file-text",
+    "title": "Uploaded prescription_24may2024.png",
+    "summary": "Date: 24/05/2024  Rx: Paracetamol 500 TDS, Amoxicillin 250 BD, Vitamin D 60K weekly",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "3 meds",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      }
+    ],
+    "details": {
+      "meds": [
+        {
+          "icon": "pill",
+          "label": "Paracetamol 500 mg PO TDS",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": null,
+            "natural": null
+          }
+        },
+        {
+          "icon": "pill",
+          "label": "Amoxicillin 250 mg PO BD",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Amoxicillin",
+            "dose": "250 mg",
+            "route": "PO",
+            "frequency": "BD",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": null,
+            "natural": null
+          }
+        },
+        {
+          "icon": "pill",
+          "label": "Vitamin D 60K IU PO WEEKLY",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Vitamin D",
+            "dose": "60K IU",
+            "route": "PO",
+            "frequency": "weekly",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": null,
+            "natural": null
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr Demo · signed 17:19",
+      "avatar": "DD",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    },
+    "sourceFile": {
+      "name": "prescription_24may2024.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "recordedAt": "2026-05-05T11:49:20.734Z"
+  },
+  {
+    "id": "0c89990a-bc56-4547-a478-9034e1cf4c47",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "500 mg · PO · TDS",
+    "text": "Paracetamol 500 mg PO TDS",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": "2024-05-24T00:00:00.000Z",
+    "compositionId": "aae23de3-cabb-4067-b106-cc2511e5e555",
+    "at": "2024-05-24T00:00:00.000Z",
+    "sourceFile": {
+      "name": "prescription_24may2024.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "726e0f91-ec60-4841-a9aa-089bdcbfc983",
+    "recordedAt": "2026-05-05T11:49:20.734Z"
+  },
+  {
+    "id": "2b4202d4-fb49-4da4-86a0-5800505f39e9",
+    "kind": "medication",
+    "name": "Amoxicillin",
+    "dose": "250 mg",
+    "route": "PO",
+    "frequency": "BD",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "250 mg · PO · BD",
+    "text": "Amoxicillin 250 mg PO BD",
+    "canonicalText": "Amoxicillin 250 mg PO BD",
+    "effectiveAt": "2024-05-24T00:00:00.000Z",
+    "compositionId": "aae23de3-cabb-4067-b106-cc2511e5e555",
+    "at": "2024-05-24T00:00:00.000Z",
+    "sourceFile": {
+      "name": "prescription_24may2024.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "2c1b1ba3-64c5-44e3-a5dd-a89f058e040f",
+    "recordedAt": "2026-05-05T11:49:20.734Z"
+  },
+  {
+    "id": "6a9010cc-2343-4d6d-b015-3b2d70ade137",
+    "kind": "medication",
+    "name": "Vitamin D",
+    "dose": "60K IU",
+    "route": "PO",
+    "frequency": "weekly",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "60K IU · PO · weekly",
+    "text": "Vitamin D 60K IU PO WEEKLY",
+    "canonicalText": "Vitamin D 60K IU PO WEEKLY",
+    "effectiveAt": "2024-05-24T00:00:00.000Z",
+    "compositionId": "aae23de3-cabb-4067-b106-cc2511e5e555",
+    "at": "2024-05-24T00:00:00.000Z",
+    "sourceFile": {
+      "name": "prescription_24may2024.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "6a7cc734-edd9-411f-851b-46889faac3e8",
+    "recordedAt": "2026-05-05T11:49:20.734Z"
+  },
+  {
+    "id": "25e00a22-f358-49a9-af1d-fbe3de08e6a8",
+    "kind": "composition",
+    "at": "2024-05-24T00:00:00.000Z",
+    "effectiveAt": "2024-05-24T00:00:00.000Z",
+    "documentDate": "2024-05-24T00:00:00.000Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "c8274a39-caeb-42b5-9f5b-3f99afb07ce2",
+    "provenanceId": "d6eecd98-741f-4391-b817-a59d9f7afa9d",
+    "fhirResourceType": "Composition",
+    "fhirId": "c8274a39-caeb-42b5-9f5b-3f99afb07ce2",
+    "typeLabel": "Uploaded clinical note",
+    "typeIcon": "file-text",
+    "title": "Uploaded prescription_24may2024_v2.png",
+    "summary": "Date: 24/05/2024 Rx: Paracetamol/Amoxicillin/Vitamin D",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "3 meds",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      }
+    ],
+    "details": {
+      "meds": [
+        {
+          "icon": "pill",
+          "label": "Paracetamol 500 mg PO TDS",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Paracetamol",
+            "dose": "500 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": null,
+            "natural": null
+          }
+        },
+        {
+          "icon": "pill",
+          "label": "Amoxicillin 250 mg PO BD",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Amoxicillin",
+            "dose": "250 mg",
+            "route": "PO",
+            "frequency": "BD",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": null,
+            "natural": null
+          }
+        },
+        {
+          "icon": "pill",
+          "label": "Vitamin D 60K IU PO WEEKLY",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Vitamin D",
+            "dose": "60K IU",
+            "route": "PO",
+            "frequency": "weekly",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": null,
+            "natural": null
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr Demo · signed 17:22",
+      "avatar": "DD",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    },
+    "sourceFile": {
+      "name": "prescription_24may2024_v2.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "recordedAt": "2026-05-05T11:52:25.434Z"
+  },
+  {
+    "id": "496e4235-6f7e-4d49-8d35-15389eee8b3b",
+    "kind": "medication",
+    "name": "Paracetamol",
+    "dose": "500 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "500 mg · PO · TDS",
+    "text": "Paracetamol 500 mg PO TDS",
+    "canonicalText": "Paracetamol 500 mg PO TDS",
+    "effectiveAt": "2024-05-24T00:00:00.000Z",
+    "compositionId": "c8274a39-caeb-42b5-9f5b-3f99afb07ce2",
+    "at": "2024-05-24T00:00:00.000Z",
+    "sourceFile": {
+      "name": "prescription_24may2024_v2.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "75888e98-f6a5-4269-8190-765f7a784575",
+    "recordedAt": "2026-05-05T11:52:25.434Z"
+  },
+  {
+    "id": "f47797b5-7247-4bdf-9751-120f2e4939f1",
+    "kind": "medication",
+    "name": "Amoxicillin",
+    "dose": "250 mg",
+    "route": "PO",
+    "frequency": "BD",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "250 mg · PO · BD",
+    "text": "Amoxicillin 250 mg PO BD",
+    "canonicalText": "Amoxicillin 250 mg PO BD",
+    "effectiveAt": "2024-05-24T00:00:00.000Z",
+    "compositionId": "c8274a39-caeb-42b5-9f5b-3f99afb07ce2",
+    "at": "2024-05-24T00:00:00.000Z",
+    "sourceFile": {
+      "name": "prescription_24may2024_v2.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "51575f54-03d6-4379-885a-37ff5669b49a",
+    "recordedAt": "2026-05-05T11:52:25.434Z"
+  },
+  {
+    "id": "d4763cf5-8405-49ed-9791-2dac53b78512",
+    "kind": "medication",
+    "name": "Vitamin D",
+    "dose": "60K IU",
+    "route": "PO",
+    "frequency": "weekly",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "60K IU · PO · weekly",
+    "text": "Vitamin D 60K IU PO WEEKLY",
+    "canonicalText": "Vitamin D 60K IU PO WEEKLY",
+    "effectiveAt": "2024-05-24T00:00:00.000Z",
+    "compositionId": "c8274a39-caeb-42b5-9f5b-3f99afb07ce2",
+    "at": "2024-05-24T00:00:00.000Z",
+    "sourceFile": {
+      "name": "prescription_24may2024_v2.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "579b7293-4972-4911-b3da-358d46b8ef20",
+    "recordedAt": "2026-05-05T11:52:25.434Z"
+  },
+  {
+    "id": "93dcfafc-9e76-4ce8-a557-4d08ef26954b",
+    "kind": "composition",
+    "at": "2026-04-20T08:00:00.000Z",
+    "effectiveAt": "2026-04-20T08:00:00.000Z",
+    "documentDate": "2026-04-20T08:00:00.000Z",
+    "patientId": "ramesh-kumar-sharma",
+    "compositionId": "e1b430df-9989-449a-bf52-0d1d260d9e77",
+    "provenanceId": "d591505f-8bce-4b79-a57b-de05d12c4b71",
+    "fhirResourceType": "Composition",
+    "fhirId": "e1b430df-9989-449a-bf52-0d1d260d9e77",
+    "typeLabel": "Uploaded clinical note",
+    "typeIcon": "file-text",
+    "title": "Uploaded indigestion-rx.png",
+    "summary": "Pantocid DSR / Domstal / Gelusil MPS / Aloe Vera",
+    "state": "verified",
+    "chips": [
+      {
+        "label": "4 meds",
+        "icon": "pill",
+        "variant": "warning",
+        "category": "meds"
+      },
+      {
+        "label": "3 symptoms",
+        "icon": "thermometer",
+        "variant": "neutral",
+        "category": "symptoms"
+      }
+    ],
+    "details": {
+      "meds": [
+        {
+          "icon": "pill",
+          "label": "Pantocid DSR 40 mg PO BD",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Pantocid DSR",
+            "dose": "40 mg",
+            "route": "PO",
+            "frequency": "BD",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": "2026-04-20T08:00:00.000Z",
+            "natural": null
+          }
+        },
+        {
+          "icon": "pill",
+          "label": "Domstal 10 mg PO TDS",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Domstal",
+            "dose": "10 mg",
+            "route": "PO",
+            "frequency": "TDS",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": "2026-04-20T08:00:00.000Z",
+            "natural": null
+          }
+        },
+        {
+          "icon": "pill",
+          "label": "Gelusil MPS 10 ml PO SOS",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Gelusil MPS",
+            "dose": "10 ml",
+            "route": "PO",
+            "frequency": "SOS",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": "2026-04-20T08:00:00.000Z",
+            "natural": null
+          }
+        },
+        {
+          "icon": "pill",
+          "label": "Aloe Vera 10 ml PO OD",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "Aloe Vera",
+            "dose": "10 ml",
+            "route": "PO",
+            "frequency": "OD",
+            "action": "continue",
+            "condition": null,
+            "medClass": "prescribed",
+            "actor": null,
+            "when": "2026-04-20T08:00:00.000Z",
+            "natural": null
+          }
+        }
+      ],
+      "symptoms": [
+        {
+          "icon": "circle-dot",
+          "label": "indigestion",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "indigestion",
+            "severity": null,
+            "onset": null
+          }
+        },
+        {
+          "icon": "circle-dot",
+          "label": "bloating",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "bloating",
+            "severity": null,
+            "onset": null
+          }
+        },
+        {
+          "icon": "circle-dot",
+          "label": "acidity",
+          "sub": null,
+          "variant": "neutral",
+          "structured": {
+            "name": "acidity",
+            "severity": null,
+            "onset": null
+          }
+        }
+      ]
+    },
+    "meta": {
+      "text": "Dr Demo · signed 23:28",
+      "avatar": "DD",
+      "avatarBg": "var(--verified-bg)",
+      "avatarColor": "var(--verified-text)"
+    },
+    "sourceFile": {
+      "name": "indigestion-rx.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "recordedAt": "2026-05-05T17:58:29.562Z"
+  },
+  {
+    "id": "02a3e2e9-65d3-468f-8dc1-127f450a2a4e",
+    "kind": "symptom",
+    "name": "indigestion",
+    "severity": 5,
+    "onset": null,
+    "text": "indigestion",
+    "effectiveAt": "2026-04-20T08:00:00.000Z",
+    "compositionId": "e1b430df-9989-449a-bf52-0d1d260d9e77",
+    "at": "2026-04-20T08:00:00.000Z",
+    "sourceFile": {
+      "name": "indigestion-rx.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "observationId": "81b90eed-c814-49f9-8dd9-60e607001710",
+    "recordedAt": "2026-05-05T17:58:29.562Z"
+  },
+  {
+    "id": "6f532ce5-5074-4c7f-a3dd-63ff39dd0b31",
+    "kind": "symptom",
+    "name": "bloating",
+    "severity": 5,
+    "onset": null,
+    "text": "bloating",
+    "effectiveAt": "2026-04-20T08:00:00.000Z",
+    "compositionId": "e1b430df-9989-449a-bf52-0d1d260d9e77",
+    "at": "2026-04-20T08:00:00.000Z",
+    "sourceFile": {
+      "name": "indigestion-rx.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "observationId": "72fa2a08-f397-41df-8cf0-23328db6a23b",
+    "recordedAt": "2026-05-05T17:58:29.562Z"
+  },
+  {
+    "id": "7676332d-2125-4ff1-82fd-9d873bfc23a7",
+    "kind": "symptom",
+    "name": "acidity",
+    "severity": 5,
+    "onset": null,
+    "text": "acidity",
+    "effectiveAt": "2026-04-20T08:00:00.000Z",
+    "compositionId": "e1b430df-9989-449a-bf52-0d1d260d9e77",
+    "at": "2026-04-20T08:00:00.000Z",
+    "sourceFile": {
+      "name": "indigestion-rx.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "observationId": "726b41a2-5161-4e66-802a-b069ceb7188d",
+    "recordedAt": "2026-05-05T17:58:29.562Z"
+  },
+  {
+    "id": "906b8404-2c8d-4208-93c5-ec05d0c4d12c",
+    "kind": "medication",
+    "name": "Pantocid DSR",
+    "dose": "40 mg",
+    "route": "PO",
+    "frequency": "BD",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "40 mg · PO · BD",
+    "text": "Pantocid DSR 40 mg PO BD",
+    "canonicalText": "Pantocid DSR 40 mg PO BD",
+    "effectiveAt": "2026-04-20T08:00:00.000Z",
+    "compositionId": "e1b430df-9989-449a-bf52-0d1d260d9e77",
+    "at": "2026-04-20T08:00:00.000Z",
+    "sourceFile": {
+      "name": "indigestion-rx.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "fa0ae636-897e-4c84-8361-ac306c42a4f7",
+    "recordedAt": "2026-05-05T17:58:29.562Z"
+  },
+  {
+    "id": "28f3eb08-ba27-4cc3-944c-0bd46544c680",
+    "kind": "medication",
+    "name": "Domstal",
+    "dose": "10 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "10 mg · PO · TDS",
+    "text": "Domstal 10 mg PO TDS",
+    "canonicalText": "Domstal 10 mg PO TDS",
+    "effectiveAt": "2026-04-20T08:00:00.000Z",
+    "compositionId": "e1b430df-9989-449a-bf52-0d1d260d9e77",
+    "at": "2026-04-20T08:00:00.000Z",
+    "sourceFile": {
+      "name": "indigestion-rx.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "762ca65b-ccfd-4524-a54a-06e60bb7ab33",
+    "recordedAt": "2026-05-05T17:58:29.562Z"
+  },
+  {
+    "id": "8f44fcb1-35a9-4371-921f-4905b0c7670d",
+    "kind": "medication",
+    "name": "Gelusil MPS",
+    "dose": "10 ml",
+    "route": "PO",
+    "frequency": "SOS",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "10 ml · PO · SOS",
+    "text": "Gelusil MPS 10 ml PO SOS",
+    "canonicalText": "Gelusil MPS 10 ml PO SOS",
+    "effectiveAt": "2026-04-20T08:00:00.000Z",
+    "compositionId": "e1b430df-9989-449a-bf52-0d1d260d9e77",
+    "at": "2026-04-20T08:00:00.000Z",
+    "sourceFile": {
+      "name": "indigestion-rx.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "4a293a13-7e36-4605-83d1-8a197548ff5f",
+    "recordedAt": "2026-05-05T17:58:29.562Z"
+  },
+  {
+    "id": "0c4d332a-0cbc-4c50-97fb-90a98dc851b8",
+    "kind": "medication",
+    "name": "Aloe Vera",
+    "dose": "10 ml",
+    "route": "PO",
+    "frequency": "OD",
+    "action": "continue",
+    "condition": null,
+    "medClass": "prescribed",
+    "actor": null,
+    "instruction": "10 ml · PO · OD",
+    "text": "Aloe Vera 10 ml PO OD",
+    "canonicalText": "Aloe Vera 10 ml PO OD",
+    "effectiveAt": "2026-04-20T08:00:00.000Z",
+    "compositionId": "e1b430df-9989-449a-bf52-0d1d260d9e77",
+    "at": "2026-04-20T08:00:00.000Z",
+    "sourceFile": {
+      "name": "indigestion-rx.png",
+      "mimetype": "image/png",
+      "url": null,
+      "documentReferenceId": null
+    },
+    "medicationStatementId": "c3c58d18-1515-44c2-b723-ea212d262cfd",
+    "recordedAt": "2026-05-05T17:58:29.562Z"
+  },
+  {
+    "id": "1915a832-39d2-4e07-a328-94665308e442",
+    "kind": "medication",
+    "medClass": "administered",
+    "action": "continue",
+    "administrationOf": "28f3eb08-ba27-4cc3-944c-0bd46544c680",
+    "patientId": "ramesh-kumar-sharma",
+    "name": "Domstal",
+    "dose": "10 mg",
+    "route": "PO",
+    "frequency": "TDS",
+    "condition": null,
+    "actor": null,
+    "instruction": "10 mg · PO · TDS",
+    "text": "Domstal · 10 mg · PO",
+    "at": "2026-05-20T17:33:52.054Z",
+    "state": "verified",
+    "recordedAt": "2026-05-20T17:33:52.074Z"
+  }
+]

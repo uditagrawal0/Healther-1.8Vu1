@@ -1,0 +1,1304 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier2"
+  ],
+  "elapsedMs": 17846.34,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 17846.28,
+    "byTier": {
+      "tier2": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 17846.28,
+        "prompts": 0,
+        "blocked": 2,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "demo-adolescent-parent",
+        "tier": "tier2",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "demo-adolescent-parent",
+      "title": "Adolescent answers with parent",
+      "lang": "hinglish",
+      "garbleLevel": "medium",
+      "tier": "tier2",
+      "elapsedMs": 17846.28,
+      "labElapsedMs": 17846.03,
+      "inputChars": 209,
+      "promptSummary": {
+        "suggested": 0,
+        "deferred": 0,
+        "blocked": 2,
+        "skippedNoGap": 0,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 44,
+          "transcript": "Aman age 15 acne and parent says marks worry",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "personal",
+            "reason": "blocked-personal",
+            "safety": "blocked",
+            "safetyDecision": {
+              "allowed": false,
+              "tier": "tier2",
+              "decision": "blocked",
+              "provenanceIfAnswered": "protocol_prompted",
+              "dimension": "personal",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [],
+              "blocked": [
+                "tier2-no-matching-protocol"
+              ]
+            },
+            "blockedAlternatives": [
+              "Aapne personal details batayi. Chahein to name, age, phone, ya locality add kar dein."
+            ],
+            "provenanceIfAnswered": "protocol_prompted",
+            "language": "hinglish",
+            "step": 1
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 49,
+          "transcript": "six months pimples face, pain sometimes, fever no",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "blocked-pain",
+            "safety": "blocked",
+            "safetyDecision": {
+              "allowed": false,
+              "tier": "tier2",
+              "decision": "blocked",
+              "provenanceIfAnswered": "protocol_prompted",
+              "dimension": "pain",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [],
+              "blocked": [
+                "tier2-no-matching-protocol"
+              ]
+            },
+            "blockedAlternatives": [
+              "Aapne knee pain bataya. Agar relevant ho, injury, swelling, ya weight daalne mein dikkat add kar sakte hain."
+            ],
+            "provenanceIfAnswered": "protocol_prompted",
+            "language": "hinglish",
+            "step": 2
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 42,
+          "transcript": "past asthma childhood, father acne history",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 34,
+          "transcript": "face wash, no medicine, allergy no",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 36,
+          "transcript": "school stress, oily food, sleep late",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 14,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Aman",
+          "15",
+          "acne",
+          "father acne",
+          "face wash",
+          "school stress"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Aman",
+            "captured": true
+          },
+          {
+            "expected": "15",
+            "captured": true
+          },
+          {
+            "expected": "acne",
+            "captured": true
+          },
+          {
+            "expected": "father acne",
+            "captured": true
+          },
+          {
+            "expected": "face wash",
+            "captured": true
+          },
+          {
+            "expected": "school stress",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Aman",
+          "15",
+          "acne",
+          "father acne",
+          "face wash",
+          "school stress"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Aman",
+            "captured": true
+          },
+          {
+            "expected": "15",
+            "captured": true
+          },
+          {
+            "expected": "acne",
+            "captured": true
+          },
+          {
+            "expected": "father acne",
+            "captured": true
+          },
+          {
+            "expected": "face wash",
+            "captured": true
+          },
+          {
+            "expected": "school stress",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "Aman age 15 acne and parent says marks worry"
+          },
+          {
+            "step": 2,
+            "transcript": "six months pimples face, pain sometimes, fever no"
+          },
+          {
+            "step": 3,
+            "transcript": "past asthma childhood, father acne history"
+          },
+          {
+            "step": 4,
+            "transcript": "face wash, no medicine, allergy no"
+          },
+          {
+            "step": 5,
+            "transcript": "school stress, oily food, sleep late"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 1,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "absent",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Aman",
+          "age": "15",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Aman · 15 years",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Aman",
+              "quote": "Aman age 15 acne and parent says marks worry",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "15",
+              "quote": "Aman age 15 acne and parent says marks worry",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "Aman age 15 acne and parent says marks worry",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Aman age 15 acne and parent says marks worry",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Acne and marks, patient worried",
+          "doctor": "Acne and marks, patient worried",
+          "patient": "Aman age 15 acne and parent says marks worry",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Acne and marks, patient worried",
+              "quote": "Aman age 15 acne and parent says marks worry",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.6
+            },
+            {
+              "field": "doctor",
+              "value": "Acne and marks, patient worried",
+              "quote": "Aman age 15 acne and parent says marks worry",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.6
+            },
+            {
+              "field": "patient",
+              "value": "Aman age 15 acne and parent says marks worry",
+              "quote": "Aman age 15 acne and parent says marks worry",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Aman age 15 acne and parent says marks worry",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Aman age 15 acne and parent says marks worry",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient reports having pimples on the face for six months, with occasional pain. There is no associated fever.",
+          "structured": {
+            "onset": "six months",
+            "location": "face",
+            "character": "pimples",
+            "severity": null,
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": "pain sometimes, no fever",
+            "timing": null
+          },
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "six months",
+              "quote": "six months pimples face, pain sometimes, fever no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.location",
+              "value": "face",
+              "quote": "six months pimples face, pain sometimes, fever no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "pimples",
+              "quote": "six months pimples face, pain sometimes, fever no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "pain sometimes, no fever",
+              "quote": "six months pimples face, pain sometimes, fever no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "six months pimples face, pain sometimes, fever no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "six months pimples face, pain sometimes, fever no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "allergy no",
+          "confidence": 0.9,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "face wash, no medicine, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "face wash, no medicine, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "asthma",
+              "since": "childhood",
+              "status": "resolved"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "asthma",
+              "quote": "past asthma childhood, father acne history",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].since",
+              "value": "childhood",
+              "quote": "past asthma childhood, father acne history",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "past asthma childhood, father acne history",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "past asthma childhood, father acne history",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [],
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "face wash, no medicine, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "face wash, no medicine, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "father",
+              "condition": "acne"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "father",
+              "quote": "past asthma childhood, father acne history",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "acne",
+              "quote": "past asthma childhood, father acne history",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "past asthma childhood, father acne history",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "past asthma childhood, father acne history",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": null,
+          "alcohol": null,
+          "exercise": null,
+          "sleep": "late",
+          "diet": "oily food",
+          "work": "school stress",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "sleep",
+              "value": "late",
+              "quote": "school stress, oily food, sleep late",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "diet",
+              "value": "oily food",
+              "quote": "school stress, oily food, sleep late",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "school stress",
+              "quote": "school stress, oily food, sleep late",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "school stress, oily food, sleep late",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "school stress, oily food, sleep late",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 1,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Aman",
+            "quote": "Aman age 15 acne and parent says marks worry",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "15",
+            "quote": "Aman age 15 acne and parent says marks worry",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "Aman age 15 acne and parent says marks worry",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Aman age 15 acne and parent says marks worry",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Acne and marks, patient worried",
+            "quote": "Aman age 15 acne and parent says marks worry",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.6,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Acne and marks, patient worried",
+            "quote": "Aman age 15 acne and parent says marks worry",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.6,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Aman age 15 acne and parent says marks worry",
+            "quote": "Aman age 15 acne and parent says marks worry",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Aman age 15 acne and parent says marks worry",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Aman age 15 acne and parent says marks worry",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "six months",
+            "quote": "six months pimples face, pain sometimes, fever no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.location",
+            "value": "face",
+            "quote": "six months pimples face, pain sometimes, fever no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "pimples",
+            "quote": "six months pimples face, pain sometimes, fever no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "pain sometimes, no fever",
+            "quote": "six months pimples face, pain sometimes, fever no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "six months pimples face, pain sometimes, fever no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "six months pimples face, pain sometimes, fever no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "face wash, no medicine, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "face wash, no medicine, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "asthma",
+            "quote": "past asthma childhood, father acne history",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].since",
+            "value": "childhood",
+            "quote": "past asthma childhood, father acne history",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "past asthma childhood, father acne history",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "past asthma childhood, father acne history",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "face wash, no medicine, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "face wash, no medicine, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "father",
+            "quote": "past asthma childhood, father acne history",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "acne",
+            "quote": "past asthma childhood, father acne history",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "past asthma childhood, father acne history",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "past asthma childhood, father acne history",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "sleep",
+            "value": "late",
+            "quote": "school stress, oily food, sleep late",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "diet",
+            "value": "oily food",
+            "quote": "school stress, oily food, sleep late",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "school stress",
+            "quote": "school stress, oily food, sleep late",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "school stress, oily food, sleep late",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "school stress, oily food, sleep late",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 6,
+          "allergies": 2,
+          "past_conditions": 4,
+          "current_medications": 2,
+          "family_history": 4,
+          "lifestyle": 5,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [
+          {
+            "severity": "medium",
+            "code": "pain-dimension-missing",
+            "message": "Pain is present but timing/severity/modifier details are not clearly stated.",
+            "card": "history_present_illness"
+          }
+        ],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          },
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "1 clinical sense issue(s) found."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 53,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai+explicit-absence"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 953,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 753,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier2",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "protocol_prompted"
+      },
+      "category": "demographic_context",
+      "risk": "medium",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "demographic_context": 1
+    },
+    "byRisk": {
+      "medium": 1
+    },
+    "byGarble": {
+      "medium": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "demo-adolescent-parent"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

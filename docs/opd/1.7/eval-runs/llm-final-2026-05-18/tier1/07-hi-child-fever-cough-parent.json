@@ -1,0 +1,1311 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-eval-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier1"
+  ],
+  "elapsedMs": 22149.79,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 22149.72,
+    "byTier": {
+      "tier1": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 22149.72,
+        "prompts": 1,
+        "blocked": 0,
+        "deferred": 1
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "hi-child-fever-cough-parent",
+        "tier": "tier1",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": [
+          "caregiver/child relationship is not modeled as a structured intake field"
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "hi-child-fever-cough-parent",
+      "title": "Hindi parent reporting child fever and cough",
+      "lang": "hi",
+      "garbleLevel": "medium",
+      "tier": "tier1",
+      "elapsedMs": 22149.72,
+      "labElapsedMs": 22149.42,
+      "inputChars": 396,
+      "promptSummary": {
+        "suggested": 1,
+        "deferred": 1,
+        "blocked": 0,
+        "skippedNoGap": 0,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 92,
+          "transcript": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+          "elapsedMs": 0.03,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "covered-by-upcoming-script-step",
+            "deferredTo": {
+              "step": 2,
+              "title": "Problem details",
+              "reason": "Step 2 already asks about pain."
+            },
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 87,
+          "transcript": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+          "elapsedMs": 0.09,
+          "followup": {
+            "prompt": "Aapne pain bataya. Chahein to add kar dein ki kab start hua, kitna severe hai, ya kis se badhta hai.",
+            "tier": "tier1",
+            "dimension": "pain",
+            "card": "chief_complaint",
+            "reason": "Patient introduced pain; grouped neutral completion prompt.",
+            "language": "hinglish",
+            "step": 2,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier1",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted",
+              "dimension": "pain",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [
+                "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 69,
+          "transcript": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 53,
+          "transcript": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 91,
+          "transcript": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 15,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Aarav",
+          "6",
+          "bukhar",
+          "khansi",
+          "do din",
+          "paracetamol",
+          "5 ml"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Aarav",
+            "captured": true
+          },
+          {
+            "expected": "6",
+            "captured": true
+          },
+          {
+            "expected": "bukhar",
+            "captured": true
+          },
+          {
+            "expected": "khansi",
+            "captured": true
+          },
+          {
+            "expected": "do din",
+            "captured": true
+          },
+          {
+            "expected": "paracetamol",
+            "captured": true
+          },
+          {
+            "expected": "5 ml",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": [
+          "caregiver/child relationship is not modeled as a structured intake field"
+        ]
+      },
+      "captured": {
+        "textHits": [
+          "Aarav",
+          "6",
+          "bukhar",
+          "khansi",
+          "do din",
+          "paracetamol",
+          "5 ml"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Aarav",
+            "captured": true
+          },
+          {
+            "expected": "6",
+            "captured": true
+          },
+          {
+            "expected": "bukhar",
+            "captured": true
+          },
+          {
+            "expected": "khansi",
+            "captured": true
+          },
+          {
+            "expected": "do din",
+            "captured": true
+          },
+          {
+            "expected": "paracetamol",
+            "captured": true
+          },
+          {
+            "expected": "5 ml",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai."
+          },
+          {
+            "step": 2,
+            "transcript": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota."
+          },
+          {
+            "step": 3,
+            "transcript": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola."
+          },
+          {
+            "step": 4,
+            "transcript": "kal se paracetamol syrup diya 5 ml, allergy nahi hai."
+          },
+          {
+            "step": 5,
+            "transcript": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte."
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "verifierOk": true,
+        "verifierWarningCount": 1,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 0,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Aarav",
+          "age": "6 saal",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Aarav · 6 saal",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Aarav",
+              "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "6 saal",
+              "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Fever and cough.",
+          "doctor": "Fever and cough.",
+          "patient": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Fever and cough.",
+              "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "doctor",
+              "value": "Fever and cough.",
+              "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "patient",
+              "value": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "Patient reports having bukhar for do din, which worsens at raat. Khansi is described as dry dry. Paracetamol provides some relief.",
+          "structured": {
+            "onset": "do din se",
+            "location": null,
+            "character": "dry dry",
+            "severity": null,
+            "duration": null,
+            "aggravating": "raat me zyada",
+            "relieving": "paracetamol se thoda kam hota",
+            "associated": null,
+            "timing": null
+          },
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "do din se",
+              "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "dry dry",
+              "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.aggravating",
+              "value": "raat me zyada",
+              "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.relieving",
+              "value": "paracetamol se thoda kam hota",
+              "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "allergy nahi hai",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+              "since": null,
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.4,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+              "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.4",
+              "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "paracetamol syrup",
+              "dose": "5 ml",
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "paracetamol syrup",
+              "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].dose",
+              "value": "5 ml",
+              "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "family",
+              "condition": "TB"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "family",
+              "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "TB",
+              "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "exposure",
+          "alcohol": null,
+          "exercise": null,
+          "sleep": "bukhar ke wajah se toot raha",
+          "diet": null,
+          "work": "school jata hai",
+          "confidence": 0.8,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "exposure",
+              "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "bukhar ke wajah se toot raha",
+              "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "school jata hai",
+              "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.8",
+              "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Aarav",
+            "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "6 saal",
+            "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Fever and cough.",
+            "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Fever and cough.",
+            "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "bachche ka naam Aarav hai age chhe 6 saal, mummy bol rahi hu, bukhar aur khansi problem hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "do din se",
+            "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "dry dry",
+            "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.aggravating",
+            "value": "raat me zyada",
+            "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.relieving",
+            "value": "paracetamol se thoda kam hota",
+            "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "bukhar do din se hai, raat me zyada, khansi dry dry hai, paracetamol se thoda kam hota.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+            "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.4",
+            "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "paracetamol syrup",
+            "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].dose",
+            "value": "5 ml",
+            "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "kal se paracetamol syrup diya 5 ml, allergy nahi hai.",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "family",
+            "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "TB",
+            "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "asthma nahi, hospital admission nahi, family me kisi ko TB nahi bola.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "exposure",
+            "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "bukhar ke wajah se toot raha",
+            "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "school jata hai",
+            "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.8",
+            "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "school jata hai, sleep bukhar ke wajah se toot raha, smoke exposure papa bahar smoke karte.",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [
+          {
+            "card": "past_conditions",
+            "severity": "medium",
+            "message": "Low confidence extracted card."
+          }
+        ],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [
+          "past_conditions"
+        ],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 6,
+          "allergies": 2,
+          "past_conditions": 3,
+          "current_medications": 4,
+          "family_history": 4,
+          "lifestyle": 5,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [],
+        "checks": [
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "Clinical sense checks passed for this lab run."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 99,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "heuristic-fallback"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 999,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 799,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier1",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted"
+      }
+    }
+  ]
+}

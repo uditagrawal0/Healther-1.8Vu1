@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OPD Intake Pipeline — how speech becomes a doctor-ready chart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --fg:#0F1F2C; --fg2:#3a4a5a; --fg3:#7a8896;
+    --bg:#FAFBFC; --surface:#fff; --rule:#E3E8ED; --rule2:#CDD5DD;
+    --ai-bg:#FEF7EC; --ai-fg:#8B5A0B; --ai-rule:#E8A13D;
+    --code-bg:#0F1F2C; --code-fg:#E3E8ED;
+    --green:#2E9D6B; --red:#C8342B; --blue:#1689AE; --orange:#C9810F;
+  }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,system-ui,sans-serif; }
+  .page { max-width:980px; margin:0 auto; padding:48px 28px 96px; }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 8px; letter-spacing:-0.01em; }
+  h2 { font-size:22px; line-height:1.3; margin:48px 0 12px; letter-spacing:-0.005em; }
+  h3 { font-size:16px; margin:24px 0 6px; color:var(--fg2); text-transform:uppercase; letter-spacing:0.06em; }
+  p, li { color:var(--fg); }
+  code, .mono { font-family:'SF Mono',Menlo,Monaco,Consolas,monospace; font-size:13px; }
+  pre { background:var(--code-bg); color:var(--code-fg); padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.45; }
+  .lede { font-size:18px; color:var(--fg2); margin:0 0 28px; max-width:680px; }
+  .card { background:var(--surface); border:1px solid var(--rule); border-radius:14px; padding:18px 22px; margin:14px 0; }
+  .card h3 { margin-top:0; }
+  .stage { display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--rule); }
+  .stage:last-child { border-bottom:none; }
+  .stage .num { flex:0 0 36px; height:36px; border-radius:50%; background:var(--blue); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .stage .body { flex:1; }
+  .stage h4 { margin:6px 0 4px; font-size:17px; }
+  .ai-box { background:var(--ai-bg); border:1px solid var(--ai-rule); border-radius:10px; padding:12px 16px; margin:12px 0; color:var(--ai-fg); }
+  .note { background:#F3F5F7; border-left:3px solid var(--rule2); border-radius:0 6px 6px 0; padding:10px 14px; margin:10px 0; color:var(--fg2); font-size:14px; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; font-size:14px; }
+  th { background:#F3F5F7; font-weight:600; color:var(--fg2); }
+  td code { background:#F3F5F7; padding:1px 5px; border-radius:4px; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; }
+  .pill.stt { background:#E8F1FB; color:#2D6FBF; }
+  .pill.llm { background:var(--ai-bg); color:var(--ai-fg); }
+  .pill.fhir { background:#EAF6F0; color:#0E5E3A; }
+  .pill.client { background:#F3F5F7; color:var(--fg2); }
+  .pill.server { background:#FDECEA; color:var(--red); }
+  .toc { background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px 22px; margin:18px 0 32px; }
+  .toc a { color:var(--fg); text-decoration:none; }
+  .toc a:hover { color:var(--blue); text-decoration:underline; }
+  .toc ol { margin:6px 0; padding-left:22px; }
+  .dataflow { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:14px 0; }
+  .dataflow .col { background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 14px; font-size:13px; }
+  .dataflow .col h5 { margin:0 0 8px; font-size:11px; color:var(--fg3); text-transform:uppercase; letter-spacing:0.06em; }
+  .arrow { color:var(--fg3); }
+  @media (max-width:700px) { .dataflow { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>OPD Intake Pipeline</h1>
+<p class="lede">
+This document is the end-to-end map of how a patient's spoken intake becomes
+structured, doctor-ready clinical data in Healther OPD. Every stage is named,
+every model is named, every piece of context that gets pulled or dropped is
+listed.
+</p>
+
+<div class="toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#overview">One-glance overview</a></li>
+    <li><a href="#stt">Speech to text (STT)</a></li>
+    <li><a href="#multilingual">Multilingual + transcription polish</a></li>
+    <li><a href="#liveextract">Live extraction (while the patient speaks)</a></li>
+    <li><a href="#perstep">Per-step context: what each of the 5 steps pulls and asks</a></li>
+    <li><a href="#finalextract">Final extraction (Submit → review page)</a></li>
+    <li><a href="#prompts">The 10 prompts: router, 9 cards, patch</a></li>
+    <li><a href="#review">Review page: editing by voice + delete-with-undo</a></li>
+    <li><a href="#storage">Where data lands: FHIR, Medplum, offline cache</a></li>
+    <li><a href="#offline">Offline-first audio</a></li>
+    <li><a href="#failure">Failure modes &amp; what the patient sees</a></li>
+    <li><a href="#filemap">File map (for engineers)</a></li>
+  </ol>
+</div>
+
+<!-- ====================================================== -->
+<h2 id="overview">1. One-glance overview</h2>
+<p>The patient opens a magic-link, talks into their phone in any of ~30 languages, and 60 seconds later the doctor sees a clean SOAP-style chief complaint, a structured HPI, allergies, medications, family history, lifestyle and any extra context, all backed by Medplum FHIR.</p>
+
+<div class="dataflow">
+  <div class="col"><h5>1. Capture</h5>Patient speaks. <code>MediaRecorder</code> + Deepgram WebSocket give a live transcript. Raw audio is queued offline.</div>
+  <div class="col"><h5>2. Live extract</h5>Every ~6&nbsp;seconds we send the running transcript to a small LLM → live "facts" pop into the AI panel as the patient speaks.</div>
+  <div class="col"><h5>3. Final extract</h5>On submit, a router LLM splits the transcript into clinical cards, 9 specialist LLMs fill in each card, FHIR resources are written.</div>
+</div>
+
+<div class="ai-box">
+<strong>Quality bar over compute.</strong> The final extraction runs <strong>one router call + nine card calls + N patch calls</strong> on every submit. We're not optimising token spend here — the cost of a missed allergy in an OPD chart dwarfs the cost of an extra LLM call.
+</div>
+
+<!-- ====================================================== -->
+<h2 id="stt">2. Speech to text (STT)</h2>
+
+<table>
+  <thead><tr><th>Concern</th><th>Choice</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>Provider</td><td>Deepgram</td><td><code>frontend/shared/opd-voice.js</code></td></tr>
+    <tr><td>Model</td><td><code>nova-3</code> (identical to IPD live capture)</td><td>same</td></tr>
+    <tr><td>Language</td><td><code>language=multi</code> — Deepgram autodetects per utterance, so a patient who code-switches Hindi ↔ English ↔ Marathi mid-sentence still gets a faithful transcript.</td><td>same</td></tr>
+    <tr><td>Streaming</td><td>WebSocket (<code>wss://api.deepgram.com/v1/listen</code>), MediaRecorder → WebM/Opus frames every 250ms</td><td>same</td></tr>
+    <tr><td>Interim results</td><td><code>interim_results=true</code> — the grey live caption you see while talking is interim; it firms up to black "final" within ~600ms after you pause.</td><td>same</td></tr>
+    <tr><td>Endpointing</td><td><code>endpointing=600ms</code>, <code>utterance_end_ms=1200ms</code> — short enough that the AI extraction fires frequently, long enough that a clinical pause doesn't cut an utterance.</td><td>same</td></tr>
+    <tr><td>Smart formatting</td><td><code>smart_format=true</code>, <code>numerals=true</code> — auto-punctuation, numbers spelled correctly (<em>"seven by ten pain"</em> → <em>"7/10 pain"</em>).</td><td>same</td></tr>
+    <tr><td>Diarisation</td><td><code>diarize=false</code> — intake is single-speaker; diarisation would inject noisy speaker labels and is only useful in the doctor's consult room where two voices talk.</td><td>same</td></tr>
+    <tr><td>Profanity filter</td><td><code>profanity_filter=false</code>, <code>filler_words=false</code> — we want the patient's exact words for the chart, minus the "uhh".</td><td>same</td></tr>
+    <tr><td>Token security</td><td>Server signs a short-lived bearer (30s) at <code>GET /api/v1/stt/deepgram-token</code>; client opens WS with that bearer. Browser never sees the Deepgram API key.</td><td><code>server/shared/audio-routes.mjs</code></td></tr>
+    <tr><td>Cold start</td><td>On Step-1 mount we <em>pre-fetch</em> the Deepgram token and stash it on <code>window.OPDVoice.__warmToken</code> so the WebSocket can open the instant the patient taps Record. Cuts the "Tap to record → red recording" delay from ~700ms to ~150ms.</td><td><code>intake-step-2.jsx</code> useEffect + <code>opd-voice.js</code> start()</td></tr>
+  </tbody>
+</table>
+
+<h3>Are we using STT again at the end?</h3>
+<p><strong>No.</strong> Once the patient stops recording for a step, the final transcript is already in memory (assembled from Deepgram's <code>final</code> events). We don't re-transcribe the audio. The raw audio is still captured and uploaded for compliance + future re-extraction, but the review-page extraction reads from the transcript text, not the audio.</p>
+
+<div class="note">
+The audio uploads run on a separate offline-first queue (see <a href="#offline">§10 Offline-first audio</a>), so a flaky network never blocks the patient — the transcript and extraction work even if the chunks haven't uploaded yet.
+</div>
+
+<!-- ====================================================== -->
+<h2 id="multilingual">3. Multilingual + transcription polish</h2>
+
+<h3>What we DO translate</h3>
+<p><strong>Almost nothing.</strong> Deepgram's <code>language=multi</code> produces a transcript in whatever script the patient spoke (Devanagari for Hindi, Latin for English/Hinglish). We preserve that script all the way through.</p>
+
+<h3>What we DON'T translate</h3>
+<ul>
+  <li>The patient's verbatim quote on the chief-complaint card — always preserved in original language.</li>
+  <li>The "patient" line under chief complaint and the "What you said" tab on every card.</li>
+  <li>Additional-information items (cultural context, social hardship phrases, etc.).</li>
+</ul>
+
+<h3>What we DO normalise (silently, in the doctor-facing line only)</h3>
+<p>The chief-complaint "doctor" line and the HPI summary are written in clinical English regardless of the patient's spoken language. That's the SOAP "S" line the doctor scans in &lt;1 second.</p>
+<pre>// chief_complaint payload (server/opd/intake-prompts.mjs)
+{
+  "doctor":  "Right knee pain, moderate, mechanical, ~6 months, worse on stairs with morning stiffness.",
+  "patient": "मुझे 6 महीने से दाएँ घुटने में दर्द है, सीढ़ी चढ़ने पर ज़्यादा होता है।",
+  "text":    "Right knee pain, moderate, mechanical, ~6 months, worse on stairs with morning stiffness."
+}</pre>
+
+<h3>Mishears + speech refinement</h3>
+<p>STT in noisy clinic environments mis-hears constantly. We apply targeted polish at extraction time, not at transcription time, because we have context (other sentences, the card the sentence routed to).</p>
+
+<div class="ai-box">
+<strong>Per-card polish</strong> happens inside each card LLM's prompt. The biggest beneficiary is the <em>Additional information</em> card. Its prompt explicitly tells the model:
+<ul>
+  <li>Fix obvious mishears that are visible from context (<code>"Telma sartan" → "Telmisartan"</code>, <code>"metro pharma" → "Metformin"</code>, <code>"Krochin" → "Crocin"</code>).</li>
+  <li>Strip filler ("um", "uh", "yeah", "you know").</li>
+  <li>Drop sentence-level duplicates.</li>
+  <li>Repair broken proper nouns where surrounding context disambiguates.</li>
+  <li><strong>Do NOT translate.</strong></li>
+  <li><strong>Do NOT invent details</strong> not in the transcript.</li>
+  <li>Preserve all clinical numbers (doses, severities, durations) exactly.</li>
+</ul>
+</div>
+
+<p>The chief-complaint prompt has its own polish rule set focused on clinical phrasing: it must not echo lay phrases like "my problem is", and it must not fabricate severities ("a lot of pain" never becomes "7/10" unless the patient said so).</p>
+
+<!-- ====================================================== -->
+<h2 id="liveextract">4. Live extraction (while the patient speaks)</h2>
+
+<p>The "AI Summary" panel under the recording UI populates in real time. That panel is driven by:</p>
+
+<ol>
+  <li>Every <strong>6 seconds</strong> (after the first ~3s of speech), the client posts the current transcript to <code>POST /api/v1/opd/encounters/:id/intake/live-extract</code>.</li>
+  <li>The server runs a lightweight extractor (<code>extractLiveIntakeFacts</code> in <code>server/opd/intake-extraction.mjs</code>) that uses <code>gpt-4o-mini</code> to find <em>any</em> clinical fact in the running transcript — name, age, phone, dose, symptom, family relation, allergy, lifestyle bullet, etc.</li>
+  <li>Returns an array of <code>{ label, value, category, confidence }</code> facts.</li>
+  <li>The client renders these as ticker-style chips inside the live panel.</li>
+</ol>
+
+<p>Live facts are <strong>also persisted</strong> server-side onto the <code>QuestionnaireResponse</code> for the encounter, into the <code>step&lt;N&gt;.facts</code> linkId. So even before final extraction:</p>
+<ul>
+  <li>Reload the page → live facts are still there.</li>
+  <li>The final extraction merges them into the Composition (<code>applyLiveFactsToSections</code>) so anything the patient said during recording but the router missed is still surfaced.</li>
+</ul>
+
+<div class="note">
+<strong>Stale-closure guard.</strong> Earlier versions of <code>intake-step-2.jsx</code> had a bug where the <code>setInterval</code> tick captured the transcript value from first render (always empty), so live extraction ran on nothing. We now mirror <code>transcript</code>, <code>finalText</code>, <code>interim</code> into refs and read from refs inside the timer.
+</div>
+
+<h3>Why live extraction can show "No clear intake facts yet"</h3>
+<ul>
+  <li>The patient is still on filler ("haan, toh…"). The extractor refuses to invent.</li>
+  <li>The transcript is &lt;30 characters (we don't bother below that).</li>
+  <li>OpenAI is unreachable. The client never says <em>OFFLINE</em> in this case — it shows "No clear intake facts yet" and keeps polling.</li>
+</ul>
+
+<!-- ====================================================== -->
+<h2 id="perstep">5. Per-step context: what each step pulls and asks</h2>
+
+<p>The 5-step flow is purely a UX scaffold to give the patient one focused question at a time. Server-side, the transcripts are <strong>concatenated</strong> before extraction, so a fact spoken on Step 4 about a medication can still influence the Step-3 history. The router decides what belongs where, not the step number.</p>
+
+<table>
+  <thead><tr><th>Step</th><th>Patient prompt (i18n)</th><th>Context the server already has when this step opens</th><th>What this step's transcript is biased toward (router hints)</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>"Tell us who you are."<br><small>नाम, उम्र, फ़ोन, इलाक़ा</small></td><td>Just the appointment record (patient ID from the magic link). No prior transcript.</td><td>personal_information</td></tr>
+    <tr><td>2</td><td>"What's your main problem?"<br><small>आपकी मुख्य समस्या क्या है?</small></td><td>Step-1 transcript + any live facts already extracted.</td><td>chief_complaint</td></tr>
+    <tr><td>3</td><td>"Tell us more about it — when did it start, how does it feel?"<br><small>कब से है, कैसा महसूस होता है?</small></td><td>Steps 1–2 transcripts + live facts.</td><td>history_present_illness</td></tr>
+    <tr><td>4</td><td>"Medicines, allergies, past conditions, family history."</td><td>Steps 1–3 transcripts + live facts.</td><td>current_medications, allergies, past_conditions, family_history</td></tr>
+    <tr><td>5</td><td>"Lifestyle — sleep, work, smoking, alcohol, exercise."</td><td>Steps 1–4 transcripts + live facts.</td><td>lifestyle, additional_information</td></tr>
+  </tbody>
+</table>
+
+<div class="ai-box">
+<strong>"Record everything at once" path.</strong> If the patient picks the all-at-once card on the landing screen, all five steps collapse into a single 60-second recording. The same router + per-card pipeline runs at the end — only the UX shell differs. There is <strong>no</strong> separate "one-prompt-for-everything" extraction; the router still classifies sentence-by-sentence.
+</div>
+
+<h3>What context each card's LLM <em>does NOT</em> see</h3>
+<p>By design, each card prompt only sees the sentences the router assigned to that card — never the full transcript. This is what stops the "Additional information" card from becoming a dumping ground, and it stops the chief-complaint prompt from confabulating allergies or family history into the doctor's SOAP line.</p>
+
+<!-- ====================================================== -->
+<h2 id="finalextract">6. Final extraction (Submit → review page)</h2>
+
+<p>When the patient hits <em>Continue</em> from Step 5, the client navigates to <code>/healther/opd/intake/review?token=…</code>. The review page itself <strong>does not run extraction</strong>; that has already happened on Submit. Here's the sequence on Submit:</p>
+
+<div class="card">
+<ol>
+  <li><span class="pill client">client</span> <code>POST /encounters/:id/intake/submit</code> finalises the <code>QuestionnaireResponse</code> resource.</li>
+  <li><span class="pill server">server</span> The state machine transitions <code>IN_PROGRESS → SUBMITTED</code>.</li>
+  <li><span class="pill server">server</span> <code>runIntakeExtraction()</code> kicks off:
+    <ul>
+      <li><span class="pill llm">LLM</span> Router call (<code>gpt-4o-mini</code>) — assigns every sentence to one of nine cards.</li>
+      <li><span class="pill llm">LLM</span> Nine card calls (<code>gpt-4o</code>) in parallel — each card sees only its router-assigned sentences and writes structured JSON per its schema.</li>
+      <li><span class="pill llm">LLM</span> Legacy single-pass extractor (<code>gpt-4o-mini</code>) runs as a safety net if all card outputs come back empty (router collapse / mid-extract failure).</li>
+      <li>Live facts persisted during recording are merged in (<code>applyLiveFactsToSections</code>).</li>
+    </ul>
+  </li>
+  <li><span class="pill fhir">FHIR</span> A <code>Composition</code> resource (<code>kind=intake-summary</code>) is created with 9 sections.</li>
+  <li><span class="pill fhir">FHIR</span> Derived clinical resources are written from the composition — <code>AllergyIntolerance</code>, <code>Condition</code>, <code>MedicationStatement</code>, <code>FamilyMemberHistory</code>, <code>Observation</code> — each stamped <code>_derivedFrom = Composition/&lt;id&gt;</code> so re-extraction cleans them up first.</li>
+  <li><span class="pill server">server</span> Transition <code>SUBMITTED → READY</code> — the patient is now in the doctor's queue.</li>
+  <li><span class="pill client">client</span> The review page mounts and pulls the <strong>latest</strong> Composition via <code>GET /api/v1/opd/view/encounter/:id</code>.</li>
+</ol>
+</div>
+
+<h3>Why we always pick the <em>latest</em> Composition</h3>
+<p>An encounter accumulates Compositions: one on first Submit, another on every review-page resubmit, another from <code>_seed-demo</code> when a demo encounter is reused. The view-adapter sorts by <code>date</code> + <code>meta.lastUpdated</code> and picks the freshest. This is what fixed the bug where the review page kept showing an empty seeded placeholder despite a successful extraction.</p>
+
+<!-- ====================================================== -->
+<h2 id="prompts">7. The 10 prompts</h2>
+
+<p>All prompts and schemas live in <code>server/opd/intake-prompts.mjs</code>. The router is intentionally a small model (<code>gpt-4o-mini</code>); the cards use <code>gpt-4o</code> because card output ends up directly in the doctor's chart.</p>
+
+<table>
+  <thead><tr><th>Prompt</th><th>Model</th><th>Sees</th><th>Returns</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Router</strong></td><td><code>gpt-4o-mini</code></td><td>Full intake transcript</td><td>Array of <code>{ text, card, reason, confidence }</code>. One per sentence.</td></tr>
+    <tr><td>1. <code>personal_information</code></td><td><code>gpt-4o</code></td><td>Only sentences the router assigned here.</td><td><code>{ name, age, sex, phone, locality, text, status, confidence }</code></td></tr>
+    <tr><td>2. <code>chief_complaint</code></td><td><code>gpt-4o</code></td><td>Only sentences the router assigned here.</td><td><code>{ doctor, patient, text, status, confidence }</code> — two strings: SOAP-S doctor line + cleaned patient verbatim.</td></tr>
+    <tr><td>3. <code>history_present_illness</code></td><td><code>gpt-4o</code></td><td>Only sentences the router assigned here.</td><td><code>{ text, structured: { onset, location, character, severity, duration, aggravating, relieving, associated, timing }, status, confidence }</code></td></tr>
+    <tr><td>4. <code>allergies</code></td><td><code>gpt-4o</code></td><td>Only sentences the router assigned here.</td><td><code>{ items: [{ name, reaction }], text, status ∈ {present,absent,not_provided}, confidence }</code></td></tr>
+    <tr><td>5. <code>past_conditions</code></td><td><code>gpt-4o</code></td><td>Only sentences the router assigned here.</td><td><code>{ items: [{ condition, since, status }], status, confidence }</code></td></tr>
+    <tr><td>6. <code>current_medications</code></td><td><code>gpt-4o</code></td><td>Only sentences the router assigned here.</td><td><code>{ items: [{ name, dose, frequency, indication }], status, confidence }</code></td></tr>
+    <tr><td>7. <code>family_history</code></td><td><code>gpt-4o</code></td><td>Only sentences the router assigned here.</td><td><code>{ items: [{ relation, condition }], status, confidence }</code></td></tr>
+    <tr><td>8. <code>lifestyle</code></td><td><code>gpt-4o</code></td><td>Only sentences the router assigned here.</td><td><code>{ smoking, alcohol, exercise, sleep, diet, work, status, confidence }</code></td></tr>
+    <tr><td>9. <code>additional_information</code></td><td><code>gpt-4o</code></td><td>Only router-leftover sentences + routing reasons.</td><td><code>{ items: [{ label, value, reason }], status, confidence }</code> — with explicit transcription-polish rules.</td></tr>
+    <tr><td><strong>Patch</strong></td><td><code>gpt-4o</code></td><td>Existing card content + new spoken correction.</td><td>Updated card object in the same schema. Used by the red-pill "fix this card" flow on the review page.</td></tr>
+  </tbody>
+</table>
+
+<div class="ai-box">
+<strong>Every schema is <code>strict: true</code></strong> (OpenAI structured outputs). That means the model literally cannot return malformed JSON. It can still say <code>status: "not_provided"</code> with all fields null — we never invent data to fill a card.
+</div>
+
+<h3>The non-negotiable rules every card prompt is told</h3>
+<pre>You are a focused clinical intake extractor for an Indian OPD (outpatient) clinic.
+- Output strict JSON matching the schema. Do not include any other text.
+- Preserve Hindi/Hinglish wording verbatim where present. Do not translate.
+- Never invent content. If the inputs don't contain the information, mark status "not_provided".
+- Confidence is 0–1 reflecting how clearly the inputs state the information.
+- Never produce demo placeholders (no "Telmisartan", no "John Doe", no example data).</pre>
+
+<!-- ====================================================== -->
+<h2 id="review">8. Review page: editing by voice + delete-with-undo</h2>
+
+<p>Once extraction is done, the review page is fully interactive. Every card has a small red record pill and a small × button.</p>
+
+<h3>Editing a card by voice (the red pill)</h3>
+<ol>
+  <li>Patient taps the red pill on, say, the medications card.</li>
+  <li>The card body dims to 40%. A live transcript sheet anchors itself to the pill.</li>
+  <li>Patient speaks the correction: <em>"I take Crocin 500mg twice a day"</em>.</li>
+  <li>On stop, the client calls <code>POST /encounters/:id/intake/section-patch</code> with <code>{ card: 'current_medications', new_text }</code>.</li>
+  <li>Server runs the <strong>patch prompt</strong>: <em>existing card content + new spoken text + which card</em> → updated card object.</li>
+  <li>Server overwrites the section payload, regenerates the display line, and redrives any derived FHIR resources for that card. Live re-fetch on the client.</li>
+</ol>
+
+<p>This is contextual — patching the chief complaint doesn't touch medications. The patch prompt is told to leave existing fields alone unless the new text contradicts them.</p>
+
+<h3>Deleting a whole card (the × button)</h3>
+<ol>
+  <li>Patient taps × on a card.</li>
+  <li>Card collapses to a single grey row: <em>"Removing in 5… UNDO"</em>.</li>
+  <li>The countdown ticks 5 → 4 → 3 → 2 → 1.</li>
+  <li>If the patient taps UNDO at any point, the card snaps back unchanged.</li>
+  <li>If the countdown completes, the client posts to the atomic <code>POST /encounters/:id/intake/section-clear</code> endpoint.</li>
+  <li>Server wipes <em>every</em> field on the card payload (nulls scalars, empties <code>items[]</code>), flips status to <code>not_provided</code>, redrives derived FHIR resources (so old <code>AllergyIntolerance</code> / <code>MedicationStatement</code> rows for this composition are deleted from Medplum), and returns the new view.</li>
+</ol>
+
+<div class="note">
+The section-clear endpoint replaced a fragile fan-out of N <code>/section-delete</code> calls. It is <strong>atomic</strong>: one Composition mutation, one redrive call. That's why the additional-information card now fully clears after the countdown.
+</div>
+
+<h3>AI / "What you said" toggle</h3>
+<p>Every card has a one-pill toggle in its top-right corner that flips between the AI extraction (default) and the patient's verbatim quote. The chief-complaint card additionally <em>always</em> shows the patient quote in small grey text under the doctor line — so the chart never loses the patient's own words even if the toggle is on AI.</p>
+
+<!-- ====================================================== -->
+<h2 id="storage">9. Where data lands</h2>
+
+<p>Medplum is the source of truth. Local disk is a write-through cache + an offline fallback. The client never trusts its own localStorage as source of truth for the review page; every mount re-fetches from the server.</p>
+
+<table>
+  <thead><tr><th>Logical record</th><th>FHIR resource</th><th>Lifecycle</th></tr></thead>
+  <tbody>
+    <tr><td>The 5-step intake answers + live facts</td><td><code>QuestionnaireResponse</code></td><td>Created on Step-1 first autosave, updated on every step + live-extract call.</td></tr>
+    <tr><td>AI-drafted intake summary (9 cards)</td><td><code>Composition</code> (<code>kind=intake-summary</code>)</td><td>Created on Submit. Re-created on review-page section-patch / section-clear. Latest one wins.</td></tr>
+    <tr><td>Allergies</td><td><code>AllergyIntolerance</code> (one per item)</td><td>Derived from Composition. Cleaned up + rewritten on every re-extract.</td></tr>
+    <tr><td>Past conditions</td><td><code>Condition</code></td><td>Derived. Same lifecycle.</td></tr>
+    <tr><td>Current medications</td><td><code>MedicationStatement</code></td><td>Derived. Same lifecycle.</td></tr>
+    <tr><td>Family history</td><td><code>FamilyMemberHistory</code></td><td>Derived. Same lifecycle.</td></tr>
+    <tr><td>Lifestyle bullets, chief complaint as observation</td><td><code>Observation</code></td><td>Derived. Same lifecycle.</td></tr>
+    <tr><td>Encounter state transitions</td><td><code>Encounter.extension[opd-state]</code> + <code>AuditEvent</code></td><td>Written on every state-machine transition.</td></tr>
+    <tr><td>Raw audio chunks</td><td>Binary blobs at <code>/api/v1/shared/audio/chunk</code> + index in <code>QuestionnaireResponse</code></td><td>Uploaded chunk-by-chunk by <code>AudioCaptureSession</code> with exponential backoff.</td></tr>
+  </tbody>
+</table>
+
+<h3>Medplum-first read strategy</h3>
+<pre>// server/opd/medplum-store.mjs (pseudo)
+async function fetchResourcesByEncounter(type, encounterId) {
+  try {
+    return await medplum.searchResources(type, { encounter: encounterId });
+  } catch (network_error) {
+    return readLocalShadow(type, encounterId);
+  }
+}</pre>
+<p>The local disk shadow is updated on every write, so even if Medplum is down at read time the doctor still sees the patient's intake. When Medplum is back up, queued writes drain on a retry loop (you'll see <code>[medplum-retry]</code> in the dev log).</p>
+
+<h3>Write-through with merge</h3>
+<p>Every server write goes <em>local first, then Medplum</em>. Local is canonical for immediate reads; Medplum is canonical for replication across devices/users. On conflict (rare — only happens when two clients hit the same encounter), the resource with the later <code>meta.lastUpdated</code> wins, and we merge <code>_healther.*</code> extensions intelligently rather than blindly overwriting.</p>
+
+<!-- ====================================================== -->
+<h2 id="offline">10. Offline-first audio</h2>
+
+<p>The transcript path uses Deepgram over WebSocket; if the network goes down, the live transcript stops. But the audio path is independent:</p>
+
+<ol>
+  <li><code>MediaRecorder</code> emits a 5-second WebM/Opus chunk.</li>
+  <li><code>AudioCaptureSession</code> (in <code>frontend/shared/audio-capture.js</code>) writes the chunk to IndexedDB.</li>
+  <li>An upload worker drains the IndexedDB queue with exponential backoff. A Service Worker handles background sync when the page is closed.</li>
+  <li>When all chunks have a 2xx receipt, the session reports <code>state='all-uploaded'</code>.</li>
+</ol>
+
+<p>This means: a patient can record an entire intake on the metro, lose connectivity, finish, and the audio still uploads when their phone reconnects. The transcript (and therefore the AI extraction) will be incomplete in that case — but the chunks can later be replayed through Deepgram batch transcription to back-fill the chart.</p>
+
+<!-- ====================================================== -->
+<h2 id="failure">11. Failure modes &amp; what the patient sees</h2>
+
+<table>
+  <thead><tr><th>What broke</th><th>What the patient sees</th><th>What we do server-side</th></tr></thead>
+  <tbody>
+    <tr><td>Deepgram unreachable</td><td>Recording proceeds. Transcript shows "Listening…" with no live text. AI panel sits at "No clear intake facts yet".</td><td>Audio still chunk-queued for batch transcription later. Live-extract is short-circuited to an empty response.</td></tr>
+    <tr><td>OpenAI unreachable for live extract</td><td>Recording + transcription work normally; AI panel stays at "No clear intake facts yet" until OpenAI returns.</td><td><code>extractLiveIntakeFacts</code> falls back to a regex heuristic, then to <code>{facts: []}</code>.</td></tr>
+    <tr><td>OpenAI unreachable for final extract</td><td>Submit completes. Review page shows a heuristic-only extraction (rough — name/age detected by regex, etc.).</td><td><code>runIntakeExtraction</code> falls back to the legacy single-pass extractor, then to <code>stubExtraction</code>.</td></tr>
+    <tr><td>Medplum write fails</td><td>No visible impact. Patient continues.</td><td>Resource is written locally, queued on the medplum-retry loop. Drains in the background.</td></tr>
+    <tr><td>Magic-link token expired / wrong deployment</td><td><strong>Review page shows a blocker</strong>: "This link has expired" with a Retry button, instead of a blank page. Recording pages are similarly gated.</td><td><code>verifyToken</code> rejects the request. Bootstrap returns an empty shell. <code>ReviewBlocker</code> renders in place of the full page.</td></tr>
+    <tr><td>Dev server restarted (SESSION_SECRET rotated)</td><td>Same as above — blocker UI prompts to open a fresh link.</td><td>All old tokens reject as <code>bad-signature</code>.</td></tr>
+    <tr><td>Encounter id not on server (server data wiped)</td><td>Blocker UI with technical detail expandable, e.g. "Encounter not found on server (was the dev server restarted?)".</td><td>404 from <code>/view/encounter</code>; surfaced to the patient instead of silently leaving a blank page.</td></tr>
+  </tbody>
+</table>
+
+<h3>The "review page won't open" anti-pattern (now fixed)</h3>
+<p>Historically the symptom was: open an old magic-link tab → bootstrap returned <code>{}</code> → <code>OPDBridge.pick('encounter.intake', FALLBACK)</code> returned a half-shaped object → React threw inside a deep card render → blank page. Two things now prevent this:</p>
+<ul>
+  <li>The review page validates the session up front and renders <code>&lt;ReviewBlocker&gt;</code> instead of attempting to render half-shaped data.</li>
+  <li>If the refresh fetch returns 401/403/404, we surface that as a specific error state with a Retry button.</li>
+</ul>
+
+<!-- ====================================================== -->
+<h2 id="filemap">12. File map (for engineers)</h2>
+
+<h3>Client</h3>
+<table>
+  <thead><tr><th>File</th><th>Responsibility</th></tr></thead>
+  <tbody>
+    <tr><td><code>frontend/opd-design-system/OPD Intake Landing.html</code></td><td>Step-0 entry — language + "5 steps vs. all at once".</td></tr>
+    <tr><td><code>frontend/opd-design-system/intake-step-2.jsx</code></td><td>The 5-step recorder. Owns the morphing record button, live transcript, live AI panel, autosave, pre-warmed Deepgram token.</td></tr>
+    <tr><td><code>frontend/opd-design-system/intake-review.jsx</code></td><td>Step-5 review. Card components, AI/Words toggle, per-card record pill, delete-with-undo, ReviewBlocker.</td></tr>
+    <tr><td><code>frontend/shared/opd-voice.js</code></td><td>Deepgram WebSocket client. <code>nova-3</code>, <code>language=multi</code>, token pre-warm.</td></tr>
+    <tr><td><code>frontend/shared/audio-capture.js</code></td><td>Offline-first audio chunking + upload queue (IndexedDB + Service Worker).</td></tr>
+    <tr><td><code>frontend/shared/opd-mockup-bridge.js</code></td><td>Maps the server bootstrap payload onto demo fallbacks for the React components.</td></tr>
+    <tr><td><code>frontend/shared/audio-upload-sw.js</code></td><td>Service Worker for background audio uploads.</td></tr>
+  </tbody>
+</table>
+
+<h3>Server</h3>
+<table>
+  <thead><tr><th>File</th><th>Responsibility</th></tr></thead>
+  <tbody>
+    <tr><td><code>server/index.mjs</code></td><td>Express bootstrap; serves mockup HTML + JSX + APIs.</td></tr>
+    <tr><td><code>server/opd/router.mjs</code></td><td>Top-level OPD API mount.</td></tr>
+    <tr><td><code>server/opd/intake.mjs</code></td><td>Intake REST: step autosave, live-extract, submit, extract, section-patch, section-delete, section-clear.</td></tr>
+    <tr><td><code>server/opd/intake-prompts.mjs</code></td><td>The 10 prompts + schemas (router, 9 cards, patch). <code>extractCard</code>, <code>extractAllCards</code>, <code>regenerateCardDisplay</code>.</td></tr>
+    <tr><td><code>server/opd/intake-extraction.mjs</code></td><td>End-to-end Submit pipeline: <code>runIntakeExtraction</code>, <code>extractLiveIntakeFacts</code>, <code>redriveDerivedFromComposition</code>.</td></tr>
+    <tr><td><code>server/opd/view-adapter.mjs</code></td><td>Builds the unified view payload for the frontend. Always picks the latest Composition.</td></tr>
+    <tr><td><code>server/opd/state-machine.mjs</code></td><td>DRAFT → IN_PROGRESS → SUBMITTED → READY → IN_CONSULT → SIGNED transitions.</td></tr>
+    <tr><td><code>server/opd/magic-link.mjs</code></td><td>Magic-link token signing, verification, <code>requireMagicLink</code> middleware.</td></tr>
+    <tr><td><code>server/shared/audio-routes.mjs</code></td><td>Deepgram bearer-token minting + audio chunk upload sink.</td></tr>
+    <tr><td><code>server/opd/medplum-store.mjs</code></td><td>Medplum-first read/write with disk shadow + retry loop.</td></tr>
+  </tbody>
+</table>
+
+<!-- ====================================================== -->
+<h2>Appendix: a concrete trace</h2>
+
+<p>Here's what happens to the sentence <em>"मुझे 6 महीने से दाएँ घुटने में दर्द है, सीढ़ी चढ़ने पर ज़्यादा होता है"</em> spoken on Step 2:</p>
+
+<ol>
+  <li><strong>STT</strong> — Deepgram <code>nova-3</code> + <code>language=multi</code> detects Hindi, returns Devanagari interim → final.</li>
+  <li><strong>Live extract</strong> (within 6s) — <code>gpt-4o-mini</code> returns <code>[{ label: "Pain", value: "right knee, 6 months", category: "Symptom", confidence: 0.85 }]</code>. The AI panel pops up a "Right knee pain · 6 months" chip.</li>
+  <li><strong>Persist live fact</strong> — written to <code>QuestionnaireResponse.item[step2].facts</code> on the server.</li>
+  <li><strong>Patient continues</strong> to Step 3 saying "started after Holi, 7/10 pain, worse on stairs".</li>
+  <li><strong>Submit</strong> — full transcript flows into <code>runIntakeExtraction</code>.</li>
+  <li><strong>Router</strong> — <code>gpt-4o-mini</code> assigns the Hindi sentence to <code>chief_complaint</code> and the English continuation to <code>history_present_illness</code>.</li>
+  <li><strong>Chief-complaint LLM</strong> — <code>gpt-4o</code> returns
+    <pre>{
+  "doctor": "Right knee pain, 6 months, exacerbated on stairs.",
+  "patient": "मुझे 6 महीने से दाएँ घुटने में दर्द है, सीढ़ी चढ़ने पर ज़्यादा होता है।",
+  "text": "Right knee pain, 6 months, exacerbated on stairs.",
+  "status": "present",
+  "confidence": 0.92
+}</pre>
+  </li>
+  <li><strong>HPI LLM</strong> — <code>gpt-4o</code> returns structured: <code>{ onset: "after Holi", location: "right knee", severity: "7/10", duration: "6 months", aggravating: "stairs", … }</code> + a flowing text line.</li>
+  <li><strong>FHIR</strong> — Composition section <code>chief_complaint</code> stores the doctor/patient lines. An <code>Observation</code> (code: chief-complaint) is derived. The review page shows the doctor line big, the Hindi quote small grey underneath.</li>
+  <li><strong>Doctor's queue</strong> — when the doctor opens this encounter, the consult view pulls the same Composition + derived resources and shows the SOAP-S line at the top of the chart.</li>
+</ol>
+
+<p style="margin-top:48px; color:var(--fg3); font-size:13px;">
+Last regenerated: 2026-05-16. To regenerate after changing prompts, re-read <code>server/opd/intake-prompts.mjs</code> and refresh the table in §7.
+</p>
+
+</div>
+</body>
+</html>

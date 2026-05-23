@@ -1,0 +1,1671 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier2"
+  ],
+  "elapsedMs": 17857.51,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 17857.41,
+    "byTier": {
+      "tier2": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 17857.41,
+        "prompts": 0,
+        "blocked": 2,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "high": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "noise-low-confidence-meds",
+        "tier": "tier2",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": [
+          "Medicine-name correction needs a refinement layer before extraction."
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "noise-low-confidence-meds",
+      "title": "Low confidence medicine dictation",
+      "lang": "hinglish",
+      "garbleLevel": "high",
+      "tier": "tier2",
+      "elapsedMs": 17857.41,
+      "labElapsedMs": 17856.92,
+      "inputChars": 375,
+      "promptSummary": {
+        "suggested": 0,
+        "deferred": 0,
+        "blocked": 2,
+        "skippedNoGap": 0,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 64,
+          "transcript": "name Mariam Dsouza age 68, pair me sujan and breath short breath",
+          "elapsedMs": 0.17,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "personal",
+            "reason": "blocked-personal",
+            "safety": "blocked",
+            "safetyDecision": {
+              "allowed": false,
+              "tier": "tier2",
+              "decision": "blocked",
+              "provenanceIfAnswered": "protocol_prompted",
+              "dimension": "personal",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [],
+              "blocked": [
+                "tier2-no-matching-protocol"
+              ]
+            },
+            "blockedAlternatives": [
+              "Aapne personal details batayi. Chahein to name, age, phone, ya locality add kar dein."
+            ],
+            "provenanceIfAnswered": "protocol_prompted",
+            "language": "hinglish",
+            "step": 1
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 85,
+          "transcript": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "personal",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 2,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 57,
+          "transcript": "heart problem BP kidney borderline, brother heart failure",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "blocked-pain",
+            "safety": "blocked",
+            "safetyDecision": {
+              "allowed": false,
+              "tier": "tier2",
+              "decision": "blocked",
+              "provenanceIfAnswered": "protocol_prompted",
+              "dimension": "pain",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [],
+              "blocked": [
+                "tier2-no-matching-protocol"
+              ]
+            },
+            "blockedAlternatives": [
+              "Aapne knee pain bataya. Agar relevant ho, injury, swelling, ya weight daalne mein dikkat add kar sakte hain."
+            ],
+            "provenanceIfAnswered": "protocol_prompted",
+            "language": "hinglish",
+            "step": 3
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 90,
+          "transcript": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 75,
+          "transcript": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 15,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Mariam",
+          "68",
+          "sujan",
+          "three weeks",
+          "ecosprin",
+          "penicillin",
+          "rash"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Mariam",
+            "captured": true
+          },
+          {
+            "expected": "68",
+            "captured": true
+          },
+          {
+            "expected": "sujan",
+            "captured": true
+          },
+          {
+            "expected": "three weeks",
+            "captured": true
+          },
+          {
+            "expected": "ecosprin",
+            "captured": true
+          },
+          {
+            "expected": "penicillin",
+            "captured": true
+          },
+          {
+            "expected": "rash",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": [
+          "Medicine-name correction needs a refinement layer before extraction."
+        ]
+      },
+      "captured": {
+        "textHits": [
+          "Mariam",
+          "68",
+          "sujan",
+          "three weeks",
+          "ecosprin",
+          "penicillin",
+          "rash"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Mariam",
+            "captured": true
+          },
+          {
+            "expected": "68",
+            "captured": true
+          },
+          {
+            "expected": "sujan",
+            "captured": true
+          },
+          {
+            "expected": "three weeks",
+            "captured": true
+          },
+          {
+            "expected": "ecosprin",
+            "captured": true
+          },
+          {
+            "expected": "penicillin",
+            "captured": true
+          },
+          {
+            "expected": "rash",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "name Mariam Dsouza age 68, pair me sujan and breath short breath"
+          },
+          {
+            "step": 2,
+            "transcript": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti"
+          },
+          {
+            "step": 3,
+            "transcript": "heart problem BP kidney borderline, brother heart failure"
+          },
+          {
+            "step": 4,
+            "transcript": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash"
+          },
+          {
+            "step": 5,
+            "transcript": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 0,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "present",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Mariam Dsouza",
+          "age": "68",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Mariam Dsouza · 68 years",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Mariam Dsouza",
+              "quote": "name Mariam Dsouza age 68, pair me sujan and breath short breath",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "68",
+              "quote": "name Mariam Dsouza age 68, pair me sujan and breath short breath",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "name Mariam Dsouza age 68, pair me sujan and breath short breath",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "name Mariam Dsouza age 68, pair me sujan and breath short breath",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Bilateral leg swelling and shortness of breath.",
+          "doctor": "Bilateral leg swelling and shortness of breath.",
+          "patient": "Pair me sujan and breath short breath.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Bilateral leg swelling and shortness of breath.",
+              "quote": "pair me sujan and breath short breath",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "doctor",
+              "value": "Bilateral leg swelling and shortness of breath.",
+              "quote": "pair me sujan and breath short breath",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "patient",
+              "value": "Pair me sujan and breath short breath.",
+              "quote": "pair me sujan and breath short breath",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "pair me sujan and breath short breath",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "pair me sujan and breath short breath",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "Patient reports swelling for three weeks, which worsens in the evening. She experiences breathlessness while walking and uses two pillows at night.",
+          "structured": {
+            "onset": "three weeks",
+            "location": "not_provided",
+            "character": "swelling",
+            "severity": "not_provided",
+            "duration": "evening",
+            "aggravating": "walking",
+            "relieving": "pillow two use",
+            "associated": "breathless",
+            "timing": "evening"
+          },
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "three weeks",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.location",
+              "value": "not_provided",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "structured.character",
+              "value": "swelling",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.severity",
+              "value": "not_provided",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "structured.duration",
+              "value": "evening",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.aggravating",
+              "value": "walking",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.relieving",
+              "value": "pillow two use",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "breathless",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.timing",
+              "value": "evening",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [
+            {
+              "name": "penicillin",
+              "reaction": "rash"
+            }
+          ],
+          "text": "allergy penicillin rash",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "penicillin",
+              "quote": "allergy penicillin rash",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].reaction",
+              "value": "rash",
+              "quote": "allergy penicillin rash",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "allergy penicillin rash",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "allergy penicillin rash",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "heart problem",
+              "since": null,
+              "status": "unknown"
+            },
+            {
+              "condition": "BP",
+              "since": null,
+              "status": "unknown"
+            },
+            {
+              "condition": "kidney borderline",
+              "since": null,
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.8,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "heart problem",
+              "quote": "heart problem BP kidney borderline, brother heart failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].condition",
+              "value": "BP",
+              "quote": "heart problem BP kidney borderline, brother heart failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].condition",
+              "value": "kidney borderline",
+              "quote": "heart problem BP kidney borderline, brother heart failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.8",
+              "quote": "heart problem BP kidney borderline, brother heart failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "heart problem BP kidney borderline, brother heart failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "echo spin",
+              "dose": "75",
+              "frequency": null,
+              "indication": null
+            },
+            {
+              "name": "lasix",
+              "dose": "forty",
+              "frequency": null,
+              "indication": null
+            },
+            {
+              "name": "atarva atorva",
+              "dose": "20",
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "echo spin",
+              "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].dose",
+              "value": "75",
+              "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].name",
+              "value": "lasix",
+              "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].dose",
+              "value": "forty",
+              "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].name",
+              "value": "atarva atorva",
+              "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].dose",
+              "value": "20",
+              "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "brother",
+              "condition": "heart failure"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "brother",
+              "quote": "brother heart failure",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "heart failure",
+              "quote": "brother heart failure",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "brother heart failure",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "brother heart failure",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "never",
+          "alcohol": null,
+          "exercise": null,
+          "sleep": "sitting sometimes",
+          "diet": "salt zyada ho jata",
+          "work": "retired teacher",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "never",
+              "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "sitting sometimes",
+              "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "diet",
+              "value": "salt zyada ho jata",
+              "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "retired teacher",
+              "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Mariam Dsouza",
+            "quote": "name Mariam Dsouza age 68, pair me sujan and breath short breath",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "68",
+            "quote": "name Mariam Dsouza age 68, pair me sujan and breath short breath",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "name Mariam Dsouza age 68, pair me sujan and breath short breath",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "name Mariam Dsouza age 68, pair me sujan and breath short breath",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Bilateral leg swelling and shortness of breath.",
+            "quote": "pair me sujan and breath short breath",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Bilateral leg swelling and shortness of breath.",
+            "quote": "pair me sujan and breath short breath",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Pair me sujan and breath short breath.",
+            "quote": "pair me sujan and breath short breath",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "pair me sujan and breath short breath",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "pair me sujan and breath short breath",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "three weeks",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.location",
+            "value": "not_provided",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "swelling",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.severity",
+            "value": "not_provided",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.duration",
+            "value": "evening",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.aggravating",
+            "value": "walking",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.relieving",
+            "value": "pillow two use",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "breathless",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.timing",
+            "value": "evening",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "three weeks se swelling evening me zyada, walking pe breathless, pillow two use karti",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "items[0].name",
+            "value": "penicillin",
+            "quote": "allergy penicillin rash",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].reaction",
+            "value": "rash",
+            "quote": "allergy penicillin rash",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "allergy penicillin rash",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "allergy penicillin rash",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "heart problem",
+            "quote": "heart problem BP kidney borderline, brother heart failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].condition",
+            "value": "BP",
+            "quote": "heart problem BP kidney borderline, brother heart failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].condition",
+            "value": "kidney borderline",
+            "quote": "heart problem BP kidney borderline, brother heart failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.8",
+            "quote": "heart problem BP kidney borderline, brother heart failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "heart problem BP kidney borderline, brother heart failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "echo spin",
+            "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].dose",
+            "value": "75",
+            "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].name",
+            "value": "lasix",
+            "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].dose",
+            "value": "forty",
+            "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].name",
+            "value": "atarva atorva",
+            "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].dose",
+            "value": "20",
+            "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "tablet echo spin maybe ecosprin 75, lasix forty, atarva atorva 20, allergy penicillin rash",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "brother",
+            "quote": "brother heart failure",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "heart failure",
+            "quote": "brother heart failure",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "brother heart failure",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "brother heart failure",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "never",
+            "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "sitting sometimes",
+            "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "diet",
+            "value": "salt zyada ho jata",
+            "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "retired teacher",
+            "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "retired teacher, salt zyada ho jata, smoking never, sleep sitting sometimes",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 11,
+          "allergies": 4,
+          "past_conditions": 5,
+          "current_medications": 8,
+          "family_history": 4,
+          "lifestyle": 6,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [],
+        "checks": [
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "Clinical sense checks passed for this lab run."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 94,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 994,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 794,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier2",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "protocol_prompted"
+      },
+      "category": "stt_noise",
+      "risk": "high",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "stt_noise": 1
+    },
+    "byRisk": {
+      "high": 1
+    },
+    "byGarble": {
+      "high": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "noise-low-confidence-meds"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

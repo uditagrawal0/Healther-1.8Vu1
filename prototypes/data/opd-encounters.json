@@ -1,0 +1,59 @@
+{
+  "opd-5f02a0ec-29dc-47d1-b5db-7b01f98c617b": {
+    "resourceType": "Encounter",
+    "id": "opd-5f02a0ec-29dc-47d1-b5db-7b01f98c617b",
+    "status": "planned",
+    "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB",
+      "display": "ambulatory"
+    },
+    "subject": {
+      "reference": "Patient/pat-79163c7f",
+      "display": "Source Of Truth Patient"
+    },
+    "appointment": [
+      {
+        "reference": "Appointment/appt-604be8ad"
+      }
+    ],
+    "period": {
+      "start": "2026-05-16T14:02:40.269Z"
+    },
+    "participant": [
+      {
+        "individual": {
+          "reference": "Practitioner/sharma",
+          "display": "Dr. A"
+        }
+      }
+    ],
+    "extension": [
+      {
+        "url": "http://healther.io/fhir/StructureDefinition/opd-state",
+        "valueString": "DRAFT"
+      }
+    ],
+    "meta": {
+      "lastUpdated": "2026-05-16T14:02:40.280Z"
+    },
+    "_healther": {
+      "surface": "opd",
+      "patientSnapshot": {
+        "id": "pat-79163c7f",
+        "displayName": "Source Of Truth Patient",
+        "phone": "+91 90000",
+        "age": 30,
+        "sex": "M"
+      },
+      "appointmentSnapshot": {
+        "id": "appt-604be8ad",
+        "start": "2026-05-16T14:02:40.269Z",
+        "doctorId": "sharma",
+        "doctorDisplay": "Dr. A",
+        "department": "GM"
+      },
+      "department": "GM"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "media-2e0271dd": {
+    "resourceType": "Media",
+    "status": "completed",
+    "type": {
+      "coding": [
+        {
+          "code": "audio"
+        }
+      ]
+    },
+    "encounter": {
+      "reference": "Encounter/opd-d940df82-c78a-4ff9-ac37-dbc8b5900628"
+    },
+    "_encounterId": "opd-d940df82-c78a-4ff9-ac37-dbc8b5900628",
+    "content": {
+      "contentType": "audio/webm",
+      "url": "/uploads/audio/rest-1778940304637-6d8b8e/combined.webm",
+      "title": "opd-intake via REST fallback"
+    },
+    "_transcript": {
+      "transcript": "\n",
+      "utterances": []
+    },
+    "_sessionId": "rest-1778940304637-6d8b8e",
+    "_healther": {
+      "sessionId": "rest-1778940304637-6d8b8e",
+      "sessionType": "opd-intake",
+      "encounterId": "opd-d940df82-c78a-4ff9-ac37-dbc8b5900628",
+      "speaker": "Patient",
+      "source": "rest-fallback"
+    },
+    "id": "media-2e0271dd",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:05:06.219Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "media-2e0271dd"
+      }
+    ],
+    "_opdSlug": "media-2e0271dd",
+    "extension": [
+      {
+        "url": "http://healther.io/fhir/StructureDefinition/opd-healther",
+        "valueString": "{\"sessionId\":\"rest-1778940304637-6d8b8e\",\"sessionType\":\"opd-intake\",\"encounterId\":\"opd-d940df82-c78a-4ff9-ac37-dbc8b5900628\",\"speaker\":\"Patient\",\"source\":\"rest-fallback\"}"
+      }
+    ]
+  }
+}

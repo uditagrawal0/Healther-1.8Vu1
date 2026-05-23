@@ -1,0 +1,471 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healther IPD — Trends</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+:root {
+  --bg-canvas: #FAFBFC; --bg-surface: #FFFFFF; --bg-subtle: #F3F5F7; --bg-sunken: #EDF0F3;
+  --text-primary: #0F1F2C; --text-secondary: #4A5968; --text-tertiary: #7A8896;
+  --primary-600: #0F6D8C; --primary-700: #0A5570; --primary-100: #D6EDF5; --primary-50: #EAF5FA;
+  --ai-border: #E8A13D; --ai-bg: #FEF7EC; --ai-text: #8B5A0B; --ai-chip-bg: #FCEBC8;
+  --verified-border: #2E9D6B; --verified-bg: #EAF6F0; --verified-text: #0E5E3A; --verified-chip-bg: #CBE8D7;
+  --warning-600: #C9810F; --critical-600: #C8342B;
+  --border-subtle: #E3E8ED; --border-default: #CDD5DD;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+html, body { margin:0; height:100%; background:#0F1F2C; font-family: var(--font-sans); color: var(--text-primary); }
+.frame { width: 1280px; height: 100%; min-height: 560px; max-height: 800px; margin: 0 auto; background: var(--bg-canvas); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+.thin-scroll::-webkit-scrollbar { width: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 4px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+.card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px 18px; }
+.btn { display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:10px; border:1px solid var(--border-default); font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; background:var(--bg-surface); color:var(--text-primary); }
+.btn.primary { background: var(--primary-600); color: #fff; border-color: var(--primary-600); }
+.btn:disabled { opacity:0.5; cursor:not-allowed; }
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+</head>
+<body>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+  <div class="frame" data-screen-label="Trends · 1280x800">
+    <div id="root" style="display:flex;flex-direction:column;height:100%;"></div>
+  </div>
+  <script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
+const API_BASE = typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined ? window.__HEALTHER_FHIR_BASE__ : '';
+const PATIENT_ID = (typeof window !== 'undefined' && window.__HEALTHER_PATIENT_ID__) || 'ramesh-kumar-sharma';
+
+function HIcon({ name, size = 20, strokeWidth = 1.75, color, style }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const pn = name.split('-').map(p => p[0].toUpperCase()+p.slice(1)).join('');
+      const icon = window.lucide.icons[pn];
+      if (icon) {
+        const svg = window.lucide.createElement(icon);
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} aria-hidden="true" style={{ display:'inline-flex', color: color || 'currentColor', lineHeight:0, ...style }}/>;
+}
+
+function fmtAxisTime(ms) {
+  const d = new Date(ms);
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+function fmtAxisDate(ms) {
+  const d = new Date(ms);
+  return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+}
+
+/**
+ * Time-aware sparkline.
+ *
+ * - X positions map to actual `at` timestamps so irregular sampling is
+ *   visually honest (B4.4) instead of evenly spaced.
+ * - When points carry a `valueDiastolic` (BP series, B4.3), a second line
+ *   is drawn so the chart shows both systolic and diastolic instead of
+ *   silently dropping one of them.
+ * - Footer shows min / last / max with timestamps for the first and last
+ *   reading so the reviewer can sanity-check the time range at a glance.
+ */
+function buildTicks(min, max, step) {
+  if (!Number.isFinite(min) || !Number.isFinite(max) || !step) return [];
+  const start = Math.ceil(min / step) * step;
+  const out = [];
+  for (let v = start; v <= max + 1e-9; v += step) {
+    out.push(Math.round(v * 100) / 100);
+  }
+  return out;
+}
+
+function buildTimeTicks(tMin, tMax, count = 4) {
+  if (!Number.isFinite(tMin) || !Number.isFinite(tMax) || tMax <= tMin) return [tMin];
+  const step = (tMax - tMin) / count;
+  const out = [];
+  for (let i = 0; i <= count; i++) out.push(tMin + i * step);
+  return out;
+}
+
+/**
+ * Vital sparkline — built for clinical readability, not minimalism.
+ *
+ * Layout (left-to-right):
+ *   [ pad-left for y-axis labels ] [ plot area ] [ small right margin ]
+ *   [ plot area ]
+ *   [ pad-bottom for x-axis labels ]
+ *
+ * Hard rules:
+ *   - Y-axis ticks are positioned to the LEFT of the plot rectangle and
+ *     never overlap the unit label or the data line.
+ *   - The y-axis is anchored on `axisRange` from SERIES_META so the line
+ *     never collapses to a flat ribbon at the bottom of the chart and so
+ *     all readings sit within the same visual band across re-renders.
+ *   - The normal-range band sits inside the plot rectangle only.
+ *   - When two readings share the same timestamp (very common because
+ *     ward rounds capture multiple values "at the same moment"), they're
+ *     jittered slightly on the x-axis so dots don't stack to a single pixel.
+ *   - "N points" in the card header MUST equal the visible dot count.
+ */
+function Sparkline({
+  points, color = '#0F6D8C', w = 480, h = 200, unit,
+  secondaryColor = '#7A8896', secondaryLabel = 'diastolic',
+  normalRange, axisRange, tickStep,
+}) {
+  if (!points || !points.length) {
+    return <div style={{ fontSize:13, color:'var(--text-tertiary)', fontStyle:'italic', padding:'40px 0', textAlign:'center' }}>No data yet.</div>;
+  }
+  const usable = points.filter((p) => p && p.at && Number.isFinite(Number(p.value)));
+  if (!usable.length) return <div style={{ fontSize:13, color:'var(--text-tertiary)' }}>No numeric values.</div>;
+  const hasDiastolic = usable.some((p) => Number.isFinite(Number(p.valueDiastolic)));
+  const allValues = usable.flatMap((p) => hasDiastolic && Number.isFinite(Number(p.valueDiastolic))
+    ? [Number(p.value), Number(p.valueDiastolic)]
+    : [Number(p.value)]);
+  const dataMin = Math.min(...allValues);
+  const dataMax = Math.max(...allValues);
+  const min = axisRange ? Math.min(axisRange[0], dataMin) : dataMin;
+  const max = axisRange ? Math.max(axisRange[1], dataMax) : dataMax;
+
+  // Generous margins — fits 4-digit y-tick labels (e.g. 100, 120, 140) and
+  // the unit label without overlapping the plot line, fits date+time on
+  // the x-axis without truncation.
+  const padL = 56, padR = 18, padT = 18, padB = 38;
+  const innerW = w - padL - padR;
+  const innerH = h - padT - padB;
+  const range = (max - min) || 1;
+  const tMin = Math.min(...usable.map((p) => new Date(p.at).getTime()));
+  const tMax = Math.max(...usable.map((p) => new Date(p.at).getTime()));
+  const tRange = (tMax - tMin) || 1;
+
+  // Jitter offset for points sharing a timestamp — clinical rounds often
+  // log "BP, HR, SpO₂" within the same second, which previously stacked
+  // the dots into a single pixel and made the chart look like 1 dot when
+  // the header said 14. We group by timestamp and fan jittered points
+  // out by ~6px each so every point is visible.
+  const tCounts = new Map();
+  const tIndex = new Map();
+  for (const p of usable) {
+    const k = new Date(p.at).getTime();
+    tCounts.set(k, (tCounts.get(k) || 0) + 1);
+  }
+  const xFor = (p, i) => {
+    if (usable.length === 1) return padL + innerW / 2;
+    const ms = new Date(p.at).getTime();
+    const baseX = padL + ((ms - tMin) / tRange) * innerW;
+    const total = tCounts.get(ms) || 1;
+    if (total === 1) return baseX;
+    const idx = tIndex.get(ms) ?? 0;
+    tIndex.set(ms, idx + 1);
+    const spread = Math.min(20, (total - 1) * 6);
+    const offset = (idx - (total - 1) / 2) * (spread / Math.max(1, total - 1));
+    return baseX + offset;
+  };
+  const yForValue = (v) => padT + innerH - ((v - min) / range) * innerH;
+  const xs = usable.map(xFor);
+  const ysSys = usable.map((p) => yForValue(Number(p.value)));
+  // Sort by x for the connecting line so jitter doesn't make the line
+  // zig-zag back on itself. Keep dots at jittered positions.
+  const sortedForLine = [...usable.map((p, i) => ({ x: xs[i], y: ysSys[i] }))].sort((a, b) => a.x - b.x);
+  const pathSys = sortedForLine.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
+  const pathDia = hasDiastolic
+    ? [...usable.map((p, i) => ({ x: xs[i], v: Number(p.valueDiastolic) }))]
+        .filter((pt) => Number.isFinite(pt.v))
+        .sort((a, b) => a.x - b.x)
+        .map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${yForValue(pt.v).toFixed(1)}`)
+        .join(' ')
+    : null;
+  const last = usable[usable.length - 1];
+
+  const yStep = tickStep || (() => {
+    const r = max - min;
+    if (r <= 4) return 1;
+    if (r <= 12) return 2;
+    if (r <= 30) return 5;
+    if (r <= 60) return 10;
+    if (r <= 150) return 20;
+    return 50;
+  })();
+  const yTicks = buildTicks(min, max, yStep);
+  const xTickCount = usable.length >= 2 ? Math.min(4, Math.max(2, Math.floor(innerW / 90))) : 0;
+  const xTicks = xTickCount > 0 ? buildTimeTicks(tMin, tMax, xTickCount) : [];
+  const xForTime = (ms) => padL + ((ms - tMin) / tRange) * innerW;
+  const sameDay = new Date(tMin).toDateString() === new Date(tMax).toDateString();
+
+  return (
+    <div>
+      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ display:'block', maxWidth:'100%' }} preserveAspectRatio="xMidYMid meet">
+        {/* Plot area background — soft so the data line has contrast */}
+        <rect x={padL} y={padT} width={innerW} height={innerH}
+          fill="#FCFDFE" stroke="var(--border-subtle)" strokeWidth="1" rx="4"/>
+
+        {/* Normal-range band — only inside the plot rectangle */}
+        {Array.isArray(normalRange) && normalRange.length === 2 && (() => {
+          const yTop = yForValue(normalRange[1]);
+          const yBot = yForValue(normalRange[0]);
+          const yT = Math.max(padT, Math.min(yTop, yBot));
+          const yB = Math.min(padT + innerH, Math.max(yTop, yBot));
+          if (yB <= yT) return null;
+          return (
+            <g>
+              <rect x={padL} y={yT} width={innerW} height={yB - yT}
+                fill={color} opacity={0.08}/>
+              <text x={padL + innerW - 6} y={yT + 11} textAnchor="end"
+                fontSize="9" fontWeight="600" fill={color} opacity={0.55}>
+                normal
+              </text>
+            </g>
+          );
+        })()}
+
+        {/* Y-axis gridlines + labels */}
+        {yTicks.map((v, i) => {
+          const y = yForValue(v);
+          if (y < padT - 0.5 || y > padT + innerH + 0.5) return null;
+          return (
+            <g key={`y${i}`}>
+              <line x1={padL} y1={y} x2={padL + innerW} y2={y}
+                stroke="var(--border-subtle)" strokeWidth="1"
+                strokeDasharray={'2 4'} opacity={0.55}/>
+              <text x={padL - 8} y={y + 3.5} textAnchor="end"
+                fontSize="10.5" fill="var(--text-tertiary)" fontWeight="500">{v}</text>
+            </g>
+          );
+        })}
+
+        {/* X-axis baseline + ticks + labels */}
+        <line x1={padL} y1={padT + innerH} x2={padL + innerW} y2={padT + innerH}
+          stroke="var(--border-default)" strokeWidth="1"/>
+        {xTicks.map((ms, i) => {
+          const x = xForTime(ms);
+          return (
+            <g key={`x${i}`}>
+              <line x1={x} y1={padT + innerH} x2={x} y2={padT + innerH + 4}
+                stroke="var(--border-default)" strokeWidth="1"/>
+              <text x={x} y={padT + innerH + 16} textAnchor="middle"
+                fontSize="10.5" fill="var(--text-tertiary)" fontWeight="500">
+                {fmtAxisTime(ms)}
+              </text>
+              {!sameDay && (
+                <text x={x} y={padT + innerH + 28} textAnchor="middle"
+                  fontSize="9.5" fill="var(--text-tertiary)" opacity={0.85}>
+                  {fmtAxisDate(ms)}
+                </text>
+              )}
+            </g>
+          );
+        })}
+        {/* If all data is on the same day, show date once at bottom-left */}
+        {sameDay && xTicks.length > 0 && (
+          <text x={padL} y={padT + innerH + 28} textAnchor="start"
+            fontSize="9.5" fill="var(--text-tertiary)" opacity={0.85}>
+            {fmtAxisDate(tMin)}
+          </text>
+        )}
+
+        {/* Y-axis unit label, top-left ABOVE the plot — never overlaps ticks */}
+        {unit && (
+          <text x={padL - 8} y={padT - 6} fontSize="10.5" fontWeight="700"
+            fill={color} textAnchor="end">{unit}</text>
+        )}
+
+        {/* Data line */}
+        <path d={pathSys} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"/>
+        {pathDia && <path d={pathDia} fill="none" stroke={secondaryColor} strokeWidth="2" strokeDasharray="4 3" strokeLinejoin="round" strokeLinecap="round"/>}
+        {/* Data dots — drawn on top of line, with a white halo so they
+            stay visible when sitting on a gridline */}
+        {usable.map((p, i) => (
+          <g key={i}>
+            <circle cx={xs[i]} cy={ysSys[i]} r={4.5} fill="#fff"/>
+            <circle cx={xs[i]} cy={ysSys[i]} r={3.2} fill={color}/>
+            {hasDiastolic && Number.isFinite(Number(p.valueDiastolic)) && (
+              <>
+                <circle cx={xs[i]} cy={yForValue(Number(p.valueDiastolic))} r={4.5} fill="#fff"/>
+                <circle cx={xs[i]} cy={yForValue(Number(p.valueDiastolic))} r={3.2} fill={secondaryColor}/>
+              </>
+            )}
+          </g>
+        ))}
+      </svg>
+      <div style={{ display:'flex', justifyContent:'space-between', fontSize:11.5, color:'var(--text-tertiary)', marginTop:8, fontWeight:500 }}>
+        <span>min <strong style={{color:'var(--text-secondary)'}}>{dataMin}{unit ? ' ' + unit : ''}</strong></span>
+        <span>last <strong style={{color:'var(--text-primary)'}}>{last.value}{hasDiastolic && Number.isFinite(Number(last.valueDiastolic)) ? '/' + last.valueDiastolic : ''}{unit ? ' ' + unit : ''}</strong></span>
+        <span>max <strong style={{color:'var(--text-secondary)'}}>{dataMax}{unit ? ' ' + unit : ''}</strong></span>
+      </div>
+      {hasDiastolic && (
+        <div style={{ display:'flex', justifyContent:'flex-end', fontSize:10, color: secondaryColor, fontWeight:600, marginTop:2 }}>
+          — · — {secondaryLabel}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Single source of truth for which vitals we plot, what unit / colour they
+ * use, and what range counts as "normal" for an inpatient adult on an
+ * Indian ward. Sparkline uses `normalRange` to draw a tinted reference
+ * band, `axisRange` for stable y-axis bounds, and `tickStep` for gridline
+ * spacing on the y-axis. Edit here to add/retire a vital — nothing else
+ * needs to change.
+ *
+ * Body temperature uses °F (Indian clinical convention). Conversion from
+ * any °C inputs happens upstream in vitalsSeries / parseVitalsFromTitle.
+ */
+const SERIES_META = {
+  temperature_c: {
+    title: 'Temperature', unit: '°F', color: '#C9810F', icon: 'thermometer',
+    normalRange: [97.0, 99.0], axisRange: [95, 104], tickStep: 1,
+  },
+  heart_rate: {
+    title: 'Heart rate', unit: 'bpm', color: '#0F6D8C', icon: 'heart-pulse',
+    normalRange: [60, 100], axisRange: [40, 140], tickStep: 20,
+  },
+  spo2: {
+    title: 'SpO₂', unit: '%', color: '#2E9D6B', icon: 'activity',
+    normalRange: [95, 100], axisRange: [85, 100], tickStep: 3,
+  },
+  blood_pressure: {
+    title: 'Blood pressure', unit: 'mmHg', color: '#C8342B', icon: 'heart',
+    normalRange: [80, 130], axisRange: [50, 170], tickStep: 20,
+  },
+  respiratory_rate: {
+    title: 'Respiratory rate', unit: '/min', color: '#8B5A0B', icon: 'wind',
+    normalRange: [12, 20], axisRange: [8, 32], tickStep: 4,
+  },
+};
+
+function App() {
+  const [header, setHeader] = useState(null);
+  const [vitals, setVitals] = useState({});
+  const [narration, setNarration] = useState('');
+  const [status, setStatus] = useState('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const loadAll = useCallback(() => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/events`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (!data) return;
+        setVitals(data.vitals || {});
+      })
+      .catch(() => {});
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => { if (data?.header) setHeader(data.header); })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    loadAll();
+    const onMsg = (ev) => {
+      const m = ev.data;
+      if (m && (m.type === 'healther:refresh' || m.type === 'healther:record-updated')) loadAll();
+    };
+    const onVis = () => { if (!document.hidden) loadAll(); };
+    window.addEventListener('message', onMsg);
+    window.addEventListener('focus', loadAll);
+    document.addEventListener('visibilitychange', onVis);
+    const id = setInterval(loadAll, 30000);
+    return () => {
+      window.removeEventListener('message', onMsg);
+      window.removeEventListener('focus', loadAll);
+      document.removeEventListener('visibilitychange', onVis);
+      clearInterval(id);
+    };
+  }, [loadAll]);
+
+  const hasData = useMemo(() => Object.values(vitals).some((arr) => arr && arr.length), [vitals]);
+
+  async function narrate() {
+    setStatus('working'); setErrorMsg('');
+    const lines = [];
+    for (const [k, arr] of Object.entries(vitals)) {
+      if (!arr?.length) continue;
+      const meta = SERIES_META[k] || { title: k };
+      lines.push(`${meta.title}: ${arr.map((p) => `${p.value}${p.unit || meta.unit || ''}`).join(' → ')}`);
+    }
+    const text = lines.join('\n');
+    try {
+      const r = await fetch(`${API_BASE}/api/v1/ai/summarize`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text, task: 'trend_narration',
+          patientId: PATIENT_ID, displayName: header?.displayName, mrn: header?.mrn, audit: true,
+        }),
+      });
+      if (r.status === 503) { setStatus('unavailable'); return; }
+      const j = await r.json();
+      setNarration(j.text || '');
+      setStatus('idle');
+    } catch (e) { setStatus('error'); setErrorMsg(e.message); }
+  }
+
+  return (
+    <>
+      <div style={{ padding:'16px 28px', borderBottom:'1px solid var(--border-subtle)', background:'var(--bg-surface)', flex:'none' }}>
+        <div style={{ fontSize:22, fontWeight:600, letterSpacing:'-0.01em' }}>Trends</div>
+        <div style={{ fontSize:13, color:'var(--text-tertiary)', marginTop:3, fontWeight:500 }}>
+          Vitals pulled from signed observations. {header?.displayName ? `Patient: ${header.displayName}.` : ''}
+        </div>
+      </div>
+
+      <div className="thin-scroll" style={{ flex:1, overflow:'auto', padding:'18px 28px', display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
+        {Object.entries(SERIES_META).map(([k, meta]) => (
+          <div key={k} className="card">
+            <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:8 }}>
+              <HIcon name={meta.icon} size={16} color={meta.color}/>
+              <div style={{ fontSize:14, fontWeight:700 }}>{meta.title}</div>
+              <span style={{ marginLeft:'auto', fontSize:11, color:'var(--text-tertiary)', fontWeight:600 }}>
+                {(vitals[k] && vitals[k].length) || 0} points
+              </span>
+            </div>
+            <Sparkline
+              points={vitals[k] || []}
+              color={meta.color}
+              unit={meta.unit}
+              normalRange={meta.normalRange}
+              axisRange={meta.axisRange}
+              tickStep={meta.tickStep}
+              w={460}
+              h={210}/>
+          </div>
+        ))}
+
+        <div className="card" style={{ gridColumn:'1 / -1', background:'var(--ai-bg)', borderColor:'var(--ai-border)', borderLeft:'4px solid var(--ai-border)' }}>
+          <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:8 }}>
+            <HIcon name="sparkles" size={16} color="var(--ai-text)"/>
+            <div style={{ fontSize:14, fontWeight:700, color:'var(--ai-text)' }}>AI narration</div>
+            <button type="button" className="btn primary" style={{ marginLeft:'auto' }} onClick={narrate} disabled={!hasData || status==='working'}>
+              {status==='working' ? 'Generating…' : 'Narrate trend'}
+            </button>
+          </div>
+          {narration
+            ? <div style={{ fontSize:14, color:'var(--text-secondary)', lineHeight:'22px', whiteSpace:'pre-wrap' }}>{narration}</div>
+            : <div style={{ fontSize:13, color:'var(--text-tertiary)' }}>
+                {!hasData ? 'Capture a vital first (record a round mentioning a vital, then sign).' : 'Click “Narrate trend” to summarize the trajectory.'}
+              </div>}
+          {status === 'unavailable' && <div style={{ marginTop:8, fontSize:12, color:'var(--warning-600)', fontWeight:600 }}>Summarization model not configured on the server.</div>}
+          {errorMsg && <div style={{ marginTop:8, fontSize:12, color:'var(--critical-600)' }}>{errorMsg}</div>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

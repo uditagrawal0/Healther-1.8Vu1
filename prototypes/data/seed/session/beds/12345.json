@@ -1,0 +1,37 @@
+{
+  "bedId": "12345",
+  "bedLabel": "Bed 12345",
+  "ward": null,
+  "department": null,
+  "patientId": "27919861-3dec-427f-90d7-189741992af6",
+  "patient": {
+    "id": "27919861-3dec-427f-90d7-189741992af6",
+    "mrn": null,
+    "displayName": "Daddy o",
+    "sex": null,
+    "ageYears": null,
+    "birthDate": null,
+    "primaryCondition": null,
+    "allergyLabel": null,
+    "attendingDisplay": null
+  },
+  "admissionDateLabel": "28 Apr 2026",
+  "admissionDay": 1,
+  "admittedAt": "2026-04-28T11:18:40.583Z",
+  "updatedAt": "2026-04-28T11:18:40.583Z",
+  "medplum": {
+    "patientId": "27919861-3dec-427f-90d7-189741992af6",
+    "encounterId": "5e008430-521f-4999-bdaa-aee69cf0123f",
+    "locationId": "a69838e3-c2c2-4e81-b346-1a9c8cd0ad3a"
+  },
+  "history": [
+    {
+      "action": "admit",
+      "at": "2026-04-28T11:18:40.583Z",
+      "patientId": "27919861-3dec-427f-90d7-189741992af6",
+      "displayName": "Daddy o",
+      "mrn": null
+    }
+  ],
+  "fhirFailures": []
+}

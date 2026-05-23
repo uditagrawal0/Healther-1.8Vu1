@@ -1,0 +1,1413 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier1"
+  ],
+  "elapsedMs": 21946.84,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 21946.79,
+    "byTier": {
+      "tier1": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 21946.79,
+        "prompts": 1,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "noise-family-correction",
+        "tier": "tier1",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "noise-family-correction",
+      "title": "Family history correction after initial denial",
+      "lang": "hinglish",
+      "garbleLevel": "medium",
+      "tier": "tier1",
+      "elapsedMs": 21946.79,
+      "labElapsedMs": 21946.55,
+      "inputChars": 289,
+      "promptSummary": {
+        "suggested": 1,
+        "deferred": 0,
+        "blocked": 0,
+        "skippedNoGap": 0,
+        "repeated": 4
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 61,
+          "transcript": "I am Parul age 52, came for sugar follow up and foot tingling",
+          "elapsedMs": 0.03,
+          "followup": {
+            "prompt": "Aapne personal details batayi. Chahein to name, age, phone, ya locality add kar dein.",
+            "tier": "tier1",
+            "dimension": "personal",
+            "card": "personal_information",
+            "reason": "Patient introduced personal; grouped neutral completion prompt.",
+            "language": "hinglish",
+            "step": 1,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier1",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted",
+              "dimension": "personal",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [
+                "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 58,
+          "transcript": "tingling numbness both feet three months, pain no wound no",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "personal",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 2,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 67,
+          "transcript": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "personal",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 44,
+          "transcript": "metformin insulin night 12 units, allergy no",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "personal",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 55,
+          "transcript": "walk kam, office sitting, sweets control nahi, sleep ok",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "personal",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 14,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Parul",
+          "52",
+          "tingling",
+          "mother had diabetes",
+          "insulin",
+          "walk kam"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Parul",
+            "captured": true
+          },
+          {
+            "expected": "52",
+            "captured": true
+          },
+          {
+            "expected": "tingling",
+            "captured": true
+          },
+          {
+            "expected": "mother had diabetes",
+            "captured": true
+          },
+          {
+            "expected": "insulin",
+            "captured": true
+          },
+          {
+            "expected": "walk kam",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Parul",
+          "52",
+          "tingling",
+          "mother had diabetes",
+          "insulin",
+          "walk kam"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Parul",
+            "captured": true
+          },
+          {
+            "expected": "52",
+            "captured": true
+          },
+          {
+            "expected": "tingling",
+            "captured": true
+          },
+          {
+            "expected": "mother had diabetes",
+            "captured": true
+          },
+          {
+            "expected": "insulin",
+            "captured": true
+          },
+          {
+            "expected": "walk kam",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "I am Parul age 52, came for sugar follow up and foot tingling"
+          },
+          {
+            "step": 2,
+            "transcript": "tingling numbness both feet three months, pain no wound no"
+          },
+          {
+            "step": 3,
+            "transcript": "family no wait mother had diabetes, I have diabetes 12 years and BP"
+          },
+          {
+            "step": 4,
+            "transcript": "metformin insulin night 12 units, allergy no"
+          },
+          {
+            "step": 5,
+            "transcript": "walk kam, office sitting, sweets control nahi, sleep ok"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02625,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 1,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Parul",
+          "age": "52",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Parul · 52 years",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Parul",
+              "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "52",
+              "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Foot tingling, sugar follow up",
+          "doctor": "Foot tingling, sugar follow up",
+          "patient": "I am Parul age 52, came for sugar follow up and foot tingling",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Foot tingling, sugar follow up",
+              "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "doctor",
+              "value": "Foot tingling, sugar follow up",
+              "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "patient",
+              "value": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient reports tingling and numbness in both feet for three months. There is no associated pain or wounds.",
+          "structured": {
+            "onset": "three months",
+            "location": "both feet",
+            "character": "tingling numbness",
+            "severity": null,
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": "pain no wound no",
+            "timing": null
+          },
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "three months",
+              "quote": "tingling numbness both feet three months, pain no wound no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.location",
+              "value": "both feet",
+              "quote": "tingling numbness both feet three months, pain no wound no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "tingling numbness",
+              "quote": "tingling numbness both feet three months, pain no wound no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "pain no wound no",
+              "quote": "tingling numbness both feet three months, pain no wound no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "tingling numbness both feet three months, pain no wound no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "tingling numbness both feet three months, pain no wound no",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "allergy no",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "metformin insulin night 12 units, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "metformin insulin night 12 units, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "diabetes",
+              "since": "12 years",
+              "status": "unknown"
+            },
+            {
+              "condition": "BP",
+              "since": null,
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "diabetes",
+              "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].since",
+              "value": "12 years",
+              "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].condition",
+              "value": "BP",
+              "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "metformin insulin",
+              "dose": "12 units",
+              "frequency": "night",
+              "indication": null
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "metformin insulin",
+              "quote": "metformin insulin night 12 units, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].dose",
+              "value": "12 units",
+              "quote": "metformin insulin night 12 units, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].frequency",
+              "value": "night",
+              "quote": "metformin insulin night 12 units, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "metformin insulin night 12 units, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "metformin insulin night 12 units, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "mother",
+              "condition": "diabetes"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "mother",
+              "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "diabetes",
+              "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": null,
+          "alcohol": null,
+          "exercise": "walk kam",
+          "sleep": "sleep ok",
+          "diet": "sweets control nahi",
+          "work": "office sitting",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "exercise",
+              "value": "walk kam",
+              "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "sleep ok",
+              "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "diet",
+              "value": "sweets control nahi",
+              "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "office sitting",
+              "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Parul",
+            "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "52",
+            "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Foot tingling, sugar follow up",
+            "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Foot tingling, sugar follow up",
+            "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "I am Parul age 52, came for sugar follow up and foot tingling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "three months",
+            "quote": "tingling numbness both feet three months, pain no wound no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.location",
+            "value": "both feet",
+            "quote": "tingling numbness both feet three months, pain no wound no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "tingling numbness",
+            "quote": "tingling numbness both feet three months, pain no wound no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "pain no wound no",
+            "quote": "tingling numbness both feet three months, pain no wound no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "tingling numbness both feet three months, pain no wound no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "tingling numbness both feet three months, pain no wound no",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "metformin insulin night 12 units, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "metformin insulin night 12 units, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "diabetes",
+            "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].since",
+            "value": "12 years",
+            "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].condition",
+            "value": "BP",
+            "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "metformin insulin",
+            "quote": "metformin insulin night 12 units, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].dose",
+            "value": "12 units",
+            "quote": "metformin insulin night 12 units, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].frequency",
+            "value": "night",
+            "quote": "metformin insulin night 12 units, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "metformin insulin night 12 units, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "metformin insulin night 12 units, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "mother",
+            "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "diabetes",
+            "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "family no wait mother had diabetes, I have diabetes 12 years and BP",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "exercise",
+            "value": "walk kam",
+            "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "sleep ok",
+            "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "diet",
+            "value": "sweets control nahi",
+            "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "office sitting",
+            "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "walk kam, office sitting, sweets control nahi, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 6,
+          "allergies": 2,
+          "past_conditions": 5,
+          "current_medications": 5,
+          "family_history": 4,
+          "lifestyle": 6,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [
+          {
+            "severity": "medium",
+            "code": "duration-conflict",
+            "message": "Multiple durations found: three months, 12 years.",
+            "card": "history_present_illness"
+          }
+        ],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          },
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "1 clinical sense issue(s) found."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 73,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 973,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 773,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02625,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier1",
+        "dimension": "personal",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted"
+      },
+      "category": "stt_noise",
+      "risk": "medium",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "stt_noise": 1
+    },
+    "byRisk": {
+      "medium": 1
+    },
+    "byGarble": {
+      "medium": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "noise-family-correction"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

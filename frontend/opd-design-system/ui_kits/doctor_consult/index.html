@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Healther OPD — Doctor OPD Consult</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" />
+<style>
+  html, body { margin: 0; background: #FAFBFC; font-family: "Inter", system-ui, sans-serif; height: 100vh; overflow: hidden; }
+  #app { width: 100%; height: 100vh; min-width: 1280px; }
+  @keyframes mc-pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @keyframes mc-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-4px); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script>
+    // The .jsx files are same-origin but need the auth token in window.location.search.
+    // Babel's own loader doesn't forward the token, so we inline them ourselves.
+    (async () => {
+      const params = window.location.search;
+      for (const f of ['components.jsx', 'phases.jsx']) {
+        const src = await (await fetch(f + params)).text();
+        const s = document.createElement('script');
+        s.type = 'text/babel';
+        s.textContent = src;
+        document.head.appendChild(s);
+      }
+      document.getElementById('__boot').type = 'text/babel';
+      Babel.transformScriptTags();
+    })();
+  </script>
+
+  <script type="text/plain" id="__boot">
+    // Phase order — the tablet 4-phase consult flow:
+    //   review → record → draft → signed
+    const PHASES = ['review', 'record', 'draft', 'signed'];
+
+    function App() {
+      const eid = (typeof tabletEncounterId === 'function') ? tabletEncounterId() : null;
+      const live = !!eid;
+
+      const [phase, setPhase] = React.useState('review');
+      // Per-phase gating flags — whether the required action is done.
+      const [reviewOpened, setReviewOpened] = React.useState(false);
+      const [recordCaptured, setRecordCaptured] = React.useState(false);
+      const [recordSkipped, setRecordSkipped] = React.useState(false);
+      const [draftReady, setDraftReady] = React.useState(false);
+      const [signResult, setSignResult] = React.useState(null);
+
+      // On entering review with a live encounter, ensure /consult/open
+      // (READY → IN_CONSULT). Idempotent: 400 BAD_TRANSITION when already
+      // IN_CONSULT is treated as "already opened".
+      React.useEffect(() => {
+        let cancelled = false;
+        async function open() {
+          if (!live) { setReviewOpened(true); return; }
+          const r = await ensureConsultOpen(eid);
+          if (cancelled) return;
+          // ok=true (transitioned) OR ok=false (already in_consult / different state)
+          // — either way, the doctor can proceed to phase 2.
+          setReviewOpened(true);
+        }
+        open();
+        return () => { cancelled = true; };
+      }, [eid, live]);
+
+      function goNext() {
+        const i = PHASES.indexOf(phase);
+        if (i < PHASES.length - 1) setPhase(PHASES[i + 1]);
+      }
+      function goBack() {
+        const i = PHASES.indexOf(phase);
+        if (i > 0) setPhase(PHASES[i - 1]);
+      }
+      function reset() {
+        setPhase('review');
+        setRecordCaptured(false);
+        setRecordSkipped(false);
+        setDraftReady(false);
+        setSignResult(null);
+      }
+
+      // Resolve the active phase pane + its gate.
+      let pane = null;
+      let canNext = false;
+      let nextLabel = 'Next phase →';
+      let onSkip = null;
+      let hint = '';
+
+      if (phase === 'review') {
+        pane = live
+          ? <PhaseReviewLive onStart={goNext}/>
+          : <PhaseReview onStart={goNext}/>;
+        canNext = reviewOpened;
+        nextLabel = 'Continue to recording →';
+        hint = reviewOpened ? 'Encounter is in IN_CONSULT.' : 'Opening encounter…';
+      } else if (phase === 'record') {
+        pane = (
+          <PhaseRecordLive
+            encounterId={eid}
+            onCaptured={(n) => { if (n > 0) setRecordCaptured(true); }}
+            onSkip={() => { setRecordSkipped(true); goNext(); }}
+          />
+        );
+        canNext = recordCaptured || recordSkipped;
+        nextLabel = 'Continue to draft Rx →';
+        onSkip = () => { setRecordSkipped(true); goNext(); };
+        hint = recordCaptured ? 'Transcript saved.' : recordSkipped ? 'Skipped recording.' : 'Press Stop after recording, or Skip to continue.';
+      } else if (phase === 'draft') {
+        pane = (
+          <PhaseDraftLive
+            encounterId={eid}
+            onSigned={(j) => { setSignResult(j); setPhase('signed'); }}
+          />
+        );
+        // Sign happens inside the pane — no manual "Next" needed; we still
+        // expose Back so the doctor can revise the recording.
+        canNext = false;
+        nextLabel = 'Sign to advance';
+        hint = 'Generate a draft, edit if needed, then Approve & sign to advance.';
+      } else if (phase === 'signed') {
+        pane = <PhaseSignedLive signResult={signResult} onReset={reset}/>;
+        canNext = false;
+        nextLabel = 'Done';
+        hint = signResult ? 'Sent via magic link · ✓' : '';
+      }
+
+      return (
+        <div data-screen-label={`Doctor · ${phase}`} style={{ height:'100vh', display:'flex', flexDirection:'column', background: T.canvas, color: T.pText, fontFamily: T.font }}>
+          <TopBar phase={phase} onPhase={(p) => {
+            // Free navigation back; forward only respects gates.
+            const target = PHASES.indexOf(p);
+            const cur = PHASES.indexOf(phase);
+            if (target <= cur) setPhase(p);
+            else if (target === cur + 1 && canNext) setPhase(p);
+          }} />
+          <div style={{ flex:1, display:'flex', overflow:'hidden' }}>
+            <QueueRail activeId="p2" onPick={() => {}} />
+            <main style={{ flex:1, display:'flex', flexDirection:'column', overflow:'hidden' }}>
+              <PatientStrip />
+              <div style={{ flex:1, display:'flex', flexDirection:'column', overflow:'hidden' }}>
+                {pane}
+              </div>
+              {phase !== 'signed' && (
+                <PhaseFooter
+                  canNext={canNext}
+                  nextLabel={nextLabel}
+                  onNext={goNext}
+                  onBack={phase !== 'review' ? goBack : null}
+                  onSkip={phase === 'record' ? onSkip : null}
+                  hint={hint}
+                />
+              )}
+            </main>
+          </div>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('app')).render(<App />);
+  </script>
+</body>
+</html>

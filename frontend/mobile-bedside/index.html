@@ -1,0 +1,2761 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Mobile bedside — phone-shaped sibling of the bedside tablet workflow
+    (prototypes/02-bedside-tablet/index.html). Same Calm Clinical tokens,
+    same APIs (/healther/v1/patient/:id/context, /api/v1/ai/extract, …),
+    same Deepgram WS recording pipeline as Live Capture.html, same
+    localStorage keys (healther.liveCapture.${PATIENT_ID}) so a session
+    started on the tablet can resume on a phone tapped to the bed's NFC
+    tag and vice versa.
+
+    Five tabs match the tablet's tab map collapsed for thumb reach:
+      Capture · Timeline · Patient · Handoff · More
+    More hosts Upload, Trends, AI Review (sign), and Discharge.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F1F2C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Healther IPD — Mobile bedside</title>
+  <link rel="stylesheet" href="/colors_and_type.css">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+:root {
+  --bg-canvas:#FAFBFC; --bg-surface:#FFFFFF; --bg-subtle:#F3F5F7; --bg-sunken:#EDF0F3;
+  --text-primary:#0F1F2C; --text-secondary:#4A5968; --text-tertiary:#7A8896; --text-on-primary:#FFFFFF;
+  --primary-600:#0F6D8C; --primary-700:#0A5570; --primary-100:#D6EDF5; --primary-50:#EAF5FA;
+  --ai-border:#E8A13D; --ai-bg:#FEF7EC; --ai-text:#8B5A0B; --ai-chip-bg:#FCEBC8;
+  --verified-border:#2E9D6B; --verified-bg:#EAF6F0; --verified-text:#0E5E3A; --verified-chip-bg:#CBE8D7;
+  --warning-600:#C9810F; --critical-600:#C8342B; --critical-bg:#FDECEA; --recording:#D93025;
+  --border-subtle:#E3E8ED; --border-default:#CDD5DD;
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-deva:'Noto Sans Devanagari','Inter',system-ui,sans-serif;
+  --touch-min:44px; --touch-pref:48px;
+}
+html,body { margin:0; height:100%; background:#0F1F2C; color:var(--text-primary);
+  font-family:var(--font-sans); -webkit-font-smoothing:antialiased;
+  font-feature-settings:'cv11','ss01','ss03';
+  overscroll-behavior:none; touch-action:manipulation;
+}
+button { font-family:inherit; }
+*:focus-visible { outline:2px solid var(--primary-600); outline-offset:2px; border-radius:inherit; }
+
+/* ---------- Desktop "device frame" (preview) ---------- */
+/* Mirrors the 390x844 .frame + .notch pattern from Patient List.html so the
+   surface looks like an iPhone when previewed on a laptop. On real phones
+   the @media block below drops the chrome and fills the screen. */
+.frame {
+  width: 390px; height: 844px;
+  margin: 24px auto;
+  background: var(--bg-canvas);
+  border-radius: 44px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.35), 0 0 0 12px #0c111a, 0 0 0 13px #1c2330;
+  overflow: hidden;
+  position: relative;
+  display: flex; flex-direction: column;
+}
+.notch {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 32px; background: #0c111a; border-radius: 0 0 18px 18px;
+  z-index: 100;
+}
+@media (max-width: 480px) {
+  body { background: var(--bg-canvas); }
+  .frame {
+    /* On a real phone, fill the screen and let inner components (sticky
+       header, bottom tabs) own their own safe-area insets. Adding inset
+       padding here would double-count it against BottomTabs. */
+    width: 100vw; height: 100dvh; min-height: 100vh; margin: 0;
+    border-radius: 0; box-shadow: none;
+    box-sizing: border-box;
+  }
+  .notch { display: none; }
+}
+
+/* ---------- Scrollbar (thin) ---------- */
+.thin-scroll::-webkit-scrollbar { width: 4px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 4px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Animations — copied verbatim from Live Capture.html ----------
+   Do not edit; matches the tablet's recording feedback so the user reads
+   them as one product. */
+@keyframes pulseRec { 0%,100%{opacity:1} 50%{opacity:0.45} }
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(217,48,37,0.5); }
+  70% { box-shadow: 0 0 0 14px rgba(217,48,37,0); }
+  100% { box-shadow: 0 0 0 0 rgba(217,48,37,0); }
+}
+@keyframes justAdded {
+  0% { box-shadow: 0 0 0 0 rgba(232,161,61,0); transform: translateY(4px); opacity:0; }
+  20% { opacity:1; transform: translateY(0); box-shadow: 0 0 0 6px rgba(232,161,61,0.22); }
+  100% { box-shadow: 0 0 0 0 rgba(232,161,61,0); transform: translateY(0); opacity:1; }
+}
+@keyframes barWave {
+  0%,100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+@keyframes caretBlink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes aiSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes mobileSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.t-num { font-variant-numeric: tabular-nums; }
+.t-deva { font-family: var(--font-deva); }
+
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+</head>
+<body>
+  <div class="frame" data-screen-label="Mobile bedside · 390x844">
+    <div class="notch"></div>
+    <div id="root" style="display:flex; flex-direction:column; flex:1; min-height:0;"></div>
+  </div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+const API_BASE = (typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined) ? window.__HEALTHER_FHIR_BASE__ : '';
+const QS = new URLSearchParams(window.location.search);
+const PATIENT_ID = (typeof window !== 'undefined' && window.__HEALTHER_PATIENT_ID__) || QS.get('patient') || 'ramesh-kumar-sharma';
+const BED_ID     = QS.get('bed') || null;
+const INITIAL_TAB = (() => {
+  const t = QS.get('tab');
+  return ['capture','timeline','patient','handoff','more'].includes(t) ? t : 'capture';
+})();
+
+/* =================================================================
+   Shared primitives
+   ================================================================= */
+
+function HIcon({ name, size = 20, strokeWidth = 1.75, color, style }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const pn = name.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('');
+      const icon = window.lucide.icons[pn];
+      if (icon) {
+        const svg = window.lucide.createElement(icon);
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} aria-hidden="true" style={{ display: 'inline-flex', color: color || 'currentColor', lineHeight: 0, ...style }} />;
+}
+
+function Chip({ tone = 'neutral', icon, children, style }) {
+  const palettes = {
+    neutral:  { bg: 'var(--bg-subtle)',   fg: 'var(--text-secondary)', bd: 'var(--border-subtle)' },
+    info:     { bg: 'var(--primary-50)',  fg: 'var(--primary-700)',    bd: '#BFDFEB' },
+    ai:       { bg: 'var(--ai-bg)',       fg: 'var(--ai-text)',        bd: '#F3D799' },
+    warning:  { bg: '#FCEBC8',            fg: 'var(--warning-600)',    bd: '#F3D799' },
+    critical: { bg: 'var(--critical-bg)', fg: 'var(--critical-600)',   bd: '#F4B9B4' },
+    ok:       { bg: 'var(--verified-bg)', fg: 'var(--verified-text)',  bd: '#BEE0CD' },
+  };
+  const p = palettes[tone] || palettes.neutral;
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: 6,
+      height: 24, padding: '0 10px',
+      background: p.bg, color: p.fg, border: `1px solid ${p.bd}`,
+      fontSize: 11, fontWeight: 700, borderRadius: 999, letterSpacing: '0.02em',
+      whiteSpace: 'nowrap',
+      ...style,
+    }}>
+      {icon && <HIcon name={icon} size={12} strokeWidth={2.25} />}
+      {children}
+    </span>
+  );
+}
+
+function Button({ variant = 'primary', size = 'md', icon, children, onClick, disabled, style }) {
+  const sizes = { sm: { h: 36, fs: 13, px: 12 }, md: { h: 44, fs: 14, px: 16 }, lg: { h: 52, fs: 15, px: 20 } };
+  const s = sizes[size] || sizes.md;
+  const variants = {
+    primary:  { bg: 'var(--primary-600)', fg: '#fff', bd: 'var(--primary-700)' },
+    ghost:    { bg: 'transparent', fg: 'var(--primary-700)', bd: 'transparent' },
+    outline:  { bg: 'var(--bg-surface)', fg: 'var(--text-primary)', bd: 'var(--border-default)' },
+    danger:   { bg: 'var(--critical-600)', fg: '#fff', bd: 'var(--critical-600)' },
+    verified: { bg: 'var(--verified-border)', fg: '#fff', bd: 'var(--verified-border)' },
+    warn:     { bg: 'var(--ai-bg)', fg: 'var(--ai-text)', bd: 'var(--ai-border)' },
+  };
+  const v = variants[variant] || variants.primary;
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} style={{
+      height: s.h, minHeight: s.h, padding: `0 ${s.px}px`,
+      background: v.bg, color: v.fg, border: `1px solid ${v.bd}`,
+      fontSize: s.fs, fontWeight: 600, borderRadius: 12,
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+      cursor: disabled ? 'not-allowed' : 'pointer',
+      opacity: disabled ? 0.55 : 1,
+      transition: 'transform 80ms ease-out, opacity 120ms',
+      ...style,
+    }} onTouchStart={() => { /* no-op so :active works on iOS */ }}>
+      {icon && <HIcon name={icon} size={s.fs + 2} strokeWidth={2.25}/>}
+      {children}
+    </button>
+  );
+}
+
+/* ---------- Mobile patient context header (sticky top) ---------- */
+function MobilePatientHeader({ header, isRecording, elapsed }) {
+  const h = header || {};
+  const display = h.displayName || 'Loading patient…';
+  const initials = h.initials || '·';
+  const age = h.ageYears != null ? `${h.ageYears}` : '—';
+  const sex = h.sex || '—';
+  const allergy = h.allergyLabel;
+  return (
+    <div style={{
+      position: 'sticky', top: 0, zIndex: 50,
+      background: 'var(--bg-surface)',
+      borderBottom: '1px solid var(--border-subtle)',
+      // Pad the top to clear the device-frame notch in desktop preview and
+      // the Dynamic Island on real iPhones. 44px matches Patient List.html's
+      // StatusBar height; env(safe-area-inset-top) covers Dynamic Island.
+      padding: 'calc(44px + env(safe-area-inset-top, 0px)) 14px 10px',
+      flex: 'none',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+        <div style={{
+          width: 40, height: 40, borderRadius: 999, background: 'var(--primary-50)',
+          color: 'var(--primary-700)', fontWeight: 600, fontSize: 14,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none',
+        }}>{initials}</div>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+            <div style={{ fontSize: 16, fontWeight: 600, letterSpacing: '-0.01em',
+              whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0,
+            }}>{display}</div>
+            {isRecording && (
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: 4,
+                fontSize: 10, fontWeight: 700, color: '#fff',
+                background: 'var(--recording)', padding: '2px 8px', borderRadius: 999,
+                animation: 'pulseRec 1.6s ease-in-out infinite',
+                flex: 'none',
+              }}>
+                <span style={{ width: 6, height: 6, borderRadius: 999, background: '#fff' }}/>
+                REC <span className="t-num" style={{ marginLeft: 2 }}>{elapsed || '00:00'}</span>
+              </span>
+            )}
+          </div>
+          <div style={{ marginTop: 2, fontSize: 12, color: 'var(--text-secondary)', display: 'flex', gap: 6, flexWrap: 'wrap' }} className="t-num">
+            <span>{age} / {sex}</span>
+            {h.mrn && <><span>·</span><span>MRN {h.mrn}</span></>}
+            {h.bedLabel && <><span>·</span><span>{h.bedLabel}</span></>}
+            {h.admissionDay != null && <><span>·</span><span>Day {h.admissionDay}</span></>}
+          </div>
+        </div>
+        {/* "Shift to Approve mode" — jumps to the doctor between-rounds
+            companion (Patient List.html) keeping the same patient pinned,
+            so a clinician can switch between bedside capture and ward-wide
+            approvals without losing context. */}
+        <a href={`/Patient%20List.html?patient=${encodeURIComponent(PATIENT_ID)}`}
+           aria-label="Shift to Approve mode (doctor between-rounds companion)"
+           title="Shift to Approve mode"
+           style={{
+             height: 'var(--touch-min)', minWidth: 'var(--touch-min)',
+             padding: '0 10px', borderRadius: 10,
+             background: 'var(--ai-bg)', border: '1px solid #F3D799',
+             color: 'var(--ai-text)', textDecoration: 'none',
+             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5,
+             fontSize: 11, fontWeight: 700, letterSpacing: '0.02em',
+             flex: 'none',
+           }}>
+          <HIcon name="check-check" size={14} strokeWidth={2.25}/>
+          <span>Approve</span>
+        </a>
+        <button type="button" aria-label="Refresh"
+          onClick={() => { try { window.dispatchEvent(new CustomEvent('mobile-bedside:refresh')); } catch {} }}
+          style={{
+            width: 'var(--touch-min)', height: 'var(--touch-min)', borderRadius: 10,
+            background: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)',
+            color: 'var(--text-secondary)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', cursor: 'pointer',
+          }}>
+          <HIcon name="refresh-cw" size={18}/>
+        </button>
+      </div>
+      {allergy && (
+        <div style={{ marginTop: 8 }}>
+          <Chip tone="critical" icon="alert-triangle">{allergy}</Chip>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Bottom tab bar ---------- */
+function BottomTabs({ active, onChange, pendingCount }) {
+  const tabs = [
+    { id: 'capture',  label: 'Capture',  icon: 'mic' },
+    { id: 'timeline', label: 'Timeline', icon: 'list' },
+    { id: 'patient',  label: 'Patient',  icon: 'user' },
+    { id: 'handoff',  label: 'Handoff',  icon: 'file-text' },
+    { id: 'more',     label: 'More',     icon: 'more-horizontal' },
+  ];
+  return (
+    <nav style={{
+      position: 'sticky', bottom: 0, zIndex: 50,
+      background: 'var(--bg-surface)',
+      borderTop: '1px solid var(--border-subtle)',
+      paddingBottom: 'calc(env(safe-area-inset-bottom, 0px))',
+      flex: 'none',
+    }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', height: 60 }}>
+        {tabs.map((t) => {
+          const isActive = active === t.id;
+          return (
+            <button key={t.id} type="button" onClick={() => onChange(t.id)} style={{
+              background: 'transparent', border: 0, padding: 0,
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3,
+              color: isActive ? 'var(--primary-700)' : 'var(--text-tertiary)',
+              cursor: 'pointer', position: 'relative', minHeight: 'var(--touch-min)',
+            }} aria-current={isActive ? 'page' : undefined}>
+              <span style={{ position: 'relative' }}>
+                <HIcon name={t.icon} size={22} strokeWidth={isActive ? 2.25 : 1.75}/>
+                {/* The "unsigned round" pending badge lives on the More
+                    tab — that's where the Review &amp; sign card and the
+                    sliding modal both live. Putting it on Handoff would
+                    send the operator to the daily-summary surface
+                    instead, which is the wrong workflow. */}
+                {t.id === 'more' && pendingCount > 0 && (
+                  <span style={{
+                    position: 'absolute', top: -4, right: -8,
+                    background: 'var(--ai-border)', color: '#fff',
+                    fontSize: 10, fontWeight: 700,
+                    borderRadius: 999, padding: '1px 5px', minWidth: 14, textAlign: 'center',
+                  }}>{pendingCount}</span>
+                )}
+              </span>
+              <span style={{ fontSize: 10.5, fontWeight: isActive ? 700 : 500, letterSpacing: '0.01em' }}>{t.label}</span>
+              {isActive && <span style={{
+                position: 'absolute', bottom: 0, height: 2, width: 24,
+                background: 'var(--primary-600)', borderRadius: 2,
+              }}/>}
+            </button>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
+/* =================================================================
+   STT helpers — copied from Live Capture.html so the mobile surface
+   talks to Deepgram exactly like the tablet (same model, same
+   keyterms, same diarization config).
+   ================================================================= */
+
+async function getDeepgramToken() {
+  const r = await fetch(`${API_BASE}/api/v1/stt/deepgram-token?ttl=30`);
+  if (r.status === 503) throw new Error('Deepgram token not configured (503)');
+  if (!r.ok) throw new Error('Deepgram token request failed: ' + r.status);
+  return await r.json();
+}
+
+function buildDeepgramWsUrl(keyterms) {
+  const params = new URLSearchParams({
+    model: 'nova-3', language: 'multi',
+    punctuate: 'true', smart_format: 'true', numerals: 'true',
+    diarize: 'true', utterances: 'true', interim_results: 'true',
+    vad_events: 'true', filler_words: 'false', profanity_filter: 'false',
+    endpointing: '600', utterance_end_ms: '1200',
+  });
+  if (Array.isArray(keyterms)) {
+    for (const t of keyterms) if (t && typeof t === 'string') params.append('keyterm', t);
+  }
+  return `wss://api.deepgram.com/v1/listen?${params.toString()}`;
+}
+
+function confidenceBucket(avg) {
+  if (avg == null || Number.isNaN(avg)) return { label: '—', tone: 'neutral' };
+  if (avg >= 0.85) return { label: 'High',   tone: 'ok' };
+  if (avg >= 0.65) return { label: 'Medium', tone: 'warning' };
+  return { label: 'Low', tone: 'critical' };
+}
+
+async function startStreamingStt({ onMessage, onError, onClose }) {
+  const { access_token, keyterms } = await getDeepgramToken();
+  const ws = new WebSocket(buildDeepgramWsUrl(keyterms), ['bearer', access_token]);
+  ws.binaryType = 'arraybuffer';
+  let intentionalClose = false;
+  ws.onmessage = (ev) => { try { onMessage && onMessage(JSON.parse(ev.data)); } catch {} };
+  ws.onerror = () => onError && onError(new Error('Deepgram websocket error'));
+  ws.onclose = (ev) => { if (!intentionalClose && onClose) onClose({ code: ev?.code, reason: ev?.reason || 'connection lost' }); };
+
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const rec = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+  rec.ondataavailable = async (e) => {
+    if (e.data && e.data.size > 0 && ws.readyState === 1) {
+      const buf = await e.data.arrayBuffer();
+      ws.send(buf);
+    }
+  };
+  rec.start(250);
+  const stop = () => {
+    intentionalClose = true;
+    try { rec.stop(); } catch {}
+    try { stream.getTracks().forEach((t) => t.stop()); } catch {}
+    try { if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'Finalize' })); } catch {}
+    try { ws.close(); } catch {}
+  };
+  const pause  = () => { try { if (rec.state === 'recording') rec.pause(); } catch {} };
+  const resume = () => { try { if (rec.state === 'paused')    rec.resume(); } catch {} };
+  return { ws, rec, stream, stop, pause, resume };
+}
+
+function speakerFromDg(words) {
+  if (!Array.isArray(words) || !words.length) return 'doctor';
+  const s = words[0].speaker;
+  if (s == null) return 'doctor';
+  return s % 3 === 0 ? 'doctor' : s % 3 === 1 ? 'patient' : 'nurse';
+}
+
+function fmtClock(s) {
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return mm + ':' + ss;
+}
+
+/* =================================================================
+   Tab 1 · Capture — mobile reflow of Live Capture.html.
+   Hero mic FAB at the bottom (above the tab bar), interim transcript
+   ticker on top, live extraction chips collapse into a horizontal
+   strip below the mic instead of the tablet's right column.
+   ================================================================= */
+
+function WaveformBars({ active }) {
+  // 12 bars, staggered. Matches the barWave keyframe vibe from Live Capture.
+  const bars = Array.from({ length: 12 });
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 3, height: 28 }}>
+      {bars.map((_, i) => (
+        <span key={i} style={{
+          width: 3, height: 26, background: active ? 'var(--recording)' : 'var(--border-default)',
+          borderRadius: 2, transformOrigin: 'center',
+          animation: active ? `barWave 900ms ${i * 60}ms ease-in-out infinite` : 'none',
+        }}/>
+      ))}
+    </div>
+  );
+}
+
+function SpeakerBubble({ line, recent }) {
+  const palette = {
+    doctor:  { bg: 'var(--primary-50)',   fg: 'var(--primary-700)',  bd: '#BFDFEB',  label: 'Doctor' },
+    patient: { bg: 'var(--bg-subtle)',    fg: 'var(--text-primary)', bd: 'var(--border-subtle)', label: 'Patient' },
+    nurse:   { bg: 'var(--verified-bg)',  fg: 'var(--verified-text)', bd: '#BEE0CD', label: 'Nurse' },
+  };
+  const p = palette[line.who] || palette.doctor;
+  return (
+    <div style={{
+      borderRadius: 14,
+      background: p.bg, border: `1px solid ${p.bd}`,
+      padding: '8px 12px',
+      animation: recent ? 'mobileSlideUp 220ms ease-out' : 'none',
+      maxWidth: '92%',
+      alignSelf: line.who === 'doctor' ? 'flex-end' : 'flex-start',
+    }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 2 }}>
+        <span style={{ fontSize: 10, fontWeight: 700, color: p.fg, letterSpacing: '0.04em', textTransform: 'uppercase' }}>{p.label}</span>
+        <span className="t-num" style={{ fontSize: 10, color: 'var(--text-tertiary)' }}>{line.t}</span>
+      </div>
+      <div style={{ fontSize: 14, lineHeight: '20px', color: 'var(--text-primary)', wordBreak: 'break-word' }}>{line.text}</div>
+    </div>
+  );
+}
+
+function ExtractionStrip({ extraction, status }) {
+  const items = useMemo(() => {
+    const out = [];
+    const e = extraction || {};
+    const push = (kind, label, value) => out.push({ kind, label, value });
+    (e.symptoms || []).forEach((s) => push('symptom', 'Symptom', s.name || s));
+    (e.medications || []).forEach((m) => push('med', 'Med', [m.name, m.dose].filter(Boolean).join(' ') || m));
+    (e.vitals || []).forEach((v) => {
+      const lbl = [v.kind, v.value, v.unit].filter(Boolean).join(' ');
+      push('vital', 'Vital', lbl || v);
+    });
+    (e.plan || []).forEach((p) => push('plan', 'Plan', p.action || p.text || p));
+    return out;
+  }, [extraction]);
+
+  if (!items.length && status !== 'working') {
+    return (
+      <div style={{
+        padding: '10px 14px', background: 'var(--ai-bg)', borderTop: '1px solid #F3D799',
+        borderLeft: '4px solid var(--ai-border)',
+        display: 'flex', alignItems: 'center', gap: 8,
+      }}>
+        <HIcon name="sparkles" size={14} color="var(--ai-text)"/>
+        <span style={{ fontSize: 12, color: 'var(--ai-text)', fontWeight: 600 }}>
+          AI extraction will appear here as you speak.
+        </span>
+      </div>
+    );
+  }
+  return (
+    <div style={{
+      padding: '8px 12px', background: 'var(--ai-bg)', borderTop: '1px solid #F3D799',
+      borderLeft: '4px solid var(--ai-border)',
+      display: 'flex', alignItems: 'center', gap: 8, overflowX: 'auto',
+    }} className="thin-scroll">
+      <HIcon name="sparkles" size={14} color="var(--ai-text)" style={{ flex: 'none',
+        animation: status === 'working' ? 'aiSpin 1.4s linear infinite' : 'none' }}/>
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'nowrap' }}>
+        {items.map((it, i) => (
+          <span key={i} style={{
+            display: 'inline-flex', alignItems: 'center', gap: 4,
+            height: 24, padding: '0 8px',
+            background: 'var(--ai-chip-bg)', color: 'var(--ai-text)', border: '1px solid #F3D799',
+            fontSize: 11, fontWeight: 600, borderRadius: 999, whiteSpace: 'nowrap',
+            animation: i === items.length - 1 ? 'justAdded 1.4s ease-out' : 'none',
+          }}>
+            <span style={{ opacity: 0.7, fontWeight: 500 }}>{it.label}</span>
+            <span>{it.value || '—'}</span>
+          </span>
+        ))}
+        {status === 'working' && items.length === 0 && (
+          <span style={{ fontSize: 12, color: 'var(--ai-text)', fontWeight: 600 }}>Extracting…</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function CaptureTab({ header, onGoTo, onCaptureReady, onRecordingChange }) {
+  const LIVE_KEY = `healther.liveCapture.${PATIENT_ID}`;
+  const [elapsed, setElapsed] = useState('00:00');
+  const [paused, setPaused] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [lines, setLines] = useState([]);
+  const [pendingUtterance, setPendingUtterance] = useState('');
+  const [pendingWho, setPendingWho] = useState('doctor');
+  const [partial, setPartial] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [extraction, setExtraction] = useState(null);
+  const [extractionStatus, setExtractionStatus] = useState('idle');
+  const [extractionMode, setExtractionModeRaw] = useState(() => {
+    try { const v = localStorage.getItem('healther.extractionMode'); return v === 'final' ? 'final' : 'live'; }
+    catch { return 'live'; }
+  });
+  const setExtractionMode = (m) => {
+    setExtractionModeRaw(m);
+    try { localStorage.setItem('healther.extractionMode', m); } catch {}
+  };
+  const [canRecord, setCanRecord] = useState(true);
+  const [confidenceAvg, setConfidenceAvg] = useState(null);
+
+  const sttRef = useRef(null);
+  const startSecRef = useRef(0);
+  const linesRef = useRef([]); linesRef.current = lines;
+  const pendingRef = useRef({ text: '', who: 'doctor', startedAt: '00:00' });
+  const lastExtractLenRef = useRef(0);
+  const extractTimerRef = useRef(null);
+  const confRef = useRef({ sum: 0, n: 0 });
+  const persistTimerRef = useRef(null);
+  const lastExtractionRef = useRef(null);
+  const scrollRef = useRef(null);
+
+  // Helper used both on mount and on the "continue recording" event from the
+  // Review modal — repopulates state from whatever the LIVE_KEY currently
+  // holds so the user can resume mid-round.
+  const rehydrateFromLive = useCallback(() => {
+    try {
+      const raw = localStorage.getItem(LIVE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved) return;
+      // Either a structured snapshot (lines[]) from the live session,
+      // or a single-blob transcript from Review's "continue recording".
+      if (Array.isArray(saved.lines) && saved.lines.length) {
+        setLines(saved.lines); linesRef.current = saved.lines;
+      } else if (typeof saved.transcript === 'string' && saved.transcript.trim()) {
+        const single = [{ who: 'doctor', t: '00:00', text: saved.transcript.trim() }];
+        setLines(single); linesRef.current = single;
+      }
+      if (saved.extraction) {
+        setExtraction(saved.extraction);
+        lastExtractionRef.current = saved.extraction;
+      }
+      if (saved.pendingUtterance) {
+        setPendingUtterance(saved.pendingUtterance);
+        setPendingWho(saved.pendingWho || 'doctor');
+        pendingRef.current = {
+          text: saved.pendingUtterance,
+          who: saved.pendingWho || 'doctor',
+          startedAt: saved.pendingStartedAt || '00:00',
+        };
+      }
+      if (typeof saved.durationSec === 'number') {
+        startSecRef.current = saved.durationSec;
+        setElapsed(fmtClock(saved.durationSec));
+      }
+      if (typeof saved.confidenceAvg === 'number') setConfidenceAvg(saved.confidenceAvg);
+    } catch {}
+  }, []);
+
+  // Restore in-progress session on mount, mic health probe.
+  useEffect(() => {
+    fetch(`${API_BASE}/api/v1/health`).then((r) => r.json()).then((h) => {
+      if (!h.deepgram) setCanRecord(false);
+    }).catch(() => {});
+    rehydrateFromLive();
+  }, []);
+
+  // Continue recording from Review: rehydrate any blob the App just wrote,
+  // then surface a status hint so the user knows to tap mic to append.
+  useEffect(() => {
+    const onContinue = () => {
+      rehydrateFromLive();
+      setErrorMsg('');
+    };
+    window.addEventListener('mobile-bedside:continue-recording', onContinue);
+    return () => window.removeEventListener('mobile-bedside:continue-recording', onContinue);
+  }, []);
+
+  // Auto-scroll transcript on new lines.
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+  }, [lines, pendingUtterance, partial]);
+
+  // Persist live session to localStorage so tablet ↔ phone hand-off works.
+  useEffect(() => {
+    if (persistTimerRef.current) clearTimeout(persistTimerRef.current);
+    persistTimerRef.current = setTimeout(() => {
+      try {
+        const payload = {
+          patientId: PATIENT_ID,
+          displayName: header?.displayName, mrn: header?.mrn, encounterId: header?.encounterId,
+          lines: linesRef.current,
+          pendingUtterance: pendingRef.current.text || '',
+          pendingWho: pendingRef.current.who || 'doctor',
+          pendingStartedAt: pendingRef.current.startedAt || '00:00',
+          extraction, durationSec: startSecRef.current,
+          confidenceAvg, updatedAt: new Date().toISOString(),
+        };
+        if (linesRef.current.length === 0 && !pendingRef.current.text && !extraction) {
+          localStorage.removeItem(LIVE_KEY);
+        } else {
+          localStorage.setItem(LIVE_KEY, JSON.stringify(payload));
+        }
+      } catch {}
+    }, 250);
+    return () => persistTimerRef.current && clearTimeout(persistTimerRef.current);
+  }, [lines, pendingUtterance, extraction, confidenceAvg, header]);
+
+  // Elapsed timer.
+  useEffect(() => {
+    if (paused || !isRecording) return;
+    const id = setInterval(() => {
+      startSecRef.current += 1;
+      setElapsed(fmtClock(startSecRef.current));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [paused, isRecording]);
+
+  // Propagate live recording state up so the sticky header pulse + REC pill
+  // stay visible even when the operator switches tabs mid-round. Charter
+  // §10 — recording must always be visible.
+  useEffect(() => {
+    onRecordingChange && onRecordingChange({ isRecording, elapsed });
+  }, [isRecording, elapsed]);
+
+  // Honor pause/resume on mic.
+  useEffect(() => {
+    if (!isRecording || !sttRef.current) return;
+    if (paused) { try { sttRef.current.pause?.(); } catch {} }
+    else        { try { sttRef.current.resume?.(); } catch {} }
+  }, [paused, isRecording]);
+
+  const joinedTranscript = () => {
+    const committed = linesRef.current.map((l) => l.text).join(' ');
+    const buffered = pendingRef.current.text || '';
+    return [committed, buffered].filter(Boolean).join(' ').trim();
+  };
+
+  const flushPendingUtterance = () => {
+    const text = (pendingRef.current.text || '').trim();
+    if (!text) return;
+    const who = pendingRef.current.who || 'doctor';
+    const t = pendingRef.current.startedAt || fmtClock(startSecRef.current);
+    setLines((prev) => [...prev, { who, t, text }]);
+    pendingRef.current = { text: '', who: 'doctor', startedAt: '00:00' };
+    setPendingUtterance('');
+  };
+
+  async function runExtractionIfDue() {
+    const joined = joinedTranscript();
+    if (joined.length - lastExtractLenRef.current < 60) return;
+    lastExtractLenRef.current = joined.length;
+    setExtractionStatus('working');
+    try {
+      const r = await fetch(`${API_BASE}/api/v1/ai/extract`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          transcript: joined, patientId: PATIENT_ID,
+          displayName: header?.displayName, mrn: header?.mrn,
+          encounterId: header?.encounterId, audit: true,
+        }),
+      });
+      if (!r.ok) { setExtractionStatus('error'); return; }
+      const j = await r.json();
+      if (j && j.extraction) {
+        setExtraction(j.extraction);
+        lastExtractionRef.current = j.extraction;
+        setExtractionStatus('idle');
+      } else setExtractionStatus('error');
+    } catch { setExtractionStatus('error'); }
+  }
+
+  useEffect(() => {
+    if (!isRecording || extractionMode !== 'live') {
+      if (extractTimerRef.current) clearInterval(extractTimerRef.current);
+      return;
+    }
+    extractTimerRef.current = setInterval(runExtractionIfDue, 6000);
+    return () => clearInterval(extractTimerRef.current);
+  }, [isRecording, extractionMode]);
+
+  const toggleRec = async () => {
+    if (isRecording) {
+      try { sttRef.current?.stop?.(); } catch {}
+      sttRef.current = null;
+      setIsRecording(false);
+      flushPendingUtterance();
+      setPartial('');
+      if (extractionMode === 'live') await runExtractionIfDue();
+
+      const joined = joinedTranscript();
+      if (!joined) { setErrorMsg('No speech captured. Try again or type manually in Review.'); return; }
+      onCaptureReady({
+        transcript: joined,
+        lines: linesRef.current,
+        extraction: extractionMode === 'final' ? null : (lastExtractionRef.current || extraction),
+        extractionSource: extractionMode === 'final' ? 'pending-final' : 'live',
+        requestedExtractionMode: extractionMode === 'final' ? 'full' : 'live',
+        durationSec: startSecRef.current,
+        patientId: PATIENT_ID,
+        displayName: header?.displayName, mrn: header?.mrn,
+        encounterId: header?.encounterId,
+        sourceRefs: [],
+        sttConfidenceAvg: confRef.current.n ? confRef.current.sum / confRef.current.n : null,
+      });
+      return;
+    }
+
+    setErrorMsg(''); setPartial('');
+    // Only clear the buffer when starting a brand new round. If lines or
+    // pending text already exist (e.g. the user clicked "Continue" in the
+    // Review modal), preserve them so the new dictation appends.
+    const fresh = linesRef.current.length === 0 && !pendingRef.current.text;
+    if (fresh) {
+      setLines([]); setExtraction(null);
+      pendingRef.current = { text: '', who: 'doctor', startedAt: '00:00' };
+      setPendingUtterance('');
+      lastExtractLenRef.current = 0;
+    }
+    startSecRef.current = 0;
+    setElapsed('00:00');
+    confRef.current = { sum: 0, n: 0 };
+    setConfidenceAvg(null);
+
+    try {
+      const stt = await startStreamingStt({
+        onMessage: (msg) => {
+          if (msg?.type === 'UtteranceEnd') { flushPendingUtterance(); return; }
+          const alt = msg?.channel?.alternatives?.[0];
+          const transcript = alt?.transcript || '';
+          if (msg?.is_final && typeof alt?.confidence === 'number' && !Number.isNaN(alt.confidence)) {
+            confRef.current.sum += alt.confidence;
+            confRef.current.n += 1;
+            setConfidenceAvg(confRef.current.sum / confRef.current.n);
+          }
+          if (!transcript) return;
+          const who = speakerFromDg(alt.words);
+          if (msg.is_final) {
+            const previousText = pendingRef.current.text || '';
+            const newText = previousText ? `${previousText} ${transcript}`.replace(/\s+/g, ' ').trim() : transcript;
+            const startedAt = pendingRef.current.startedAt && pendingRef.current.text
+              ? pendingRef.current.startedAt
+              : fmtClock(startSecRef.current);
+            pendingRef.current = { text: newText, who, startedAt };
+            setPendingUtterance(newText);
+            setPendingWho(who);
+            setPartial('');
+            if (msg.speech_final) flushPendingUtterance();
+          } else {
+            setPartial(transcript);
+          }
+        },
+        onError: (e) => setErrorMsg('Streaming error: ' + (e?.message || 'unknown')),
+        onClose: ({ reason }) => {
+          setErrorMsg('Connection to Deepgram lost (' + (reason || 'unknown') + ').');
+          try { sttRef.current?.stop?.(); } catch {}
+          sttRef.current = null;
+          setIsRecording(false); setPaused(false); setPartial('');
+        },
+      });
+      sttRef.current = stt;
+      setIsRecording(true);
+    } catch (e) {
+      if (e?.name === 'NotAllowedError' || String(e?.message).includes('denied')) {
+        setErrorMsg('Microphone access denied. Allow the mic and try again.');
+      } else if (String(e?.message).includes('token')) {
+        setErrorMsg('Recording is disabled on this server. You can still type a note in Review.');
+        setCanRecord(false);
+      } else {
+        setErrorMsg('Could not start recording: ' + (e?.message || 'unknown'));
+      }
+    }
+  };
+
+  const conf = confidenceBucket(confidenceAvg);
+  const hasContent = lines.length > 0 || pendingUtterance || extraction;
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      {/* Live status strip */}
+      {isRecording && (
+        <div style={{
+          padding: '8px 14px', background: '#fff', borderBottom: '1px solid var(--border-subtle)',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: 'var(--recording)' }}>
+              <span style={{ width: 8, height: 8, borderRadius: 999, background: 'var(--recording)',
+                animation: 'pulseRec 1.6s ease-in-out infinite' }}/>
+              Recording · <span className="t-num">{elapsed}</span>
+            </span>
+            <WaveformBars active={!paused}/>
+          </div>
+          <Chip tone={conf.tone}>{conf.label} conf.</Chip>
+        </div>
+      )}
+
+      {/* Transcript scroll area */}
+      <div ref={scrollRef} className="thin-scroll" style={{
+        flex: 1, minHeight: 0, overflow: 'auto', padding: '12px 14px',
+        background: 'var(--bg-canvas)',
+        display: 'flex', flexDirection: 'column', gap: 8,
+      }}>
+        {!hasContent && !isRecording && (
+          <div style={{
+            margin: 'auto', textAlign: 'center', padding: '32px 16px',
+            color: 'var(--text-tertiary)', maxWidth: 280,
+          }}>
+            <div style={{
+              width: 64, height: 64, borderRadius: 999, background: 'var(--primary-50)',
+              color: 'var(--primary-700)', margin: '0 auto 12px',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>
+              <HIcon name="mic" size={28} strokeWidth={1.75}/>
+            </div>
+            <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 4 }}>
+              Tap the mic to start the round
+            </div>
+            <div style={{ fontSize: 12, lineHeight: '18px' }}>
+              Hindi + English, code-switch friendly. AI drafts what it heard; you sign before it joins the chart.
+            </div>
+          </div>
+        )}
+
+        {lines.map((l, i) => (
+          <SpeakerBubble key={i} line={l} recent={i === lines.length - 1 && !isRecording}/>
+        ))}
+        {pendingUtterance && (
+          <SpeakerBubble line={{ who: pendingWho, t: pendingRef.current.startedAt || '—', text: pendingUtterance }} recent/>
+        )}
+        {partial && (
+          <div style={{
+            alignSelf: 'flex-start', maxWidth: '92%',
+            padding: '6px 12px', borderRadius: 12,
+            background: 'rgba(15,109,140,0.06)', border: '1px dashed #BFDFEB',
+            color: 'var(--text-secondary)', fontSize: 13, fontStyle: 'italic',
+          }}>
+            {partial}
+            <span style={{ display: 'inline-block', width: 6, height: 14, marginLeft: 2,
+              background: 'var(--primary-600)', verticalAlign: 'middle',
+              animation: 'caretBlink 1s steps(2, start) infinite' }}/>
+          </div>
+        )}
+
+        {errorMsg && (
+          <div style={{
+            padding: '10px 12px', background: 'var(--critical-bg)', borderLeft: '4px solid var(--critical-600)',
+            borderRadius: 10, color: 'var(--critical-600)', fontSize: 12, fontWeight: 600,
+          }}>{errorMsg}</div>
+        )}
+      </div>
+
+      {/* Live extraction strip */}
+      <ExtractionStrip extraction={extraction} status={extractionStatus}/>
+
+      {/* Mode toggle + actions */}
+      <div style={{
+        padding: '8px 14px 10px',
+        background: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
+      }}>
+        <div style={{ display: 'inline-flex', background: 'var(--bg-subtle)', borderRadius: 999, padding: 4, gap: 2 }}>
+          {[{ id: 'live', label: 'Live' }, { id: 'final', label: 'Final' }].map((m) => (
+            <button key={m.id} type="button" onClick={() => setExtractionMode(m.id)} disabled={isRecording}
+              style={{
+                minHeight: 'var(--touch-min)', height: 'var(--touch-min)',
+                padding: '0 16px', borderRadius: 999, border: 0, cursor: 'pointer',
+                background: extractionMode === m.id ? 'var(--bg-surface)' : 'transparent',
+                color: extractionMode === m.id ? 'var(--primary-700)' : 'var(--text-secondary)',
+                fontSize: 13, fontWeight: 700,
+                boxShadow: extractionMode === m.id ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+                opacity: isRecording ? 0.6 : 1,
+              }}>
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          {isRecording && (
+            <Button variant="outline" size="sm" icon={paused ? 'play' : 'pause'} onClick={() => setPaused((p) => !p)}>
+              {paused ? 'Resume' : 'Pause'}
+            </Button>
+          )}
+          {hasContent && !isRecording && (
+            <Button variant="outline" size="sm" icon="file-pen" onClick={() => onGoTo('more', 'review')}>
+              Review &amp; sign
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {/* Mic FAB */}
+      <div style={{
+        padding: '6px 0 16px',
+        background: 'var(--bg-surface)',
+        display: 'flex', justifyContent: 'center',
+        flex: 'none',
+      }}>
+        <button type="button" onClick={toggleRec} disabled={!canRecord}
+          aria-label={isRecording ? 'Stop recording' : 'Start recording'}
+          style={{
+            width: 84, height: 84, borderRadius: 999,
+            background: isRecording ? 'var(--recording)' : 'var(--primary-600)',
+            color: '#fff', border: 0, cursor: canRecord ? 'pointer' : 'not-allowed',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: isRecording
+              ? '0 8px 24px rgba(217,48,37,0.32)'
+              : '0 8px 24px rgba(15,109,140,0.28)',
+            opacity: canRecord ? 1 : 0.5,
+            animation: isRecording ? 'pulseRing 1.6s ease-out infinite' : 'none',
+            transition: 'background 200ms',
+          }}>
+          <HIcon name={isRecording ? 'square' : 'mic'} size={34} strokeWidth={2}/>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* =================================================================
+   Tab 2 · Timeline — chronological feed with filter chips.
+   Reflows Patient Timeline.html into a single column with horizontal
+   scrolling filter chips at the top.
+   ================================================================= */
+
+/* Color-code med + test events so prescribed vs administered (and
+ * ordered vs resulted) read at a glance without a split-rail. Matches
+ * the tablet Patient Timeline.html palette (lines 744–783, 1297–1301):
+ *   - Prescribed / Ordered  → indigo  #5B6FE6 accent, soft #E5E8FB chip
+ *   - Administered / Resulted → teal  #0EA5A1 accent, soft #D1F1EF chip */
+function classifyEventColor(e) {
+  const cat = String(e?.category || '').toLowerCase();
+  const cls = e?.structured?.medClass;
+  if (cat === 'meds') {
+    if (cls === 'administered') return { kind: 'administered', accent: '#0EA5A1', chipBg: '#D1F1EF', chipText: '#06736F', label: 'Administered' };
+    return { kind: 'prescribed', accent: '#5B6FE6', chipBg: '#E5E8FB', chipText: '#3F4FB6', label: 'Prescribed' };
+  }
+  if (cat === 'tests') {
+    const st = String(e?.structured?.status || '').toLowerCase();
+    const resulted = st === 'resulted' || st === 'final' || !!e?.result;
+    if (resulted) return { kind: 'resulted', accent: '#0EA5A1', chipBg: '#D1F1EF', chipText: '#06736F', label: 'Resulted' };
+    return { kind: 'ordered', accent: '#5B6FE6', chipBg: '#E5E8FB', chipText: '#3F4FB6', label: 'Ordered' };
+  }
+  return null;
+}
+
+function EventCard({ e }) {
+  const isAI = e.state === 'ai-draft' || e.state === 'draft';
+  const isVerified = e.state === 'verified' || e.state === 'signed';
+  // Med/test color-coding takes priority over the generic AI/verified
+  // accent because the doctor's first scan question on a meds tab is
+  // "what was prescribed vs given"; the AI-draft state is already
+  // signalled by the chip row below.
+  const klass = classifyEventColor(e);
+  const borderColor = klass ? klass.accent
+    : isAI ? 'var(--ai-border)' : isVerified ? 'var(--verified-border)' : 'var(--border-subtle)';
+  const bg = isAI ? 'var(--ai-bg)' : 'var(--bg-surface)';
+  const time = (e.time || (e.at ? new Date(e.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '')) || '';
+  return (
+    <div style={{
+      background: bg, border: '1px solid var(--border-subtle)',
+      borderLeft: `4px solid ${borderColor}`,
+      borderRadius: 12, padding: '10px 12px', display: 'flex', gap: 10,
+    }}>
+      <div style={{
+        width: 32, height: 32, borderRadius: 8,
+        background: klass ? klass.chipBg : (isAI ? 'var(--ai-chip-bg)' : 'var(--bg-subtle)'),
+        color:      klass ? klass.chipText : (isAI ? 'var(--ai-text)'   : 'var(--text-secondary)'),
+        display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none',
+      }}>
+        <HIcon name={e.typeIcon || e.icon || 'circle'} size={16}/>
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, marginBottom: 2, alignItems: 'center' }}>
+          <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-tertiary)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+            {e.typeLabel || e.category || 'Event'}
+          </span>
+          {klass && (
+            <span style={{
+              fontSize: 9, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
+              padding: '2px 6px', borderRadius: 999,
+              background: klass.chipBg, color: klass.chipText,
+            }}>{klass.label}</span>
+          )}
+          <span className="t-num" style={{ fontSize: 10, color: 'var(--text-tertiary)', marginLeft: 'auto' }}>{time}</span>
+        </div>
+        <div style={{ fontSize: 14, fontWeight: 600, lineHeight: '20px', wordBreak: 'break-word' }}>{e.title || '—'}</div>
+        {e.summary && <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4, lineHeight: '17px' }}>{e.summary}</div>}
+        {(e.chips || []).length > 0 && (
+          <div style={{ marginTop: 6, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            {e.chips.slice(0, 4).map((c, i) => (
+              <Chip key={i} tone={c.variant === 'critical' ? 'critical' : c.variant === 'warning' ? 'warning' : c.variant === 'ai' ? 'ai' : 'neutral'} icon={c.icon}>
+                {c.label}
+              </Chip>
+            ))}
+          </div>
+        )}
+        {isAI && (
+          <div style={{ marginTop: 6 }}>
+            <Chip tone="ai" icon="sparkles">AI draft · awaiting sign</Chip>
+          </div>
+        )}
+        {isVerified && (
+          <div style={{ marginTop: 6 }}>
+            <Chip tone="ok" icon="check">Signed</Chip>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TimelineTab({ events, linkedUploads, counts, filter, setFilter }) {
+  // Filter chips flow onto two lines so every category is visible without
+  // horizontal scroll (user feedback: "could just be a single tab… two
+  // lines so that all things come in one single one").
+  const FILTERS = [
+    { id: 'all',      label: 'All',      icon: 'list' },
+    { id: 'meds',     label: 'Meds',     icon: 'pill' },
+    { id: 'vitals',   label: 'Vitals',   icon: 'heart-pulse' },
+    { id: 'symptoms', label: 'Symptoms', icon: 'activity' },
+    { id: 'plan',     label: 'Plan',     icon: 'clipboard' },
+    { id: 'tests',    label: 'Tests',    icon: 'flask-conical' },
+    { id: 'uploads',  label: 'Uploads',  icon: 'paperclip' },
+  ];
+  const filtered = useMemo(() => {
+    if (filter === 'all') return events;
+    if (filter === 'uploads') {
+      const standalone = events.filter((e) => e.category === 'uploads');
+      const merged = [...standalone, ...(linkedUploads || [])];
+      const seen = new Set();
+      return merged.filter((ev) => {
+        const k = ev.id || ev.url || JSON.stringify(ev);
+        if (seen.has(k)) return false; seen.add(k); return true;
+      });
+    }
+    return events.filter((e) => e.category === filter);
+  }, [events, linkedUploads, filter]);
+
+  // Sub-filter chips for meds / tests so the user can narrow down to
+  // prescribed-only or administered-only without losing the chronological
+  // single-column flow. Default is "all".
+  const SUB = filter === 'meds'
+    ? [{ id: 'all', label: 'All' }, { id: 'prescribed', label: 'Prescribed' }, { id: 'administered', label: 'Administered' }]
+    : filter === 'tests'
+    ? [{ id: 'all', label: 'All' }, { id: 'ordered', label: 'Ordered' }, { id: 'resulted', label: 'Resulted' }]
+    : null;
+  const [sub, setSub] = useState('all');
+  useEffect(() => { setSub('all'); }, [filter]);
+  const finalList = useMemo(() => {
+    if (!SUB || sub === 'all') return filtered;
+    return filtered.filter((e) => {
+      const k = classifyEventColor(e);
+      return k && k.kind === sub;
+    });
+  }, [filtered, sub, SUB]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      {/* Filter chips — wrap to two lines so every category is reachable. */}
+      <div style={{
+        padding: '10px 14px', background: 'var(--bg-surface)',
+        borderBottom: '1px solid var(--border-subtle)',
+        display: 'flex', gap: 6, flex: 'none', flexWrap: 'wrap',
+      }}>
+        {FILTERS.map((f) => {
+          const c = counts[f.id];
+          const active = filter === f.id;
+          return (
+            <button key={f.id} type="button" onClick={() => setFilter(f.id)} style={{
+              height: 32, padding: '0 12px', borderRadius: 999,
+              border: active ? '1px solid var(--primary-600)' : '1px solid var(--border-subtle)',
+              background: active ? 'var(--primary-600)' : 'var(--bg-surface)',
+              color: active ? '#fff' : 'var(--text-secondary)',
+              fontSize: 12, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 6,
+              cursor: 'pointer', flex: 'none',
+            }}>
+              <HIcon name={f.icon} size={12}/>
+              <span>{f.label}</span>
+              {typeof c === 'number' && c > 0 && (
+                <span style={{
+                  fontSize: 10, padding: '1px 6px', borderRadius: 999,
+                  background: active ? 'rgba(255,255,255,0.2)' : 'var(--bg-subtle)',
+                  color: active ? '#fff' : 'var(--text-tertiary)',
+                  fontWeight: 700,
+                }}>{c}</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Sub-filter chips with a tiny legend dot, only shown for meds/tests
+          so the doctor can flip between "show me everything that was
+          prescribed today" and "show me everything that was given today"
+          without ever losing chronological order. */}
+      {SUB && (
+        <div style={{
+          padding: '8px 14px', display: 'flex', gap: 6, alignItems: 'center',
+          background: 'var(--bg-subtle)', borderBottom: '1px solid var(--border-subtle)',
+          flex: 'none', flexWrap: 'wrap',
+        }}>
+          {SUB.map((opt) => {
+            const active = sub === opt.id;
+            const isPrescribed = opt.id === 'prescribed' || opt.id === 'ordered';
+            const isAdministered = opt.id === 'administered' || opt.id === 'resulted';
+            const dot = isPrescribed ? '#5B6FE6' : isAdministered ? '#0EA5A1' : null;
+            return (
+              <button key={opt.id} type="button" onClick={() => setSub(opt.id)} style={{
+                height: 28, padding: '0 10px', borderRadius: 999,
+                border: active ? '1px solid var(--primary-600)' : '1px solid var(--border-subtle)',
+                background: active ? 'var(--bg-surface)' : 'transparent',
+                color: active ? 'var(--primary-700)' : 'var(--text-secondary)',
+                fontSize: 11, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5,
+                cursor: 'pointer', fontFamily: 'inherit',
+              }}>
+                {dot && <span style={{ width: 7, height: 7, borderRadius: 999, background: dot, flex: 'none' }}/>}
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="thin-scroll" style={{
+        flex: 1, minHeight: 0, overflow: 'auto', padding: '12px 14px',
+        display: 'flex', flexDirection: 'column', gap: 8,
+        background: 'var(--bg-canvas)',
+      }}>
+        {finalList.length === 0 && (
+          <div style={{ margin: 'auto', padding: 24, textAlign: 'center', color: 'var(--text-tertiary)', fontSize: 13 }}>
+            No {filter === 'all' ? 'events' : filter} yet.
+          </div>
+        )}
+        {finalList.map((e) => <EventCard key={e.id || e.title + (e.at || e.time || '')} e={e}/>)}
+      </div>
+    </div>
+  );
+}
+
+/* =================================================================
+   Tab 3 · Patient — read-only clinical snapshot (Patient Context).
+   ================================================================= */
+
+// VITAL_META is copied from Patient Context.html so titles + icons match
+// the tablet exactly — `/healther/v1/patient/:id/context` returns vitals
+// keyed by these names (`blood_pressure`, `heart_rate`, …) and our table
+// translates them to human labels + lucide icons.
+const VITAL_META = {
+  blood_pressure:   { title: 'Blood pressure', icon: 'heart', color: '#C8342B' },
+  heart_rate:       { title: 'Heart rate', icon: 'heart-pulse', color: '#0F6D8C' },
+  spo2:             { title: 'SpO₂', icon: 'activity', color: '#2E9D6B' },
+  temperature_c:    { title: 'Temperature', icon: 'thermometer', color: '#C9810F' },
+  respiratory_rate: { title: 'Resp rate', icon: 'wind', color: '#8B5A0B' },
+  glucose:          { title: 'Glucose', icon: 'droplet', color: '#0F6D8C' },
+  pain:             { title: 'Pain', icon: 'alert-circle', color: '#C8342B' },
+  weight:           { title: 'Weight', icon: 'scale', color: '#4A5968' },
+};
+
+function timeAgo(iso) {
+  if (!iso) return '';
+  const d = new Date(iso); if (Number.isNaN(d.getTime())) return '';
+  const ms = Date.now() - d.getTime();
+  if (ms < 60_000) return 'just now';
+  const m = Math.floor(ms / 60_000); if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60); if (h < 24) return `${h}h ago`;
+  return `${Math.floor(h / 24)}d ago`;
+}
+
+function VitalCard({ k, v }) {
+  const meta = VITAL_META[k] || { title: v?.label || k, icon: 'activity', color: '#4A5968' };
+  const value = v?.value == null
+    ? '—'
+    : k === 'blood_pressure' && v.valueDiastolic != null
+      ? `${v.value}/${v.valueDiastolic}`
+      : `${v.value}`;
+  return (
+    <div style={{
+      background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+      borderRadius: 12, padding: '10px 12px', display: 'flex', alignItems: 'center', gap: 10,
+    }}>
+      <div style={{
+        width: 32, height: 32, borderRadius: 10, background: 'var(--bg-subtle)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none',
+      }}>
+        <HIcon name={meta.icon} size={16} color={meta.color}/>
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          {meta.title}
+        </div>
+        <div className="t-num" style={{ fontSize: 18, fontWeight: 700, lineHeight: '22px' }}>
+          {value} <span style={{ fontSize: 11, fontWeight: 500, color: 'var(--text-tertiary)' }}>{v?.unit || ''}</span>
+        </div>
+      </div>
+      <div style={{ fontSize: 10, color: 'var(--text-tertiary)', flex: 'none' }}>{timeAgo(v?.at)}</div>
+    </div>
+  );
+}
+
+function PatientTab({ ctx }) {
+  if (!ctx) return <div style={{ padding: 24, color: 'var(--text-tertiary)', textAlign: 'center' }}>Loading…</div>;
+  const h = ctx.header || {};
+  // /healther/v1/patient/:id/context returns these under `summary`. The
+  // tablet's Patient Context.html reads them the same way — see lines
+  // 294-300 of that file.
+  const summary = ctx.summary || {};
+  const latestVitals = summary.latestVitals || {};
+  const vitalKeys = Object.keys(latestVitals);
+  const meds = (summary.activeMeds || []).slice(0, 12);
+  const symptoms = summary.activeSymptoms || [];
+  const plan = summary.planItems || [];
+  // Allergy comes back as a FHIR AllergyIntolerance (or null). Fall back
+  // to header.allergyLabel which the server pre-formats for the chip.
+  const allergyName = ctx.allergy?.code?.text
+    || ctx.allergy?.code?.coding?.[0]?.display
+    || h.allergyLabel
+    || null;
+  const allergies = allergyName ? [{ name: allergyName }] : [];
+
+  return (
+    <div className="thin-scroll" style={{
+      flex: 1, minHeight: 0, overflow: 'auto', padding: '14px',
+      background: 'var(--bg-canvas)', display: 'flex', flexDirection: 'column', gap: 14,
+    }}>
+      {/* Identity card */}
+      <div style={{
+        background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+        borderRadius: 14, padding: '14px',
+      }}>
+        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6 }}>
+          Identity
+        </div>
+        <div style={{ fontSize: 18, fontWeight: 600 }}>{h.displayName || '—'}</div>
+        <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 4 }}>
+          {h.primaryCondition || 'No primary condition recorded'}
+        </div>
+        <div style={{ marginTop: 8, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {h.attending && <Chip icon="stethoscope">Attending · {h.attending}</Chip>}
+          {h.bedLabel && <Chip icon="bed">{h.bedLabel} · {h.wardLabel || ''}</Chip>}
+          {h.admissionDateLabel && <Chip icon="calendar">Admitted {h.admissionDateLabel}</Chip>}
+        </div>
+      </div>
+
+      {/* Allergies */}
+      {allergies?.length > 0 && (
+        <div style={{
+          background: 'var(--critical-bg)', border: '1px solid #F4B9B4', borderLeft: '4px solid var(--critical-600)',
+          borderRadius: 12, padding: '10px 12px',
+        }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--critical-600)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6 }}>
+            Allergies
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {allergies.map((a, i) => (
+              <Chip key={i} tone="critical" icon="alert-triangle">{a.name || a.label || a}</Chip>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Vitals — keyed by VITAL_META so we match the tablet's labels */}
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 8 }}>
+          Latest vitals
+        </div>
+        {vitalKeys.length === 0
+          ? <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>No vitals recorded yet.</div>
+          : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {vitalKeys.map((k) => <VitalCard key={k} k={k} v={latestVitals[k]}/>)}
+            </div>
+          )}
+      </div>
+
+      {/* Active meds */}
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 8 }}>
+          Active medications
+        </div>
+        {meds.length === 0
+          ? <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>No active medications recorded.</div>
+          : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {meds.map((m, i) => (
+                <div key={i} style={{
+                  background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+                  borderRadius: 10, padding: '8px 10px',
+                  display: 'flex', alignItems: 'center', gap: 8,
+                }}>
+                  <HIcon name="pill" size={16} color="var(--primary-700)"/>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 13, fontWeight: 600 }}>{m.name || '—'}</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                      {[m.dose, m.route, m.frequency].filter(Boolean).join(' · ') || '—'}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+      </div>
+
+      {/* Symptoms */}
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 8 }}>
+          Active symptoms
+        </div>
+        {symptoms.length === 0
+          ? <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>None recorded.</div>
+          : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {symptoms.map((s, i) => {
+                const sev = Number(s.severity);
+                const sevColor = sev >= 7 ? 'var(--critical-600)' : sev >= 4 ? 'var(--warning-600)' : 'var(--verified-text)';
+                return (
+                  <div key={i} style={{
+                    background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+                    borderRadius: 10, padding: '8px 10px',
+                    display: 'flex', alignItems: 'center', gap: 8,
+                  }}>
+                    <HIcon name="thermometer" size={14} color="var(--warning-600)"/>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: 13, fontWeight: 600, textTransform: 'capitalize' }}>{s.name || s.text || '—'}</div>
+                      {s.onset && <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{s.onset}</div>}
+                    </div>
+                    {Number.isFinite(sev) && (
+                      <div style={{
+                        fontSize: 10, fontWeight: 700, color: sevColor,
+                        padding: '2px 6px', borderRadius: 999, background: 'var(--bg-subtle)',
+                      }}>{sev}/10</div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+      </div>
+
+      {/* Plan */}
+      <div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 8 }}>
+          Active plan
+        </div>
+        {plan.length === 0
+          ? <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>No active plan items.</div>
+          : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {plan.map((p, i) => (
+                <div key={i} style={{
+                  background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+                  borderRadius: 10, padding: '8px 10px',
+                  display: 'flex', alignItems: 'flex-start', gap: 8,
+                }}>
+                  <HIcon name="clipboard" size={14} color="var(--primary-700)" style={{ marginTop: 2 }}/>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 13, lineHeight: '18px', fontWeight: 600 }}>{p.text || p.action || '—'}</div>
+                    {(p.category || p.dueIn) && (
+                      <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
+                        {p.category ? `${p.category}` : ''}{p.category && p.dueIn ? ' · ' : ''}{p.dueIn ? `due ${p.dueIn}` : ''}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+      </div>
+    </div>
+  );
+}
+
+/* =================================================================
+   Tab 4 · Handoff — Daily summary.
+   Generate, edit, sign, then optionally print/discharge.
+   ================================================================= */
+
+function isTodayAt(iso) {
+  if (!iso) return false;
+  const d = new Date(iso); if (Number.isNaN(d.getTime())) return false;
+  const n = new Date();
+  return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+}
+function partitionForHandoff(events) {
+  const out = { symptoms: [], events: [], vitals: [], plan: [] };
+  for (const e of events || []) {
+    const cat = String(e.category || '').toLowerCase();
+    if (cat === 'vitals') out.vitals.push(e);
+    else if (cat === 'symptoms') out.symptoms.push(e);
+    else if (cat === 'plan' || cat === 'tasks' || cat === 'orders') out.plan.push(e);
+    else out.events.push(e);
+  }
+  return out;
+}
+
+function HandoffTab({ ctx, events, onRefresh }) {
+  const header = ctx?.header;
+  const [summary, setSummary] = useState('');
+  const [status, setStatus] = useState('idle');
+  const [signed, setSigned] = useState(null);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const todayEvents = useMemo(() => (events || []).filter((e) => e.at ? isTodayAt(e.at) : (e.day && /today/i.test(e.day))), [events]);
+  const sections = useMemo(() => partitionForHandoff(todayEvents), [todayEvents]);
+
+  async function generate() {
+    setStatus('working'); setErrorMsg('');
+    const text = todayEvents.map((e) => `[${e.time || ''}] ${e.typeLabel || ''}: ${e.title || ''}${e.summary ? ' — ' + e.summary : ''}`).join('\n');
+    try {
+      const r = await fetch(`${API_BASE}/api/v1/ai/summarize`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text, task: 'daily_summary',
+          patientId: PATIENT_ID, displayName: header?.displayName, mrn: header?.mrn, audit: true,
+        }),
+      });
+      if (r.status === 503) { setStatus('unavailable'); return; }
+      const j = await r.json();
+      setSummary(j.text || '');
+      setStatus('idle');
+    } catch (e) { setStatus('error'); setErrorMsg(e.message); }
+  }
+
+  async function sign() {
+    setErrorMsg('');
+    try {
+      const draft = await fetch(`${API_BASE}/api/v1/record/draft-composition`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          patientId: PATIENT_ID, title: 'Daily handoff summary',
+          type: 'Daily handoff', text: summary || todayEvents.map((e) => e.title).join('\n'),
+        }),
+      }).then((r) => r.json());
+      if (!draft.id) throw new Error(draft.error || 'draft failed');
+      const sg = await fetch(`${API_BASE}/api/v1/record/sign-composition`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          compositionId: draft.id, patientId: PATIENT_ID,
+          practitionerDisplay: header?.attending || 'Clinician',
+          title: 'Daily handoff', type: 'Daily handoff', text: summary,
+        }),
+      }).then((r) => r.json());
+      if (!sg.compositionId) throw new Error(sg.error || 'sign failed');
+      setSigned(sg);
+      onRefresh && onRefresh();
+    } catch (e) { setErrorMsg(e.message); }
+  }
+
+  async function printPdf() {
+    setErrorMsg('');
+    try {
+      const r = await fetch(`${API_BASE}/api/v1/patient/${encodeURIComponent(PATIENT_ID)}/discharge-pdf`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ summary: { courseSummary: summary }, signedBy: { name: header?.attending || null } }),
+      });
+      if (!r.ok) throw new Error('PDF generation failed (' + r.status + ').');
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      const w = window.open(url, '_blank', 'noopener');
+      if (!w) { const a = document.createElement('a'); a.href = url; a.download = `handoff-${PATIENT_ID}.pdf`; a.click(); }
+    } catch (e) { setErrorMsg(e.message); }
+  }
+
+  const countLabel = (k, n) => `${k} · ${n}`;
+  const counts = {
+    Symptoms: sections.symptoms.length, Events: sections.events.length,
+    Vitals: sections.vitals.length, Plan: sections.plan.length,
+  };
+
+  return (
+    <div className="thin-scroll" style={{
+      flex: 1, minHeight: 0, overflow: 'auto', padding: '14px',
+      background: 'var(--bg-canvas)', display: 'flex', flexDirection: 'column', gap: 14,
+    }}>
+      <div>
+        <div style={{ fontSize: 16, fontWeight: 600 }}>Today's handoff</div>
+        <div style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 2 }}>
+          {todayEvents.length} event{todayEvents.length === 1 ? '' : 's'} captured today
+        </div>
+        <div style={{ marginTop: 8, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {Object.entries(counts).filter(([, n]) => n > 0).map(([k, n]) => (
+            <Chip key={k}>{countLabel(k, n)}</Chip>
+          ))}
+        </div>
+      </div>
+
+      {/* AI handoff card */}
+      <div style={{
+        background: 'var(--ai-bg)', borderLeft: '4px solid var(--ai-border)',
+        border: '1px solid var(--border-subtle)', borderRadius: 14, padding: 12,
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+          <HIcon name="sparkles" size={14} color="var(--ai-text)"/>
+          <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ai-text)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            AI handoff draft
+          </span>
+        </div>
+        <textarea value={summary} onChange={(e) => setSummary(e.target.value)}
+          placeholder="Tap Generate to draft a handoff summary from today's events."
+          style={{
+            width: '100%', minHeight: 180, padding: '10px 12px', borderRadius: 10,
+            border: '1px solid var(--border-subtle)', background: 'var(--bg-surface)',
+            color: 'var(--text-primary)', fontFamily: 'inherit', fontSize: 14, lineHeight: '20px',
+            resize: 'vertical', boxSizing: 'border-box',
+          }}/>
+        <div style={{ marginTop: 10, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <Button icon="sparkles" size="sm" onClick={generate} disabled={status === 'working' || todayEvents.length === 0}>
+            {status === 'working' ? 'Generating…' : 'Generate handoff'}
+          </Button>
+          {!signed
+            ? <Button variant="verified" size="sm" icon="signature" onClick={sign} disabled={!summary}>Sign handoff</Button>
+            : <Chip tone="ok" icon="check">Signed{signed.source === 'local' ? ' (local)' : ''}</Chip>}
+          <Button variant="outline" size="sm" icon="printer" onClick={printPdf} disabled={!summary}>Print PDF</Button>
+        </div>
+        {status === 'unavailable' && (
+          <div style={{ marginTop: 8, fontSize: 11, color: 'var(--warning-600)', fontWeight: 600 }}>
+            Summarization model not configured on server — write the summary manually.
+          </div>
+        )}
+        {errorMsg && <div style={{ marginTop: 8, fontSize: 11, color: 'var(--critical-600)', fontWeight: 600 }}>{errorMsg}</div>}
+      </div>
+
+      {/* Today sections */}
+      {['symptoms', 'events', 'vitals', 'plan'].map((sec) => {
+        const list = sections[sec];
+        const titles = { symptoms: 'Symptoms', events: 'Events', vitals: 'Vitals', plan: 'Plan' };
+        const icons  = { symptoms: 'activity', events: 'stethoscope', vitals: 'heart-pulse', plan: 'clipboard' };
+        return (
+          <div key={sec}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+              <HIcon name={icons[sec]} size={13} color="var(--text-tertiary)"/>
+              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                {titles[sec]} {list.length > 0 && <span style={{ marginLeft: 4, color: 'var(--text-secondary)' }}>· {list.length}</span>}
+              </span>
+            </div>
+            {list.length === 0
+              ? <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>—</div>
+              : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  {list.map((e) => <EventCard key={e.id || (e.time + e.title)} e={e}/>)}
+                </div>
+              )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* =================================================================
+   Tab 5 · More — secondary surfaces (Upload, Trends, AI Review, etc.)
+   ================================================================= */
+
+/* =================================================================
+   Granular Review primitives — ported verbatim from the tablet's
+   AI Event Summary Review.html so the per-row controls (Slider,
+   NumberStepper, ChipPicker, IconBtn, plus the four editor rows
+   SymptomRow / VitalRow / MedicationRow / PlanRow) behave identically
+   on the phone. Whitespace + sizes tuned for thumb reach (32px → 36px
+   inputs, 12px → 13px labels).
+   ================================================================= */
+
+const VITAL_LABELS = {
+  bp:'Blood pressure', hr:'Heart rate', temp:'Temperature', spo2:'SpO₂',
+  rr:'Respiratory rate', glucose:'Glucose', pain:'Pain', weight:'Weight', other:'Vital',
+};
+const VITAL_UNITS = {
+  bp:'mmHg', hr:'bpm', temp:'°C', spo2:'%', rr:'/min',
+  glucose:'mg/dL', pain:'score', weight:'kg', other:'',
+};
+const VITAL_RANGES = {
+  hr:   { min:30, max:220, step:1,   okLow:60, okHigh:100 },
+  temp: { min:35, max:42,  step:0.1, okLow:36, okHigh:37.5 },
+  spo2: { min:70, max:100, step:1,   okLow:94, okHigh:100 },
+  rr:   { min:8,  max:40,  step:1,   okLow:12, okHigh:20 },
+  pain: { min:0,  max:10,  step:1,   okLow:0,  okHigh:3 },
+};
+
+function inferVitalKind(s) {
+  const t = String(s || '').toLowerCase();
+  if (t.includes('bp') || t.includes('blood pressure')) return 'bp';
+  if (t.includes('hr') || t.includes('heart') || t.includes('pulse')) return 'hr';
+  if (t.includes('temp')) return 'temp';
+  if (t.includes('spo') || t.includes('o2') || t.includes('oxygen')) return 'spo2';
+  if (t.includes('resp') || t.includes('rr')) return 'rr';
+  if (t.includes('glucose') || t.includes('sugar')) return 'glucose';
+  if (t.includes('weight')) return 'weight';
+  if (t.includes('pain')) return 'pain';
+  return 'other';
+}
+
+function coerceSymptom(s) {
+  if (s == null) return { name:'', severity:5, onset:null, text:'' };
+  if (typeof s === 'string') return { name:s, severity:5, onset:null, text:s };
+  const name = s.name || s.text || '';
+  const sev = Number.isFinite(Number(s.severity)) ? Math.max(0, Math.min(10, Math.round(Number(s.severity)))) : 5;
+  return { name, severity: sev, onset: s.onset ?? null, text: s.text || name };
+}
+function coerceVital(v) {
+  if (v == null) return { kind:'other', value:null, valueDiastolic:null, unit:'', text:'' };
+  if (typeof v === 'string') return { kind:'other', value:null, valueDiastolic:null, unit:'', text:v };
+  const kind = v.kind || inferVitalKind(v.label || v.name || v.text);
+  let value = v.value != null && v.value !== '' ? Number(v.value) : null;
+  let valueDiastolic = v.valueDiastolic != null && v.valueDiastolic !== '' ? Number(v.valueDiastolic) : null;
+  if (kind === 'bp' && valueDiastolic == null && typeof v.text === 'string') {
+    const m = v.text.match(/(\d{2,3})\s*\/\s*(\d{2,3})/);
+    if (m) { value = value ?? Number(m[1]); valueDiastolic = Number(m[2]); }
+  }
+  return {
+    kind,
+    value: Number.isFinite(value) ? value : null,
+    valueDiastolic: Number.isFinite(valueDiastolic) ? valueDiastolic : null,
+    unit: v.unit || VITAL_UNITS[kind] || '',
+    text: v.text || '',
+  };
+}
+function coerceMedication(m) {
+  if (m == null) return { name:'', dose:null, route:null, frequency:null, action:'continue', text:'', condition:null };
+  if (typeof m === 'string') return { name:m, dose:null, route:null, frequency:null, action:'continue', text:m, condition:null };
+  const allowed = ['start','continue','stop','change','review'];
+  const name = (m.name || m.drug || '').toString().trim();
+  return {
+    name,
+    dose: m.dose ?? null,
+    route: m.route ?? null,
+    frequency: m.frequency ?? m.freq ?? null,
+    action: allowed.includes(m.action) ? m.action : 'continue',
+    text: m.text || '',
+    condition: (m.condition && String(m.condition).trim()) ? String(m.condition).trim() : null,
+  };
+}
+function coercePlan(p) {
+  if (p == null) return { text:'', dueIn:null, category:null };
+  if (typeof p === 'string') return { text:p, dueIn:null, category:null };
+  return { text: p.text || p.item || '', dueIn: p.dueIn ?? null, category: p.category ?? null };
+}
+
+function IconBtn({ icon, onClick, title, danger, disabled }) {
+  return (
+    <button type="button" onClick={onClick} title={title} disabled={disabled} style={{
+      height: 36, width: 36, borderRadius: 8,
+      border: `1px solid ${danger ? '#F4B9B4' : 'var(--border-subtle)'}`,
+      background: 'var(--bg-canvas)',
+      color: danger ? 'var(--critical-600)' : 'var(--text-tertiary)',
+      cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.4 : 1,
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: 'none',
+    }}>
+      <HIcon name={icon} size={14} strokeWidth={2}/>
+    </button>
+  );
+}
+
+function Slider({ value, onChange, min, max, step = 1, okLow, okHigh, width }) {
+  const v = Number.isFinite(Number(value)) ? Number(value) : min;
+  const inOk = okLow == null ? true : (v >= okLow && v <= okHigh);
+  const trackColor = inOk ? 'var(--verified-border)' : 'var(--warning-600)';
+  return (
+    <input type="range" value={v} min={min} max={max} step={step}
+      onChange={(e) => onChange(Number(e.target.value))}
+      style={{ width: width || '100%', height: 24, accentColor: trackColor, flex: 1 }}/>
+  );
+}
+
+function NumberStepper({ value, onChange, min, max, step = 1, width = 72 }) {
+  return (
+    <input type="number" value={value ?? ''} min={min} max={max} step={step}
+      onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
+      style={{
+        width, height: 36, padding: '0 8px', textAlign: 'right', fontFamily: 'inherit', fontSize: 14,
+        border: '1px solid var(--border-subtle)', borderRadius: 8,
+        background: 'var(--bg-canvas)', color: 'var(--text-primary)', boxSizing: 'border-box',
+      }}/>
+  );
+}
+
+function ChipPicker({ value, options, onChange }) {
+  return (
+    <div style={{ display: 'inline-flex', gap: 4, flexWrap: 'wrap' }}>
+      {options.map((opt) => {
+        const id = typeof opt === 'string' ? opt : opt.id;
+        const label = typeof opt === 'string' ? opt : opt.label;
+        const active = value === id;
+        return (
+          <button key={id} type="button" onClick={() => onChange(id)} style={{
+            height: 28, padding: '0 10px', borderRadius: 999,
+            border: `1px solid ${active ? 'var(--primary-600)' : 'var(--border-subtle)'}`,
+            background: active ? 'var(--primary-50)' : 'var(--bg-canvas)',
+            color: active ? 'var(--primary-700)' : 'var(--text-secondary)',
+            fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+          }}>{label}</button>
+        );
+      })}
+    </div>
+  );
+}
+
+function CardShell({ title, icon, count, children, onAdd, populating }) {
+  return (
+    <div style={{
+      background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+      borderRadius: 12, padding: '12px 12px',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+        <HIcon name={icon} size={16} color="var(--ai-text)" strokeWidth={2}/>
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ai-text)' }}>{title}</div>
+        <div style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 600 }}>
+          {populating && count === 0 ? 'populating…' : `${count} item${count === 1 ? '' : 's'}`}
+        </div>
+      </div>
+      {count === 0 && populating && (
+        <div style={{
+          fontSize: 12, color: 'var(--ai-text)', fontStyle: 'italic', padding: '4px 0 8px',
+          display: 'flex', alignItems: 'center', gap: 8,
+        }}>
+          <span style={{
+            width: 12, height: 12, borderRadius: 999,
+            border: '1.5px solid var(--ai-chip-bg)',
+            borderTopColor: 'var(--ai-text)',
+            animation: 'aiSpin 0.9s linear infinite',
+          }}/>
+          Cleaning the transcript…
+        </div>
+      )}
+      {count === 0 && !populating && (
+        <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic', padding: '4px 0 8px' }}>
+          None detected yet.
+        </div>
+      )}
+      {count > 0 && <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>{children}</div>}
+      {onAdd && (
+        <div style={{ marginTop: 10 }}>
+          <button type="button" onClick={onAdd} style={{
+            height: 36, width: '100%', borderRadius: 8,
+            border: '1px dashed var(--border-default)',
+            background: 'transparent', color: 'var(--primary-700)',
+            fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+          }}>
+            <HIcon name="plus" size={14} strokeWidth={2.25}/> Add manually
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SymptomRowM({ s, onChange, onRemove }) {
+  const sev = s.severity ?? 5;
+  const sevColor = sev >= 7 ? 'var(--critical-600)' : sev >= 4 ? 'var(--warning-600)' : 'var(--verified-text)';
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '10px',
+      background: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)', borderRadius: 10 }}>
+      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <input type="text" value={s.name || ''} placeholder="Symptom"
+          onChange={(e) => onChange({ ...s, name: e.target.value, text: e.target.value })}
+          style={{ flex: 1, height: 36, padding: '0 10px', fontFamily: 'inherit', fontSize: 14,
+                   border: '1px solid var(--border-subtle)', borderRadius: 8,
+                   background: 'var(--bg-surface)', color: 'var(--text-primary)', minWidth: 0 }}/>
+        <IconBtn icon="x" onClick={onRemove} title="Remove" danger/>
+      </div>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <input type="text" value={s.onset || ''} placeholder="onset (e.g. 2 h ago)"
+          onChange={(e) => onChange({ ...s, onset: e.target.value || null })}
+          style={{ flex: 1, height: 32, padding: '0 10px', fontFamily: 'inherit', fontSize: 12,
+                   border: '1px solid var(--border-subtle)', borderRadius: 8,
+                   background: 'var(--bg-surface)', color: 'var(--text-secondary)', minWidth: 0 }}/>
+      </div>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <span style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 700, width: 60, flex: 'none', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Severity</span>
+        <Slider value={sev} onChange={(n) => onChange({ ...s, severity: n })}
+          min={0} max={10} step={1} okLow={0} okHigh={3}/>
+        <span style={{ fontSize: 13, fontWeight: 700, color: sevColor, width: 36, textAlign: 'right', flex: 'none' }}>{sev}/10</span>
+      </div>
+    </div>
+  );
+}
+
+function VitalRowM({ v, onChange, onRemove }) {
+  const range = VITAL_RANGES[v.kind];
+  const kindOptions = Object.keys(VITAL_LABELS).map((k) => ({ id: k, label: VITAL_LABELS[k] }));
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '10px',
+      background: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)', borderRadius: 10 }}>
+      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <select value={v.kind} onChange={(e) => {
+          const k = e.target.value;
+          onChange({ ...v, kind: k, unit: VITAL_UNITS[k] || v.unit, text: '' });
+        }} style={{
+          height: 36, padding: '0 8px', fontFamily: 'inherit', fontSize: 13,
+          border: '1px solid var(--border-subtle)', borderRadius: 8,
+          background: 'var(--bg-surface)', color: 'var(--text-primary)', flex: 1, minWidth: 0,
+        }}>
+          {kindOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+        </select>
+        <IconBtn icon="x" onClick={onRemove} title="Remove" danger/>
+      </div>
+      <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+        {v.kind === 'bp' ? (
+          <>
+            <NumberStepper value={v.value} onChange={(n) => onChange({ ...v, value: n, text: '' })} min={50} max={250} width={72}/>
+            <span style={{ color: 'var(--text-tertiary)', fontWeight: 700 }}>/</span>
+            <NumberStepper value={v.valueDiastolic} onChange={(n) => onChange({ ...v, valueDiastolic: n, text: '' })} min={30} max={150} width={72}/>
+            <span style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>mmHg</span>
+          </>
+        ) : (
+          <>
+            <NumberStepper value={v.value} onChange={(n) => onChange({ ...v, value: n, text: '' })}
+              min={range?.min} max={range?.max} step={range?.step || 1} width={84}/>
+            <input type="text" value={v.unit || ''} placeholder="unit"
+              onChange={(e) => onChange({ ...v, unit: e.target.value })}
+              style={{ width: 72, height: 36, padding: '0 8px', fontFamily: 'inherit', fontSize: 12,
+                       border: '1px solid var(--border-subtle)', borderRadius: 8,
+                       background: 'var(--bg-surface)', color: 'var(--text-secondary)', boxSizing: 'border-box' }}/>
+          </>
+        )}
+      </div>
+      {range && v.kind !== 'bp' && (
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <Slider value={v.value ?? range.min} onChange={(n) => onChange({ ...v, value: n, text: '' })}
+            min={range.min} max={range.max} step={range.step || 1}
+            okLow={range.okLow} okHigh={range.okHigh}/>
+          <span style={{ fontSize: 11, color: 'var(--text-tertiary)', flex: 'none' }}>
+            {range.min}–{range.max} {v.unit}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MedicationRowM({ m, onChange, onRemove }) {
+  const hasCanonical = (m.name || '').trim().length > 0;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '10px',
+      background: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)', borderRadius: 10 }}>
+      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <input type="text" value={m.name || ''} placeholder="Drug name (e.g. Pantocid)"
+          onChange={(e) => onChange({ ...m, name: e.target.value, text: '' })}
+          style={{ flex: 1, height: 38, padding: '0 12px',
+                   fontFamily: 'inherit', fontSize: 14, fontWeight: 700,
+                   border: `1.5px solid ${hasCanonical ? 'var(--primary-600)' : 'var(--ai-border)'}`,
+                   borderRadius: 8,
+                   background: hasCanonical ? 'var(--primary-50)' : 'var(--ai-bg)',
+                   color: hasCanonical ? 'var(--primary-700)' : 'var(--ai-text)',
+                   minWidth: 0, boxSizing: 'border-box' }}/>
+        <IconBtn icon="x" onClick={onRemove} title="Remove" danger/>
+      </div>
+      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <input type="text" value={m.dose || ''} placeholder="dose"
+          onChange={(e) => onChange({ ...m, dose: e.target.value || null, text: '' })}
+          style={{ flex: 1, height: 32, padding: '0 10px', fontFamily: 'inherit', fontSize: 12,
+                   border: '1px solid var(--border-subtle)', borderRadius: 8,
+                   background: 'var(--bg-surface)', color: 'var(--text-secondary)', minWidth: 0, boxSizing: 'border-box' }}/>
+      </div>
+      {!hasCanonical && (
+        <div style={{ fontSize: 11, color: 'var(--ai-text)', fontWeight: 600 }}>
+          ⚠ No canonical drug name — please type it.
+        </div>
+      )}
+      <div>
+        <div style={{ fontSize: 10, color: 'var(--text-tertiary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>Route</div>
+        <ChipPicker value={m.route || ''} onChange={(id) => onChange({ ...m, route: id || null, text: '' })}
+          options={[{ id:'', label:'—' },{ id:'oral', label:'PO' },{ id:'iv', label:'IV' },{ id:'im', label:'IM' },{ id:'sc', label:'SC' },{ id:'inh', label:'Inh' },{ id:'topical', label:'Top' }]}/>
+      </div>
+      <div>
+        <div style={{ fontSize: 10, color: 'var(--text-tertiary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>Frequency</div>
+        <ChipPicker value={m.frequency || ''} onChange={(id) => onChange({ ...m, frequency: id || null, text: '' })}
+          options={[{ id:'', label:'—' },{ id:'OD', label:'OD' },{ id:'BD', label:'BD' },{ id:'TDS', label:'TDS' },{ id:'QID', label:'QID' },{ id:'PRN', label:'PRN' },{ id:'stat', label:'stat' }]}/>
+      </div>
+      <div>
+        <div style={{ fontSize: 10, color: 'var(--text-tertiary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>Action</div>
+        <ChipPicker value={m.action} onChange={(id) => onChange({ ...m, action: id })}
+          options={[{ id:'continue', label:'continue' },{ id:'start', label:'start' },{ id:'stop', label:'stop' },{ id:'change', label:'change' },{ id:'review', label:'review' }]}/>
+      </div>
+      <input type="text" value={m.condition || ''} placeholder="When? (e.g. for fever)"
+        onChange={(e) => onChange({ ...m, condition: e.target.value || null })}
+        style={{ height: 32, padding: '0 10px', fontFamily: 'inherit', fontSize: 12,
+                 border: '1px solid var(--border-subtle)', borderRadius: 8,
+                 background: 'var(--bg-surface)', color: 'var(--text-secondary)', boxSizing: 'border-box' }}/>
+    </div>
+  );
+}
+
+function PlanRowM({ p, onChange, onRemove }) {
+  const DUE_OPTIONS = [
+    { id:'',         label:'now' },
+    { id:'1 h',      label:'1 h' },
+    { id:'6 h',      label:'6 h' },
+    { id:'today',    label:'today' },
+    { id:'tomorrow', label:'tmrw' },
+  ];
+  const presetIds = new Set(DUE_OPTIONS.map((o) => o.id).filter(Boolean));
+  const chipValue = presetIds.has(p.dueIn || '') ? (p.dueIn || '') : '';
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '10px',
+      background: 'var(--bg-canvas)', border: '1px solid var(--border-subtle)', borderRadius: 10 }}>
+      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <input type="text" value={p.text || ''} placeholder="Plan item (e.g. Repeat CBC)"
+          onChange={(e) => onChange({ ...p, text: e.target.value })}
+          style={{ flex: 1, height: 36, padding: '0 10px', fontFamily: 'inherit', fontSize: 14,
+                   border: '1px solid var(--border-subtle)', borderRadius: 8,
+                   background: 'var(--bg-surface)', color: 'var(--text-primary)', minWidth: 0, boxSizing: 'border-box' }}/>
+        <IconBtn icon="x" onClick={onRemove} title="Remove" danger/>
+      </div>
+      <div>
+        <div style={{ fontSize: 10, color: 'var(--text-tertiary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>Due</div>
+        <ChipPicker value={chipValue} onChange={(id) => onChange({ ...p, dueIn: id || null })}
+          options={DUE_OPTIONS}/>
+      </div>
+      <div>
+        <div style={{ fontSize: 10, color: 'var(--text-tertiary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>Category</div>
+        <ChipPicker value={p.category || ''} onChange={(id) => onChange({ ...p, category: id || null })}
+          options={[{ id:'', label:'—' },{ id:'test', label:'test' },{ id:'imaging', label:'img' },{ id:'consult', label:'cons' },{ id:'med-change', label:'med' },{ id:'discharge', label:'disch' },{ id:'follow-up', label:'f/u' }]}/>
+      </div>
+    </div>
+  );
+}
+
+function ReviewModal({ pending, header, onClose, onSigned, onContinueRecording }) {
+  // Full granular AI Event Review — transcript edit + four per-row editors
+  // (symptoms / vitals / meds / plan). Matches the tablet's controls so a
+  // doctor can fully sign off from the phone instead of having to walk
+  // back to the tablet.
+  const [transcript, setTranscript] = useState(pending?.transcript || '');
+  const [symptoms, setSymptoms] = useState(() => (pending?.extraction?.symptoms || []).map(coerceSymptom));
+  const [vitals, setVitals]     = useState(() => (pending?.extraction?.vitals    || []).map(coerceVital));
+  const [meds, setMeds]         = useState(() => (pending?.extraction?.medications || []).map(coerceMedication));
+  const [plan, setPlan]         = useState(() => (pending?.extraction?.plan       || []).map(coercePlan));
+  const [populating, setPopulating] = useState(pending?.requestedExtractionMode === 'full');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [signed, setSigned] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  // In "final" mode the tablet hands us a transcript but no extraction —
+  // we have to ask /extract-final ourselves and populate the row editors
+  // once it comes back. Non-blocking, no spinner over the transcript.
+  useEffect(() => {
+    if (pending?.requestedExtractionMode === 'full' && transcript) {
+      (async () => {
+        try {
+          const r = await fetch(`${API_BASE}/api/v1/ai/extract-final`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              transcript, patientId: PATIENT_ID,
+              displayName: header?.displayName, mrn: header?.mrn,
+              encounterId: header?.encounterId, audit: true,
+            }),
+          });
+          const j = await r.json();
+          const e = j?.extraction || {};
+          setSymptoms((e.symptoms    || []).map(coerceSymptom));
+          setVitals  ((e.vitals      || []).map(coerceVital));
+          setMeds    ((e.medications || []).map(coerceMedication));
+          setPlan    ((e.plan        || []).map(coercePlan));
+        } catch {} finally { setPopulating(false); }
+      })();
+    }
+  }, []); // eslint-disable-line
+
+  const structured = useMemo(() => ({
+    symptoms:    symptoms.filter((s) => (s.name || s.text || '').trim()),
+    vitals:      vitals.filter((v)   => v.value != null || v.valueDiastolic != null),
+    medications: meds.filter((m)     => (m.name || '').trim()),
+    plan:        plan.filter((p)     => (p.text || '').trim()),
+  }), [symptoms, vitals, meds, plan]);
+
+  async function signNow() {
+    setErrorMsg(''); setBusy(true);
+    try {
+      const draft = await fetch(`${API_BASE}/api/v1/record/draft-composition`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          patientId: PATIENT_ID, title: 'Round note',
+          type: 'Clinical round', text: transcript, structured,
+        }),
+      }).then((r) => r.json());
+      if (!draft.id) throw new Error(draft.error || 'draft failed');
+      const sg = await fetch(`${API_BASE}/api/v1/record/sign-composition`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          compositionId: draft.id, patientId: PATIENT_ID,
+          practitionerDisplay: header?.attending || 'Clinician',
+          title: 'Round note', type: 'Clinical round',
+          text: transcript, structured,
+        }),
+      }).then((r) => r.json());
+      if (!sg.compositionId) throw new Error(sg.error || 'sign failed');
+      setSigned(sg);
+      try { localStorage.removeItem(`healther.liveCapture.${PATIENT_ID}`); } catch {}
+      onSigned && onSigned(sg);
+    } catch (e) { setErrorMsg(e.message); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <div style={{
+      position: 'absolute', inset: 0, zIndex: 200,
+      background: 'rgba(15, 31, 44, 0.42)', backdropFilter: 'blur(2px)',
+      display: 'flex', alignItems: 'flex-end',
+    }}>
+      <div style={{
+        background: 'var(--bg-surface)',
+        width: '100%', maxHeight: '94%',
+        borderTopLeftRadius: 18, borderTopRightRadius: 18,
+        boxShadow: '0 -20px 60px rgba(0,0,0,0.28)',
+        display: 'flex', flexDirection: 'column',
+      }}>
+        {/* Drag handle */}
+        <div style={{ padding: '8px 0 4px', display: 'flex', justifyContent: 'center' }}>
+          <span style={{ width: 36, height: 4, borderRadius: 2, background: 'var(--border-default)' }}/>
+        </div>
+        <div style={{
+          padding: '4px 14px 10px',
+          borderBottom: '1px solid var(--border-subtle)',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 17, fontWeight: 600 }}>Review &amp; sign</div>
+            <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
+              Edit each fact, sign when it's right.
+            </div>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close" style={{
+            width: 'var(--touch-min)', height: 'var(--touch-min)', borderRadius: 10, background: 'var(--bg-subtle)',
+            border: 0, cursor: 'pointer', flex: 'none',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <HIcon name="x" size={18}/>
+          </button>
+        </div>
+
+        <div className="thin-scroll" style={{
+          flex: 1, minHeight: 0, overflow: 'auto', padding: 14,
+          display: 'flex', flexDirection: 'column', gap: 12,
+          background: 'var(--bg-canvas)',
+        }}>
+          {/* Transcript */}
+          <div style={{
+            background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+            borderRadius: 12, padding: 12,
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+              <HIcon name="file-text" size={14} color="var(--text-secondary)"/>
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)' }}>Transcript</div>
+            </div>
+            <textarea value={transcript} onChange={(e) => setTranscript(e.target.value)}
+              style={{
+                width: '100%', minHeight: 120, padding: '10px 12px', borderRadius: 10,
+                border: '1px solid var(--border-subtle)', background: 'var(--bg-canvas)',
+                fontFamily: 'inherit', fontSize: 14, lineHeight: '20px', resize: 'vertical',
+                boxSizing: 'border-box',
+              }}/>
+          </div>
+
+          {/* Symptoms */}
+          <CardShell title="Symptoms" icon="activity" count={symptoms.length} populating={populating}
+            onAdd={() => setSymptoms((arr) => [...arr, coerceSymptom({ name: '' })])}>
+            {symptoms.map((s, i) => (
+              <SymptomRowM key={i} s={s}
+                onChange={(next) => setSymptoms((arr) => arr.map((x, j) => j === i ? next : x))}
+                onRemove={() => setSymptoms((arr) => arr.filter((_, j) => j !== i))}/>
+            ))}
+          </CardShell>
+
+          {/* Vitals */}
+          <CardShell title="Vitals" icon="heart-pulse" count={vitals.length} populating={populating}
+            onAdd={() => setVitals((arr) => [...arr, coerceVital({ kind: 'hr', value: 80, unit: 'bpm' })])}>
+            {vitals.map((v, i) => (
+              <VitalRowM key={i} v={v}
+                onChange={(next) => setVitals((arr) => arr.map((x, j) => j === i ? next : x))}
+                onRemove={() => setVitals((arr) => arr.filter((_, j) => j !== i))}/>
+            ))}
+          </CardShell>
+
+          {/* Medications */}
+          <CardShell title="Medications" icon="pill" count={meds.length} populating={populating}
+            onAdd={() => setMeds((arr) => [...arr, coerceMedication({ name: '', action: 'continue' })])}>
+            {meds.map((m, i) => (
+              <MedicationRowM key={i} m={m}
+                onChange={(next) => setMeds((arr) => arr.map((x, j) => j === i ? next : x))}
+                onRemove={() => setMeds((arr) => arr.filter((_, j) => j !== i))}/>
+            ))}
+          </CardShell>
+
+          {/* Plan */}
+          <CardShell title="Plan" icon="clipboard" count={plan.length} populating={populating}
+            onAdd={() => setPlan((arr) => [...arr, coercePlan({ text: '' })])}>
+            {plan.map((p, i) => (
+              <PlanRowM key={i} p={p}
+                onChange={(next) => setPlan((arr) => arr.map((x, j) => j === i ? next : x))}
+                onRemove={() => setPlan((arr) => arr.filter((_, j) => j !== i))}/>
+            ))}
+          </CardShell>
+
+          {errorMsg && (
+            <div style={{
+              padding: '8px 10px', background: 'var(--critical-bg)', borderLeft: '4px solid var(--critical-600)',
+              borderRadius: 8, fontSize: 12, color: 'var(--critical-600)', fontWeight: 600,
+            }}>{errorMsg}</div>
+          )}
+        </div>
+
+        {/* Action bar — Continue / Sign */}
+        <div style={{
+          padding: '10px 14px calc(10px + env(safe-area-inset-bottom, 0px))',
+          borderTop: '1px solid var(--border-subtle)', display: 'flex', gap: 8,
+          background: 'var(--bg-surface)',
+        }}>
+          {!signed && (
+            <Button variant="outline" icon="mic" onClick={onContinueRecording} style={{ flex: 1 }}>
+              Continue
+            </Button>
+          )}
+          {!signed
+            ? <Button variant="verified" icon="signature" onClick={signNow} disabled={!transcript || busy} style={{ flex: 2 }}>
+                {busy ? 'Signing…' : 'Sign &amp; add to chart'}
+              </Button>
+            : <Chip tone="ok" icon="check" style={{ flex: 2, height: 44, justifyContent: 'center' }}>Signed</Chip>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function UploadCard({ header, onLogged }) {
+  const [files, setFiles] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const cameraRef = useRef(null);
+  const fileRef = useRef(null);
+
+  async function ingest(file) {
+    setBusy(true); setMsg('');
+    try {
+      const form = new FormData(); form.append('file', file);
+      form.append('patientId', PATIENT_ID);
+      if (header?.encounterId) form.append('encounterId', header.encounterId);
+      const up = await fetch(`${API_BASE}/api/v1/upload/binary`, { method: 'POST', body: form });
+      if (!up.ok) throw new Error('Upload failed (' + up.status + ').');
+      const j = await up.json();
+      setFiles((prev) => [{ name: file.name, url: j.url, at: new Date().toISOString() }, ...prev]);
+      setMsg('Uploaded ✓');
+      try {
+        await fetch(`${API_BASE}/api/v1/upload/auto-draft`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            patientId: PATIENT_ID, documentReferenceId: j.documentReferenceId,
+            url: j.url, name: file.name,
+          }),
+        });
+      } catch {}
+      onLogged && onLogged();
+    } catch (e) { setMsg(e.message); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <div style={{
+      background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+      borderRadius: 14, padding: 12, display: 'flex', flexDirection: 'column', gap: 10,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <HIcon name="paperclip" size={16} color="var(--primary-700)"/>
+        <div style={{ fontSize: 14, fontWeight: 600 }}>Upload report or photo</div>
+      </div>
+      <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+        Snap a wound photo, prescription, or lab report. We OCR and draft a timeline entry for you to sign.
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <Button variant="outline" icon="camera" onClick={() => cameraRef.current?.click()} disabled={busy}>Camera</Button>
+        <Button variant="outline" icon="folder-open" onClick={() => fileRef.current?.click()} disabled={busy}>From files</Button>
+      </div>
+      <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden
+        onChange={(e) => { const f = e.target.files?.[0]; if (f) ingest(f); e.target.value = ''; }}/>
+      <input ref={fileRef} type="file" accept="image/*,application/pdf" hidden
+        onChange={(e) => { const f = e.target.files?.[0]; if (f) ingest(f); e.target.value = ''; }}/>
+      {busy && <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Uploading…</div>}
+      {msg && <div style={{ fontSize: 12, color: 'var(--verified-text)', fontWeight: 600 }}>{msg}</div>}
+      {files.length > 0 && (
+        <div style={{ marginTop: 4, display: 'flex', flexDirection: 'column', gap: 4 }}>
+          {files.map((f, i) => (
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
+              <HIcon name="check" size={12} color="var(--verified-border)"/>
+              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.name}</span>
+              {f.url && <a href={f.url} target="_blank" rel="noopener" style={{ color: 'var(--primary-700)' }}>Open</a>}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* =================================================================
+   TRENDS — real line charts per vital, mirroring Trends.html's
+   Sparkline component but sized for a 390px viewport. Each card
+   gets its own scrollable region only as a last resort; we
+   prefer to stack charts vertically so each is a comfortable
+   reading width (~322px = 390 - 14*2 - 12*2 inner padding).
+   ================================================================= */
+
+const TREND_SERIES_META = {
+  temperature_c:    { title: 'Temperature',     unit: '°F',   color: '#C9810F', icon: 'thermometer',  normalRange: [97.0, 99.0], axisRange: [95, 104], tickStep: 1 },
+  heart_rate:       { title: 'Heart rate',      unit: 'bpm',  color: '#0F6D8C', icon: 'heart-pulse',  normalRange: [60, 100],    axisRange: [40, 140], tickStep: 20 },
+  spo2:             { title: 'SpO₂',            unit: '%',    color: '#2E9D6B', icon: 'activity',     normalRange: [95, 100],    axisRange: [85, 100], tickStep: 3 },
+  blood_pressure:   { title: 'Blood pressure',  unit: 'mmHg', color: '#C8342B', icon: 'heart',        normalRange: [80, 130],    axisRange: [50, 170], tickStep: 20 },
+  respiratory_rate: { title: 'Respiratory rate', unit: '/min', color: '#8B5A0B', icon: 'wind',         normalRange: [12, 20],     axisRange: [8, 32],   tickStep: 4 },
+};
+
+function buildTicksMobile(min, max, step) {
+  const out = [];
+  const start = Math.ceil(min / step) * step;
+  for (let v = start; v <= max + 1e-6; v += step) out.push(Number(v.toFixed(6)));
+  return out;
+}
+function fmtAxisTimeMobile(ms) {
+  const d = new Date(ms);
+  const h = d.getHours(), m = d.getMinutes();
+  const hh = ((h + 11) % 12) + 1;
+  const mm = m < 10 ? `0${m}` : `${m}`;
+  return `${hh}:${mm}${h < 12 ? 'a' : 'p'}`;
+}
+function fmtAxisDateMobile(ms) {
+  const d = new Date(ms);
+  const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+  return `${mon} ${d.getDate()}`;
+}
+
+function MobileSparkline({ points, color = '#0F6D8C', unit, normalRange, axisRange, tickStep }) {
+  if (!points || !points.length) {
+    return <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic', padding: '20px 0', textAlign: 'center' }}>No data yet.</div>;
+  }
+  const usable = points.filter((p) => p && p.at && Number.isFinite(Number(p.value)));
+  if (!usable.length) return <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>No numeric values.</div>;
+  const hasDia = usable.some((p) => Number.isFinite(Number(p.valueDiastolic)));
+  const allValues = usable.flatMap((p) => hasDia && Number.isFinite(Number(p.valueDiastolic))
+    ? [Number(p.value), Number(p.valueDiastolic)] : [Number(p.value)]);
+  const dataMin = Math.min(...allValues);
+  const dataMax = Math.max(...allValues);
+  const min = axisRange ? Math.min(axisRange[0], dataMin) : dataMin;
+  const max = axisRange ? Math.max(axisRange[1], dataMax) : dataMax;
+  const w = 322, h = 150;
+  const padL = 36, padR = 10, padT = 14, padB = 26;
+  const innerW = w - padL - padR;
+  const innerH = h - padT - padB;
+  const range = (max - min) || 1;
+  const tMin = Math.min(...usable.map((p) => new Date(p.at).getTime()));
+  const tMax = Math.max(...usable.map((p) => new Date(p.at).getTime()));
+  const tRange = (tMax - tMin) || 1;
+  const xFor = (p) => usable.length === 1
+    ? padL + innerW / 2
+    : padL + ((new Date(p.at).getTime() - tMin) / tRange) * innerW;
+  const yFor = (v) => padT + innerH - ((v - min) / range) * innerH;
+  const sorted = [...usable].sort((a, b) => new Date(a.at) - new Date(b.at));
+  const pathSys = sorted.map((p, i) => `${i === 0 ? 'M' : 'L'}${xFor(p).toFixed(1)},${yFor(Number(p.value)).toFixed(1)}`).join(' ');
+  const pathDia = hasDia
+    ? sorted.filter((p) => Number.isFinite(Number(p.valueDiastolic)))
+        .map((p, i) => `${i === 0 ? 'M' : 'L'}${xFor(p).toFixed(1)},${yFor(Number(p.valueDiastolic)).toFixed(1)}`).join(' ')
+    : null;
+  const yStep = tickStep || (() => {
+    const r = max - min;
+    if (r <= 4) return 1;
+    if (r <= 12) return 2;
+    if (r <= 30) return 5;
+    if (r <= 60) return 10;
+    if (r <= 150) return 20;
+    return 50;
+  })();
+  const yTicks = buildTicksMobile(min, max, yStep);
+  const xTickCount = usable.length >= 2 ? 3 : 0;
+  const xTicks = xTickCount > 0 ? [tMin, (tMin + tMax) / 2, tMax] : [];
+  const sameDay = new Date(tMin).toDateString() === new Date(tMax).toDateString();
+  const last = sorted[sorted.length - 1];
+  return (
+    <div>
+      <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid meet" style={{ display: 'block' }}>
+        <rect x={padL} y={padT} width={innerW} height={innerH}
+          fill="#FCFDFE" stroke="var(--border-subtle)" strokeWidth="1" rx="4"/>
+        {Array.isArray(normalRange) && normalRange.length === 2 && (() => {
+          const yTop = yFor(normalRange[1]);
+          const yBot = yFor(normalRange[0]);
+          const yT = Math.max(padT, Math.min(yTop, yBot));
+          const yB = Math.min(padT + innerH, Math.max(yTop, yBot));
+          if (yB <= yT) return null;
+          return (
+            <g>
+              <rect x={padL} y={yT} width={innerW} height={yB - yT} fill={color} opacity={0.08}/>
+              <text x={padL + innerW - 4} y={yT + 9} textAnchor="end" fontSize="8" fontWeight="600" fill={color} opacity={0.55}>normal</text>
+            </g>
+          );
+        })()}
+        {yTicks.map((v, i) => {
+          const y = yFor(v);
+          if (y < padT - 0.5 || y > padT + innerH + 0.5) return null;
+          return (
+            <g key={`y${i}`}>
+              <line x1={padL} y1={y} x2={padL + innerW} y2={y}
+                stroke="var(--border-subtle)" strokeWidth="1"
+                strokeDasharray="2 4" opacity={0.55}/>
+              <text x={padL - 5} y={y + 3} textAnchor="end" fontSize="9" fill="var(--text-tertiary)" fontWeight="500">{v}</text>
+            </g>
+          );
+        })}
+        <line x1={padL} y1={padT + innerH} x2={padL + innerW} y2={padT + innerH}
+          stroke="var(--border-default)" strokeWidth="1"/>
+        {xTicks.map((ms, i) => {
+          const x = usable.length === 1 ? padL + innerW / 2 : padL + ((ms - tMin) / tRange) * innerW;
+          return (
+            <g key={`x${i}`}>
+              <line x1={x} y1={padT + innerH} x2={x} y2={padT + innerH + 3} stroke="var(--border-default)" strokeWidth="1"/>
+              <text x={x} y={padT + innerH + 12} textAnchor="middle" fontSize="9" fill="var(--text-tertiary)" fontWeight="500">{fmtAxisTimeMobile(ms)}</text>
+            </g>
+          );
+        })}
+        {sameDay && xTicks.length > 0 && (
+          <text x={padL} y={padT + innerH + 22} textAnchor="start" fontSize="9" fill="var(--text-tertiary)" opacity={0.85}>{fmtAxisDateMobile(tMin)}</text>
+        )}
+        {unit && (
+          <text x={padL - 5} y={padT - 4} fontSize="9" fontWeight="700" fill={color} textAnchor="end">{unit}</text>
+        )}
+        <path d={pathSys} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"/>
+        {pathDia && <path d={pathDia} fill="none" stroke="#7A8896" strokeWidth="1.75" strokeDasharray="3 3" strokeLinejoin="round" strokeLinecap="round"/>}
+        {sorted.map((p, i) => (
+          <g key={i}>
+            <circle cx={xFor(p)} cy={yFor(Number(p.value))} r={3.5} fill="#fff"/>
+            <circle cx={xFor(p)} cy={yFor(Number(p.value))} r={2.5} fill={color}/>
+            {hasDia && Number.isFinite(Number(p.valueDiastolic)) && (
+              <>
+                <circle cx={xFor(p)} cy={yFor(Number(p.valueDiastolic))} r={3.5} fill="#fff"/>
+                <circle cx={xFor(p)} cy={yFor(Number(p.valueDiastolic))} r={2.5} fill="#7A8896"/>
+              </>
+            )}
+          </g>
+        ))}
+      </svg>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10.5, color: 'var(--text-tertiary)', marginTop: 4, fontWeight: 500 }}>
+        <span>min <strong style={{ color: 'var(--text-secondary)' }}>{dataMin}{unit ? ' ' + unit : ''}</strong></span>
+        <span>last <strong style={{ color: 'var(--text-primary)' }}>{last.value}{hasDia && Number.isFinite(Number(last.valueDiastolic)) ? '/' + last.valueDiastolic : ''}{unit ? ' ' + unit : ''}</strong></span>
+        <span>max <strong style={{ color: 'var(--text-secondary)' }}>{dataMax}{unit ? ' ' + unit : ''}</strong></span>
+      </div>
+    </div>
+  );
+}
+
+function TrendsCard({ ctx }) {
+  const [data, setData] = useState(null);
+  const [narration, setNarration] = useState('');
+  const [working, setWorking] = useState(false);
+
+  useEffect(() => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/events`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((j) => { if (j) setData(j); })
+      .catch(() => {});
+  }, []);
+
+  const series = data?.vitals || {};
+  // Preserve the SERIES_META order so the most clinically scanned vitals
+  // (temp, HR, SpO₂, BP, RR) always appear top-to-bottom.
+  const visible = Object.keys(TREND_SERIES_META).filter((k) =>
+    Array.isArray(series[k]) && series[k].length > 0);
+
+  async function generateNarration() {
+    setWorking(true);
+    try {
+      const text = JSON.stringify(series);
+      const r = await fetch(`${API_BASE}/api/v1/ai/summarize`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, task: 'trend_narration', patientId: PATIENT_ID, audit: true }),
+      });
+      const j = await r.json();
+      setNarration(j.text || '');
+    } catch {} finally { setWorking(false); }
+  }
+
+  return (
+    <div style={{
+      background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+      borderRadius: 14, padding: 12,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+        <HIcon name="trending-up" size={16} color="var(--primary-700)"/>
+        <div style={{ fontSize: 14, fontWeight: 700 }}>Trends</div>
+        <Button variant="ghost" size="sm" icon="sparkles" onClick={generateNarration} disabled={working || visible.length === 0}
+          style={{ marginLeft: 'auto' }}>
+          {working ? 'Narrating…' : 'AI narrate'}
+        </Button>
+      </div>
+      {visible.length === 0
+        ? <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic', padding: '20px 0', textAlign: 'center' }}>
+            No vital series yet — capture a round to populate trends.
+          </div>
+        : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {visible.map((k) => {
+              const meta = TREND_SERIES_META[k];
+              const pts = series[k];
+              const last = pts[pts.length - 1];
+              return (
+                <div key={k} style={{
+                  background: 'var(--bg-canvas)', borderRadius: 12, padding: '10px 12px',
+                  border: '1px solid var(--border-subtle)',
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 4 }}>
+                    <HIcon name={meta.icon} size={14} color={meta.color}/>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>{meta.title}</div>
+                    <div className="t-num" style={{ marginLeft: 'auto', fontSize: 14, fontWeight: 700, color: meta.color }}>
+                      {last?.value ?? '—'}{last && Number.isFinite(Number(last.valueDiastolic)) ? `/${last.valueDiastolic}` : ''}
+                      <span style={{ fontSize: 10, color: 'var(--text-tertiary)', fontWeight: 500, marginLeft: 4 }}>{meta.unit}</span>
+                    </div>
+                  </div>
+                  <MobileSparkline points={pts}
+                    color={meta.color} unit={meta.unit}
+                    normalRange={meta.normalRange}
+                    axisRange={meta.axisRange}
+                    tickStep={meta.tickStep}/>
+                  <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 4, fontWeight: 500 }}>
+                    {pts.length} reading{pts.length === 1 ? '' : 's'} · normal {meta.normalRange[0]}–{meta.normalRange[1]} {meta.unit}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      {narration && (
+        <div style={{
+          marginTop: 10, padding: 10, borderLeft: '3px solid var(--ai-border)',
+          background: 'var(--ai-bg)', borderRadius: 8,
+          fontSize: 12, color: 'var(--ai-text)', lineHeight: '17px',
+        }}>{narration}</div>
+      )}
+    </div>
+  );
+}
+
+function MoreTab({ ctx, pending, onClearPending, onRefresh, onOpenReview }) {
+  const header = ctx?.header;
+  const hasPending = !!pending;
+  return (
+    <div className="thin-scroll" style={{
+      flex: 1, minHeight: 0, overflow: 'auto', padding: 14,
+      background: 'var(--bg-canvas)', display: 'flex', flexDirection: 'column', gap: 14,
+    }}>
+      {hasPending && (
+        <div style={{
+          background: 'var(--ai-bg)', borderLeft: '4px solid var(--ai-border)',
+          border: '1px solid var(--border-subtle)', borderRadius: 12, padding: 12,
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+            <HIcon name="sparkles" size={14} color="var(--ai-text)"/>
+            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ai-text)' }}>
+              You have an unsigned round
+            </div>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--ai-text)', marginBottom: 8 }}>
+            Review the AI-drafted transcript and chips, then sign to add the round to the chart.
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <Button variant="verified" size="sm" icon="signature" onClick={onOpenReview}>Review &amp; sign</Button>
+            <Button variant="outline" size="sm" onClick={onClearPending}>Discard</Button>
+          </div>
+        </div>
+      )}
+      <UploadCard header={header} onLogged={onRefresh}/>
+      <TrendsCard ctx={ctx}/>
+
+      <div style={{
+        background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+        borderRadius: 14, padding: 12,
+      }}>
+        <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8 }}>Open on tablet</div>
+        <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 10 }}>
+          Continue this session on the bedside tablet (same patient, same in-progress capture).
+        </div>
+        <Button variant="outline" icon="external-link" onClick={() => {
+          const url = `/prototypes/02-bedside-tablet/index.html?patient=${encodeURIComponent(PATIENT_ID)}${BED_ID ? `&bed=${encodeURIComponent(BED_ID)}` : ''}&tab=record`;
+          window.open(url, '_blank', 'noopener');
+        }}>Open bedside tablet</Button>
+      </div>
+
+      <div style={{
+        background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+        borderRadius: 14, padding: 12,
+      }}>
+        <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>End session</div>
+        <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 10 }}>
+          Discharge the patient or release the bed. Generates a printable discharge summary.
+        </div>
+        <Button variant="warn" icon="log-out" onClick={() => {
+          if (!confirm('Discharge ' + (header?.displayName || 'this patient') + '? This signs the discharge summary and closes the encounter.')) return;
+          fetch(`${API_BASE}/api/v1/patient/${encodeURIComponent(PATIENT_ID)}/discharge`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ practitionerDisplay: header?.attending || 'Clinician', summary: '', clearLocal: true }),
+          }).then((r) => r.json()).then(() => {
+            // Belt-and-braces: clear local state before redirecting so a
+            // back-button or deep-link landing doesn't restore the
+            // discharged session.
+            try { localStorage.removeItem(`healther.liveCapture.${PATIENT_ID}`); } catch {}
+            try { localStorage.removeItem(`healther.pendingCapture.${PATIENT_ID}`); } catch {}
+            try { sessionStorage.removeItem('healther.pendingCapture'); } catch {}
+            alert('Patient discharged. Bed released.');
+            window.location.href = '/index.html?ended=' + encodeURIComponent(PATIENT_ID);
+          });
+        }}>Discharge patient</Button>
+      </div>
+
+      <div style={{ textAlign: 'center', fontSize: 11, color: 'var(--text-tertiary)', padding: '10px 0' }}>
+        Mobile bedside · Healther IPD · {PATIENT_ID}
+      </div>
+    </div>
+  );
+}
+
+/* =================================================================
+   App shell
+   ================================================================= */
+
+/* ---------- Pending-capture key conventions ----------
+   The tablet (prototypes/02-bedside-tablet/index.html:590, 768-769) uses
+   TWO keys for the "captured, awaiting sign" handoff:
+     • sessionStorage.healther.pendingCapture        (bare; tab-scoped)
+     • localStorage.healther.pendingCapture.<PID>    (per-patient mirror)
+
+   When a doctor stops recording on the tablet, the shell stores BOTH keys.
+   The mobile phone has to read BOTH to pick up the pending round so the
+   tablet→phone hand-off (the whole point of this surface) works. We follow
+   the same convention here. */
+const PENDING_KEY_SESSION = 'healther.pendingCapture';
+const PENDING_KEY_LOCAL   = `healther.pendingCapture.${PATIENT_ID}`;
+
+function readPendingCapture() {
+  try {
+    const fromSession = sessionStorage.getItem(PENDING_KEY_SESSION);
+    if (fromSession) {
+      const j = JSON.parse(fromSession);
+      // Only honor it if it's for this patient — otherwise we'd flash a
+      // different patient's unsigned round.
+      if (!j.patientId || j.patientId === PATIENT_ID) return j;
+    }
+    const fromLocal = localStorage.getItem(PENDING_KEY_LOCAL);
+    if (fromLocal) return JSON.parse(fromLocal);
+  } catch {}
+  return null;
+}
+
+function clearPendingCapture() {
+  try { sessionStorage.removeItem(PENDING_KEY_SESSION); } catch {}
+  try { localStorage.removeItem(PENDING_KEY_LOCAL); } catch {}
+}
+
+function writePendingCapture(payload) {
+  try {
+    const enriched = { ...payload, from: payload.from || 'record', at: new Date().toISOString() };
+    sessionStorage.setItem(PENDING_KEY_SESSION, JSON.stringify(enriched));
+    localStorage.setItem(PENDING_KEY_LOCAL, JSON.stringify(enriched));
+  } catch {}
+}
+
+function App() {
+  const [tab, setTab] = useState(INITIAL_TAB);
+  const [ctx, setCtx] = useState(null);
+  const [filter, setFilter] = useState(() => {
+    try { return localStorage.getItem('healther_mobile_filter') || 'all'; } catch { return 'all'; }
+  });
+  useEffect(() => { try { localStorage.setItem('healther_mobile_filter', filter); } catch {} }, [filter]);
+
+  const [pending, setPending] = useState(() => readPendingCapture());
+  const [reviewOpen, setReviewOpen] = useState(false);
+  // Recording state lifted out of CaptureTab so the sticky header can show
+  // the REC pulse on every tab.
+  const [recState, setRecState] = useState({ isRecording: false, elapsed: '00:00' });
+
+  const loadContext = useCallback(() => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => { if (data) setCtx(data); })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    loadContext();
+    const onRefresh = () => loadContext();
+    window.addEventListener('mobile-bedside:refresh', onRefresh);
+    window.addEventListener('focus', loadContext);
+    const onVis = () => { if (!document.hidden) loadContext(); };
+    document.addEventListener('visibilitychange', onVis);
+    const tick = setInterval(loadContext, 30000);
+    return () => {
+      window.removeEventListener('mobile-bedside:refresh', onRefresh);
+      window.removeEventListener('focus', loadContext);
+      document.removeEventListener('visibilitychange', onVis);
+      clearInterval(tick);
+    };
+  }, [loadContext]);
+
+  // Hand-off bus from CaptureTab → Review modal. Persists in the same
+  // sessionStorage + localStorage keys the tablet uses (see comment block
+  // above writePendingCapture), so this surface is interoperable with the
+  // bedside-tablet shell — tap NFC on a bed where the tablet just stopped
+  // recording and the unsigned round shows up here.
+  const handleCaptureReady = useCallback((payload) => {
+    writePendingCapture(payload);
+    setPending(readPendingCapture());
+    setReviewOpen(true);
+    setTab('more');
+  }, []);
+
+  const handleSigned = useCallback(() => {
+    clearPendingCapture();
+    try { localStorage.removeItem(`healther.liveCapture.${PATIENT_ID}`); } catch {}
+    setPending(null);
+    setReviewOpen(false);
+    loadContext();
+  }, [loadContext]);
+
+  // Continue recording: close the review sheet, restore the in-flight
+  // transcript into the live capture buffer so the doctor can keep
+  // dictating where they left off, and switch back to the Capture tab.
+  // We persist the current transcript under the same `healther.liveCapture.*`
+  // key CaptureTab already reads on mount so the new utterance appends
+  // rather than starting clean.
+  const handleContinueRecording = useCallback(() => {
+    try {
+      if (pending?.transcript) {
+        localStorage.setItem(`healther.liveCapture.${PATIENT_ID}`, JSON.stringify({
+          transcript: pending.transcript,
+          extraction: pending.extraction || null,
+          at: new Date().toISOString(),
+        }));
+      }
+    } catch {}
+    // Keep `pending` in sessionStorage too — if the user discards or signs
+    // later we still know where we were. CaptureTab will subsume it on
+    // next "stop" via writePendingCapture.
+    setReviewOpen(false);
+    setTab('capture');
+    // Nudge CaptureTab to rehydrate from localStorage.
+    try { window.dispatchEvent(new CustomEvent('mobile-bedside:continue-recording')); } catch {}
+  }, [pending]);
+
+  // If we land on this surface via NFC mid-round (tablet→phone), surface
+  // the pending payload immediately on first paint.
+  useEffect(() => {
+    if (pending && INITIAL_TAB === 'capture') setTab('more');
+  }, []); // eslint-disable-line
+
+  // Cross-tab sync: if another window (the tablet) writes the local mirror
+  // while we're open, refresh our pending state without a page reload.
+  useEffect(() => {
+    const onStorage = (ev) => {
+      if (ev.key === PENDING_KEY_LOCAL) setPending(readPendingCapture());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  const events = ctx?.timelineEvents || [];
+  const counts = ctx?.filterCounts || {};
+  const linkedUploads = ctx?.linkedUploads || [];
+  const pendingCount = pending ? 1 : 0;
+
+  return (
+    <>
+      <MobilePatientHeader header={ctx?.header}
+        isRecording={recState.isRecording} elapsed={recState.elapsed}/>
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', position: 'relative' }}>
+        {/* All tabs are mounted but only the active one is visible. Keeping
+            CaptureTab mounted means the mic + Deepgram WS keep recording
+            when the operator swipes to Timeline mid-round. Without this,
+            switching tabs would unmount the mic and stop the session. */}
+        <div style={{ display: tab === 'capture' ? 'flex' : 'none', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+          <CaptureTab header={ctx?.header}
+            onGoTo={(t, sub) => { setTab(t); if (sub === 'review') setReviewOpen(true); }}
+            onCaptureReady={handleCaptureReady}
+            onRecordingChange={setRecState}/>
+        </div>
+        {tab === 'timeline' && (
+          <TimelineTab events={events} linkedUploads={linkedUploads} counts={counts}
+            filter={filter} setFilter={setFilter}/>
+        )}
+        {tab === 'patient' && <PatientTab ctx={ctx}/>}
+        {tab === 'handoff' && <HandoffTab ctx={ctx} events={events} onRefresh={loadContext}/>}
+        {tab === 'more' && (
+          <MoreTab ctx={ctx} pending={pending}
+            onClearPending={() => { clearPendingCapture(); setPending(null); }}
+            onRefresh={loadContext}
+            onOpenReview={() => setReviewOpen(true)}/>
+        )}
+        {reviewOpen && pending && (
+          <ReviewModal pending={pending} header={ctx?.header}
+            onClose={() => setReviewOpen(false)}
+            onSigned={handleSigned}
+            onContinueRecording={handleContinueRecording}/>
+        )}
+      </div>
+      <BottomTabs active={tab} onChange={setTab} pendingCount={pendingCount}/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

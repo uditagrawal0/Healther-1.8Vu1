@@ -1,0 +1,663 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healther IPD — Upload & Capture</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+:root {
+  --bg-canvas: #FAFBFC; --bg-surface: #FFFFFF; --bg-subtle: #F3F5F7; --bg-sunken: #EDF0F3;
+  --text-primary: #0F1F2C; --text-secondary: #4A5968; --text-tertiary: #7A8896;
+  --primary-600: #0F6D8C; --primary-700: #0A5570; --primary-100: #D6EDF5; --primary-50: #EAF5FA;
+  --ai-border: #E8A13D; --ai-bg: #FEF7EC; --ai-text: #8B5A0B; --ai-chip-bg: #FCEBC8;
+  --verified-border: #2E9D6B; --verified-bg: #EAF6F0; --verified-text: #0E5E3A; --verified-chip-bg: #CBE8D7;
+  --warning-600: #C9810F; --critical-600: #C8342B; --critical-bg: #FDECEA;
+  --border-subtle: #E3E8ED; --border-default: #CDD5DD;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --shadow-sm: 0 1px 2px rgba(15,31,44,.06);
+}
+html, body { margin:0; height:100%; background:#0F1F2C; font-family: var(--font-sans); color: var(--text-primary); }
+.frame { width: 1280px; height: 100%; min-height: 560px; max-height: 800px; margin: 0 auto; background: var(--bg-canvas); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+.thin-scroll::-webkit-scrollbar { width: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 4px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+.dropzone {
+  border: 2px dashed var(--border-default); border-radius: 16px; padding: 40px 20px;
+  text-align: center; background: var(--bg-surface);
+  transition: border-color 140ms ease-out, background 140ms ease-out;
+}
+.dropzone.drag { border-color: var(--primary-600); background: var(--primary-50); }
+.dropzone h3 { font-size: 20px; margin: 8px 0 4px; font-weight: 600; letter-spacing: -0.01em; color: var(--text-primary); }
+.dropzone p { color: var(--text-secondary); margin: 0 0 14px; font-size: 14px; }
+.btn { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 18px; border-radius:10px; border:1px solid transparent; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+.btn.primary { background: var(--primary-600); color: #fff; }
+.btn.secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-default); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.chip { display:inline-flex; align-items:center; gap:6px; height:22px; padding:0 10px; border-radius:999px; font-size:12px; font-weight:600; background:var(--bg-subtle); color:var(--text-secondary); }
+.chip.ai { background: var(--ai-chip-bg); color: var(--ai-text); }
+.chip.ok { background: var(--verified-chip-bg); color: var(--verified-text); }
+.chip.warn { background: #FCEBC8; color: var(--warning-600); }
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+</head>
+<body>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+  <div class="frame" data-screen-label="Upload & Capture · 1280x800">
+    <div id="root" style="display:flex;flex-direction:column;height:100%;"></div>
+  </div>
+  <script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+const API_BASE = typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined ? window.__HEALTHER_FHIR_BASE__ : '';
+const PATIENT_ID = (typeof window !== 'undefined' && window.__HEALTHER_PATIENT_ID__) || 'ramesh-kumar-sharma';
+
+function HIcon({ name, size = 20, strokeWidth = 1.75, color, style }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const pn = name.split('-').map(p => p[0].toUpperCase()+p.slice(1)).join('');
+      const icon = window.lucide.icons[pn];
+      if (icon) {
+        const svg = window.lucide.createElement(icon);
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} aria-hidden="true" style={{ display:'inline-flex', color: color || 'currentColor', lineHeight:0, ...style }}/>;
+}
+
+function formatBytes(n) {
+  if (!n) return '';
+  if (n < 1024) return n + ' B';
+  if (n < 1024*1024) return (n/1024).toFixed(1) + ' KB';
+  return (n/(1024*1024)).toFixed(1) + ' MB';
+}
+
+function isImage(mt) { return mt && mt.startsWith('image/'); }
+
+// Multer enforces a 30 MB ceiling server-side; mirror it here so the user
+// gets immediate feedback instead of a generic 4xx/5xx response.
+const MAX_FILE_BYTES = 30 * 1024 * 1024;
+const ACCEPTED_MIME_PREFIXES = ['image/'];
+const ACCEPTED_MIME_EXACT = ['application/pdf'];
+function isAcceptedMime(mt) {
+  if (!mt) return false;
+  if (ACCEPTED_MIME_EXACT.includes(mt)) return true;
+  return ACCEPTED_MIME_PREFIXES.some((p) => mt.startsWith(p));
+}
+
+// Lightweight content classifier driven by the OCR text. Avoids a second
+// LLM round-trip for the demo path while still surfacing the spec'd
+// prescription / report / chart preview chip.
+function classifyOcrText(text) {
+  const t = String(text || '').toLowerCase();
+  if (!t.trim()) return null;
+  const has = (re) => re.test(t);
+  const score = {
+    prescription: 0, report: 0, chart: 0, photo: 0,
+  };
+  if (has(/\brx\b|prescription|sig:|tab(let)?|capsule|mg\b|\bml\b|q\.?d|b\.?d|t\.?d\.?s|tds|qid|prn/)) score.prescription += 3;
+  if (has(/dr\.|md\b|reg\.? no|signature/)) score.prescription += 1;
+  if (has(/lab(oratory)?|haematology|biochem|pathology|reference range|specimen/)) score.report += 3;
+  if (has(/x[- ]?ray|ct scan|mri|ultrasound|impression:|findings:|radiograph/)) score.report += 2;
+  if (has(/(\d+(?:\.\d+)?)\s*(mg\/dl|mmol|g\/dl|mcg|wbc|hb|hba1c|esr|creatinine|sodium|potassium)/)) score.report += 2;
+  if (has(/intake|output|fluid balance|nursing notes|vitals chart|temperature chart|tpr/)) score.chart += 3;
+  let best = null; let bestScore = 0;
+  for (const [k, v] of Object.entries(score)) {
+    if (v > bestScore) { best = k; bestScore = v; }
+  }
+  if (bestScore < 2) return null;
+  return { type: best, score: bestScore };
+}
+
+/**
+ * Client-side mirror of server shouldTranslate(): ≥20 non-Latin chars → translate.
+ */
+function needsTranslation(text, threshold = 20) {
+  if (!text || typeof text !== 'string') return false;
+  let n = 0;
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    if (cp == null) continue;
+    if (cp < 0x0080) continue;
+    if (cp >= 0x00C0 && cp <= 0x024F) continue;
+    n++;
+    if (n >= threshold) return true;
+  }
+  return false;
+}
+
+async function translateIfNeeded(text, patientId, header) {
+  if (!needsTranslation(text)) {
+    return { text, translated: false, model: 'passthrough' };
+  }
+  try {
+    const r = await fetch(`${API_BASE}/api/v1/ai/translate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text, patientId,
+        displayName: header?.displayName, mrn: header?.mrn, audit: true,
+      }),
+    });
+    if (!r.ok) return { text, translated: false, model: null, error: `translate ${r.status}` };
+    const j = await r.json();
+    if (j.passthrough) return { text, translated: false, model: j.model };
+    return { text: j.text, translated: true, model: j.model, sourceLangHint: j.sourceLangHint };
+  } catch (e) {
+    return { text, translated: false, model: null, error: e.message };
+  }
+}
+
+async function extractFromOcrText(text, patientId, header) {
+  if (!text || text.trim().length < 10) return null;
+  try {
+    const r = await fetch(`${API_BASE}/api/v1/ai/extract`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        transcript: text, patientId,
+        displayName: header?.displayName, mrn: header?.mrn, audit: true,
+      }),
+    });
+    if (r.status === 503) return null;
+    const j = await r.json();
+    return j.extraction || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Pull a document date out of OCR'd text. The bedside Patient Timeline
+ * uses this to anchor an uploaded clinical record at the date printed on
+ * the document itself (e.g. a prescription dated "24/05/24") rather than
+ * the upload time. Without it, "Sort by — When it happened" can't tell a
+ * 2024 prescription apart from a same-day round.
+ *
+ * Recognised formats (intentionally narrow to avoid stamping every random
+ * number sequence as a date):
+ *   - "Date: 24/05/24"  /  "Date: 24-05-2024"  /  "Date 24.05.24"
+ *   - "DD/MM/YY", "DD-MM-YY", "DD/MM/YYYY" right after a "Date" cue
+ *   - "24 May 2024", "24-May-2024", "24 May 24" (with or without "Date" cue)
+ *
+ * Always interpreted as DD/MM/YY(YY) (Indian/EU convention) — matches the
+ * prescription pads we see in the wards. Returns an ISO date-only string
+ * ("2024-05-24") so the server can stamp it as `effectiveAt` directly.
+ * Falls back to null when nothing recognisable is present (and the server
+ * keeps using the upload time).
+ */
+function detectDocumentDate(rawText) {
+  if (!rawText || typeof rawText !== 'string') return null;
+  const text = rawText.replace(/\s+/g, ' ');
+
+  const MONTHS = {
+    jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3,
+    apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7,
+    aug: 8, august: 8, sep: 9, sept: 9, september: 9,
+    oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12,
+  };
+
+  const normaliseYear = (yy) => {
+    const n = Number(yy);
+    if (!Number.isFinite(n)) return null;
+    if (n >= 100) return n;
+    // 2-digit years: 00-69 → 2000s, 70-99 → 1900s. Same heuristic the
+    // OpenSSL / git folks use; works for "24" → 2024 and "98" → 1998.
+    return n < 70 ? 2000 + n : 1900 + n;
+  };
+
+  const toIso = (y, m, d) => {
+    if (!y || !m || !d) return null;
+    if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    if (Number.isNaN(dt.getTime())) return null;
+    if (dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return dt.toISOString().slice(0, 10);
+  };
+
+  // 1. "Date: DD/MM/YY(YY)" with explicit cue.
+  const cuedNumeric = /\bdate\s*[:\-]?\s*(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})\b/i.exec(text);
+  if (cuedNumeric) {
+    const iso = toIso(normaliseYear(cuedNumeric[3]), Number(cuedNumeric[2]), Number(cuedNumeric[1]));
+    if (iso) return iso;
+  }
+
+  // 2. "Date: 24 May 2024" / "Date: 24-May-24" with explicit cue.
+  const cuedTextual = /\bdate\s*[:\-]?\s*(\d{1,2})\s*[\-\s]\s*([a-z]{3,9})\s*[\-\s]\s*(\d{2,4})\b/i.exec(text);
+  if (cuedTextual) {
+    const m = MONTHS[cuedTextual[2].toLowerCase().slice(0, 4)] || MONTHS[cuedTextual[2].toLowerCase().slice(0, 3)];
+    const iso = toIso(normaliseYear(cuedTextual[3]), m, Number(cuedTextual[1]));
+    if (iso) return iso;
+  }
+
+  // 3. Cue-less textual: "24 May 2024" / "24-May-2024".
+  const looseTextual = /\b(\d{1,2})\s*[\-\s]\s*([a-z]{3,9})\s*[\-\s]\s*(\d{4})\b/i.exec(text);
+  if (looseTextual) {
+    const m = MONTHS[looseTextual[2].toLowerCase().slice(0, 4)] || MONTHS[looseTextual[2].toLowerCase().slice(0, 3)];
+    const iso = toIso(normaliseYear(looseTextual[3]), m, Number(looseTextual[1]));
+    if (iso) return iso;
+  }
+
+  // 4. Cue-less numeric: only accept 4-digit year (e.g. "24/05/2024") to
+  // avoid grabbing "10/10" as a meaningless date. Skip if the year would
+  // be the current year — without a cue we can't be sure that's the doc
+  // date and not, say, a hospital number.
+  const looseNumeric = /\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b/.exec(text);
+  if (looseNumeric) {
+    const iso = toIso(Number(looseNumeric[3]), Number(looseNumeric[2]), Number(looseNumeric[1]));
+    if (iso) return iso;
+  }
+
+  return null;
+}
+
+function App() {
+  const [header, setHeader] = useState(null);
+  const [files, setFiles] = useState([]);      // [{ id, name, mimetype, size, previewUrl, state, ocr, extraction, savedUrl, documentReferenceId }]
+  const [isDrag, setIsDrag] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => setHeader(data?.header || null))
+      .catch(() => {});
+  }, []);
+
+  async function handleFiles(list) {
+    setErrorMsg('');
+    const arr = Array.from(list || []);
+    for (const f of arr) {
+      // Pre-flight checks so the user sees actionable feedback immediately.
+      // Server-side multer also enforces these, but a clean UI message beats
+      // a stack-traced 4xx from the network tab.
+      if (!isAcceptedMime(f.type)) {
+        setErrorMsg(`"${f.name}": only images and PDFs are accepted (got ${f.type || 'unknown type'}).`);
+        continue;
+      }
+      if (f.size > MAX_FILE_BYTES) {
+        setErrorMsg(`"${f.name}": ${formatBytes(f.size)} exceeds the 30 MB limit. Reduce size or split the file.`);
+        continue;
+      }
+
+      const id = crypto.randomUUID();
+      const previewUrl = URL.createObjectURL(f);
+      setFiles((prev) => [
+        ...prev,
+        { id, name: f.name, mimetype: f.type, size: f.size, previewUrl, state: 'uploading' },
+      ]);
+      try {
+        const fd1 = new FormData(); fd1.append('file', f); fd1.append('patientId', PATIENT_ID); fd1.append('label', f.name);
+        const up = await fetch(`${API_BASE}/api/v1/upload/binary`, { method: 'POST', body: fd1 });
+        // B2.5: never assume `up.ok`. A 413 (Multer LIMIT_FILE_SIZE) returns
+        // text/HTML by default; a 4xx/5xx with JSON should still propagate
+        // its message. Branch explicitly so we don't json()-throw on HTML.
+        if (!up.ok) {
+          let detail = `binary upload failed (${up.status})`;
+          try {
+            const ct = up.headers.get('content-type') || '';
+            if (ct.includes('json')) {
+              const eb = await up.json();
+              if (eb?.error) detail = eb.error;
+            }
+          } catch (_) { /* keep default detail */ }
+          if (up.status === 413) detail = `${f.name} is too large (server limit 30 MB).`;
+          setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'error', error: detail } : x));
+          setErrorMsg(detail);
+          continue;
+        }
+        const upJson = await up.json();
+        setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'ocr', savedUrl: upJson.url, documentReferenceId: upJson.documentReferenceId } : x));
+        try {
+          window.parent && window.parent.postMessage({
+            type: 'healther:record-updated',
+            from: 'upload',
+            patientId: PATIENT_ID,
+            // `kind` is read by the workspace shell — kind=upload means
+            // "refresh views, but DO NOT clear an in-flight pendingCapture
+            // draft from a recording the clinician hasn't signed yet".
+            kind: 'upload',
+            documentReferenceId: upJson.documentReferenceId,
+          }, '*');
+        } catch (_) {}
+
+        let ocr = null;
+        if (isImage(f.type) || f.type === 'application/pdf') {
+          const fd2 = new FormData();
+          fd2.append('file', f);
+          // Pass header context so server-side PII redaction can tokenize
+          // patient name + MRN appearing inside the OCR'd text.
+          if (header?.displayName) fd2.append('displayName', header.displayName);
+          if (header?.mrn) fd2.append('mrn', header.mrn);
+          fd2.append('patientId', PATIENT_ID);
+          const or = await fetch(`${API_BASE}/api/v1/ocr/openai`, { method: 'POST', body: fd2 });
+          if (or.status === 503) {
+            setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'done', ocr: { unavailable: true } } : x));
+          } else if (or.ok) {
+            ocr = await or.json();
+            const classification = classifyOcrText(ocr?.text);
+            setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'ocr-done', ocr, classification } : x));
+
+            let textForExtract = ocr.text || '';
+            let translated = null;
+            if (needsTranslation(textForExtract)) {
+              setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'translating' } : x));
+              const tr = await translateIfNeeded(textForExtract, PATIENT_ID, header);
+              if (tr.translated) {
+                translated = tr;
+                textForExtract = tr.text;
+              }
+            }
+
+            setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'extracting', translated } : x));
+            const ex = await extractFromOcrText(textForExtract, PATIENT_ID, header);
+            setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'done', extraction: ex, ocrTextForExtract: textForExtract } : x));
+
+            // Auto-draft: as soon as OCR + extraction finish, ask the server
+            // to create a durable DRAFT Composition that bundles this file's
+            // OCR text + extracted facts + a back-reference to the
+            // DocumentReference. The draft lands on the doctor mobile
+            // Pending Approvals inbox immediately. The clinician can sign
+            // it from there OR from the bedside via "Send to AI Review".
+            try {
+              const fileMeta = {
+                name: f.name,
+                mimetype: f.type,
+                url: undefined,
+                documentReferenceId: undefined,
+              };
+              setFiles((prev) => prev.map((x) => {
+                if (x.id !== id) return x;
+                fileMeta.url = x.savedUrl || null;
+                fileMeta.documentReferenceId = x.documentReferenceId || null;
+                return x;
+              }));
+              const documentDate = detectDocumentDate(textForExtract);
+              const ar = await fetch(`${API_BASE}/api/v1/upload/auto-draft`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  patientId: PATIENT_ID,
+                  ocrText: textForExtract,
+                  extraction: ex,
+                  translated: !!translated,
+                  sourceFile: fileMeta,
+                  practitionerDisplay: header?.attending || undefined,
+                  title: `Uploaded ${f.name}`,
+                  // Date printed on the doc itself. The server treats this
+                  // as the *clinical* timestamp (Composition.date /
+                  // effectiveAt for facts that lack one). The recordedAt
+                  // stays at "now" so the toggle can split them apart.
+                  documentDate: documentDate || null,
+                }),
+              });
+              if (ar.ok) {
+                const aj = await ar.json();
+                setFiles((prev) => prev.map((x) => x.id === id
+                  ? { ...x, autoDraftId: aj.compositionId, autoDraftFactCount: aj.factCount || 0 }
+                  : x));
+                try {
+                  window.parent && window.parent.postMessage({
+                    type: 'healther:record-updated',
+                    from: 'upload',
+                    patientId: PATIENT_ID,
+                    kind: 'auto-draft',
+                    compositionId: aj.compositionId,
+                  }, '*');
+                } catch (_) {}
+              }
+            } catch (e) {
+              console.warn('[upload] auto-draft failed', e);
+            }
+          } else {
+            // Surface a more specific error message instead of the generic
+            // "OCR failed" — helps a clinician decide whether to retry.
+            let ocrError = `OCR error (${or.status})`;
+            try {
+              const eb = await or.json();
+              if (eb?.error) ocrError = `OCR: ${eb.error}`;
+            } catch (_) {}
+            if (or.status === 413) ocrError = 'OCR: file too large for vision model';
+            if (or.status === 429) ocrError = 'OCR: rate limited — try again shortly';
+            if (or.status >= 500) ocrError = 'OCR: server error — file is saved, retry OCR later';
+            setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'done', ocr: { error: ocrError } } : x));
+          }
+        } else {
+          setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'done' } : x));
+        }
+      } catch (e) {
+        setFiles((prev) => prev.map((x) => x.id === id ? { ...x, state: 'error', error: e.message } : x));
+      }
+    }
+  }
+
+  /**
+   * One file = one event. Send a single file's OCR transcript + extraction +
+   * source DocumentReference to the bedside shell, which stashes it as the
+   * pending capture and opens AI Review. The clinician signs (or saves a
+   * draft); the timeline gets a Composition tied to *this* upload only —
+   * never merged with siblings.
+   *
+   * Why per-file: a prescription photo and a chest X-ray report are two
+   * distinct clinical events. Concatenating them produced one Composition
+   * with mixed facts and a confused source attribution.
+   */
+  function sendOneToReview(file) {
+    if (!file) return;
+    const text = file.ocrTextForExtract || file.ocr?.text || '';
+    if (!text.trim()) {
+      setErrorMsg(`"${file.name}": no OCR text to review yet. Wait for OCR to finish, or remove the file.`);
+      return;
+    }
+    const rawText = file.ocr?.text || '';
+    const extraction = file.extraction || { symptoms: [], vitals: [], medications: [], plan: [] };
+    try {
+      window.parent && window.parent.postMessage({
+        type: 'healther:capture-ready',
+        from: 'upload',
+        payload: {
+          ocrText: text,
+          ocrTextRaw: rawText && rawText !== text ? rawText : null,
+          transcript: text,
+          extraction,
+          translated: !!file.translated,
+          // Single source — the AI Review screen attributes the resulting
+          // Composition to exactly this DocumentReference.
+          sourceRefs: file.documentReferenceId
+            ? [`DocumentReference/${file.documentReferenceId}`]
+            : [],
+          // Carry the original filename so AI Review (and the timeline that
+          // follows the sign) can show a small "image.png" source chip on the
+          // resulting Composition row that links back to the upload.
+          sourceFile: {
+            name: file.name,
+            mimetype: file.mimetype,
+            url: file.savedUrl || null,
+            documentReferenceId: file.documentReferenceId || null,
+          },
+          // Date printed on the doc — flows through AI Review into
+          // sign-composition so a backdated upload anchors at the
+          // prescription date in 'When it happened' sort.
+          documentDate: detectDocumentDate(text) || null,
+          patientId: PATIENT_ID,
+          displayName: header?.displayName,
+          mrn: header?.mrn,
+        },
+      }, '*');
+      setFiles((prev) => prev.map((x) => x.id === file.id ? { ...x, sentAt: new Date().toISOString() } : x));
+    } catch (e) {
+      setErrorMsg(e.message);
+    }
+  }
+
+  return (
+    <>
+      <div style={{
+        padding: '16px 28px', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-surface)', flex: 'none',
+      }}>
+        <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: '-0.01em' }}>Upload & capture</div>
+        <div style={{ fontSize: 13, color: 'var(--text-tertiary)', marginTop: 3, fontWeight: 500 }}>
+          Attach reports, photos, or prescriptions. OCR extracts text so clinicians can sign off in AI Review.
+          {header && <span> · {header.displayName} · {header.bedLabel}</span>}
+        </div>
+      </div>
+
+      <div className="thin-scroll" style={{ flex:1, overflow:'auto', padding: '20px 28px', display:'grid', gridTemplateColumns:'1fr 380px', gap:20 }}>
+        <div>
+          <div
+            className={'dropzone' + (isDrag ? ' drag' : '')}
+            onDragOver={(e) => { e.preventDefault(); setIsDrag(true); }}
+            onDragLeave={() => setIsDrag(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setIsDrag(false);
+              handleFiles(e.dataTransfer.files);
+            }}>
+            <HIcon name="upload-cloud" size={40} color="var(--primary-600)"/>
+            <h3>Drop files here, or pick from disk</h3>
+            <p>Prescriptions, chest X-ray reports, lab PDFs, wound photos — anything that should live with this patient. Max 30 MB · images and PDF.</p>
+            <input
+              ref={inputRef} type="file" multiple hidden
+              accept="image/*,application/pdf,.pdf"
+              onChange={(e) => handleFiles(e.target.files)}
+            />
+            <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>
+              <button type="button" className="btn primary" onClick={() => inputRef.current?.click()}>
+                <HIcon name="upload" size={18}/> Choose files
+              </button>
+              <button type="button" className="btn secondary" onClick={() => {
+                const i = document.createElement('input');
+                i.type = 'file'; i.accept = 'image/*'; i.capture = 'environment';
+                i.onchange = (e) => handleFiles(e.target.files);
+                i.click();
+              }}>
+                <HIcon name="camera" size={18}/> Take photo
+              </button>
+            </div>
+          </div>
+
+          <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {files.map((f) => (
+              <div key={f.id} className="card" style={{ display:'grid', gridTemplateColumns:'64px 1fr auto', gap:14, alignItems:'center' }}>
+                <div style={{ width:64, height:64, borderRadius:8, overflow:'hidden', background:'var(--bg-subtle)', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                  {isImage(f.mimetype)
+                    ? <img src={f.previewUrl} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }}/>
+                    : <HIcon name="file-text" size={26} color="var(--text-tertiary)"/>}
+                </div>
+                <div style={{ minWidth:0 }}>
+                  <div style={{ fontSize:14, fontWeight:600, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{f.name}</div>
+                  <div style={{ fontSize:12, color:'var(--text-tertiary)', marginTop:2 }}>{f.mimetype || 'file'} · {formatBytes(f.size)}</div>
+                  <div style={{ marginTop:6, display:'flex', gap:6, flexWrap:'wrap' }}>
+                    {f.state === 'uploading' && <span className="chip">Uploading…</span>}
+                    {f.state === 'ocr' && <span className="chip ai">OCR in progress…</span>}
+                    {f.state === 'ocr-done' && <span className="chip ai">OCR done · analysing…</span>}
+                    {f.state === 'translating' && <span className="chip ai">Translating to English…</span>}
+                    {f.state === 'extracting' && <span className="chip ai">Structuring facts…</span>}
+                    {f.state === 'done' && f.savedUrl && <span className="chip ok">Saved</span>}
+                    {f.state === 'done' && f.ocr?.unavailable && <span className="chip warn">OCR unavailable (no OpenAI key)</span>}
+                    {f.state === 'done' && f.ocr?.error && <span className="chip warn">{f.ocr.error}</span>}
+                    {f.classification && (
+                      <span className="chip ai" title={`Heuristic classifier · score ${f.classification.score}`}>
+                        Looks like · {f.classification.type}
+                      </span>
+                    )}
+                    {f.translated && <span className="chip ai">Auto-translated {f.translated.sourceLangHint ? `· ${f.translated.sourceLangHint}` : ''}</span>}
+                    {f.documentReferenceId && <span className="chip ok">DocumentReference/{f.documentReferenceId.slice(0,8)}</span>}
+                    {f.extraction && <span className="chip ai">
+                      {(f.extraction.vitals?.length||0) + (f.extraction.medications?.length||0) + (f.extraction.symptoms?.length||0) + (f.extraction.plan?.length||0)} facts
+                    </span>}
+                    {f.autoDraftId && (
+                      <span className="chip ai" title="Draft Composition created and visible in the doctor mobile Pending Approvals inbox">
+                        <HIcon name="sparkles" size={11}/> Draft in inbox
+                      </span>
+                    )}
+                  </div>
+                  {f.ocr?.text && (
+                    <details style={{ marginTop:8 }}>
+                      <summary style={{ cursor:'pointer', fontSize:12, color:'var(--text-secondary)' }}>Show OCR text</summary>
+                      <pre style={{ whiteSpace:'pre-wrap', fontSize:12, color:'var(--text-secondary)', background:'var(--bg-sunken)', padding:10, borderRadius:8, marginTop:6, maxHeight:160, overflow:'auto' }}>{f.ocr.text}</pre>
+                    </details>
+                  )}
+                  {f.autoDraftId && !f.sentAt && (
+                    <div style={{ marginTop:6, fontSize:12, color:'var(--verified-text)', fontWeight:600, display:'inline-flex', alignItems:'center', gap:6 }}>
+                      <HIcon name="check-circle" size={13}/> Drafted to Pending Approvals · {f.autoDraftFactCount || 0} fact{(f.autoDraftFactCount || 0) === 1 ? '' : 's'} attached
+                    </div>
+                  )}
+                  {f.sentAt && (
+                    <div style={{ marginTop:6, fontSize:12, color:'var(--verified-text)', fontWeight:600, display:'inline-flex', alignItems:'center', gap:6 }}>
+                      <HIcon name="check-circle" size={13}/> Sent to AI Review · sign on the next screen
+                    </div>
+                  )}
+                </div>
+                <div style={{ display:'flex', flexDirection:'column', gap:8, alignItems:'stretch' }}>
+                  <button
+                    type="button"
+                    className="btn primary"
+                    onClick={() => sendOneToReview(f)}
+                    disabled={
+                      f.state !== 'done'
+                      || !!f.sentAt
+                      || !(f.ocrTextForExtract || f.ocr?.text)
+                      || !!f.ocr?.error
+                      || !!f.ocr?.unavailable
+                    }
+                    title={
+                      f.sentAt ? 'Already sent — re-send only if you abandoned the AI Review screen'
+                      : f.state !== 'done' ? 'Wait for OCR + extraction to finish'
+                      : (!f.ocr?.text ? 'No OCR text on this file — nothing to review' : 'Open this upload in AI Review as its own event')
+                    }
+                  >
+                    <HIcon name="sparkles" size={16}/> {f.sentAt ? 'Re-send' : 'Send to AI Review'}
+                  </button>
+                  <button type="button" className="btn secondary" onClick={() => setFiles((prev) => prev.filter((x) => x.id !== f.id))}>Remove</button>
+                </div>
+              </div>
+            ))}
+            {files.length === 0 && (
+              <div style={{ fontSize:13, color:'var(--text-tertiary)', fontStyle:'italic' }}>No files uploaded yet.</div>
+            )}
+          </div>
+        </div>
+
+        {/* RIGHT PANEL */}
+        <aside className="card" style={{ position:'sticky', top:0, alignSelf:'start' }}>
+          <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:10 }}>
+            <HIcon name="shield-check" size={16} color="var(--primary-600)"/>
+            <div style={{ fontSize:14, fontWeight:700 }}>How uploads are stored</div>
+          </div>
+          <ul style={{ paddingLeft:16, margin:0, color:'var(--text-secondary)', fontSize:13, lineHeight:'20px' }}>
+            <li>Files persist to Medplum as <code>Binary</code> + <code>DocumentReference</code> (or local store if offline).</li>
+            <li>OCR text runs through OpenAI Vision.</li>
+            <li>Structured facts are editable in AI Review before any claim enters the record.</li>
+          </ul>
+          <div style={{
+            marginTop:14, padding:'10px 12px', borderRadius:10,
+            background:'var(--ai-bg)', border:'1px solid #EBD5A8',
+            display:'flex', alignItems:'flex-start', gap:8,
+          }}>
+            <HIcon name="info" size={14} style={{ marginTop:2, color:'var(--ai-text)' }}/>
+            <div style={{ fontSize:12, color:'var(--ai-text)', fontWeight:600, lineHeight:1.5 }}>
+              Each file is its own event. As soon as OCR finishes, a draft Composition lands in the doctor mobile <strong>Pending Approvals</strong> inbox with the file's facts attached. Sign there, or click <strong>Send to AI Review</strong> below to review it on the bedside before signing.
+            </div>
+          </div>
+          {errorMsg && <div style={{ marginTop:10, fontSize:12, color:'var(--critical-600)', fontWeight:600 }}>{errorMsg}</div>}
+        </aside>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

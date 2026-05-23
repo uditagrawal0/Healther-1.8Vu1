@@ -1,0 +1,1226 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier1"
+  ],
+  "elapsedMs": 14873.97,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 14873.95,
+    "byTier": {
+      "tier1": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 14873.95,
+        "prompts": 0,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "clinical-tb-exposure-cough",
+        "tier": "tier1",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "clinical-tb-exposure-cough",
+      "title": "Cough weight loss and TB exposure",
+      "lang": "hinglish",
+      "garbleLevel": "medium",
+      "tier": "tier1",
+      "elapsedMs": 14873.95,
+      "labElapsedMs": 14873.79,
+      "inputChars": 226,
+      "promptSummary": {
+        "suggested": 0,
+        "deferred": 0,
+        "blocked": 0,
+        "skippedNoGap": 5,
+        "repeated": 0
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 40,
+          "transcript": "Salim 41 cough long time and weight loss",
+          "elapsedMs": 0.03,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 60,
+          "transcript": "three weeks cough, night fever, sweating, weight 4 kilo down",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 2,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 60,
+          "transcript": "no diabetes, room partner TB treatment pe hai, father asthma",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 23,
+          "transcript": "cough syrup, no allergy",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 39,
+          "transcript": "shared room, smoking bidi, appetite low",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 14,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Salim",
+          "three weeks",
+          "night fever",
+          "4 kilo",
+          "TB",
+          "bidi"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Salim",
+            "captured": true
+          },
+          {
+            "expected": "three weeks",
+            "captured": true
+          },
+          {
+            "expected": "night fever",
+            "captured": true
+          },
+          {
+            "expected": "4 kilo",
+            "captured": true
+          },
+          {
+            "expected": "TB",
+            "captured": true
+          },
+          {
+            "expected": "bidi",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Salim",
+          "three weeks",
+          "night fever",
+          "4 kilo",
+          "TB",
+          "bidi"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Salim",
+            "captured": true
+          },
+          {
+            "expected": "three weeks",
+            "captured": true
+          },
+          {
+            "expected": "night fever",
+            "captured": true
+          },
+          {
+            "expected": "4 kilo",
+            "captured": true
+          },
+          {
+            "expected": "TB",
+            "captured": true
+          },
+          {
+            "expected": "bidi",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "Salim 41 cough long time and weight loss"
+          },
+          {
+            "step": 2,
+            "transcript": "three weeks cough, night fever, sweating, weight 4 kilo down"
+          },
+          {
+            "step": 3,
+            "transcript": "no diabetes, room partner TB treatment pe hai, father asthma"
+          },
+          {
+            "step": 4,
+            "transcript": "cough syrup, no allergy"
+          },
+          {
+            "step": 5,
+            "transcript": "shared room, smoking bidi, appetite low"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "verifierOk": true,
+        "verifierWarningCount": 1,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 0,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Salim",
+          "age": "41",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Salim · 41 years",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Salim",
+              "quote": "Salim 41 cough long time and weight loss",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "41",
+              "quote": "Salim 41 cough long time and weight loss",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "Salim 41 cough long time and weight loss",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Salim 41 cough long time and weight loss",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Cough and weight loss, long time",
+          "doctor": "Cough and weight loss, long time",
+          "patient": "Salim 41 cough long time and weight loss",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Cough and weight loss, long time",
+              "quote": "Salim 41 cough long time and weight loss",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "doctor",
+              "value": "Cough and weight loss, long time",
+              "quote": "Salim 41 cough long time and weight loss",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "patient",
+              "value": "Salim 41 cough long time and weight loss",
+              "quote": "Salim 41 cough long time and weight loss",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Salim 41 cough long time and weight loss",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Salim 41 cough long time and weight loss",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient reports a cough lasting for three weeks, accompanied by night fever and sweating. There has been a weight loss of 4 kilos during this period.",
+          "structured": {
+            "onset": "three weeks",
+            "location": null,
+            "character": "cough",
+            "severity": null,
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": "night fever, sweating, weight loss",
+            "timing": null
+          },
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "three weeks",
+              "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "cough",
+              "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "night fever, sweating, weight loss",
+              "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.8
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "no allergy",
+          "confidence": 0.9,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "cough syrup, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "cough syrup, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "no diabetes, room partner TB treatment pe hai, father asthma",
+              "since": null,
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.4,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "no diabetes, room partner TB treatment pe hai, father asthma",
+              "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.4",
+              "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "cough syrup, no allergy",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 0.45,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "cough syrup, no allergy",
+              "quote": "cough syrup, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.45",
+              "quote": "cough syrup, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "cough syrup, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "father",
+              "condition": "asthma"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "father",
+              "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "asthma",
+              "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "smoking bidi",
+          "alcohol": null,
+          "exercise": null,
+          "sleep": null,
+          "diet": "appetite low",
+          "work": null,
+          "confidence": 0.8,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "smoking bidi",
+              "quote": "shared room, smoking bidi, appetite low",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "diet",
+              "value": "appetite low",
+              "quote": "shared room, smoking bidi, appetite low",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.8",
+              "quote": "shared room, smoking bidi, appetite low",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "shared room, smoking bidi, appetite low",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0.9,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Salim",
+            "quote": "Salim 41 cough long time and weight loss",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "41",
+            "quote": "Salim 41 cough long time and weight loss",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "Salim 41 cough long time and weight loss",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Salim 41 cough long time and weight loss",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Cough and weight loss, long time",
+            "quote": "Salim 41 cough long time and weight loss",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Cough and weight loss, long time",
+            "quote": "Salim 41 cough long time and weight loss",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Salim 41 cough long time and weight loss",
+            "quote": "Salim 41 cough long time and weight loss",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Salim 41 cough long time and weight loss",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Salim 41 cough long time and weight loss",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "three weeks",
+            "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "cough",
+            "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "night fever, sweating, weight loss",
+            "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.8,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "three weeks cough, night fever, sweating, weight 4 kilo down",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "cough syrup, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "cough syrup, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "no diabetes, room partner TB treatment pe hai, father asthma",
+            "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.4",
+            "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "cough syrup, no allergy",
+            "quote": "cough syrup, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.45",
+            "quote": "cough syrup, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "cough syrup, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "father",
+            "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "asthma",
+            "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "no diabetes, room partner TB treatment pe hai, father asthma",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "smoking bidi",
+            "quote": "shared room, smoking bidi, appetite low",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "diet",
+            "value": "appetite low",
+            "quote": "shared room, smoking bidi, appetite low",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.8",
+            "quote": "shared room, smoking bidi, appetite low",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "shared room, smoking bidi, appetite low",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [
+          {
+            "card": "past_conditions",
+            "severity": "medium",
+            "message": "Low confidence extracted card."
+          }
+        ],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [
+          "past_conditions"
+        ],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 5,
+          "allergies": 2,
+          "past_conditions": 3,
+          "current_medications": 3,
+          "family_history": 4,
+          "lifestyle": 4,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [],
+        "checks": [
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "Clinical sense checks passed for this lab run."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 57,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "heuristic-fallback"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "heuristic-fallback"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 957,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 757,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier1",
+        "reason": "no-safe-gap-detected",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted"
+      },
+      "category": "clinical_edge",
+      "risk": "high",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "clinical_edge": 1
+    },
+    "byRisk": {
+      "high": 1
+    },
+    "byGarble": {
+      "medium": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "clinical-tb-exposure-cough"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

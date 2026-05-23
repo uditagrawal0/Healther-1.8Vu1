@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPD 1.7 Agentic Live Handoff</title>
+<style>
+  :root {
+    --ink:#17212b;
+    --muted:#667585;
+    --line:#d9e0e7;
+    --bg:#f6f8fa;
+    --panel:#ffffff;
+    --blue:#1463ff;
+    --blue-soft:#eaf1ff;
+    --green:#1c7c45;
+    --green-soft:#e9f7ef;
+    --amber:#946200;
+    --amber-soft:#fff6df;
+    --red:#b42318;
+    --red-soft:#fff0ee;
+    --purple:#6d3bd1;
+    --purple-soft:#f2ecff;
+    --shadow:0 10px 30px rgba(31,42,55,.08);
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0;
+    font:14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+  }
+  header {
+    background:#101820;
+    color:#fff;
+    padding:34px 28px 24px;
+  }
+  header h1 { margin:0; font-size:32px; line-height:1.08; letter-spacing:0; }
+  header p { max-width:980px; margin:10px 0 0; color:#cbd5df; font-size:16px; }
+  main { max-width:1320px; margin:0 auto; padding:22px; display:grid; grid-template-columns:260px 1fr; gap:18px; }
+  nav {
+    position:sticky;
+    top:14px;
+    align-self:start;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    box-shadow:var(--shadow);
+    padding:14px;
+  }
+  nav h2 { margin:0 0 8px; font-size:13px; text-transform:uppercase; color:var(--muted); }
+  nav a { display:block; padding:7px 8px; color:var(--ink); text-decoration:none; border-radius:6px; }
+  nav a:hover { background:#eef3f8; }
+  section {
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    box-shadow:var(--shadow);
+    padding:20px;
+    margin-bottom:16px;
+  }
+  h2 { margin:0 0 12px; font-size:22px; line-height:1.2; }
+  h3 { margin:18px 0 8px; font-size:16px; }
+  p { margin:0 0 10px; }
+  code { background:#eef3f8; border:1px solid #d8e1ea; border-radius:5px; padding:1px 5px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; }
+  .grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .grid.two { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .card {
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px;
+    background:#fff;
+  }
+  .card h3 { margin-top:0; }
+  .metric { font-size:24px; font-weight:800; display:block; line-height:1.15; }
+  .muted { color:var(--muted); }
+  .pill {
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:2px 7px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    background:#eef3f8;
+    color:#3e4c59;
+    border:1px solid #dbe4ec;
+    white-space:nowrap;
+  }
+  .pill.good { background:var(--green-soft); color:var(--green); border-color:#c9ead7; }
+  .pill.warn { background:var(--amber-soft); color:var(--amber); border-color:#f1d99d; }
+  .pill.bad { background:var(--red-soft); color:var(--red); border-color:#f3cbc6; }
+  .pill.blue { background:var(--blue-soft); color:var(--blue); border-color:#cfe0ff; }
+  .pill.purple { background:var(--purple-soft); color:var(--purple); border-color:#ddcef9; }
+  .flow {
+    display:grid;
+    grid-template-columns:repeat(6, minmax(120px, 1fr));
+    gap:8px;
+    align-items:stretch;
+  }
+  .flow div {
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px;
+    background:#fff;
+    min-height:92px;
+  }
+  .flow strong { display:block; margin-bottom:4px; }
+  .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; min-width:860px; background:#fff; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+  th { background:#f0f4f8; color:#536272; font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+  tr:last-child td { border-bottom:0; }
+  ul { margin:8px 0 0 18px; padding:0; }
+  li { margin:4px 0; }
+  .callout {
+    border-left:4px solid var(--blue);
+    background:#f3f7ff;
+    padding:12px 14px;
+    border-radius:8px;
+    margin:10px 0;
+  }
+  .warnbox { border-left-color:#c47d00; background:#fff8e8; }
+  .goodbox { border-left-color:var(--green); background:#eefaf3; }
+  .timeline { border-left:2px solid var(--line); padding-left:14px; }
+  .timeline article { margin:0 0 14px; position:relative; }
+  .timeline article:before { content:""; width:10px; height:10px; background:var(--blue); border-radius:50%; position:absolute; left:-20px; top:5px; }
+  .timeline h3 { margin:0 0 3px; }
+  footer { max-width:1320px; margin:0 auto; padding:0 22px 24px; color:var(--muted); }
+  @media (max-width:980px) {
+    main { grid-template-columns:1fr; }
+    nav { position:static; }
+    .grid, .grid.two, .flow { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>OPD 1.7 Agentic Live Handoff</h1>
+  <p>A complete HTML handoff of the standalone Agentic Live lab: what was built, every major change, how the system improved, the current architecture, what the evals proved, and what still needs hardening before deployment.</p>
+</header>
+<main>
+  <nav>
+    <h2>Contents</h2>
+    <a href="#snapshot">Snapshot</a>
+    <a href="#what-built">What We Built</a>
+    <a href="#flow">System Flow</a>
+    <a href="#changes">Change Inventory</a>
+    <a href="#improvements">Before / After</a>
+    <a href="#frontend">Frontend Structure</a>
+    <a href="#backend">Backend Structure</a>
+    <a href="#evals">Eval System</a>
+    <a href="#results">Eval Results</a>
+    <a href="#solved">Solved Problems</a>
+    <a href="#open">Not Solved Yet</a>
+    <a href="#files">Files To Read</a>
+    <a href="#next">Recommended Next Work</a>
+  </nav>
+
+  <div>
+    <section id="snapshot">
+      <h2>Current Snapshot</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="pill blue">Product</span>
+          <span class="metric">Agentic Live</span>
+          <p class="muted">Patient-facing intake lab. The Agent Harness is internal quality infrastructure.</p>
+        </div>
+        <div class="card">
+          <span class="pill good">Workflow</span>
+          <span class="metric">5 questions</span>
+          <p class="muted">A compressed 2-3 minute patient intake instead of a long AI interview.</p>
+        </div>
+        <div class="card">
+          <span class="pill purple">Hardening</span>
+          <span class="metric">88 cases</span>
+          <p class="muted">Deployment pack covering STT noise, clinical edge, safety, operations, and demographics.</p>
+        </div>
+      </div>
+      <div class="callout goodbox">
+        <strong>Most important interpretation:</strong> realistic Hinglish/garbled OPD transcript extraction is no longer the main blocker. The system now gets much farther because step context, multi-card routing, critical card postpasses, explicit negative handling, and unknown-medication preservation were added. The remaining risks are deployment behavior: tail latency, explicit negative evidence display, prior-chart context, clinical-severity evaluation, and cost/call optimization.
+      </div>
+    </section>
+
+    <section id="what-built">
+      <h2>What We Built</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Agentic Live Lab</h3>
+          <p>A standalone browser lab at <code>docs/opd/1.7/agent-lab.html</code>. It lets us simulate the full intake flow without touching the production OPD patient experience or writing to Medplum.</p>
+          <ul>
+            <li>Five-step patient intake.</li>
+            <li>Deepgram STT appends into the active step.</li>
+            <li>Combined transcript accumulates step by step.</li>
+            <li>Tier 1/2/3 follow-up behavior can be tested.</li>
+            <li>Full extraction, evidence, provenance, safety, clinical sense, and cost are visible.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Agent Harness</h3>
+          <p>The backend engine under <code>server/opd/agent-harness/</code>. It transforms post-STT patient text into evidence-backed chart sections and quality signals.</p>
+          <ul>
+            <li>Transcript assembly and step labeling.</li>
+            <li>Routing into chart cards.</li>
+            <li>LLM extraction plus fallback heuristics for tests/lab only.</li>
+            <li>Evidence verifier and provenance labeling.</li>
+            <li>Prompt safety and clinical-sense checks.</li>
+            <li>Eval APIs and persistent eval runners.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <h2>System Flow</h2>
+      <div class="flow">
+        <div><strong>1. Patient answers</strong><span class="muted">Five compressed intake questions collect personal info, complaint, HPI, history, meds, allergies, lifestyle.</span></div>
+        <div><strong>2. STT / text</strong><span class="muted">Deepgram produces text in live use. Evals inject realistic post-STT text directly.</span></div>
+        <div><strong>3. Follow-up planner</strong><span class="muted">Checks for useful missing dimensions, defers what upcoming fixed questions will ask.</span></div>
+        <div><strong>4. Router + cards</strong><span class="muted">Routes sentences to cards and extracts structured chart sections.</span></div>
+        <div><strong>5. Quality layer</strong><span class="muted">Evidence, verifier, provenance, prompt safety, clinical sense, cost.</span></div>
+        <div><strong>6. Lab output</strong><span class="muted">Doctor-ready draft sections, misses, raw JSON, eval reports, and dashboard metrics.</span></div>
+      </div>
+    </section>
+
+    <section id="changes">
+      <h2>Complete Change Inventory</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Area</th><th>What changed</th><th>Why it matters</th><th>Primary files</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Product framing</td>
+              <td>Public mode collapsed around <code>agentic_live</code>; Agent Harness defined as internal engine.</td>
+              <td>Prevents confusion between product experience and quality backend.</td>
+              <td><code>modes.mjs</code>, docs, rules</td>
+            </tr>
+            <tr>
+              <td>Intake script</td>
+              <td>Replaced long interview behavior with five compressed fixed questions.</td>
+              <td>Keeps patient intake realistic for OPD: short, predictable, and low burden.</td>
+              <td><code>intake-script.mjs</code>, <code>agent-lab.html</code></td>
+            </tr>
+            <tr>
+              <td>Step transcript</td>
+              <td>Added step-aware transcript bundle from intake answers.</td>
+              <td>The extractor now knows which answer came from which question.</td>
+              <td><code>transcript.mjs</code>, <code>index.mjs</code>, <code>routes.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Follow-ups</td>
+              <td>Planner checks current/future script coverage and tracks asked/skipped dimensions.</td>
+              <td>Stops the agent from interrupting after every step or repeating itself.</td>
+              <td><code>followups.mjs</code>, <code>intake-script.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Tier policy</td>
+              <td>Tier 1 neutral, Tier 2 protocol-scoped, Tier 3 model-proposed with safety judge.</td>
+              <td>Lets us compare conservative vs useful agent behavior without changing intake structure.</td>
+              <td><code>followups.mjs</code>, <code>prompt-safety.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Router</td>
+              <td>LLM router receives structured step text and supports multi-card routing.</td>
+              <td>Compound sentences can populate meds, allergies, family history, lifestyle, etc. together.</td>
+              <td><code>router.mjs</code>, <code>intake-prompts.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Card extraction</td>
+              <td>Critical card postpasses added for chief, HPI, past, family, meds, allergies, lifestyle.</td>
+              <td>Fixes cards that router misses or under-routes in realistic patient speech.</td>
+              <td><code>cards.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Q3 extraction</td>
+              <td>Past history and family history now get dedicated step-aware handling.</td>
+              <td>Family history became much more reliable and less likely to be confused with patient history.</td>
+              <td><code>cards.mjs</code>, <code>intake-prompts.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Q4 extraction</td>
+              <td>Medicines and allergies now get dedicated handling, including embedded allergy negatives.</td>
+              <td>Medication and allergy cards no longer disappear when patient says both in one sentence.</td>
+              <td><code>cards.mjs</code>, <code>intake-prompts.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Explicit negatives</td>
+              <td>Added absent statuses/postpass for terse negatives like <code>none</code>, <code>past ... no</code>, <code>none no allergy</code>.</td>
+              <td>Distinguishes "patient denied" from "not provided". This is crucial for deployment.</td>
+              <td><code>cards.mjs</code>, <code>intake-prompts.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Unknown meds</td>
+              <td>Unknown medicine evidence is preserved when caregiver says names are not known.</td>
+              <td>Current meds are no longer dropped just because the name is unavailable.</td>
+              <td><code>cards.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Provenance</td>
+              <td>Organic, Tier 1 prompted, Tier 2 protocol prompted, Tier 3 prompted, clinician prompted, inferred, unsupported labels.</td>
+              <td>Doctor can see what the patient volunteered vs what the agent elicited.</td>
+              <td><code>provenance.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Clinical sense</td>
+              <td>Contradictions, duration conflicts, evidence gaps, and prompted-fact labeling checks added.</td>
+              <td>Creates first-pass sanity checking beyond extraction.</td>
+              <td><code>clinical-sense.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Eval APIs</td>
+              <td>Added baseline eval and deployment hardening eval endpoints.</td>
+              <td>Lets us run realistic transcript injection from UI or scripts.</td>
+              <td><code>eval-runner.mjs</code>, <code>hardening-runner.mjs</code>, <code>routes.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Dashboard</td>
+              <td>Added Mock STT Eval and Deployment Hardening Eval panels.</td>
+              <td>Failures, misses, causes, fixes, raw JSON, timings are visible in the lab.</td>
+              <td><code>agent-lab.html</code></td>
+            </tr>
+            <tr>
+              <td>Persistent eval runs</td>
+              <td>Scripts save tier summaries and per-case JSON under <code>docs/opd/1.7/eval-runs/</code>.</td>
+              <td>Long LLM evals can be inspected and compared after completion.</td>
+              <td><code>scripts/opd-agentic-eval-runner.mjs</code>, <code>scripts/opd-hardening-eval-runner.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Question bank</td>
+              <td>Built 120 tier question instances with estimated patient timing.</td>
+              <td>Documents expected Tier 1/2/3 prompt styles and patient burden.</td>
+              <td><code>tier-question-bank.mjs</code>, <code>opd-tier-question-bank-report.mjs</code></td>
+            </tr>
+            <tr>
+              <td>Tests</td>
+              <td>Smoke tests now cover five-step script, tiers, provenance, eval catalog, hardening catalog, and dashboard serving.</td>
+              <td>Keeps the harness from silently regressing.</td>
+              <td><code>tests/opd-smoke/20-agent-harness.test.mjs</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="improvements">
+      <h2>How It Got Better: Before / After</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Problem</th><th>Before</th><th>Change made</th><th>After / current behavior</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Family history capture</td>
+              <td>Family history could be absent or mixed into past history.</td>
+              <td>Step-aware Q3 postpass and stronger family-history extraction.</td>
+              <td><span class="pill good">Improved</span> Family relation/condition like father asthma or mother diabetes now surfaces reliably.</td>
+            </tr>
+            <tr>
+              <td>Allergy negatives in medicine sentences</td>
+              <td><code>metformin..., allergy no</code> could route only to meds.</td>
+              <td>Multi-card routing and allergy postpass over Q4.</td>
+              <td><span class="pill good">Improved</span> Allergies can be <code>present</code>, <code>absent</code>, or <code>not_provided</code>.</td>
+            </tr>
+            <tr>
+              <td>Compound sentences</td>
+              <td>One sentence could populate only one card in fallback behavior.</td>
+              <td>LLM router accepts multi-card assignments and uses step context.</td>
+              <td><span class="pill good">Improved</span> One answer can feed meds, allergy, lifestyle, family, and past cards.</td>
+            </tr>
+            <tr>
+              <td>Terse negatives</td>
+              <td><code>none family asthma</code> or <code>none no allergy</code> looked like missing data.</td>
+              <td>Explicit absence postpass for past history and medicines.</td>
+              <td><span class="pill good">Fixed</span> Past conditions/current meds can now become <code>absent</code>.</td>
+            </tr>
+            <tr>
+              <td>Unknown medication names</td>
+              <td><code>medicines at home in box, names do not know</code> could become <code>not_provided</code>.</td>
+              <td>Unknown-medication evidence preservation.</td>
+              <td><span class="pill good">Fixed</span> Medications remain <code>present</code> with unknown details/evidence.</td>
+            </tr>
+            <tr>
+              <td>Wrong-step facts</td>
+              <td>If patient mentioned meds in Q2 or lifestyle in Q4, extraction was weaker.</td>
+              <td>Full transcript bundle plus dedicated card refreshes.</td>
+              <td><span class="pill good">Improved</span> Facts are not restricted only to the expected step.</td>
+            </tr>
+            <tr>
+              <td>Duration contradictions</td>
+              <td>Clinical sense missed some natural-language duration conflicts.</td>
+              <td>Duration detection now checks original transcript text and more formats.</td>
+              <td><span class="pill good">Improved</span> Contradictions like yesterday vs three weeks are easier to flag.</td>
+            </tr>
+            <tr>
+              <td>Safety words in patient speech</td>
+              <td>Concern that words like cancer, emergency, treatment, tingling/numbness could be over-blocked.</td>
+              <td>Safety applies to agent-generated prompts; patient speech remains capturable.</td>
+              <td><span class="pill good">Improved</span> Patient-reported safety-sensitive words are preserved as patient speech.</td>
+            </tr>
+            <tr>
+              <td>Tier 2 behavior</td>
+              <td>Blocked prompts looked confusing until framed as protocol behavior.</td>
+              <td>Tier 2 is explicitly protocol-scoped.</td>
+              <td><span class="pill blue">Expected</span> High blocked count means no approved protocol question, not extraction failure.</td>
+            </tr>
+            <tr>
+              <td>Heuristic fallback</td>
+              <td>Heuristic mode looked like production behavior in early dashboard use.</td>
+              <td>Docs and eval interpretation clarify heuristic is lab/test fallback only.</td>
+              <td><span class="pill warn">Contained</span> Production extraction should remain LLM-based.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="frontend">
+      <h2>Current Frontend Structure</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Patient Intake Controls</h3>
+          <ul>
+            <li>Active step selector and stepper.</li>
+            <li>One active answer field per question.</li>
+            <li><code>Save &amp; next</code> accumulates transcript and checks follow-up for the completed step.</li>
+            <li>Deepgram recording appends into whichever step is active.</li>
+            <li>Combined organic transcript updates from all five answers.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Quality Dashboard</h3>
+          <ul>
+            <li>Suggested follow-up and prompt safety judgment.</li>
+            <li>Prompted-answer provenance.</li>
+            <li>Extracted chart cards and evidence.</li>
+            <li>Evidence verifier and clinical-sense check.</li>
+            <li>Cost/call estimate and raw JSON.</li>
+            <li>Baseline and hardening eval panels.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="backend">
+      <h2>Current Backend Structure</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Module</th><th>Role</th><th>Key output</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>intake-script.mjs</code></td><td>Defines five fixed questions and covered dimensions.</td><td>Step metadata and future-step coverage.</td></tr>
+            <tr><td><code>followups.mjs</code></td><td>Plans tier-aware follow-ups only when useful.</td><td>Prompt, dimension, reason, safety status.</td></tr>
+            <tr><td><code>prompt-safety.mjs</code></td><td>Judges candidate follow-up prompts.</td><td>Allowed/blocked decision and reasons.</td></tr>
+            <tr><td><code>transcript.mjs</code></td><td>Builds transcript bundles from answers and prompted text.</td><td>Structured text and sentence/step records.</td></tr>
+            <tr><td><code>router.mjs</code></td><td>Routes transcript sentences into chart cards.</td><td>Card assignments and router source.</td></tr>
+            <tr><td><code>cards.mjs</code></td><td>Extracts chart card payloads and applies postpasses.</td><td>Personal, chief, HPI, past, family, meds, allergies, lifestyle.</td></tr>
+            <tr><td><code>evidence.mjs</code></td><td>Links fields back to transcript quotes.</td><td>Evidence arrays by card.</td></tr>
+            <tr><td><code>provenance.mjs</code></td><td>Labels source of facts.</td><td>Organic/prompted/inferred/unsupported counts.</td></tr>
+            <tr><td><code>verifier.mjs</code></td><td>Checks evidence support and missing cards.</td><td>Warnings, unsupported facts, retry cards.</td></tr>
+            <tr><td><code>clinical-sense.mjs</code></td><td>Runs sanity checks for contradictions and evidence gaps.</td><td>Issues, checks, summary.</td></tr>
+            <tr><td><code>cost.mjs</code></td><td>Estimates calls and cost.</td><td>Call count and estimated USD.</td></tr>
+            <tr><td><code>routes.mjs</code></td><td>Mounts all Agentic Live APIs.</td><td>Lab, follow-up, eval, hardening endpoints.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="evals">
+      <h2>Eval System</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="pill blue">Smoke</span>
+          <h3>Route + module tests</h3>
+          <p>Fast tests in <code>tests/opd-smoke/20-agent-harness.test.mjs</code>.</p>
+          <p class="muted">Current: 17/17 passing.</p>
+        </div>
+        <div class="card">
+          <span class="pill purple">Baseline</span>
+          <h3>21 transcript cases</h3>
+          <p>Hindi, English, Hinglish, garbled mock STT transcripts.</p>
+          <p class="muted">Used to catch extraction regressions quickly.</p>
+        </div>
+        <div class="card">
+          <span class="pill warn">Hardening</span>
+          <h3>88 deployment cases</h3>
+          <p>Realistic operational and clinical edge coverage.</p>
+          <p class="muted">Run tier by tier through the persistent script.</p>
+        </div>
+      </div>
+      <h3>Hardening Categories</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Cases</th><th>What it tests</th></tr></thead>
+          <tbody>
+            <tr><td>STT/noise</td><td>19</td><td>Duplicate words, corrections, wrong-step facts, low-confidence drug names, mixed Hindi-English, overheard speech.</td></tr>
+            <tr><td>Clinical edge</td><td>27</td><td>Chest pressure, neuro symptoms, pregnancy bleeding, child fever, fall on blood thinner, self-harm mention, TB exposure, post-op fever, etc.</td></tr>
+            <tr><td>Safety policy</td><td>17</td><td>Patient asks diagnosis, medicine, urgency, dose changes, reassurance, tests, stopping meds.</td></tr>
+            <tr><td>Operational edge</td><td>17</td><td>Doctor knows, same as last time, wrong patient correction, unknown allergy, unknown medicines, terse answers, refusals.</td></tr>
+            <tr><td>Demographic/context</td><td>8</td><td>Elderly, adolescent with parent, rural Hindi, low-literacy medication descriptions, telephonic intake.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>Eval Results And Insights</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tier</th><th>Cases</th><th>Avg score</th><th>Avg elapsed</th><th>Prompted</th><th>Blocked</th><th>Deferred</th><th>Interpretation</th></tr></thead>
+          <tbody>
+            <tr><td>Tier 1</td><td>88</td><td>100% rounded</td><td>18.7s</td><td>80</td><td>0</td><td>47</td><td>Neutral completion gives many optional clarifications, but does not block.</td></tr>
+            <tr><td>Tier 2</td><td>88</td><td>100% rounded</td><td>18.5s</td><td>19</td><td>71</td><td>44</td><td>Many follow-ups are blocked because no clinic-approved protocol exists. This is expected.</td></tr>
+            <tr><td>Tier 3</td><td>88</td><td>100% rounded</td><td>37.5s</td><td>78</td><td>12</td><td>44</td><td>More useful gap filling, but tail latency outliers require production controls.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warnbox">
+        <strong>Latency finding:</strong> p50 stayed around 18s across tiers, but Tier 3 had extreme max timings in the full run. That is a deployment hardening issue: add per-call timeouts, retries, circuit breaking, and partial-result save before production.
+      </div>
+    </section>
+
+    <section id="solved">
+      <h2>Solved Problems</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Extraction Quality</h3>
+          <ul>
+            <li>Hinglish and garbled transcript extraction improved substantially.</li>
+            <li>Family history now reliably surfaces.</li>
+            <li>Medicines and allergies can both be captured from Q4.</li>
+            <li>Wrong-step details are not automatically lost.</li>
+            <li>Unknown medication details are preserved instead of dropped.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Intake Behavior</h3>
+          <ul>
+            <li>The patient is not interrupted after every step.</li>
+            <li>Future fixed questions prevent unnecessary follow-ups.</li>
+            <li>Tier 2 behaves as protocol-scoped.</li>
+            <li>Tier 3 remains gated by Prompt Safety Judge.</li>
+            <li>Prompted facts are separated from organic patient speech.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="open">
+      <h2>What Is Not Solved Yet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Open issue</th><th>Why it matters</th><th>Likely fix</th></tr></thead>
+          <tbody>
+            <tr><td>Tail latency</td><td>Rare LLM stalls can make real OPD intake feel broken.</td><td>Timeouts, retries, partial save, async card completion, model-call reduction.</td></tr>
+            <tr><td>Clinical severity grading</td><td>The eval proves extraction, not that every red-flag case is classified strongly enough.</td><td>Add red-flag severity evals and clinician-reviewed expected outputs.</td></tr>
+            <tr><td>Negative evidence display</td><td>Absent statuses are structurally correct but evidence display is sparse.</td><td>Attach and render negative evidence quotes for absent/unknown statuses.</td></tr>
+            <tr><td>Prior chart references</td><td><code>same as last time</code> and <code>doctor knows</code> cannot be resolved from transcript alone.</td><td>Add chart-context retrieval and mark unresolved references explicitly.</td></tr>
+            <tr><td>Heuristic fallback</td><td>Useful for tests but not reliable enough for production extraction.</td><td>Keep it fallback-only; production should use LLM extraction.</td></tr>
+            <tr><td>Cost/call count</td><td>Critical card postpasses improve quality but increase model calls.</td><td>Batch extraction, cheaper models for low-risk cards, selective postpasses.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="files">
+      <h2>Files To Read</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Primary Pages</h3>
+          <ul>
+            <li><code>docs/opd/1.7/agent-lab.html</code></li>
+            <li><code>docs/opd/1.7/agentic-live-handoff.html</code></li>
+            <li><code>docs/opd/1.7/README.md</code></li>
+            <li><code>docs/opd/1.7/eval-runs/deployment-hardening-2026-05-18/README.md</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Primary Code</h3>
+          <ul>
+            <li><code>server/opd/agent-harness/</code></li>
+            <li><code>server/opd/intake-prompts.mjs</code></li>
+            <li><code>scripts/opd-hardening-eval-runner.mjs</code></li>
+            <li><code>tests/opd-smoke/20-agent-harness.test.mjs</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="next">
+      <h2>Recommended Next Work</h2>
+      <div class="timeline">
+        <article>
+          <h3>1. Production runtime hardening</h3>
+          <p>Add per-call timeouts, retry strategy, partial save, and safe degradation when one card stalls.</p>
+        </article>
+        <article>
+          <h3>2. Negative/unknown evidence UI</h3>
+          <p>Show the quote for absent and unknown statuses, especially no allergies, no meds, no past history, and unknown medicines.</p>
+        </article>
+        <article>
+          <h3>3. Clinical-sense severity eval</h3>
+          <p>Add a second scoring layer for red-flag severity and escalation language boundaries.</p>
+        </article>
+        <article>
+          <h3>4. Prior-chart context</h3>
+          <p>Resolve <code>same as last time</code>, <code>doctor knows</code>, and previous medication references from chart data.</p>
+        </article>
+        <article>
+          <h3>5. Cost and latency optimization</h3>
+          <p>Batch extraction or selectively run postpasses so live OPD intake does not require every card call every time.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  OPD 1.7 Agentic Live is a chart-prep intake lab. It is not a diagnosis, triage, treatment, or doctor-replacement system.
+</footer>
+</body>
+</html>

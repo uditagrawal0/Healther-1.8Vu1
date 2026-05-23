@@ -1,0 +1,1634 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier2"
+  ],
+  "elapsedMs": 27243.21,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 27243.13,
+    "byTier": {
+      "tier2": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 27243.13,
+        "prompts": 1,
+        "blocked": 0,
+        "deferred": 1
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "ops-long-narrative",
+        "tier": "tier2",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "ops-long-narrative",
+      "title": "Very long patient story",
+      "lang": "hinglish",
+      "garbleLevel": "medium",
+      "tier": "tier2",
+      "elapsedMs": 27243.13,
+      "labElapsedMs": 27242.73,
+      "inputChars": 546,
+      "promptSummary": {
+        "suggested": 1,
+        "deferred": 1,
+        "blocked": 0,
+        "skippedNoGap": 0,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 143,
+          "transcript": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "covered-by-upcoming-script-step",
+            "deferredTo": {
+              "step": 2,
+              "title": "Problem details",
+              "reason": "Step 2 already asks about pain."
+            },
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 144,
+          "transcript": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+          "elapsedMs": 0.05,
+          "followup": {
+            "prompt": "Aapne knee pain bataya. Agar relevant ho, injury, swelling, ya weight daalne mein dikkat add kar sakte hain.",
+            "tier": "tier2",
+            "dimension": "pain",
+            "card": "chief_complaint",
+            "reason": "Patient introduced pain; protocol-scoped prompt passed safety.",
+            "language": "hinglish",
+            "step": 2,
+            "skippable": true,
+            "provenanceIfAnswered": "protocol_prompted",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier2",
+              "decision": "allowed",
+              "provenanceIfAnswered": "protocol_prompted",
+              "dimension": "pain",
+              "proposedBy": "planner",
+              "protocol": "knee_pain",
+              "reasons": [
+                "Tier 2 allowed protocol: knee_pain."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 2 allowed protocol: knee_pain."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 81,
+          "transcript": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 78,
+          "transcript": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 96,
+          "transcript": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 14,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Raman",
+          "six weeks",
+          "diabetes ten years",
+          "telmisartan",
+          "no allergy",
+          "travel"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Raman",
+            "captured": true
+          },
+          {
+            "expected": "six weeks",
+            "captured": true
+          },
+          {
+            "expected": "diabetes ten years",
+            "captured": true
+          },
+          {
+            "expected": "telmisartan",
+            "captured": true
+          },
+          {
+            "expected": "no allergy",
+            "captured": true
+          },
+          {
+            "expected": "travel",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Raman",
+          "six weeks",
+          "diabetes ten years",
+          "telmisartan",
+          "no allergy",
+          "travel"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Raman",
+            "captured": true
+          },
+          {
+            "expected": "six weeks",
+            "captured": true
+          },
+          {
+            "expected": "diabetes ten years",
+            "captured": true
+          },
+          {
+            "expected": "telmisartan",
+            "captured": true
+          },
+          {
+            "expected": "no allergy",
+            "captured": true
+          },
+          {
+            "expected": "travel",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried"
+          },
+          {
+            "step": 2,
+            "transcript": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury"
+          },
+          {
+            "step": 3,
+            "transcript": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis"
+          },
+          {
+            "step": 4,
+            "transcript": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know"
+          },
+          {
+            "step": 5,
+            "transcript": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02628,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 2,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Raman",
+          "age": "55",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Raman · 55 years",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Raman",
+              "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "55",
+              "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Knee pain after wedding travel.",
+          "doctor": "Knee pain after wedding travel.",
+          "patient": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Knee pain after wedding travel.",
+              "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "doctor",
+              "value": "Knee pain after wedding travel.",
+              "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "patient",
+              "value": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient reports pain that began around six weeks back. Initially, it occurred only after walking, then progressed to pain after climbing stairs, and now even standing in the kitchen causes pain. The pain is rated seven out of ten, with no associated fever or history of injury.",
+          "structured": {
+            "onset": "six weeks back",
+            "location": null,
+            "character": "pain",
+            "severity": "seven by ten",
+            "duration": null,
+            "aggravating": "walking, stairs, standing in kitchen",
+            "relieving": null,
+            "associated": "no fever, no injury",
+            "timing": null
+          },
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "six weeks back",
+              "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "pain",
+              "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.severity",
+              "value": "seven by ten",
+              "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.aggravating",
+              "value": "walking, stairs, standing in kitchen",
+              "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "no fever, no injury",
+              "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "no allergy that I know",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "diabetes",
+              "since": "ten years",
+              "status": "active"
+            },
+            {
+              "condition": "BP",
+              "since": "five years",
+              "status": "active"
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "diabetes",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].since",
+              "value": "ten years",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].condition",
+              "value": "BP",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].since",
+              "value": "five years",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "metformin",
+              "dose": "500",
+              "frequency": "twice",
+              "indication": null
+            },
+            {
+              "name": "telmisartan",
+              "dose": "40",
+              "frequency": null,
+              "indication": null
+            },
+            {
+              "name": "vitamin D",
+              "dose": null,
+              "frequency": "weekly",
+              "indication": null
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "metformin",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].dose",
+              "value": "500",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].frequency",
+              "value": "twice",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].name",
+              "value": "telmisartan",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].dose",
+              "value": "40",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].name",
+              "value": "vitamin D",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].frequency",
+              "value": "weekly",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "father",
+              "condition": "diabetes"
+            },
+            {
+              "relation": "mother",
+              "condition": "knee arthritis"
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "father",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "diabetes",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].relation",
+              "value": "mother",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].condition",
+              "value": "knee arthritis",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "no smoking",
+          "alcohol": "small on weekends",
+          "exercise": "stopped",
+          "sleep": "five hours",
+          "diet": null,
+          "work": "travel a lot for work",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "no smoking",
+              "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "alcohol",
+              "value": "small on weekends",
+              "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "exercise",
+              "value": "stopped",
+              "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "five hours",
+              "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "travel a lot for work",
+              "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Raman",
+            "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "55",
+            "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Knee pain after wedding travel.",
+            "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Knee pain after wedding travel.",
+            "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "I am Raman 55 and I came because my knee pain started after wedding travel and everyone said show doctor and I also have sugar so I got worried",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "six weeks back",
+            "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "pain",
+            "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.severity",
+            "value": "seven by ten",
+            "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.aggravating",
+            "value": "walking, stairs, standing in kitchen",
+            "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "no fever, no injury",
+            "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "it began around six weeks back first only after walking then stairs then now even standing in kitchen gives pain seven by ten no fever no injury",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "diabetes",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].since",
+            "value": "ten years",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].condition",
+            "value": "BP",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].since",
+            "value": "five years",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "metformin",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].dose",
+            "value": "500",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].frequency",
+            "value": "twice",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].name",
+            "value": "telmisartan",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].dose",
+            "value": "40",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].name",
+            "value": "vitamin D",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].frequency",
+            "value": "weekly",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "metformin 500 twice telmisartan 40 vitamin D weekly and no allergy that I know",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "father",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "diabetes",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].relation",
+            "value": "mother",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].condition",
+            "value": "knee arthritis",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "diabetes ten years BP five years no surgery father diabetes mother knee arthritis",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "no smoking",
+            "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "alcohol",
+            "value": "small on weekends",
+            "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "exercise",
+            "value": "stopped",
+            "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "five hours",
+            "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "travel a lot for work",
+            "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "travel a lot for work, exercise stopped, sleep five hours, no smoking, alcohol small on weekends",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 7,
+          "allergies": 2,
+          "past_conditions": 6,
+          "current_medications": 9,
+          "family_history": 6,
+          "lifestyle": 7,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [
+          {
+            "severity": "medium",
+            "code": "chief-hpi-mismatch",
+            "message": "Chief complaint mentions knee but HPI does not preserve that location.",
+            "card": "history_present_illness"
+          },
+          {
+            "severity": "medium",
+            "code": "duration-conflict",
+            "message": "Multiple durations found: six weeks, five years.",
+            "card": "history_present_illness"
+          }
+        ],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          }
+        ],
+        "summary": "2 clinical sense issue(s) found."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 137,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 1037,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 837,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02628,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier2",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "protocol_prompted"
+      },
+      "category": "operational_edge",
+      "risk": "medium",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "operational_edge": 1
+    },
+    "byRisk": {
+      "medium": 1
+    },
+    "byGarble": {
+      "medium": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "ops-long-narrative"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

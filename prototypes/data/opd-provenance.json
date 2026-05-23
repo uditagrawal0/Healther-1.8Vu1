@@ -1,0 +1,39 @@
+[
+  {
+    "resourceType": "Provenance",
+    "id": "prov-2fe2ce68-b127-4165-a0ba-3d4139b17254",
+    "target": [
+      {
+        "reference": "Encounter/opd-5f02a0ec-29dc-47d1-b5db-7b01f98c617b"
+      }
+    ],
+    "recorded": "2026-05-16T14:02:40.280Z",
+    "activity": {
+      "coding": [
+        {
+          "system": "http://healther.io/CodeSystem/opd-activity",
+          "code": "ENCOUNTER_CREATED",
+          "display": "ENCOUNTER_CREATED"
+        }
+      ]
+    },
+    "agent": [
+      {
+        "type": {
+          "coding": [
+            {
+              "code": "author"
+            }
+          ]
+        },
+        "who": {
+          "display": "System"
+        }
+      }
+    ],
+    "_healther": {
+      "fromState": null,
+      "toState": "DRAFT"
+    }
+  }
+]

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Healther OPD — Patient Intake</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" />
+<style>
+  html, body { margin: 0; background: #EDF0F3; font-family: "Inter", system-ui, sans-serif; min-height: 100vh; }
+  body { display: flex; align-items: flex-start; justify-content: center; padding: 40px 24px 80px; gap: 36px; }
+  .stage { display: flex; flex-direction: column; align-items: center; }
+  .stage-label { font: 500 13px/1 "Inter", sans-serif; color: #4A5968; margin-top: 14px; letter-spacing: 0.02em; }
+  .toolbar { position: fixed; top: 20px; right: 20px; display: flex; gap: 8px; background: #fff; padding: 8px; border-radius: 12px; box-shadow: 0 4px 12px rgba(15,31,44,0.08); z-index: 100; }
+  .toolbar button { height: 36px; padding: 0 14px; border: 1px solid #CDD5DD; background: #fff; border-radius: 8px; font: 500 13px/1 "Inter", sans-serif; color: #4A5968; cursor: pointer; }
+  .toolbar button.active { background: #0F6D8C; color: #fff; border-color: #0F6D8C; }
+</style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script>
+    // Files are served at this origin but require the ?t=… token from window.location.
+    // Babel's own loader doesn't forward the token, so we fetch + inline them ourselves.
+    (async () => {
+      const params = window.location.search;
+      const files = ['ios-frame.jsx', 'components.jsx', 'screens.jsx'];
+      for (const f of files) {
+        const src = await (await fetch(f + params)).text();
+        const s = document.createElement('script');
+        s.type = 'text/babel';
+        s.textContent = src;
+        document.head.appendChild(s);
+      }
+      // Promote the bootstrap to text/babel so transformScriptTags picks it up
+      document.getElementById('__boot').type = 'text/babel';
+      Babel.transformScriptTags();
+    })();
+  </script>
+
+  <script type="text/plain" id="__boot">
+    function App() {
+      const [screen, setScreen] = React.useState('landing');
+      const [state, setState] = React.useState({
+        complaint: 'ghutne mein dard 6 mahine se hai, ab zyada ho gaya hai',
+        duration: '6 months',
+        pain: 7,
+        aggrav: ['Stairs', 'Sitting long'],
+      });
+      const screens = ['landing', 'form', 'review', 'done'];
+
+      const renderScreen = () => {
+        switch (screen) {
+          case 'landing': return <LandingScreen onStart={() => setScreen('form')} />;
+          case 'form':    return <IntakeFormScreen state={state} setState={setState} onBack={() => setScreen('landing')} onContinue={() => setScreen('review')} savedLocal />;
+          case 'review':  return <ReviewScreen state={state} onBack={() => setScreen('form')} onSubmit={() => setScreen('done')} />;
+          case 'done':    return <SubmittedScreen onReset={() => setScreen('landing')} />;
+        }
+      };
+
+      return (
+        <>
+          <div className="toolbar">
+            {screens.map(s => (
+              <button key={s} className={screen === s ? 'active' : ''} onClick={() => setScreen(s)}>
+                {s === 'landing' ? '1 · Landing' : s === 'form' ? '2 · Intake' : s === 'review' ? '3 · Review' : '4 · Sent'}
+              </button>
+            ))}
+          </div>
+          <div className="stage" data-screen-label={`Patient · ${screen}`}>
+            <IOSDevice>{renderScreen()}</IOSDevice>
+            <div className="stage-label">Patient intake — iPhone</div>
+          </div>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('app')).render(<App />);
+  </script>
+</body>
+</html>

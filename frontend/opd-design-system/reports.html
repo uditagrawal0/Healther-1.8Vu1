@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Reports — Doctor · Healther OPD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="colors_and_type.css" />
+<style>
+  html, body {
+    margin: 0;
+    background: #FAFBFC;
+    font-family: "Inter", system-ui, sans-serif;
+    color: #0F1F2C;
+    -webkit-font-smoothing: antialiased;
+  }
+  #app { width: 100%; min-width: 1200px; min-height: 100vh; }
+  @keyframes mc-pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.45; transform: scale(0.85); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    (async () => {
+      const src = await (await fetch('reports.jsx' + window.location.search)).text();
+      const s = document.createElement('script');
+      s.type = 'text/babel';
+      s.textContent = src;
+      document.body.appendChild(s);
+      Babel.transformScriptTags();
+    })();
+  </script>
+</body>
+</html>

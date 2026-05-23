@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<title>Healther OPD — OPD Intake Landing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" />
+<style>
+  :root {
+    --bg-canvas:#FAFBFC; --bg-surface:#FFFFFF; --bg-subtle:#F3F5F7; --bg-sunken:#EDF0F3;
+    --text-primary:#0F1F2C; --text-secondary:#4A5968; --text-tertiary:#7A8896; --text-disabled:#B4BEC8;
+    --primary-50:#EAF5FA; --primary-100:#D6EDF5; --primary-500:#1689AE; --primary-600:#0F6D8C; --primary-700:#0A5570;
+    --border-subtle:#E3E8ED; --border-default:#CDD5DD;
+    --verified-bg:#EAF6F0; --verified-border:#2E9D6B; --verified-text:#0E5E3A;
+    --font-en:"Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    --font-hi:"Noto Sans Devanagari","Inter",sans-serif;
+  }
+  html, body { margin:0; height:100%; background:#EDF0F3; }
+  body { display:flex; align-items:center; justify-content:center; padding:32px 16px; min-height:100vh; box-sizing:border-box; font-family: var(--font-en); }
+  body[data-lang="hi"] { font-family: var(--font-hi); }
+  #app { width: 390px; min-height: 844px; }
+  * { box-sizing: border-box; }
+  button { font-family: inherit; }
+</style>
+</head>
+<body data-lang="hi">
+  <div id="app"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // ─── Copy ───────────────────────────────────────────────────
+    const COPY = {
+      hi: {
+        hospital: 'सिटी हॉस्पिटल',
+        hospitalMeta: 'जोधपुर · ओपीडी',
+        greetingTitle: 'नमस्ते, सुमन जी',
+        greetingBody: ['आपका अपॉइंटमेंट कल सुबह ', '10:30 बजे', ' है।'],
+        doctorName: 'डॉ. अरविंद शर्मा',
+        doctorInitials: 'अ',
+        doctorDept: 'जनरल मेडिसिन ओपीडी',
+        doctorLoc: 'सिटी हॉस्पिटल, जोधपुर',
+        explainTitle: 'डॉक्टर साहब के 10 मिनट बचाइए',
+        explainBody: 'अपनी मेडिकल हिस्ट्री आज ही साझा कर दीजिए। डॉक्टर साहब को पहले से पता होगा कि आप क्या बताना चाहती हैं — तो अपॉइंटमेंट का ज़्यादातर समय आपकी समस्या का हल ढूँढने में लगेगा।',
+        timeChip: 'लगभग 5–8 मिनट',
+        modeChip: 'आप बोल भी सकती हैं, लिख भी सकती हैं',
+        consentTitle: 'आपकी अनुमति चाहिए',
+        rec: {
+          title: 'रिकॉर्डिंग की अनुमति',
+          body: 'हम आपकी आवाज़ रिकॉर्ड करेंगे ताकि डॉक्टर साहब के लिए सारांश तैयार किया जा सके। इसे सिर्फ़ आप और डॉक्टर साहब देख सकते हैं।',
+        },
+        wa: {
+          title: 'व्हाट्सऐप मैसेज की अनुमति',
+          body: 'हम आपको इनटेक लिंक और विज़िट का सारांश व्हाट्सऐप पर भेजेंगे। रिमाइंडर भी व्हाट्सऐप पर ही आएँगे।',
+        },
+        privacy: 'प्राइवेसी पॉलिसी पढ़ें',
+        cta: 'शुरू करें',
+        ctaHint: 'शुरू करने का मतलब है कि आप ऊपर दी गई अनुमतियों से सहमत हैं',
+        helpLead: 'सहायता चाहिए? रिसेप्शन:',
+        successTitle: 'इनटेक शुरू हो गया',
+        successBody: 'डेमो: यहाँ से 5 चरणों वाला इनटेक फ़ॉर्म खुलेगा।',
+      },
+      en: {
+        hospital: 'City Hospital',
+        hospitalMeta: 'Jodhpur · OPD',
+        greetingTitle: 'Hello, Suman',
+        greetingBody: ['Your appointment is tomorrow at ', '10:30 AM', '.'],
+        doctorName: 'Dr. Arvind Sharma',
+        doctorInitials: 'AS',
+        doctorDept: 'General Medicine OPD',
+        doctorLoc: 'City Hospital, Jodhpur',
+        explainTitle: 'Save the doctor 10 minutes',
+        explainBody: 'Share your medical history today. The doctor will already know what you want to tell them — so more of the appointment goes into finding a solution to your problem.',
+        timeChip: 'About 5–8 minutes',
+        modeChip: 'You can speak or type',
+        consentTitle: 'We need your permission',
+        rec: {
+          title: 'Permission to record',
+          body: 'We will record your voice so we can prepare a summary for the doctor. Only you and the doctor can see it.',
+        },
+        wa: {
+          title: 'Permission for WhatsApp messages',
+          body: "We'll send the intake link and your visit summary on WhatsApp. Reminders will come on WhatsApp too.",
+        },
+        privacy: 'Read privacy policy',
+        cta: 'Get started',
+        ctaHint: 'By starting, you agree to the consents above',
+        helpLead: 'Need help? Reception:',
+        successTitle: 'Intake started',
+        successBody: 'Demo: this would open the 5-step intake form.',
+      },
+    };
+
+    // ─── Icons (Lucide, 1.5 px stroke) ─────────────────────────
+    const Icon = {
+      mic:    s => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>,
+      clock:  s => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+      check:  s => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>,
+      arrow:  s => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 5 19 12 13 19"/></svg>,
+      phone:  s => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>,
+      stethoscope: s => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>,
+      mark: s => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M12 4v16M4 12h16"/></svg>,
+    };
+
+    // ─── Header ─────────────────────────────────────────────────
+    function Header({ lang, setLang, t }) {
+      return (
+        <div style={{
+          display:'flex', alignItems:'center', justifyContent:'space-between',
+          padding:'14px 20px 8px',
+        }}>
+          <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+            <div style={{ width:32, height:32, borderRadius:8, background:'var(--primary-600)', display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', flex:'none' }}>
+              {Icon.mark(16)}
+            </div>
+            <div style={{ font:'600 14px/1.1 inherit', color:'var(--text-primary)' }}>
+              {t.hospital}
+              <div style={{ font:'400 12px/1 inherit', color:'var(--text-tertiary)', marginTop:4 }}>{t.hospitalMeta}</div>
+            </div>
+          </div>
+          <div style={{
+            display:'inline-flex', padding:3, borderRadius:999,
+            background:'var(--bg-subtle)', font:'600 13px/1 var(--font-en)',
+          }}>
+            {[['hi','हिं'], ['en','EN']].map(([k, label]) => (
+              <button key={k} onClick={() => setLang(k)} style={{
+                height:30, padding:'0 12px', borderRadius:999, border:'none',
+                background: lang === k ? 'var(--bg-surface)' : 'transparent',
+                color: lang === k ? 'var(--primary-700)' : 'var(--text-tertiary)',
+                boxShadow: lang === k ? '0 1px 2px rgba(15,31,44,0.08)' : 'none',
+                cursor:'pointer',
+                fontFamily: k === 'hi' ? 'var(--font-hi)' : 'var(--font-en)',
+              }}>{label}</button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    // ─── Greeting + doctor card ─────────────────────────────────
+    function Greeting({ t }) {
+      const [pre, time, post] = t.greetingBody;
+      // Pull real patient name from the bridge if present; otherwise fall back
+      // to the localized demo greeting.
+      const p = (window.OPDBridge && window.OPDBridge.pick) ? window.OPDBridge.pick('encounter.patient', null) : null;
+      const lang = (document.body.dataset.lang || 'hi');
+      const greet = (() => {
+        if (!p || !p.displayName) return t.greetingTitle;
+        const first = p.displayName.split(/\s+/)[0];
+        return lang === 'hi' ? `नमस्ते, ${first} जी` : `Hello, ${first}`;
+      })();
+      return (
+        <div style={{ padding:'18px 20px 8px' }}>
+          <h1 style={{
+            font:'600 28px/1.2 inherit', color:'var(--text-primary)',
+            margin:0, letterSpacing:'-0.01em',
+          }}>{greet}</h1>
+          <p style={{
+            font:'400 18px/1.5 inherit', color:'var(--text-secondary)',
+            margin:'10px 0 0',
+          }}>
+            {pre}<strong style={{ color:'var(--text-primary)', fontWeight:600 }}>{time}</strong>{post}
+          </p>
+        </div>
+      );
+    }
+
+    function DoctorCard({ t }) {
+      return (
+        <div style={{
+          margin:'16px 20px 0',
+          padding:'14px 16px',
+          background:'var(--bg-surface)',
+          border:'1px solid var(--border-subtle)',
+          borderRadius:14,
+          display:'flex', gap:14, alignItems:'center',
+        }}>
+          <div style={{
+            width:48, height:48, borderRadius:'50%',
+            background:'var(--primary-100)', color:'var(--primary-700)',
+            display:'flex', alignItems:'center', justifyContent:'center',
+            font:'600 16px/1 inherit', flex:'none',
+          }}>{t.doctorInitials}</div>
+          <div style={{ flex:1, minWidth:0 }}>
+            <div style={{ font:'600 17px/1.25 inherit', color:'var(--text-primary)' }}>{t.doctorName}</div>
+            <div style={{ font:'400 14px/1.35 inherit', color:'var(--text-tertiary)', marginTop:4 }}>{t.doctorDept}</div>
+            <div style={{ font:'400 14px/1.35 inherit', color:'var(--text-tertiary)' }}>{t.doctorLoc}</div>
+          </div>
+          <div style={{ color:'var(--primary-600)', flex:'none' }}>{Icon.stethoscope(22)}</div>
+        </div>
+      );
+    }
+
+    // ─── Explanation card ───────────────────────────────────────
+    function Explanation({ t }) {
+      return (
+        <div style={{
+          margin:'20px 20px 0',
+          padding:'18px 18px 14px',
+          background:'var(--primary-50)',
+          border:'1px solid var(--primary-100)',
+          borderRadius:14,
+        }}>
+          <div style={{
+            font:'600 19px/1.35 inherit', color:'var(--primary-700)',
+            letterSpacing:'-0.005em',
+          }}>
+            {t.explainTitle}
+          </div>
+          <p style={{
+            font:'400 16px/1.55 inherit', color:'var(--text-primary)',
+            margin:'10px 0 14px',
+          }}>
+            {t.explainBody}
+          </p>
+          <div style={{
+            display:'flex', alignItems:'center', gap:14,
+            paddingTop:12, borderTop:'1px solid var(--primary-100)',
+            font:'500 14px/1.3 inherit', color:'var(--primary-700)',
+            flexWrap:'wrap',
+          }}>
+            <span style={{ display:'inline-flex', alignItems:'center', gap:6, whiteSpace:'nowrap' }}>
+              {Icon.clock(15)} {t.timeChip}
+            </span>
+            <span style={{ display:'inline-flex', alignItems:'center', gap:6 }}>
+              {Icon.mic(15)} {t.modeChip}
+            </span>
+          </div>
+        </div>
+      );
+    }
+
+    // ─── Consent ────────────────────────────────────────────────
+    function Consent({ recording, setRecording, whatsapp, setWhatsapp, t }) {
+      return (
+        <div style={{ padding:'24px 20px 0' }}>
+          <div style={{
+            font:'600 17px/1.2 inherit', color:'var(--text-primary)',
+            marginBottom:14,
+          }}>
+            {t.consentTitle}
+          </div>
+          <ConsentRow checked={recording} onChange={setRecording} {...t.rec} />
+          <div style={{ height:10 }}/>
+          <ConsentRow checked={whatsapp} onChange={setWhatsapp} {...t.wa} />
+          <a href="#" style={{
+            display:'inline-block', marginTop:12,
+            font:'500 14px/1 inherit', color:'var(--primary-600)',
+            textDecoration:'underline', textUnderlineOffset:3,
+          }}>{t.privacy}</a>
+        </div>
+      );
+    }
+
+    function ConsentRow({ checked, onChange, title, body }) {
+      return (
+        <button onClick={() => onChange(!checked)} style={{
+          display:'flex', alignItems:'flex-start', gap:14,
+          width:'100%', textAlign:'left',
+          padding:'14px 14px', minHeight:52,
+          background:'var(--bg-surface)',
+          border: `1.5px solid ${checked ? 'var(--primary-600)' : 'var(--border-subtle)'}`,
+          borderRadius:12, cursor:'pointer',
+          transition:'border-color 120ms ease, background 120ms ease',
+        }}>
+          <span style={{
+            width:24, height:24, borderRadius:6, flex:'none', marginTop:2,
+            background: checked ? 'var(--primary-600)' : 'var(--bg-surface)',
+            border: `1.5px solid ${checked ? 'var(--primary-600)' : 'var(--border-default)'}`,
+            display:'flex', alignItems:'center', justifyContent:'center',
+            color:'#fff',
+          }}>
+            {checked && Icon.check(15)}
+          </span>
+          <span style={{ flex:1, minWidth:0 }}>
+            <span style={{
+              display:'block',
+              font:'600 16px/1.35 inherit', color:'var(--text-primary)',
+            }}>{title}</span>
+            <span style={{
+              display:'block', marginTop:6,
+              font:'400 14px/1.5 inherit', color:'var(--text-secondary)',
+            }}>{body}</span>
+          </span>
+        </button>
+      );
+    }
+
+    // ─── Primary CTA ────────────────────────────────────────────
+    function CTA({ enabled, onStart, t }) {
+      return (
+        <div style={{ padding:'22px 20px 8px' }}>
+          <button onClick={enabled ? onStart : undefined} disabled={!enabled} style={{
+            display:'flex', alignItems:'center', justifyContent:'center', gap:10,
+            width:'100%', height:56, borderRadius:14,
+            background: enabled ? 'var(--primary-600)' : 'var(--bg-subtle)',
+            color: enabled ? '#fff' : 'var(--text-disabled)',
+            border:'none', cursor: enabled ? 'pointer' : 'not-allowed',
+            font:'600 18px/1 inherit',
+            transition:'background 120ms ease',
+            boxShadow: enabled ? '0 4px 12px rgba(15,109,140,0.18)' : 'none',
+          }}>
+            {t.cta} {enabled && Icon.arrow(18)}
+          </button>
+          <div style={{
+            font:'400 12px/1.5 inherit', color:'var(--text-tertiary)',
+            textAlign:'center', marginTop:12,
+          }}>
+            {t.ctaHint}
+          </div>
+        </div>
+      );
+    }
+
+    // ─── Footer ─────────────────────────────────────────────────
+    function Footer({ t }) {
+      return (
+        <div style={{
+          padding:'18px 20px 24px',
+          font:'400 13px/1.4 inherit', color:'var(--text-tertiary)',
+          textAlign:'center',
+        }}>
+          <span style={{ display:'inline-flex', alignItems:'center', gap:6 }}>
+            {Icon.phone(13)} {t.helpLead} <span style={{ fontVariantNumeric:'tabular-nums' }}>+91 291 245 8000</span>
+          </span>
+        </div>
+      );
+    }
+
+    // ─── App ────────────────────────────────────────────────────
+    function App() {
+      const initialLang = (window.OPDBridge && window.OPDBridge.lang) || 'hi';
+      const [lang, setLangState] = useState(initialLang);
+      const [rec, setRec] = useState(false);
+      const [wa, setWa] = useState(false);
+      const enabled = rec && wa;
+      const [started, setStarted] = useState(false);
+      const t = COPY[lang];
+
+      const setLang = (v) => {
+        if (v !== 'hi' && v !== 'en') return;
+        setLangState(v);
+        try { window.OPDBridge && window.OPDBridge.setLang(v); } catch (e) {}
+      };
+
+      useEffect(() => {
+        function onLang(ev) {
+          const v = ev?.detail?.lang;
+          if (v === 'hi' || v === 'en') setLangState(v);
+        }
+        window.addEventListener('opd:lang', onLang);
+        return () => window.removeEventListener('opd:lang', onLang);
+      }, []);
+
+      useEffect(() => {
+        document.body.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
+      }, [lang]);
+
+      return (
+        <div data-screen-label="OPD Intake Landing" style={{
+          width:390, minHeight:844, background:'var(--bg-canvas)',
+          borderRadius:38, overflow:'hidden',
+          boxShadow:'0 24px 60px rgba(15,31,44,0.18), 0 0 0 1px rgba(15,31,44,0.08)',
+          display:'flex', flexDirection:'column',
+        }}>
+          <Header lang={lang} setLang={setLang} t={t}/>
+          <Greeting t={t}/>
+          <DoctorCard t={t}/>
+          <Explanation t={t}/>
+          <Consent
+            recording={rec} setRecording={setRec}
+            whatsapp={wa} setWhatsapp={setWa}
+            t={t}
+          />
+          <div style={{ flex:1 }}/>
+          <CTA enabled={enabled} onStart={() => {
+            setStarted(true);
+            const token = new URLSearchParams(window.location.search).get('token');
+            const next = token
+              ? `/healther/opd/intake/step/1?token=${encodeURIComponent(token)}`
+              : '/healther/opd/intake/step/1';
+            setTimeout(() => { window.location.href = next; }, 700);
+          }} t={t}/>
+          <Footer t={t}/>
+          {started && (
+            <div style={{
+              position:'fixed', inset:0, background:'rgba(15,31,44,0.45)',
+              display:'flex', alignItems:'center', justifyContent:'center', padding:20,
+              backdropFilter:'blur(2px)',
+            }} onClick={() => setStarted(false)}>
+              <div style={{ background:'var(--bg-surface)', padding:'22px 24px', borderRadius:14, maxWidth:320, textAlign:'center' }}>
+                <div style={{ width:56, height:56, borderRadius:'50%', background:'var(--verified-bg)', color:'var(--verified-border)', display:'inline-flex', alignItems:'center', justifyContent:'center', marginBottom:12 }}>
+                  {Icon.check(28)}
+                </div>
+                <div style={{ font:'600 18px/1.3 inherit', color:'var(--text-primary)' }}>{t.successTitle}</div>
+                <div style={{ font:'400 14px/1.5 inherit', color:'var(--text-secondary)', marginTop:8 }}>{t.successBody}</div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('app')).render(<App/>);
+  </script>
+</body>
+</html>

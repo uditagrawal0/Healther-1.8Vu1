@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healther IPD — AI Bedside Clinical Memory</title>
+  <link rel="stylesheet" href="./colors_and_type.css">
+  <style>
+    html, body {
+      margin: 0; min-height: 100%; color: var(--text-primary);
+      background:
+        radial-gradient(120% 80% at 80% -10%, rgba(15,109,140,0.10) 0%, rgba(15,109,140,0) 55%),
+        radial-gradient(80% 60% at 5% 100%, rgba(46,157,107,0.07) 0%, rgba(46,157,107,0) 60%),
+        var(--bg-canvas);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 36px 28px 72px; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; margin-bottom: 56px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-600) 0%, #0A5570 100%);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 18px; letter-spacing: 0.04em;
+      box-shadow: 0 6px 16px rgba(10,85,112,0.25);
+    }
+    .brand-text {
+      font-size: 18px; font-weight: 700; letter-spacing: -0.005em;
+      color: var(--text-primary);
+    }
+    .brand-sub { font-size: 12px; color: var(--text-tertiary); font-weight: 500; margin-top: 2px; }
+
+    .pill-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 26px; padding: 0 10px 0 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--text-tertiary); }
+    .pill.ok    .dot { background: var(--verified-border); }
+    .pill.ok          { color: var(--verified-text); border-color: #BEE0CD; background: var(--verified-bg); }
+    .pill.warn  .dot { background: var(--ai-border); }
+    .pill.warn        { color: var(--ai-text); border-color: #F3D799; background: var(--ai-bg); }
+    .pill.bad   .dot { background: var(--critical-600); }
+    .pill.bad         { color: var(--critical-600); border-color: #F4B9B4; background: var(--critical-bg); }
+
+    .hero { margin-bottom: 44px; max-width: 760px; }
+    .hero h1 {
+      font-size: 44px; line-height: 52px; letter-spacing: -0.02em;
+      margin: 0 0 14px; font-weight: 600;
+    }
+    .hero p {
+      font-size: 18px; line-height: 28px; color: var(--text-secondary);
+      margin: 0; font-weight: 400;
+    }
+    .hero .principle {
+      margin-top: 18px; padding: 12px 16px;
+      border-left: 3px solid var(--verified-border); background: var(--verified-bg);
+      color: var(--verified-text); font-size: 14px; font-weight: 600;
+      border-radius: 0 8px 8px 0; display: inline-block;
+    }
+
+    .controls {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 28px;
+      padding: 14px 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: 14px; flex-wrap: wrap;
+    }
+    .controls label {
+      font-size: 13px; font-weight: 600; color: var(--text-secondary);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .controls input {
+      height: 36px; min-width: 240px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--border-default); background: var(--bg-sunken);
+      font: 600 14px var(--font-sans); color: var(--text-primary);
+    }
+    .controls input:focus { outline: 2px solid var(--primary-600); outline-offset: 1px; border-color: var(--primary-600); }
+    .controls .hint { font-size: 12px; color: var(--text-tertiary); }
+
+    .surfaces {
+      display: grid; gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 800px) { .surfaces { grid-template-columns: 1fr; } }
+
+    .card {
+      position: relative; display: flex; flex-direction: column;
+      padding: 24px; border-radius: 18px; background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none; color: inherit;
+      transition: transform 160ms ease-out, box-shadow 200ms ease-out, border-color 160ms ease-out;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-2px); border-color: var(--border-default);
+      box-shadow: 0 18px 36px rgba(15,31,44,0.08);
+    }
+    .card .accent {
+      position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+      background: var(--primary-600);
+    }
+    .card.bedside .accent { background: var(--primary-600); }
+    .card.mobile  .accent { background: var(--ai-border); }
+    .card.nurse   .accent { background: var(--verified-border); }
+    .card.admin   .accent { background: #6F4FA0; }
+    .card.mobile-bedside .accent { background: #C8342B; }
+
+    .card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex: none;
+    }
+    .card.bedside .card-icon { background: var(--primary-50);   color: var(--primary-700); }
+    .card.mobile  .card-icon { background: var(--ai-bg);        color: var(--ai-text); }
+    .card.nurse   .card-icon { background: var(--verified-bg);  color: var(--verified-text); }
+    .card.admin   .card-icon { background: #EFE7F8;             color: #6F4FA0; }
+    .card.mobile-bedside .card-icon { background: var(--critical-bg); color: var(--critical-600); }
+
+    .card-title { font-size: 18px; font-weight: 700; letter-spacing: -0.005em; line-height: 1.2; }
+    .card-meta  { font-size: 12px; color: var(--text-tertiary); margin-top: 3px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .card-desc  { font-size: 14px; line-height: 22px; color: var(--text-secondary); margin: 4px 0 14px; }
+
+    .card-stats {
+      display: flex; gap: 16px; flex-wrap: wrap; margin-top: auto;
+      padding-top: 12px; border-top: 1px dashed var(--border-subtle);
+    }
+    .stat {
+      display: inline-flex; align-items: baseline; gap: 6px;
+      font-size: 13px; color: var(--text-secondary);
+    }
+    .stat strong {
+      font-size: 18px; color: var(--text-primary); font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-cta {
+      align-self: flex-start; margin-top: 16px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--primary-700);
+    }
+    .card-cta::after {
+      content: "→"; font-size: 16px; transition: transform 140ms ease-out;
+    }
+    .card:hover .card-cta::after { transform: translateX(3px); }
+
+    .footer {
+      margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border-subtle);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 18px; flex-wrap: wrap;
+      font-size: 12px; color: var(--text-tertiary);
+    }
+    .footer a { color: var(--primary-700); font-weight: 600; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    .deck { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Bed launcher: lives above the four-card workspace deck. Each tile is
+       either an empty bed (→ admit) or an occupied bed (→ continue). */
+    .beds-section { margin-bottom: 36px; }
+    .beds-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .beds-head h2 {
+      font-size: 18px; font-weight: 700; letter-spacing: -0.005em;
+      margin: 0; color: var(--text-primary);
+    }
+    .beds-head .sub { font-size: 13px; color: var(--text-secondary); }
+    .beds-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .bed-tile {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 14px 14px 12px; border-radius: 12px;
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      text-decoration: none; color: inherit; min-height: 96px;
+      transition: border-color 140ms, transform 140ms, box-shadow 200ms;
+    }
+    .bed-tile:hover { border-color: var(--primary-600); transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15,31,44,0.06); }
+    .bed-tile.empty { background: var(--bg-sunken); border-style: dashed; }
+    .bed-tile .bid {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .bed-tile .pname {
+      font-size: 15px; font-weight: 700; color: var(--text-primary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bed-tile.empty .pname { color: var(--text-tertiary); font-weight: 600; }
+    .bed-tile .meta { font-size: 12px; color: var(--text-secondary); }
+    .bed-tile .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      align-self: flex-start; margin-top: auto; padding: 3px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .bed-tile .badge.occ { background: var(--verified-bg); color: var(--verified-text); }
+    .bed-tile .badge.emp { background: var(--ai-bg); color: var(--ai-text); }
+    .bed-tile .actions {
+      display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap;
+    }
+    .bed-tile .actions a {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 24px; padding: 0 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+      background: var(--bg-subtle); color: var(--text-secondary);
+      border: 1px solid var(--border-subtle); text-decoration: none;
+    }
+    .bed-tile .actions a.mobile { background: var(--critical-bg); color: var(--critical-600); border-color: #F4B9B4; }
+    .bed-tile .actions a:hover { transform: translateY(-1px); }
+    .bed-add {
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; border-radius: 12px; gap: 6px;
+      background: transparent; border: 1px dashed var(--border-default);
+      color: var(--primary-700); font-size: 13px; font-weight: 700; cursor: pointer;
+      text-decoration: none;
+    }
+    .bed-add:hover { background: var(--primary-50); border-color: var(--primary-600); }
+
+    .demo-banner {
+      margin: 24px 0 8px; padding: 10px 14px; border-radius: 10px;
+      background: var(--bg-sunken); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); font-size: 12px; font-weight: 500;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .demo-banner strong { color: var(--text-primary); font-weight: 700; }
+
+    /* OPD / IPD chooser — this page doubles as the top-level selector
+     * between the inpatient (this) and outpatient surfaces, so we present
+     * a pair of large, equal-weight cards above the IPD-specific deck. */
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      margin: 8px 0 28px;
+    }
+    @media (max-width: 720px) { .mode-switch { grid-template-columns: 1fr; } }
+    .mode-card {
+      position: relative;
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 18px; border-radius: 14px;
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      text-decoration: none; color: inherit;
+      transition: border-color 140ms ease, transform 140ms ease, box-shadow 200ms ease;
+    }
+    .mode-card:hover {
+      border-color: var(--primary-600); transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15,31,44,0.07);
+    }
+    .mode-card.active {
+      background: linear-gradient(135deg, var(--primary-50) 0%, var(--bg-surface) 70%);
+      border-color: var(--primary-100);
+    }
+    .mode-card .mode-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700;
+      background: var(--primary-50); color: var(--primary-700); flex: none;
+    }
+    .mode-card .mode-text {
+      display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1;
+    }
+    .mode-card .mode-title {
+      font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.005em;
+    }
+    .mode-card .mode-sub {
+      font-size: 12px; color: var(--text-secondary); line-height: 1.45;
+    }
+    .mode-card .mode-cta {
+      font-size: 12px; font-weight: 700; color: var(--primary-700); flex: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .mode-card.active .mode-cta { color: var(--verified-text); }
+    .mode-card .mode-cta::after { content: "→"; }
+    .mode-card.active .mode-cta::after { content: "●"; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <div>
+          <div class="brand-text">Healther IPD</div>
+          <div class="brand-sub">AI Bedside Clinical Memory · Inpatient Pilot</div>
+        </div>
+      </div>
+      <div class="pill-row" id="status-pills">
+        <span class="pill" id="pill-medplum"><span class="dot"></span>Medplum</span>
+        <span class="pill" id="pill-openai"><span class="dot"></span>OpenAI</span>
+        <span class="pill" id="pill-anthropic"><span class="dot"></span>Anthropic</span>
+        <span class="pill" id="pill-deepgram"><span class="dot"></span>Deepgram</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Every bed gets a tablet that listens, sees, and remembers.</h1>
+      <p>Rounds, reports, and handoffs become a continuously updated clinical record that doctors review and sign in seconds — across four shared surfaces, one design language, one FHIR data model.</p>
+      <div class="principle">AI generates → Human verifies → System records.</div>
+    </section>
+
+    <nav class="mode-switch" aria-label="Choose department">
+      <a class="mode-card active" href="#beds-section" aria-current="page">
+        <div class="mode-icon">IPD</div>
+        <div class="mode-text">
+          <div class="mode-title">Inpatient — Bedside workspace</div>
+          <div class="mode-sub">Admitted patients · per-bed tablet · rounds capture, AI drafts, sign-off.</div>
+        </div>
+        <span class="mode-cta">You're here</span>
+      </a>
+      <a class="mode-card" href="./frontend/opd/hub.html">
+        <div class="mode-icon" style="background: var(--ai-bg); color: var(--ai-text);">OPD</div>
+        <div class="mode-text">
+          <div class="mode-title">Outpatient — Today's clinic</div>
+          <div class="mode-sub">Voice intake · doctor's queue · AI-prepared notes · signed Rx on WhatsApp.</div>
+        </div>
+        <span class="mode-cta">Open OPD</span>
+      </a>
+    </nav>
+
+    <div id="ended-banner" style="display:none; margin: 0 0 16px; padding: 12px 16px; border-radius: 10px;
+        background: #EAF6F0; border: 1px solid #2E9D6B; color: #0E5E3A;
+        font-size: 14px; font-weight: 600;
+        align-items:center; gap:10px;">
+      <span style="font-size: 18px;">✓</span>
+      <span id="ended-banner-text">Session ended.</span>
+      <button type="button" id="ended-banner-dismiss" style="margin-left:auto;
+          background: transparent; border: 0; color: #0E5E3A; font-size: 18px; cursor: pointer;">×</button>
+    </div>
+
+    <section class="beds-section" id="beds-section">
+      <div class="beds-head">
+        <div>
+          <h2>Beds</h2>
+          <div class="sub">Each bed is a single-patient session. Admit once, capture everything, discharge to release.</div>
+        </div>
+        <a class="bed-add" href="./Admit%20Patient.html">+ New bed admission</a>
+      </div>
+      <div class="beds-grid" id="beds-grid">
+        <div class="bed-tile empty">
+          <div class="bid">Loading…</div>
+          <div class="pname">—</div>
+          <div class="meta">Fetching bed registry</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="demo-banner">
+      <span>📁</span>
+      <span><strong>Demo workspace</strong> — the four cards below open the existing surfaces with the active demo patient (e.g. Ramesh Kumar Sharma) so you can browse the design without admitting.</span>
+    </div>
+
+    <div class="controls">
+      <label>
+        Demo patient
+        <input id="patient-input" type="text" autocomplete="off" placeholder="ramesh-kumar-sharma" />
+      </label>
+      <button id="patient-apply" type="button" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--primary-600);background:var(--primary-600);color:#fff;font:600 13px var(--font-sans);cursor:pointer;">Apply</button>
+      <span class="hint" id="patient-hint">Persists as the ?patient=… for every surface launched from this page.</span>
+    </div>
+    <div class="controls" style="gap:6px;margin-top:-6px;">
+      <span style="font:600 12px var(--font-sans);color:var(--text-2);text-transform:uppercase;letter-spacing:0.04em;">Quick pick</span>
+      <button class="demo-pick" data-pid="ramesh-kumar-sharma" type="button">Ramesh Kumar Sharma</button>
+      <button class="demo-pick" data-pid="27919861-3dec-427f-90d7-189741992af6" type="button">Daddy o (Bed 12345)</button>
+      <button class="demo-pick" data-pid="bhaskar-grewal-demo" type="button">Bhaskar Grewal (Bed 15 · CAP, day 4)</button>
+    </div>
+    <style>
+      .demo-pick {
+        height: 30px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border, #cbd5e1);
+        background: #fff;
+        color: var(--text-1, #0f172a);
+        font: 500 12px var(--font-sans);
+        cursor: pointer;
+      }
+      .demo-pick:hover { border-color: var(--primary-600, #4f46e5); color: var(--primary-700, #4338ca); }
+    </style>
+
+    <section class="surfaces" aria-label="Healther IPD surfaces">
+      <a class="card bedside" id="card-bedside" href="./prototypes/02-bedside-tablet/index.html?tab=timeline">
+        <span class="accent" aria-hidden="true"></span>
+        <div class="card-head">
+          <div class="card-icon">⌬</div>
+          <div>
+            <div class="card-meta">Bedside · 1280 × 800</div>
+            <div class="card-title">Bedside tablet workspace</div>
+          </div>
+        </div>
+        <p class="card-desc">Capture rounds, review AI drafts, sign into the chart. The hero surface — eight screens including the live capture transcription + extraction flow.</p>
+        <div class="card-stats">
+          <div class="stat"><strong>8</strong> screens</div>
+          <div class="stat"><strong id="stat-bedside-events">—</strong> session events</div>
+          <div class="stat"><strong id="stat-bedside-pending">—</strong> pending sign-off</div>
+        </div>
+        <span class="card-cta">Open bedside</span>
+      </a>
+
+      <a class="card mobile" id="card-mobile" href="./Patient%20List.html">
+        <span class="accent" aria-hidden="true"></span>
+        <div class="card-head">
+          <div class="card-icon">▢</div>
+          <div>
+            <div class="card-meta">Doctor mobile · 390 × 844</div>
+            <div class="card-title">Doctor between-rounds companion</div>
+          </div>
+        </div>
+        <p class="card-desc">Glance at the assigned ward, see what needs attention, approve drafts on the way to the next bed. Sorted automatically by what's flagged.</p>
+        <div class="card-stats">
+          <div class="stat"><strong id="stat-mobile-pending">—</strong> pending sign-off</div>
+          <div class="stat"><strong id="stat-mobile-attention">—</strong> need attention</div>
+          <div class="stat"><strong id="stat-mobile-total">—</strong> assigned beds</div>
+        </div>
+        <span class="card-cta">Open mobile</span>
+      </a>
+
+      <a class="card nurse" id="card-nurse" href="./nurse-dashboard.html">
+        <span class="accent" aria-hidden="true"></span>
+        <div class="card-head">
+          <div class="card-icon">▦</div>
+          <div>
+            <div class="card-meta">Nurse station · 1440 × 900</div>
+            <div class="card-title">Multi-bed ward dashboard</div>
+          </div>
+        </div>
+        <p class="card-desc">Wall-mounted situational awareness for the shift lead. 24-bed grid, live flags, drill into any bed, hand off cleanly at end of shift.</p>
+        <div class="card-stats">
+          <div class="stat"><strong id="stat-nurse-occupied">—</strong> occupied</div>
+          <div class="stat"><strong id="stat-nurse-flags">—</strong> flagged</div>
+        </div>
+        <span class="card-cta">Open dashboard</span>
+      </a>
+
+      <a class="card mobile-bedside" id="card-mobile-bedside" href="./frontend/mobile-bedside/index.html">
+        <span class="accent" aria-hidden="true"></span>
+        <div class="card-head">
+          <div class="card-icon">📲</div>
+          <div>
+            <div class="card-meta">Mobile bedside · 390 × 844</div>
+            <div class="card-title">Phone-shaped bedside workflow</div>
+          </div>
+        </div>
+        <p class="card-desc">Tap the NFC sticker on a bed → patient context, live Hindi/English recording, AI draft, sign-off — everything the mounted tablet does, on the phone in your pocket. Built for when the tablet isn't around.</p>
+        <div class="card-stats">
+          <div class="stat"><strong>5</strong> tabs</div>
+          <div class="stat"><strong id="stat-mobile-bedside-occupied">—</strong> beds reachable</div>
+        </div>
+        <span class="card-cta">Open mobile bedside</span>
+      </a>
+      <!--
+        NFC entry is a SIBLING card, not nested inside the mobile-bedside
+        anchor — nested anchors are invalid HTML5 and the parser splits them,
+        which breaks the parent's click area. This sibling button is a
+        small "shortcut" tile that takes the operator straight into the
+        Web NFC scanner (or URL-tag fallback).
+      -->
+      <a class="card mobile-bedside" id="card-mobile-nfc" href="./frontend/mobile-bedside/nfc.html" style="background: linear-gradient(135deg, var(--bg-surface) 0%, var(--critical-bg) 100%);">
+        <span class="accent" aria-hidden="true"></span>
+        <div class="card-head">
+          <div class="card-icon">📡</div>
+          <div>
+            <div class="card-meta">NFC entry · Tap a bed</div>
+            <div class="card-title">Scan bed NFC tag</div>
+          </div>
+        </div>
+        <p class="card-desc">Hold your phone to the NFC sticker on any bed's headboard to open that patient's mobile bedside instantly. Falls back to manual bed-ID entry on iPhones (no Web NFC).</p>
+        <span class="card-cta">Open NFC scanner</span>
+      </a>
+
+      <a class="card admin" id="card-admin" href="./admin-panel.html">
+        <span class="accent" aria-hidden="true"></span>
+        <div class="card-head">
+          <div class="card-icon">◇</div>
+          <div>
+            <div class="card-meta">Admin web · 1440 × 900</div>
+            <div class="card-title">Usage, audit & compliance</div>
+          </div>
+        </div>
+        <p class="card-desc">Adoption metrics, the AuditEvent + Provenance trail, device fleet, and the compliance checklist hospital leadership asks about.</p>
+        <div class="card-stats">
+          <div class="stat"><strong id="stat-admin-events">—</strong> audit events</div>
+          <div class="stat"><strong id="stat-admin-online">—</strong> tablets online</div>
+        </div>
+        <span class="card-cta">Open admin</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      <div class="deck">
+        <a href="./prototypes/01-design-system.html">Design system tile</a>
+        <a href="./PROJECT_CHARTER.md">Project charter</a>
+        <a href="./BUILD_PLAN.md">Build plan</a>
+        <a href="./docs/FHIR_DATA_MODEL.md">FHIR data model</a>
+      </div>
+      <div>
+        Backend on
+        <code style="background:var(--bg-subtle);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);">/fhir/R4</code>
+        +
+        <code style="background:var(--bg-subtle);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);">/healther/v1</code>
+        +
+        <code style="background:var(--bg-subtle);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);">/api/v1</code>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const STORAGE_KEY = 'healther:patientId';
+
+      // If we arrived from a freshly-ended session, surface a banner, clear
+      // the cached patient id, and start the picker fresh so the next bedside
+      // doesn't auto-rebind to the discharged patient.
+      const endedId = params.get('ended');
+      if (endedId) {
+        try {
+          if (localStorage.getItem(STORAGE_KEY) === endedId) {
+            localStorage.removeItem(STORAGE_KEY);
+          }
+          localStorage.removeItem(`healther.liveCapture.${endedId}`);
+          localStorage.removeItem(`healther.pendingCapture.${endedId}`);
+        } catch (_) {}
+        const banner = document.getElementById('ended-banner');
+        const text = document.getElementById('ended-banner-text');
+        if (banner && text) {
+          banner.style.display = 'flex';
+          text.textContent =
+            `Session ended for "${endedId}". Pick the next patient below to start a new bedside session.`;
+          document.getElementById('ended-banner-dismiss')?.addEventListener('click', () => {
+            banner.style.display = 'none';
+          });
+        }
+        // Strip ?ended=… so a refresh doesn't keep replaying the banner.
+        const next = new URL(window.location.href);
+        next.searchParams.delete('ended');
+        next.searchParams.delete('patient');
+        window.history.replaceState(null, '', next.pathname + (next.search ? next.search : '') + next.hash);
+      }
+
+      const fromQs = endedId ? null : params.get('patient');
+      const stored = endedId ? null : localStorage.getItem(STORAGE_KEY);
+      const initialPatient = (fromQs && fromQs.trim()) || stored || 'ramesh-kumar-sharma';
+      if (fromQs) localStorage.setItem(STORAGE_KEY, fromQs.trim());
+
+      const input = document.getElementById('patient-input');
+      input.value = initialPatient;
+      if (endedId) {
+        // Drop focus into the picker so the operator can pick a new bedside immediately.
+        input.select();
+        input.focus();
+      }
+      const hint = document.getElementById('patient-hint');
+
+      const cards = {
+        bedside:        document.getElementById('card-bedside'),
+        mobile:         document.getElementById('card-mobile'),
+        nurse:          document.getElementById('card-nurse'),
+        admin:          document.getElementById('card-admin'),
+        mobileBedside:  document.getElementById('card-mobile-bedside'),
+      };
+
+      function decorateLinks(pid) {
+        const value = (pid || '').trim();
+        for (const [key, el] of Object.entries(cards)) {
+          if (!el) continue;
+          const href = el.getAttribute('href').split('?')[0].split('#')[0];
+          const qs = value ? `?patient=${encodeURIComponent(value)}` : '';
+          if (key === 'bedside') {
+            el.href = `${href}${qs}${qs ? '&' : '?'}tab=timeline`;
+          } else if (key === 'mobileBedside') {
+            // Mobile bedside also accepts ?bed=, but we don't have one here —
+            // the bed gets pinned when the operator scans an NFC tag.
+            el.href = `${href}${qs}${qs ? '&' : '?'}tab=capture`;
+          } else {
+            el.href = `${href}${qs}`;
+          }
+        }
+      }
+      decorateLinks(initialPatient);
+
+      // Ensure the typed id resolves to a real Medplum Patient before we
+      // pin every downstream surface to it. Without this step, free-text
+      // ids ("Bhaskar") produced phantom patients — Compositions wrote with
+      // a dangling `subject: Patient/Bhaskar` reference and per-fact
+      // searches on Medplum returned nothing, so the timeline tabs read
+      // zero meds/symptoms/vitals after a sign-off. The /ensure endpoint
+      // returns the canonical Medplum UUID; demo sentinels short-circuit.
+      const DEMO_IDS = new Set([
+        'ramesh-kumar-sharma',
+        'pat-demo',
+        '27919861-3dec-427f-90d7-189741992af6', // Daddy o, bed 12345
+        'bhaskar-grewal-demo',                  // Bhaskar Grewal, bed 15 (CAP)
+      ]);
+      async function resolvePatientId(typed) {
+        const trimmed = (typed || '').trim();
+        if (!trimmed) return null;
+        if (DEMO_IDS.has(trimmed)) return trimmed;
+        try {
+          const r = await fetch('/api/v1/patient/ensure', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: trimmed, displayName: trimmed }),
+          });
+          if (!r.ok) return trimmed; // best-effort: fall back to the typed value
+          const j = await r.json();
+          return (j && j.patientId) ? j.patientId : trimmed;
+        } catch (_) {
+          return trimmed;
+        }
+      }
+
+      async function applyPatient() {
+        const v = input.value.trim();
+        if (!v) return;
+        hint.textContent = `Resolving "${v}" against Medplum…`;
+        const resolved = await resolvePatientId(v);
+        const finalId = resolved || v;
+        // Update the input + storage with the canonical id so subsequent
+        // reloads (and other tabs) reuse the resolved Medplum UUID.
+        input.value = finalId;
+        localStorage.setItem(STORAGE_KEY, finalId);
+        decorateLinks(finalId);
+        if (finalId !== v) {
+          hint.textContent = `Patient "${v}" → resolved to ${finalId}. Every surface below opens with this id.`;
+        } else {
+          hint.textContent = `Active demo patient: ${finalId} — every surface below opens with this id.`;
+        }
+      }
+      document.getElementById('patient-apply').addEventListener('click', applyPatient);
+      input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') applyPatient(); });
+      document.querySelectorAll('.demo-pick').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          input.value = btn.getAttribute('data-pid') || '';
+          applyPatient();
+        });
+      });
+
+      function setPill(id, ok, label) {
+        const el = document.getElementById(id);
+        el.classList.remove('ok', 'warn', 'bad');
+        el.classList.add(ok ? 'ok' : 'bad');
+        const text = el.lastChild;
+        if (text && text.nodeType === 3) text.textContent = label;
+      }
+
+      function renderBeds(beds) {
+        const grid = document.getElementById('beds-grid');
+        grid.innerHTML = '';
+        const list = Array.isArray(beds) ? beds.slice() : [];
+        // Show occupied first, then empty.
+        list.sort((a, b) => {
+          const ao = a.patientId ? 0 : 1;
+          const bo = b.patientId ? 0 : 1;
+          if (ao !== bo) return ao - bo;
+          return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+        });
+        if (!list.length) {
+          const empty = document.createElement('div');
+          empty.className = 'bed-tile empty';
+          empty.innerHTML = `
+            <div class="bid">No beds yet</div>
+            <div class="pname">Click <em>+ New bed admission</em> to admit your first patient.</div>
+            <div class="badge emp">Empty</div>`;
+          grid.appendChild(empty);
+          return;
+        }
+        for (const b of list) {
+          const occupied = Boolean(b.patientId);
+          const tile = document.createElement('a');
+          tile.className = `bed-tile${occupied ? '' : ' empty'}`;
+          if (occupied) {
+            const url = `./prototypes/02-bedside-tablet/index.html?patient=${encodeURIComponent(b.patientId)}&bed=${encodeURIComponent(b.bedId)}&tab=timeline`;
+            const mobileUrl = `./frontend/mobile-bedside/index.html?patient=${encodeURIComponent(b.patientId)}&bed=${encodeURIComponent(b.bedId)}`;
+            tile.href = url;
+            tile.innerHTML = `
+              <div class="bid">${escapeHtml(b.bedLabel || b.bedId)} · ${escapeHtml(b.ward || '—')}</div>
+              <div class="pname">${escapeHtml(b.patient?.displayName || b.patientId)}</div>
+              <div class="meta">${escapeHtml(b.patient?.primaryCondition || 'No primary condition recorded')}</div>
+              <span class="badge occ">● Occupied · Day ${b.admissionDay || 1}</span>
+              <div class="actions">
+                <a class="mobile" href="${mobileUrl}" onclick="event.stopPropagation();" title="Open this bed in the phone-shaped mobile bedside (mirrors a nurse tapping the bed's NFC tag).">📲 Phone</a>
+              </div>`;
+          } else {
+            tile.href = `./Admit%20Patient.html?bed=${encodeURIComponent(b.bedId)}`;
+            tile.innerHTML = `
+              <div class="bid">${escapeHtml(b.bedLabel || b.bedId)} · ${escapeHtml(b.ward || '—')}</div>
+              <div class="pname">Empty — admit a patient</div>
+              <div class="meta">Last activity: ${escapeHtml(formatTime(b.updatedAt))}</div>
+              <span class="badge emp">Empty</span>`;
+          }
+          grid.appendChild(tile);
+        }
+        // Surface the occupied-bed count on the Mobile bedside card so the
+        // operator sees "8 beds reachable" instead of an em-dash.
+        const occCount = list.filter((b) => b.patientId).length;
+        const occEl = document.getElementById('stat-mobile-bedside-occupied');
+        if (occEl) occEl.textContent = String(occCount);
+      }
+      function escapeHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function formatTime(iso) {
+        if (!iso) return '—';
+        try {
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return '—';
+          return d.toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        } catch { return '—'; }
+      }
+      fetch('/api/v1/beds')
+        .then((r) => r.ok ? r.json() : null)
+        .then((j) => renderBeds(j?.beds || []))
+        .catch(() => renderBeds([]));
+
+      fetch('/api/v1/health')
+        .then((r) => r.ok ? r.json() : null)
+        .then((h) => {
+          if (!h) return;
+          setPill('pill-medplum',  h.medplumConnected, h.medplumConnected ? 'Medplum live' : 'Medplum offline');
+          setPill('pill-openai',   h.openai,           h.openai   ? 'OpenAI key set'    : 'OpenAI missing');
+          setPill('pill-anthropic',h.anthropic,        h.anthropic? 'Anthropic key set' : 'Anthropic missing');
+          setPill('pill-deepgram', h.deepgram,         h.deepgram ? 'Deepgram key set'  : 'Deepgram missing');
+        })
+        .catch(() => {});
+
+      fetch('/healther/v1/ward/GM-3B/dashboard')
+        .then((r) => r.ok ? r.json() : null)
+        .then((d) => {
+          if (!d) return;
+          document.getElementById('stat-nurse-occupied').textContent = d.summary.occupied;
+          document.getElementById('stat-nurse-flags').textContent =
+            d.summary.pendingApprovals + d.summary.vitalsAttention + d.summary.criticalFlags;
+        })
+        .catch(() => {});
+
+      fetch('/healther/v1/practitioner/arvind-sharma/queue')
+        .then((r) => r.ok ? r.json() : null)
+        .then((q) => {
+          if (!q) return;
+          document.getElementById('stat-mobile-attention').textContent = q.counts.attention;
+          document.getElementById('stat-mobile-total').textContent = q.counts.all;
+          document.getElementById('stat-mobile-pending').textContent = q.counts.pending ?? 0;
+        })
+        .catch(() => {});
+
+      fetch('/healther/v1/usage/metrics')
+        .then((r) => r.ok ? r.json() : null)
+        .then((m) => {
+          if (!m) return;
+          const events = (m.activity?.signedCompositions || 0) + (m.activity?.uploads || 0);
+          document.getElementById('stat-bedside-events').textContent = events;
+          document.getElementById('stat-bedside-pending').textContent =
+            m.activity?.pendingCompositions ?? 0;
+        })
+        .catch(() => {});
+
+      fetch('/healther/v1/audit/recent?limit=200')
+        .then((r) => r.ok ? r.json() : null)
+        .then((a) => {
+          if (!a) return;
+          document.getElementById('stat-admin-events').textContent = a.total;
+        })
+        .catch(() => {});
+
+      fetch('/healther/v1/devices/status')
+        .then((r) => r.ok ? r.json() : null)
+        .then((d) => {
+          if (!d) return;
+          document.getElementById('stat-admin-online').textContent = d.summary.online;
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

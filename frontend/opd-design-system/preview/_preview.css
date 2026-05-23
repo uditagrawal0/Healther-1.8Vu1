@@ -1,0 +1,30 @@
+/* Shared preview card styles. Each card is its own iframe; this keeps them visually consistent. */
+@import url("../colors_and_type.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+html, body {
+  margin: 0; padding: 24px;
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+.card-root {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.label {
+  font: 500 11px/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.swatch-row {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+}
+.swatch {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.swatch-chip {
+  height: 64px; border-radius: 10px; border: 1px solid var(--border-subtle);
+}
+.swatch-name { font: 600 13px/1.2 var(--font-sans); color: var(--text-primary); }
+.swatch-hex  { font: 400 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--text-tertiary); }

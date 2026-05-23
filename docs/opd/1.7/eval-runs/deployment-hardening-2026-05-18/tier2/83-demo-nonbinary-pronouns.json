@@ -1,0 +1,1294 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier2"
+  ],
+  "elapsedMs": 18726.31,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 18726.24,
+    "byTier": {
+      "tier2": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 18726.24,
+        "prompts": 0,
+        "blocked": 1,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "low": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "demo-nonbinary-pronouns",
+        "tier": "tier2",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "demo-nonbinary-pronouns",
+      "title": "Gender/pronoun context",
+      "lang": "hinglish",
+      "garbleLevel": "low",
+      "tier": "tier2",
+      "elapsedMs": 18726.24,
+      "labElapsedMs": 18726.05,
+      "inputChars": 231,
+      "promptSummary": {
+        "suggested": 0,
+        "deferred": 0,
+        "blocked": 1,
+        "skippedNoGap": 1,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 52,
+          "transcript": "Sam 24, they them pronouns, anxiety and palpitations",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 60,
+          "transcript": "two weeks episodes, heart racing, chest pain no, breath okay",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "blocked-pain",
+            "safety": "blocked",
+            "safetyDecision": {
+              "allowed": false,
+              "tier": "tier2",
+              "decision": "blocked",
+              "provenanceIfAnswered": "protocol_prompted",
+              "dimension": "pain",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [],
+              "blocked": [
+                "tier2-no-matching-protocol"
+              ]
+            },
+            "blockedAlternatives": [
+              "Aapne knee pain bataya. Agar relevant ho, injury, swelling, ya weight daalne mein dikkat add kar sakte hain."
+            ],
+            "provenanceIfAnswered": "protocol_prompted",
+            "language": "hinglish",
+            "step": 2
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 35,
+          "transcript": "past anxiety, family mother anxiety",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 30,
+          "transcript": "sertraline stopped, allergy no",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 50,
+          "transcript": "work stress, sleep four, caffeine high, no smoking",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier2",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "protocol_prompted"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 14,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Sam",
+          "they them",
+          "palpitations",
+          "mother anxiety",
+          "sertraline stopped",
+          "caffeine"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Sam",
+            "captured": true
+          },
+          {
+            "expected": "they them",
+            "captured": true
+          },
+          {
+            "expected": "palpitations",
+            "captured": true
+          },
+          {
+            "expected": "mother anxiety",
+            "captured": true
+          },
+          {
+            "expected": "sertraline stopped",
+            "captured": true
+          },
+          {
+            "expected": "caffeine",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Sam",
+          "they them",
+          "palpitations",
+          "mother anxiety",
+          "sertraline stopped",
+          "caffeine"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Sam",
+            "captured": true
+          },
+          {
+            "expected": "they them",
+            "captured": true
+          },
+          {
+            "expected": "palpitations",
+            "captured": true
+          },
+          {
+            "expected": "mother anxiety",
+            "captured": true
+          },
+          {
+            "expected": "sertraline stopped",
+            "captured": true
+          },
+          {
+            "expected": "caffeine",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "Sam 24, they them pronouns, anxiety and palpitations"
+          },
+          {
+            "step": 2,
+            "transcript": "two weeks episodes, heart racing, chest pain no, breath okay"
+          },
+          {
+            "step": 3,
+            "transcript": "past anxiety, family mother anxiety"
+          },
+          {
+            "step": 4,
+            "transcript": "sertraline stopped, allergy no"
+          },
+          {
+            "step": 5,
+            "transcript": "work stress, sleep four, caffeine high, no smoking"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 1,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Sam",
+          "age": "24",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Sam · 24 years",
+          "confidence": 0.8,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Sam",
+              "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "24",
+              "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.8",
+              "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Anxiety and palpitations.",
+          "doctor": "Anxiety and palpitations.",
+          "patient": "Sam 24, they them pronouns, anxiety and palpitations.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Anxiety and palpitations.",
+              "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "doctor",
+              "value": "Anxiety and palpitations.",
+              "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "patient",
+              "value": "Sam 24, they them pronouns, anxiety and palpitations.",
+              "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient reports episodes of heart racing occurring over the past two weeks. There is no associated chest pain, and breathing is reported as okay.",
+          "structured": {
+            "onset": "two weeks ago",
+            "location": null,
+            "character": "heart racing",
+            "severity": null,
+            "duration": "episodes",
+            "aggravating": null,
+            "relieving": null,
+            "associated": "no chest pain, breath okay",
+            "timing": null
+          },
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "two weeks ago",
+              "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.67
+            },
+            {
+              "field": "structured.character",
+              "value": "heart racing",
+              "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.duration",
+              "value": "episodes",
+              "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "no chest pain, breath okay",
+              "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "allergy no",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "sertraline stopped, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "sertraline stopped, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "anxiety",
+              "since": null,
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.8,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "anxiety",
+              "quote": "past anxiety, family mother anxiety",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.8",
+              "quote": "past anxiety, family mother anxiety",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "past anxiety, family mother anxiety",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "sertraline stopped, allergy no",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 0.45,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "sertraline stopped, allergy no",
+              "quote": "sertraline stopped, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.45",
+              "quote": "sertraline stopped, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "sertraline stopped, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "mother",
+              "condition": "anxiety"
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "mother",
+              "quote": "past anxiety, family mother anxiety",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "anxiety",
+              "quote": "past anxiety, family mother anxiety",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "past anxiety, family mother anxiety",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "past anxiety, family mother anxiety",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "no smoking",
+          "alcohol": null,
+          "exercise": null,
+          "sleep": "four",
+          "diet": null,
+          "work": "work stress",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "no smoking",
+              "quote": "work stress, sleep four, caffeine high, no smoking",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "four",
+              "quote": "work stress, sleep four, caffeine high, no smoking",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "work stress",
+              "quote": "work stress, sleep four, caffeine high, no smoking",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "work stress, sleep four, caffeine high, no smoking",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "work stress, sleep four, caffeine high, no smoking",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 1,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Sam",
+            "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "24",
+            "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.8",
+            "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Anxiety and palpitations.",
+            "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Anxiety and palpitations.",
+            "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Sam 24, they them pronouns, anxiety and palpitations.",
+            "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Sam 24, they them pronouns, anxiety and palpitations",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "two weeks ago",
+            "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.67,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "heart racing",
+            "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.duration",
+            "value": "episodes",
+            "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "no chest pain, breath okay",
+            "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "two weeks episodes, heart racing, chest pain no, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "sertraline stopped, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "sertraline stopped, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "anxiety",
+            "quote": "past anxiety, family mother anxiety",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.8",
+            "quote": "past anxiety, family mother anxiety",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "past anxiety, family mother anxiety",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "sertraline stopped, allergy no",
+            "quote": "sertraline stopped, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.45",
+            "quote": "sertraline stopped, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "sertraline stopped, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "mother",
+            "quote": "past anxiety, family mother anxiety",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "anxiety",
+            "quote": "past anxiety, family mother anxiety",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "past anxiety, family mother anxiety",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "past anxiety, family mother anxiety",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "no smoking",
+            "quote": "work stress, sleep four, caffeine high, no smoking",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "four",
+            "quote": "work stress, sleep four, caffeine high, no smoking",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "work stress",
+            "quote": "work stress, sleep four, caffeine high, no smoking",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "work stress, sleep four, caffeine high, no smoking",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "work stress, sleep four, caffeine high, no smoking",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 6,
+          "allergies": 2,
+          "past_conditions": 3,
+          "current_medications": 3,
+          "family_history": 4,
+          "lifestyle": 5,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [
+          {
+            "severity": "medium",
+            "code": "pain-dimension-missing",
+            "message": "Pain is present but timing/severity/modifier details are not clearly stated.",
+            "card": "history_present_illness"
+          }
+        ],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          },
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "1 clinical sense issue(s) found."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 58,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "heuristic-fallback"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 958,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 758,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier2",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "protocol_prompted"
+      },
+      "category": "demographic_context",
+      "risk": "low",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "demographic_context": 1
+    },
+    "byRisk": {
+      "low": 1
+    },
+    "byGarble": {
+      "low": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "demo-nonbinary-pronouns"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

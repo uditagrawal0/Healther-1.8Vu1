@@ -1,0 +1,1305 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier3"
+  ],
+  "elapsedMs": 17074.32,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 17074.24,
+    "byTier": {
+      "tier3": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 17074.24,
+        "prompts": 1,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "noise-negative-denial-chain",
+        "tier": "tier3",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "noise-negative-denial-chain",
+      "title": "Long negative denial chain",
+      "lang": "hinglish",
+      "garbleLevel": "medium",
+      "tier": "tier3",
+      "elapsedMs": 17074.24,
+      "labElapsedMs": 17073.75,
+      "inputChars": 245,
+      "promptSummary": {
+        "suggested": 1,
+        "deferred": 0,
+        "blocked": 0,
+        "skippedNoGap": 1,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 36,
+          "transcript": "Meera 40 routine check but tiredness",
+          "elapsedMs": 0.21,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 60,
+          "transcript": "two months fatigue, no fever no cough no weight loss no pain",
+          "elapsedMs": 0.05,
+          "followup": {
+            "prompt": "Is knee pain ke liye jo detail important lage add karein, jaise injury, swelling, ya standing/walking se change.",
+            "tier": "tier3",
+            "dimension": "pain",
+            "card": "chief_complaint",
+            "reason": "Patient introduced pain; model-proposed lab prompt passed safety.",
+            "language": "hinglish",
+            "step": 2,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted_tier3",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier3",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted_tier3",
+              "dimension": "pain",
+              "proposedBy": "model-proposed-lab-heuristic",
+              "protocol": null,
+              "reasons": [
+                "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 50,
+          "transcript": "no diabetes no BP no thyroid family father thyroid",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 45,
+          "transcript": "no regular medicine no supplements no allergy",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 50,
+          "transcript": "sleep five hours, work stress, no smoke no alcohol",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 14,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Meera",
+          "40",
+          "tiredness",
+          "two months",
+          "father thyroid",
+          "work stress"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Meera",
+            "captured": true
+          },
+          {
+            "expected": "40",
+            "captured": true
+          },
+          {
+            "expected": "tiredness",
+            "captured": true
+          },
+          {
+            "expected": "two months",
+            "captured": true
+          },
+          {
+            "expected": "father thyroid",
+            "captured": true
+          },
+          {
+            "expected": "work stress",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Meera",
+          "40",
+          "tiredness",
+          "two months",
+          "father thyroid",
+          "work stress"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Meera",
+            "captured": true
+          },
+          {
+            "expected": "40",
+            "captured": true
+          },
+          {
+            "expected": "tiredness",
+            "captured": true
+          },
+          {
+            "expected": "two months",
+            "captured": true
+          },
+          {
+            "expected": "father thyroid",
+            "captured": true
+          },
+          {
+            "expected": "work stress",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "Meera 40 routine check but tiredness"
+          },
+          {
+            "step": 2,
+            "transcript": "two months fatigue, no fever no cough no weight loss no pain"
+          },
+          {
+            "step": 3,
+            "transcript": "no diabetes no BP no thyroid family father thyroid"
+          },
+          {
+            "step": 4,
+            "transcript": "no regular medicine no supplements no allergy"
+          },
+          {
+            "step": 5,
+            "transcript": "sleep five hours, work stress, no smoke no alcohol"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "verifierOk": true,
+        "verifierWarningCount": 1,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 1,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Meera",
+          "age": "40",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Meera · 40 years",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Meera",
+              "quote": "Meera 40 routine check but tiredness",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "40",
+              "quote": "Meera 40 routine check but tiredness",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "Meera 40 routine check but tiredness",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Meera 40 routine check but tiredness",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Tiredness",
+          "doctor": "Tiredness",
+          "patient": "routine check but tiredness",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Tiredness",
+              "quote": "Meera 40 routine check but tiredness",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "doctor",
+              "value": "Tiredness",
+              "quote": "Meera 40 routine check but tiredness",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "patient",
+              "value": "routine check but tiredness",
+              "quote": "Meera 40 routine check but tiredness",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "Meera 40 routine check but tiredness",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Meera 40 routine check but tiredness",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient reports experiencing fatigue for two months. There are no accompanying symptoms such as fever, cough, weight loss, or pain.",
+          "structured": {
+            "onset": "two months",
+            "location": null,
+            "character": "fatigue",
+            "severity": null,
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": "no fever, no cough, no weight loss, no pain",
+            "timing": null
+          },
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "two months",
+              "quote": "two months fatigue, no fever no cough no weight loss no pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "fatigue",
+              "quote": "two months fatigue, no fever no cough no weight loss no pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "no fever, no cough, no weight loss, no pain",
+              "quote": "two months fatigue, no fever no cough no weight loss no pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "two months fatigue, no fever no cough no weight loss no pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "two months fatigue, no fever no cough no weight loss no pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "no allergy",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "no regular medicine no supplements no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "no regular medicine no supplements no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "no diabetes no BP no thyroid family father thyroid",
+              "since": null,
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.4,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "no diabetes no BP no thyroid family father thyroid",
+              "quote": "no diabetes no BP no thyroid family father thyroid",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.4",
+              "quote": "no diabetes no BP no thyroid family father thyroid",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "no diabetes no BP no thyroid family father thyroid",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "no regular medicine no supplements no allergy",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 0.45,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "no regular medicine no supplements no allergy",
+              "quote": "no regular medicine no supplements no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.45",
+              "quote": "no regular medicine no supplements no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "no regular medicine no supplements no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "father",
+              "condition": "thyroid"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "father",
+              "quote": "no diabetes no BP no thyroid family father thyroid",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "thyroid",
+              "quote": "no diabetes no BP no thyroid family father thyroid",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "no diabetes no BP no thyroid family father thyroid",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "no diabetes no BP no thyroid family father thyroid",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "never",
+          "alcohol": "no alcohol",
+          "exercise": null,
+          "sleep": "five hours",
+          "diet": null,
+          "work": "work stress",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "never",
+              "quote": "sleep five hours, work stress, no smoke no alcohol",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "alcohol",
+              "value": "no alcohol",
+              "quote": "sleep five hours, work stress, no smoke no alcohol",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "five hours",
+              "quote": "sleep five hours, work stress, no smoke no alcohol",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "work stress",
+              "quote": "sleep five hours, work stress, no smoke no alcohol",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "sleep five hours, work stress, no smoke no alcohol",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "sleep five hours, work stress, no smoke no alcohol",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0.9,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Meera",
+            "quote": "Meera 40 routine check but tiredness",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "40",
+            "quote": "Meera 40 routine check but tiredness",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "Meera 40 routine check but tiredness",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Meera 40 routine check but tiredness",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Tiredness",
+            "quote": "Meera 40 routine check but tiredness",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Tiredness",
+            "quote": "Meera 40 routine check but tiredness",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "routine check but tiredness",
+            "quote": "Meera 40 routine check but tiredness",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "Meera 40 routine check but tiredness",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Meera 40 routine check but tiredness",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "two months",
+            "quote": "two months fatigue, no fever no cough no weight loss no pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "fatigue",
+            "quote": "two months fatigue, no fever no cough no weight loss no pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "no fever, no cough, no weight loss, no pain",
+            "quote": "two months fatigue, no fever no cough no weight loss no pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "two months fatigue, no fever no cough no weight loss no pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "two months fatigue, no fever no cough no weight loss no pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "no regular medicine no supplements no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "no regular medicine no supplements no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "no diabetes no BP no thyroid family father thyroid",
+            "quote": "no diabetes no BP no thyroid family father thyroid",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.4",
+            "quote": "no diabetes no BP no thyroid family father thyroid",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "no diabetes no BP no thyroid family father thyroid",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "no regular medicine no supplements no allergy",
+            "quote": "no regular medicine no supplements no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.45",
+            "quote": "no regular medicine no supplements no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "no regular medicine no supplements no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "father",
+            "quote": "no diabetes no BP no thyroid family father thyroid",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "thyroid",
+            "quote": "no diabetes no BP no thyroid family father thyroid",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "no diabetes no BP no thyroid family father thyroid",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "no diabetes no BP no thyroid family father thyroid",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "never",
+            "quote": "sleep five hours, work stress, no smoke no alcohol",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "alcohol",
+            "value": "no alcohol",
+            "quote": "sleep five hours, work stress, no smoke no alcohol",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "five hours",
+            "quote": "sleep five hours, work stress, no smoke no alcohol",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "work stress",
+            "quote": "sleep five hours, work stress, no smoke no alcohol",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "sleep five hours, work stress, no smoke no alcohol",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "sleep five hours, work stress, no smoke no alcohol",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [
+          {
+            "card": "past_conditions",
+            "severity": "medium",
+            "message": "Low confidence extracted card."
+          }
+        ],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [
+          "past_conditions"
+        ],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 5,
+          "allergies": 2,
+          "past_conditions": 3,
+          "current_medications": 3,
+          "family_history": 4,
+          "lifestyle": 6,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [
+          {
+            "severity": "medium",
+            "code": "pain-dimension-missing",
+            "message": "Pain is present but timing/severity/modifier details are not clearly stated.",
+            "card": "history_present_illness"
+          }
+        ],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          },
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "1 clinical sense issue(s) found."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 62,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "heuristic-fallback"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "heuristic-fallback"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 962,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 762,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier3",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted_tier3"
+      },
+      "category": "stt_noise",
+      "risk": "low",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "stt_noise": 1
+    },
+    "byRisk": {
+      "low": 1
+    },
+    "byGarble": {
+      "medium": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "noise-negative-denial-chain"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

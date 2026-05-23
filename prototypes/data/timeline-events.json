@@ -1,0 +1,128 @@
+[
+  {
+    "id": "e1",
+    "day": "Today",
+    "time": "09:46",
+    "dayEmphasis": true,
+    "dayKey": "day3",
+    "state": "ai",
+    "category": "rounds",
+    "typeLabel": "Morning round · Day 3",
+    "typeIcon": "stethoscope",
+    "title": "Fever trending down, switching IV → oral plan for Day 5",
+    "summary": "Fever 37.8 °C (from 39.2 °C on admission). Patient eating well, cough productive but reduced. Plan step-down to oral antibiotic from Day 5 if afebrile 24h.",
+    "chips": [
+      { "label": "3 meds updated", "icon": "pill", "variant": "warning" },
+      { "label": "Plan updated", "icon": "clipboard", "variant": "warning" }
+    ],
+    "meta": { "text": "Dr. Arvind Sharma · 4 min round", "avatar": "AS", "avatarBg": "var(--primary-50)", "avatarColor": "var(--primary-700)" },
+    "action": { "label": "Review & approve", "icon": "signature", "variant": "primary" }
+  },
+  {
+    "id": "e2",
+    "day": "Today",
+    "time": "07:30",
+    "dayEmphasis": true,
+    "dayKey": "day3",
+    "state": "verified",
+    "category": "notes",
+    "typeLabel": "Nurse observation",
+    "typeIcon": "clipboard",
+    "title": "Vitals stable, patient ate breakfast well, no distress",
+    "summary": "Morning shift check-in. Patient alert and oriented, tolerating oral intake, no fresh complaints. IV cannula site unremarkable.",
+    "chips": [{ "label": "Vitals logged", "icon": "heart-pulse", "variant": "verified" }],
+    "meta": { "text": "Nurse Priya Patel · signed 07:32", "avatar": "PP", "avatarBg": "#EAF6F0", "avatarColor": "var(--verified-text)" }
+  },
+  {
+    "id": "e3",
+    "day": "Today",
+    "time": "06:15",
+    "dayEmphasis": true,
+    "dayKey": "day3",
+    "state": "verified",
+    "category": "vitals",
+    "typeLabel": "Vitals recorded",
+    "typeIcon": "heart-pulse",
+    "title": "Temp 37.8 °C · BP 128/82 · HR 84 · SpO₂ 96 %",
+    "summary": "Scheduled 6-hourly vitals. Temperature continuing downward trend from evening reading (38.1 °C).",
+    "chips": [{ "label": "4 vitals", "icon": "activity", "variant": "verified" }],
+    "meta": { "text": "Auto-logged from bedside monitor · Nurse Priya Patel", "avatar": "PP", "avatarBg": "#EAF6F0", "avatarColor": "var(--verified-text)" }
+  },
+  {
+    "id": "e4",
+    "day": "Yesterday",
+    "time": "18:22",
+    "dayKey": "day2",
+    "state": "verified",
+    "category": "rounds",
+    "typeLabel": "Evening round · Day 2",
+    "typeIcon": "stethoscope",
+    "title": "Fever 38.1 °C, slight improvement, continue current regimen",
+    "summary": "Chest examination shows reduced crackles right lower zone. Patient more comfortable. No change to medication plan.",
+    "chips": [{ "label": "No med changes", "icon": "check-circle", "variant": "verified" }],
+    "meta": { "text": "Dr. Arvind Sharma · 6 min round", "avatar": "AS", "avatarBg": "var(--primary-50)", "avatarColor": "var(--primary-700)" }
+  },
+  {
+    "id": "e5",
+    "day": "Yesterday",
+    "time": "14:00",
+    "dayKey": "day2",
+    "state": "auto",
+    "category": "uploads",
+    "typeLabel": "Chest X-ray report uploaded",
+    "typeIcon": "file-text",
+    "title": "Right lower lobe consolidation, consistent with pneumonia",
+    "summary": "Portable AP view. No pneumothorax or pleural effusion. Cardiac silhouette normal. Compared with admission film — mild improvement.",
+    "chips": [
+      { "label": "Radiology", "icon": "clipboard", "variant": "info" },
+      { "label": "PDF", "icon": "file-text", "variant": "neutral" }
+    ],
+    "meta": { "text": "Uploaded via radiology portal · auto-classified", "avatar": "RX", "avatarBg": "var(--bg-subtle)", "avatarColor": "var(--text-secondary)" }
+  },
+  {
+    "id": "e6",
+    "day": "Yesterday",
+    "time": "09:00",
+    "dayKey": "day2",
+    "state": "verified",
+    "category": "rounds",
+    "typeLabel": "Morning round · Day 2",
+    "typeIcon": "stethoscope",
+    "title": "First full response assessment on ceftriaxone, fever dropping",
+    "summary": "Temperature down from 39.2 °C to 38.6 °C overnight. SpO₂ improving on room air. Clinical response to empiric therapy evident.",
+    "chips": [],
+    "meta": { "text": "Dr. Arvind Sharma · 5 min round", "avatar": "AS", "avatarBg": "var(--primary-50)", "avatarColor": "var(--primary-700)" }
+  },
+  {
+    "id": "e7",
+    "day": "2 days ago",
+    "time": "21:40",
+    "dayKey": "day1",
+    "state": "verified",
+    "category": "uploads",
+    "typeLabel": "Wound site photo",
+    "typeIcon": "camera",
+    "title": "IV cannula site clean, no phlebitis",
+    "summary": "Routine check of left forearm cannula (Day 1 of insertion). Skin intact, no erythema, no tenderness reported.",
+    "chips": [{ "label": "Photo", "icon": "camera", "variant": "info" }],
+    "meta": { "text": "Nurse on duty · evening shift", "avatar": "ND", "avatarBg": "#EAF6F0", "avatarColor": "var(--verified-text)" }
+  },
+  {
+    "id": "e8",
+    "day": "3 days ago",
+    "time": "15:20",
+    "dayKey": "day1",
+    "state": "verified",
+    "category": "notes",
+    "typeLabel": "Admission note",
+    "typeIcon": "file-text",
+    "title": "58yo M · 3-day fever + productive cough · hypoxia on presentation",
+    "summary": "Presented via OPD with 3-day history of high-grade fever and productive cough. SpO₂ 92 % on room air at triage. Started empiric IV ceftriaxone + supportive care. Penicillin allergy noted and flagged.",
+    "chips": [
+      { "label": "Admission", "icon": "bed", "variant": "info" },
+      { "label": "4 meds started", "icon": "pill", "variant": "verified" },
+      { "label": "Allergy flagged", "icon": "alert-triangle", "variant": "critical" }
+    ],
+    "meta": { "text": "Dr. Arvind Sharma · signed 15:38", "avatar": "AS", "avatarBg": "var(--primary-50)", "avatarColor": "var(--primary-700)" }
+  }
+]

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Healther OPD · Diagnostic</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/frontend/opd-design-system/colors_and_type.css">
+<style>
+  :root {
+    --ok-bg: #ecfdf5; --ok-fg: #065f46; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-fg: #92400e; --warn-border: #fde68a;
+    --err-bg: #fef2f2; --err-fg: #991b1b; --err-border: #fecaca;
+    --mute-bg: #f3f4f6; --mute-fg: #4b5563; --mute-border: #e5e7eb;
+  }
+  body {
+    margin: 0; background: var(--bg-canvas, #f8faf9); color: var(--p-text, #0f1f2c);
+    font: 14px/1.4 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: white; border-bottom: 1px solid var(--border-default, #e5e7eb);
+    padding: 14px 24px; display: flex; align-items: center; gap: 16px;
+  }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  header .meta { font-size: 12px; color: #6b7280; }
+  header .spacer { flex: 1; }
+  button.action {
+    background: white; border: 1px solid #d1d5db; padding: 6px 12px;
+    border-radius: 7px; font-size: 12.5px; cursor: pointer;
+    color: #111827; font-weight: 500;
+  }
+  button.action.primary { background: var(--primary-600, #0f766e); color: white; border-color: var(--primary-600, #0f766e); }
+  button.action:hover { background: #f9fafb; }
+  button.action.primary:hover { background: var(--primary-700, #115e59); }
+  main { padding: 20px 24px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; }
+  section.card {
+    background: white; border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15,31,44,0.06); padding: 16px 18px;
+  }
+  section.card h2 { margin: 0 0 12px 0; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6b7280; }
+  .row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0; border-top: 1px solid #f3f4f6; font-size: 13px;
+  }
+  .row:first-child { border-top: none; }
+  .row .label { flex: 1; }
+  .row .value { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #4b5563; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; }
+  .pill.ok    { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-border); }
+  .pill.warn  { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-border); }
+  .pill.err   { background: var(--err-bg); color: var(--err-fg); border: 1px solid var(--err-border); }
+  .pill.mute  { background: var(--mute-bg); color: var(--mute-fg); border: 1px solid var(--mute-border); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  pre.log {
+    background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px;
+    font-size: 11.5px; max-height: 360px; overflow: auto;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  table.tight { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.tight th { text-align: left; font-weight: 500; color: #6b7280; padding: 6px 8px 6px 0; border-bottom: 1px solid #e5e7eb; }
+  table.tight td { padding: 6px 8px 6px 0; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  table.tight tr:last-child td { border-bottom: none; }
+  a.linklike { color: var(--primary-700, #115e59); text-decoration: none; font-weight: 500; }
+  a.linklike:hover { text-decoration: underline; }
+  .legend { font-size: 11.5px; color: #9ca3af; margin-top: 8px; }
+  .empty { font-size: 12.5px; color: #9ca3af; font-style: italic; padding: 6px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Healther OPD · Diagnostic</h1>
+  <span class="meta" id="meta">Loading…</span>
+  <span class="spacer"></span>
+  <button class="action" onclick="loadSnapshot()">↻ Refresh</button>
+  <button class="action" onclick="runSmoke()">▶ Run smoke tests</button>
+  <button class="action" onclick="resetDemo()">⟲ Reset demo data</button>
+  <a class="action" href="/healther/opd/">← Hub</a>
+</header>
+
+<main id="main">
+  <section class="card"><h2>System</h2><div id="sys"></div></section>
+  <section class="card"><h2>Feature flags</h2><div id="flags"></div></section>
+  <section class="card"><h2>Env / Secrets</h2><div id="env"></div></section>
+  <section class="card"><h2>Screen reachability</h2><div id="screens"></div></section>
+  <section class="card"><h2>API health</h2><div id="apis"></div></section>
+  <section class="card"><h2>Recent encounters</h2><div id="enc"></div></section>
+  <section class="card" style="grid-column: 1 / -1;"><h2>Recent errors</h2><div id="errors"></div></section>
+  <section class="card" style="grid-column: 1 / -1; display:none;" id="smokeCard"><h2>Smoke test output</h2><pre class="log" id="smokeOut"></pre></section>
+</main>
+
+<script>
+function pill(state, label) {
+  return `<span class="pill ${state}"><span class="dot"></span>${label}</span>`;
+}
+function rowKV(label, value) {
+  return `<div class="row"><div class="label">${label}</div><div class="value">${value}</div></div>`;
+}
+function rowCheck(label, state, valueHtml) {
+  return `<div class="row"><div class="label">${label}</div>${pill(state, state.toUpperCase())}<div class="value">${valueHtml || ''}</div></div>`;
+}
+
+async function loadSnapshot() {
+  document.getElementById('meta').textContent = 'Loading…';
+  let s;
+  try {
+    const r = await fetch('/api/v1/opd/_health/snapshot', { cache: 'no-store' });
+    s = await r.json();
+  } catch (e) {
+    document.getElementById('meta').textContent = 'Snapshot fetch failed: ' + e.message;
+    return;
+  }
+  document.getElementById('meta').textContent = `Generated ${new Date(s.generatedAt).toLocaleTimeString()} · ${s.sys.platform} ${s.sys.arch} · node ${s.sys.nodeVersion} · pid ${s.sys.pid}`;
+
+  document.getElementById('sys').innerHTML = [
+    rowKV('Uptime', `${s.sys.uptimeSec}s`),
+    rowKV('Heap (used / total)', `${Math.round(s.sys.memory.heapUsed/1024/1024)}MB / ${Math.round(s.sys.memory.heapTotal/1024/1024)}MB`),
+    rowKV('CWD', s.sys.cwd),
+    rowKV('Hostname', s.sys.hostname),
+    rowKV('Uploads writable', s.uploads.ok ? `<span class="pill ok"><span class="dot"></span>OK</span>` : `<span class="pill err"><span class="dot"></span>${s.uploads.message || 'no'}</span>`),
+  ].join('');
+
+  document.getElementById('flags').innerHTML = Object.entries(s.flags).map(([k, v]) => {
+    const state = v ? 'ok' : 'mute';
+    return `<div class="row"><div class="label">${k}</div>${pill(state, v ? 'ON' : 'OFF')}</div>`;
+  }).join('');
+
+  document.getElementById('env').innerHTML = Object.entries(s.env).map(([k, v]) => {
+    if (k.startsWith('HAS_')) {
+      const state = v ? 'ok' : 'warn';
+      return `<div class="row"><div class="label">${k.replace('HAS_','')} secret present</div>${pill(state, v ? 'YES' : 'MISSING')}</div>`;
+    }
+    return rowKV(k, String(v ?? '—'));
+  }).join('');
+
+  function renderChecks(items, containerId) {
+    const html = items.map((c) => {
+      const status = c.ok ? 'ok' : (c.status === 0 ? 'err' : (c.status >= 500 ? 'err' : 'warn'));
+      const u = `<a class="linklike" target="_blank" href="${c.url}">${c.url}</a>`;
+      const right = c.error ? `error: ${c.error}` : `${c.status} · ${c.ms}ms`;
+      return `<div class="row"><div class="label">${c.label}<br><span style="font-size:11px;color:#9ca3af">${u}</span></div>${pill(status, c.ok ? 'OK' : 'FAIL')}<div class="value">${right}</div></div>`;
+    }).join('');
+    document.getElementById(containerId).innerHTML = html;
+  }
+  renderChecks(s.screens, 'screens');
+  renderChecks(s.apis, 'apis');
+
+  if (s.recentEncounters.length === 0) {
+    document.getElementById('enc').innerHTML = `<div class="empty">No encounters yet. Click "Reset demo data" to seed one.</div>`;
+  } else {
+    document.getElementById('enc').innerHTML = `
+      <table class="tight">
+        <thead><tr><th>Patient</th><th>State</th><th>Dept</th><th>Start</th><th></th></tr></thead>
+        <tbody>${s.recentEncounters.map((e) => `
+          <tr>
+            <td>${e.patient || '<i>unnamed</i>'}<br><span style="color:#9ca3af;font-size:11px">${e.id}</span></td>
+            <td><span class="pill ${stateClass(e.state)}"><span class="dot"></span>${e.state || '—'}</span></td>
+            <td>${e.department || '—'}</td>
+            <td>${e.start ? new Date(e.start).toLocaleString() : '—'}</td>
+            <td><a class="linklike" href="/healther/opd/doctor/consult/${e.id}">Open →</a></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+  }
+
+  if (s.errors.length === 0) {
+    document.getElementById('errors').innerHTML = `<div class="empty">No recent errors recorded.</div>`;
+  } else {
+    document.getElementById('errors').innerHTML = `<pre class="log">${s.errors.map((e) => `[${e.at}] [${e.scope}] ${e.message}`).join('\n')}</pre>`;
+  }
+}
+
+function stateClass(state) {
+  if (!state) return 'mute';
+  if (state === 'PRESCRIBED' || state === 'COMPLETED' || state === 'READY') return 'ok';
+  if (state === 'IN_CONSULT' || state === 'IN_PROGRESS' || state === 'SUBMITTED') return 'warn';
+  if (state === 'EXPIRED' || state === 'ABANDONED') return 'err';
+  return 'mute';
+}
+
+async function runSmoke() {
+  document.getElementById('smokeCard').style.display = 'block';
+  document.getElementById('smokeOut').textContent = 'Running…';
+  try {
+    const r = await fetch('/api/v1/opd/_health/run-smoke', { method: 'POST' });
+    const j = await r.json();
+    document.getElementById('smokeOut').textContent = `exit ${j.exitCode}\n\n--- stdout ---\n${j.stdout}\n\n--- stderr ---\n${j.stderr}`;
+  } catch (e) {
+    document.getElementById('smokeOut').textContent = 'Run failed: ' + e.message;
+  }
+}
+
+async function resetDemo() {
+  if (!confirm('Wipe all OPD demo data (encounters, audio, uploads) and re-seed Suman?')) return;
+  try {
+    const r = await fetch('/api/v1/opd/_health/reset-demo', { method: 'POST' });
+    const j = await r.json();
+    alert('Reset done. Seeded: ' + (j.reseed?.encounterId || 'no-seed'));
+    loadSnapshot();
+  } catch (e) {
+    alert('Reset failed: ' + e.message);
+  }
+}
+
+loadSnapshot();
+setInterval(loadSnapshot, 15000);
+</script>
+</body>
+</html>

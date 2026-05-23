@@ -1,0 +1,37 @@
+{
+  "bedId": "GM-3B-15",
+  "bedLabel": "Bed 15",
+  "ward": "Ward 3B · General Medicine",
+  "department": "General Medicine",
+  "patientId": "bhaskar-grewal-demo",
+  "patient": {
+    "id": "bhaskar-grewal-demo",
+    "mrn": "UH-307812",
+    "displayName": "Bhaskar Grewal",
+    "sex": "M",
+    "ageYears": 45,
+    "birthDate": "1980-11-04",
+    "primaryCondition": "Community-acquired pneumonia, day 4",
+    "allergyLabel": "Sulpha drugs",
+    "attendingDisplay": "Dr Arvind Sharma"
+  },
+  "admissionDateLabel": "17 May 2026",
+  "admissionDay": 4,
+  "admittedAt": "2026-05-17T14:00:00.000Z",
+  "updatedAt": "2026-05-21T09:00:00.000Z",
+  "medplum": {
+    "patientId": null,
+    "encounterId": null,
+    "locationId": null
+  },
+  "history": [
+    {
+      "action": "admit",
+      "at": "2026-05-17T14:00:00.000Z",
+      "patientId": "bhaskar-grewal-demo",
+      "displayName": "Bhaskar Grewal",
+      "mrn": "UH-307812"
+    }
+  ],
+  "fhirFailures": []
+}

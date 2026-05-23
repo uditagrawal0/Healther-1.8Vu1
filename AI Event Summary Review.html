@@ -1,0 +1,1651 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healther IPD — AI event summary review</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+:root {
+  --bg-canvas: #FAFBFC; --bg-surface: #FFFFFF; --bg-subtle: #F3F5F7; --bg-sunken: #EDF0F3;
+  --text-primary: #0F1F2C; --text-secondary: #4A5968; --text-tertiary: #7A8896;
+  --primary-600: #0F6D8C; --primary-700: #0A5570; --primary-100: #D6EDF5; --primary-50: #EAF5FA;
+  --ai-border: #E8A13D; --ai-bg: #FEF7EC; --ai-text: #8B5A0B; --ai-chip-bg: #FCEBC8;
+  --verified-border: #2E9D6B; --verified-bg: #EAF6F0; --verified-text: #0E5E3A; --verified-chip-bg: #CBE8D7;
+  --warning-600: #C9810F; --critical-600: #C8342B; --critical-bg: #FDECEA;
+  --border-subtle: #E3E8ED; --border-default: #CDD5DD;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0F1F2C; font-family: var(--font-sans); color: var(--text-primary); }
+.frame { width: 1280px; height: 100%; min-height: 560px; max-height: 800px; margin: 0 auto; background: var(--bg-canvas); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+.thin-scroll::-webkit-scrollbar { width: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 4px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+@keyframes aiSpin { to { transform: rotate(360deg); } }
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+</head>
+<body>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+  <div class="frame" data-screen-label="AI event summary review · 1280x800">
+    <div id="root" style="display:flex;flex-direction:column;height:100%;"></div>
+  </div>
+  <script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+const API_BASE = typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined ? window.__HEALTHER_FHIR_BASE__ : '';
+const PATIENT_ID = (typeof window !== 'undefined' && window.__HEALTHER_PATIENT_ID__) || 'ramesh-kumar-sharma';
+
+function HIcon({ name, size = 20, strokeWidth = 1.75, color, style }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const pn = name.split('-').map(p => p[0].toUpperCase()+p.slice(1)).join('');
+      const icon = window.lucide.icons[pn];
+      if (icon) {
+        const svg = window.lucide.createElement(icon);
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} aria-hidden="true" style={{ display:'inline-flex', color: color || 'currentColor', lineHeight:0, ...style }}/>;
+}
+
+function Button({ variant = 'primary', size = 'md', icon, children, onClick, disabled }) {
+  const h = size === 'lg' ? 52 : 44;
+  const palette = {
+    primary:  { bg: 'var(--primary-600)', fg: '#fff', bd: 'transparent' },
+    verified: { bg: 'var(--verified-border)', fg: '#fff', bd: 'transparent' },
+    secondary:{ bg: 'var(--bg-surface)', fg: 'var(--text-primary)', bd: 'var(--border-default)' },
+    ghost:    { bg: 'transparent', fg: 'var(--text-secondary)', bd: 'transparent' },
+  }[variant] || { bg: 'var(--primary-600)', fg: '#fff', bd: 'transparent' };
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} style={{
+      height: h, padding: '0 20px', borderRadius: 12, border: `1px solid ${palette.bd}`, background: palette.bg, color: palette.fg,
+      fontSize: 15, fontWeight: 600, fontFamily: 'inherit', cursor: disabled ? 'not-allowed' : 'pointer',
+      opacity: disabled ? 0.5 : 1,
+      display: 'inline-flex', alignItems: 'center', gap: 8,
+    }}>
+      {icon && <HIcon name={icon} size={18} strokeWidth={2}/>}
+      {children}
+    </button>
+  );
+}
+
+function Chip({ variant = 'neutral', icon, children }) {
+  const palettes = {
+    ai:       { bg: 'var(--ai-chip-bg)', fg: 'var(--ai-text)' },
+    verified: { bg: 'var(--verified-chip-bg)', fg: 'var(--verified-text)' },
+    neutral:  { bg: 'var(--bg-subtle)', fg: 'var(--text-secondary)' },
+    warning:  { bg: '#FCEBC8', fg: 'var(--warning-600)' },
+  };
+  const p = palettes[variant] || palettes.neutral;
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: 4, height: 22, padding: '0 10px', borderRadius: 999,
+      background: p.bg, color: p.fg, fontSize: 12, fontWeight: 600,
+    }}>
+      {icon && <HIcon name={icon} size={12} strokeWidth={2}/>}
+      {children}
+    </span>
+  );
+}
+
+/* ============================================================
+ * Canonical extraction shape — see docs/AI_REVIEW_BUILDOUT.md §2.
+ * Coercers below accept legacy v1 ({text}) items so older sessions still load.
+ * ============================================================ */
+
+const VITAL_LABELS = {
+  bp:'Blood pressure', hr:'Heart rate', temp:'Temperature', spo2:'SpO₂',
+  rr:'Respiratory rate', glucose:'Glucose', pain:'Pain', weight:'Weight', other:'Vital',
+};
+const VITAL_UNITS = {
+  bp:'mmHg', hr:'bpm', temp:'°C', spo2:'%', rr:'/min',
+  glucose:'mg/dL', pain:'score', weight:'kg', other:'',
+};
+const VITAL_ICONS = {
+  bp:'gauge', hr:'heart-pulse', temp:'thermometer', spo2:'wind',
+  rr:'wind', glucose:'droplet', pain:'flame', weight:'weight', other:'activity',
+};
+const VITAL_RANGES = {
+  hr:    { min: 30,  max: 220, step: 1,    okLow: 60, okHigh: 100 },
+  temp:  { min: 35,  max: 42,  step: 0.1,  okLow: 36, okHigh: 37.5 },
+  spo2:  { min: 70,  max: 100, step: 1,    okLow: 94, okHigh: 100 },
+  rr:    { min: 8,   max: 40,  step: 1,    okLow: 12, okHigh: 20 },
+  pain:  { min: 0,   max: 10,  step: 1,    okLow: 0,  okHigh: 3 },
+};
+
+function inferVitalKind(s) {
+  const t = String(s || '').toLowerCase();
+  if (t.includes('bp') || t.includes('blood pressure')) return 'bp';
+  if (t.includes('hr') || t.includes('heart') || t.includes('pulse')) return 'hr';
+  if (t.includes('temp')) return 'temp';
+  if (t.includes('spo') || t.includes('o2') || t.includes('oxygen')) return 'spo2';
+  if (t.includes('resp') || t.includes('rr')) return 'rr';
+  if (t.includes('glucose') || t.includes('sugar')) return 'glucose';
+  if (t.includes('weight')) return 'weight';
+  if (t.includes('pain')) return 'pain';
+  return 'other';
+}
+
+function coerceSymptom(s) {
+  if (s == null) return { name:'', severity:5, onset:null, text:'' };
+  if (typeof s === 'string') return { name:s, severity:5, onset:null, text:s };
+  const name = s.name || s.text || '';
+  const sev = Number.isFinite(Number(s.severity)) ? Math.max(0, Math.min(10, Math.round(Number(s.severity)))) : 5;
+  return { name, severity: sev, onset: s.onset ?? null, text: s.text || name };
+}
+function coerceVital(v) {
+  if (v == null) return { kind:'other', value:null, valueDiastolic:null, unit:'', text:'' };
+  if (typeof v === 'string') return { kind:'other', value:null, valueDiastolic:null, unit:'', text:v };
+  const kind = v.kind || inferVitalKind(v.label || v.name || v.text);
+  let value = v.value != null && v.value !== '' ? Number(v.value) : null;
+  let valueDiastolic = v.valueDiastolic != null && v.valueDiastolic !== '' ? Number(v.valueDiastolic) : null;
+  if (kind === 'bp' && valueDiastolic == null && typeof v.text === 'string') {
+    const m = v.text.match(/(\d{2,3})\s*\/\s*(\d{2,3})/);
+    if (m) { value = value ?? Number(m[1]); valueDiastolic = Number(m[2]); }
+  }
+  return {
+    kind,
+    value: Number.isFinite(value) ? value : null,
+    valueDiastolic: Number.isFinite(valueDiastolic) ? valueDiastolic : null,
+    unit: v.unit || VITAL_UNITS[kind] || '',
+    text: v.text || '',
+  };
+}
+/**
+ * Try to recover the canonical drug name from a free-text medication phrase
+ * when the model didn't provide one. Looks up the local clinical dictionary
+ * (loaded once at boot) and snaps a token to the closest entry. We deliberately
+ * keep this conservative — only matches the known list, never invents a name.
+ */
+function deriveDrugNameFromText(phrase) {
+  if (!phrase || typeof phrase !== 'string') return '';
+  const dict = (window.__HEALTHER_DRUG_DICT__ || []).map((d) => d.toLowerCase());
+  if (!dict.length) return '';
+  const tokens = phrase.toLowerCase().match(/[a-z][a-z0-9]+/g) || [];
+  for (const t of tokens) {
+    for (const canonical of dict) {
+      if (canonical === t) return canonical[0].toUpperCase() + canonical.slice(1);
+    }
+  }
+  return '';
+}
+
+function coerceMedication(m) {
+  if (m == null) return { name:'', dose:null, route:null, frequency:null, action:'continue', text:'', condition:null, effectiveAt:null };
+  if (typeof m === 'string') return { name:m, dose:null, route:null, frequency:null, action:'continue', text:m, condition:null, effectiveAt:null };
+  const allowed = ['start','continue','stop','change','review'];
+  // Prefer m.name (canonical from server), fall back to m.drug, and only as a
+  // LAST resort try to recover the canonical drug name from the free-text
+  // phrase. We never fall back to dumping the whole `text` into the name field
+  // — that's how rows ended up showing "Given him Pantocid 40 mg IV BD" in the
+  // name input slot, which the doctor then had to manually edit.
+  let name = (m.name || m.drug || '').toString().trim();
+  if (!name && m.text) {
+    const guessed = deriveDrugNameFromText(m.text);
+    if (guessed) name = guessed;
+  }
+  return {
+    name,
+    dose: m.dose ?? null,
+    route: m.route ?? null,
+    frequency: m.frequency ?? m.freq ?? null,
+    action: allowed.includes(m.action) ? m.action : 'continue',
+    text: m.text || '',
+    condition: (m.condition && String(m.condition).trim()) ? String(m.condition).trim() : null,
+    effectiveAt: m.effectiveAt || null,
+  };
+}
+function coercePlan(p) {
+  if (p == null) return { text:'', dueIn:null, category:null };
+  if (typeof p === 'string') return { text:p, dueIn:null, category:null };
+  return { text: p.text || p.item || '', dueIn: p.dueIn ?? null, category: p.category ?? null };
+}
+
+function symptomDisplay(s) { return s.text || s.name || ''; }
+function vitalDisplay(v) {
+  if (v.text) return v.text;
+  const lbl = VITAL_LABELS[v.kind] || 'Vital';
+  if (v.kind === 'bp' && v.valueDiastolic != null) return `${lbl}: ${v.value ?? '–'}/${v.valueDiastolic} ${v.unit || 'mmHg'}`.trim();
+  return `${lbl}: ${v.value ?? '–'}${v.unit ? ' ' + v.unit : ''}`.trim();
+}
+function medicationDisplay(m) {
+  const base = m.text || [m.name, m.dose, m.route, m.frequency].filter(Boolean).join(' · ') || '';
+  return m.condition ? `${base} · ${m.condition}` : base;
+}
+
+/**
+ * Dedupe keys per category. The PIPELINE.md spec says "merge by name/label";
+ * in practice that produces duplicates the moment a clinician edits a
+ * numeric value (e.g. corrects BP from 130/85 → 140/90). To avoid that,
+ * vital keys collapse to a single semantic slot per kind so the latest
+ * edit wins instead of two BP rows fighting on screen. Symptoms/meds/plan
+ * still use a name-based key — they're additive, not single-slot.
+ */
+function symptomKey(s)    { return String(s.name || s.text || '').trim().toLowerCase(); }
+function vitalKey(v)      { return String(v.kind || '').trim().toLowerCase(); }
+// Plan-item dedupe: normalise text (lowercase, strip trailing punctuation,
+// collapse whitespace) and combine with dueIn + category. Prevents a
+// single instruction like "Reposition every 4 hours" from rendering once
+// per /extract poll cycle in the AI Review checklist.
+function medicationKey(m) {
+  return [String(m.name || m.text || '').trim().toLowerCase(), String(m.condition || '').trim().toLowerCase()].join('|');
+}
+function planKey(p) {
+  return [
+    String(p.text || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[\.,;:!]+$/g, ''),
+    String(p.dueIn || '').trim().toLowerCase(),
+    String(p.category || '').trim().toLowerCase(),
+  ].join('|');
+}
+
+/**
+ * Merge incoming facts into current ones without clobbering clinician edits.
+ *
+ * Rules:
+ *   1. If an incoming item has the same key as a current item, the current
+ *      one wins (clinician edits are sacrosanct).
+ *   2. Otherwise, append the incoming item.
+ *   3. Items are coerced to the canonical row shape on both sides so a
+ *      mid-flight schema mismatch never corrupts the list.
+ */
+function mergeFactsBy(current, incoming, keyFn, coerce) {
+  const curr = (Array.isArray(current) ? current : []).map(coerce);
+  const inc  = (Array.isArray(incoming) ? incoming : []).map(coerce);
+  const seen = new Set(curr.map(keyFn).filter(Boolean));
+  const added = [];
+  for (const it of inc) {
+    const k = keyFn(it);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    added.push(it);
+  }
+  return [...curr, ...added];
+}
+
+/** Decide whether the transcript needs translation. ≥20 non-Latin chars. */
+function needsTranslation(text, threshold = 20) {
+  if (!text || typeof text !== 'string') return false;
+  let n = 0;
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    if (cp == null) continue;
+    if (cp < 0x0080) continue;
+    if (cp >= 0x00C0 && cp <= 0x024F) continue;
+    n++;
+    if (n >= threshold) return true;
+  }
+  return false;
+}
+
+/* ============================================================
+ * Deepgram snippet streaming — same params as Live Capture.html
+ * so per-field voice add behaves identically to the main capture.
+ * ============================================================ */
+async function getDeepgramToken() {
+  const r = await fetch(`${API_BASE}/api/v1/stt/deepgram-token?ttl=30`);
+  if (r.status === 503) throw new Error('Deepgram not configured');
+  if (!r.ok) throw new Error('Deepgram token request failed: ' + r.status);
+  const j = await r.json();
+  // Cache the keyterms (curated drug list) globally so coerceMedication can
+  // recover a canonical drug name from a free-text phrase when the AI
+  // extraction didn't populate the `name` field.
+  if (Array.isArray(j.keyterms) && j.keyterms.length) {
+    window.__HEALTHER_DRUG_DICT__ = j.keyterms;
+  }
+  return j;
+}
+
+/* Fire-and-forget dictionary fetch on first load, so the recovered drug name
+ * is available even before the mic snippet modal is opened. */
+fetch(`${API_BASE}/api/v1/stt/deepgram-token?ttl=30`)
+  .then((r) => r.ok ? r.json() : null)
+  .then((j) => {
+    if (j && Array.isArray(j.keyterms) && j.keyterms.length) {
+      window.__HEALTHER_DRUG_DICT__ = j.keyterms;
+    }
+  })
+  .catch(() => {});
+function buildDeepgramWsUrl(keyterms) {
+  const params = new URLSearchParams({
+    model: 'nova-3', language: 'multi',
+    punctuate: 'true', smart_format: 'true', numerals: 'true',
+    diarize: 'true', utterances: 'true', interim_results: 'true',
+    vad_events: 'true', filler_words: 'false', profanity_filter: 'false',
+    endpointing: '200',
+  });
+  if (Array.isArray(keyterms)) {
+    for (const t of keyterms) if (t && typeof t === 'string') params.append('keyterm', t);
+  }
+  return `wss://api.deepgram.com/v1/listen?${params.toString()}`;
+}
+
+/* ============================================================
+ * Shared UI primitives
+ * ============================================================ */
+function IconBtn({ icon, onClick, title, danger, disabled }) {
+  return (
+    <button type="button" onClick={onClick} title={title} disabled={disabled} style={{
+      height:32, width:32, borderRadius:8,
+      border: `1px solid ${danger ? 'var(--critical-bg)' : 'var(--border-subtle)'}`,
+      background: 'var(--bg-canvas)',
+      color: danger ? 'var(--critical-600)' : 'var(--text-tertiary)',
+      cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.4 : 1,
+      display:'inline-flex', alignItems:'center', justifyContent:'center',
+    }}>
+      <HIcon name={icon} size={14} strokeWidth={2}/>
+    </button>
+  );
+}
+
+function Slider({ value, onChange, min, max, step = 1, okLow, okHigh, width }) {
+  const v = Number.isFinite(Number(value)) ? Number(value) : min;
+  const inOk = okLow == null ? true : (v >= okLow && v <= okHigh);
+  const trackColor = inOk ? 'var(--verified-border)' : 'var(--warning-600)';
+  return (
+    <input type="range"
+      value={v} min={min} max={max} step={step}
+      onChange={(e) => onChange(Number(e.target.value))}
+      style={{
+        width: width || '100%', height: 22, accentColor: trackColor,
+      }}
+    />
+  );
+}
+
+function NumberStepper({ value, onChange, min, max, step = 1, width = 70 }) {
+  return (
+    <input type="number"
+      value={value ?? ''} min={min} max={max} step={step}
+      onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))}
+      style={{
+        width, height:32, padding:'0 8px', textAlign:'right', fontFamily:'inherit', fontSize:13,
+        border:'1px solid var(--border-subtle)', borderRadius:8,
+        background:'var(--bg-canvas)', color:'var(--text-primary)',
+      }}
+    />
+  );
+}
+
+function ChipPicker({ value, options, onChange }) {
+  return (
+    <div style={{ display:'inline-flex', gap:4, flexWrap:'wrap' }}>
+      {options.map((opt) => {
+        const id = typeof opt === 'string' ? opt : opt.id;
+        const label = typeof opt === 'string' ? opt : opt.label;
+        const active = value === id;
+        return (
+          <button key={id} type="button" onClick={() => onChange(id)} style={{
+            height:24, padding:'0 9px', borderRadius:999,
+            border:`1px solid ${active ? 'var(--primary-600)' : 'var(--border-subtle)'}`,
+            background: active ? 'var(--primary-50)' : 'var(--bg-canvas)',
+            color: active ? 'var(--primary-700)' : 'var(--text-secondary)',
+            fontSize:11, fontWeight:600, cursor:'pointer', fontFamily:'inherit',
+          }}>{label}</button>
+        );
+      })}
+    </div>
+  );
+}
+
+function CardShell({ title, icon, count, children, onAdd, onMic, micBusy, populating }) {
+  return (
+    <div style={{
+      background:'var(--bg-surface)', border:'1px solid var(--border-subtle)',
+      borderRadius:12, padding:'14px 16px',
+    }}>
+      <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:10 }}>
+        <HIcon name={icon} size={16} color="var(--ai-text)" strokeWidth={2}/>
+        <div style={{ fontSize:14, fontWeight:700, color:'var(--ai-text)' }}>{title}</div>
+        <div style={{ marginLeft:'auto', fontSize:11, color:'var(--text-tertiary)', fontWeight:600 }}>
+          {populating && count === 0 ? 'populating…' : `${count} item${count === 1 ? '' : 's'}`}
+        </div>
+      </div>
+      {count === 0 && populating && (
+        <div style={{
+          fontSize:12, color:'var(--ai-text)', fontStyle:'italic', padding:'4px 0 8px',
+          display:'flex', alignItems:'center', gap:8,
+        }}>
+          <span style={{
+            width:10, height:10, borderRadius:999,
+            border:'1.5px solid var(--ai-chip-bg)',
+            borderTopColor:'var(--ai-text)',
+            animation:'aiSpin 0.9s linear infinite',
+          }}/>
+          Cleaning the transcript and re-extracting facts…
+        </div>
+      )}
+      {count === 0 && !populating && (
+        <div style={{ fontSize:12, color:'var(--text-tertiary)', fontStyle:'italic', padding:'4px 0 8px' }}>
+          None detected. Add one or speak with the mic.
+        </div>
+      )}
+      <div style={{ display:'flex', flexDirection:'column', gap:8 }}>{children}</div>
+      <div style={{ marginTop:10, display:'flex', gap:6 }}>
+        <button type="button" onClick={onAdd} style={{
+          height:30, padding:'0 10px', borderRadius:8, flex:1,
+          border:'1px dashed var(--border-default)', background:'transparent',
+          color:'var(--text-secondary)', fontFamily:'inherit', fontSize:12, fontWeight:600, cursor:'pointer',
+        }}>+ Add manually</button>
+        <button type="button" onClick={onMic} disabled={micBusy} style={{
+          height:30, padding:'0 12px', borderRadius:8,
+          border:`1px solid ${micBusy ? 'var(--border-default)' : 'var(--ai-border)'}`,
+          background: micBusy ? 'var(--bg-subtle)' : 'var(--ai-bg)',
+          color:'var(--ai-text)', fontFamily:'inherit', fontSize:12, fontWeight:700, cursor: micBusy ? 'wait' : 'pointer',
+          display:'inline-flex', alignItems:'center', gap:5,
+        }}>
+          <HIcon name="mic" size={13} strokeWidth={2}/>
+          {micBusy ? 'Listening…' : 'Add by voice'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+ * Per-row editors
+ * ============================================================ */
+function SymptomRow({ s, onChange, onRemove }) {
+  const sev = s.severity ?? 5;
+  const sevColor = sev >= 7 ? 'var(--critical-600)' : sev >= 4 ? 'var(--warning-600)' : 'var(--verified-text)';
+  return (
+    <div style={{ display:'flex', flexDirection:'column', gap:6, padding:'8px 10px',
+      background:'var(--bg-canvas)', border:'1px solid var(--border-subtle)', borderRadius:10 }}>
+      <div style={{ display:'flex', gap:6, alignItems:'center' }}>
+        <input type="text" value={s.name || ''} placeholder="Symptom"
+          onChange={(e) => onChange({ ...s, name: e.target.value, text: e.target.value })}
+          style={{ flex:1, height:32, padding:'0 10px', fontFamily:'inherit', fontSize:13,
+                   border:'1px solid var(--border-subtle)', borderRadius:8,
+                   background:'var(--bg-surface)', color:'var(--text-primary)' }}/>
+        <input type="text" value={s.onset || ''} placeholder="onset"
+          onChange={(e) => onChange({ ...s, onset: e.target.value || null })}
+          style={{ width:110, height:32, padding:'0 10px', fontFamily:'inherit', fontSize:12,
+                   border:'1px solid var(--border-subtle)', borderRadius:8,
+                   background:'var(--bg-surface)', color:'var(--text-secondary)' }}/>
+        <IconBtn icon="x" onClick={onRemove} title="Remove" danger/>
+      </div>
+      <div style={{ display:'flex', gap:10, alignItems:'center' }}>
+        <span style={{ fontSize:11, color:'var(--text-tertiary)', fontWeight:600, width:54 }}>Severity</span>
+        <Slider value={sev} onChange={(n) => onChange({ ...s, severity: n })}
+                min={0} max={10} step={1} okLow={0} okHigh={3}/>
+        <span style={{ fontSize:13, fontWeight:700, color: sevColor, width:38, textAlign:'right' }}>{sev}/10</span>
+      </div>
+    </div>
+  );
+}
+
+function VitalRow({ v, onChange, onRemove }) {
+  const range = VITAL_RANGES[v.kind];
+  const kindOptions = Object.keys(VITAL_LABELS).map((k) => ({ id: k, label: VITAL_LABELS[k] }));
+  return (
+    <div style={{ display:'flex', flexDirection:'column', gap:6, padding:'8px 10px',
+      background:'var(--bg-canvas)', border:'1px solid var(--border-subtle)', borderRadius:10 }}>
+      <div style={{ display:'flex', gap:6, alignItems:'center' }}>
+        <select value={v.kind} onChange={(e) => {
+          const k = e.target.value;
+          onChange({ ...v, kind: k, unit: VITAL_UNITS[k] || v.unit, text: '' });
+        }} style={{
+          height:32, padding:'0 8px', fontFamily:'inherit', fontSize:12,
+          border:'1px solid var(--border-subtle)', borderRadius:8,
+          background:'var(--bg-surface)', color:'var(--text-primary)', minWidth:130,
+        }}>
+          {kindOptions.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+        </select>
+        {v.kind === 'bp' ? (
+          <>
+            <NumberStepper value={v.value} onChange={(n) => onChange({ ...v, value: n, text: '' })} min={50} max={250}/>
+            <span style={{ color:'var(--text-tertiary)', fontWeight:700 }}>/</span>
+            <NumberStepper value={v.valueDiastolic} onChange={(n) => onChange({ ...v, valueDiastolic: n, text: '' })} min={30} max={150}/>
+            <span style={{ fontSize:11, color:'var(--text-tertiary)' }}>mmHg</span>
+          </>
+        ) : (
+          <>
+            <NumberStepper value={v.value} onChange={(n) => onChange({ ...v, value: n, text: '' })}
+              min={range?.min} max={range?.max} step={range?.step || 1}/>
+            <input type="text" value={v.unit || ''} placeholder="unit"
+              onChange={(e) => onChange({ ...v, unit: e.target.value })}
+              style={{ width:64, height:32, padding:'0 8px', fontFamily:'inherit', fontSize:12,
+                       border:'1px solid var(--border-subtle)', borderRadius:8,
+                       background:'var(--bg-surface)', color:'var(--text-secondary)' }}/>
+          </>
+        )}
+        <div style={{ flex:1 }}/>
+        <IconBtn icon="x" onClick={onRemove} title="Remove" danger/>
+      </div>
+      {range && v.kind !== 'bp' && (
+        <div style={{ display:'flex', gap:10, alignItems:'center' }}>
+          <span style={{ fontSize:11, color:'var(--text-tertiary)', fontWeight:600, width:54 }}>{VITAL_LABELS[v.kind]}</span>
+          <Slider value={v.value ?? range.min} onChange={(n) => onChange({ ...v, value: n, text: '' })}
+                  min={range.min} max={range.max} step={range.step || 1}
+                  okLow={range.okLow} okHigh={range.okHigh}/>
+          <span style={{ fontSize:11, color:'var(--text-tertiary)', width:60, textAlign:'right' }}>
+            {range.min}–{range.max} {v.unit}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MedicationRow({ m, onChange, onRemove }) {
+  const hasCanonical = (m.name || '').trim().length > 0;
+  return (
+    <div style={{ display:'flex', flexDirection:'column', gap:6, padding:'8px 10px',
+      background:'var(--bg-canvas)', border:'1px solid var(--border-subtle)', borderRadius:10 }}>
+      {/* Canonical drug name — prominent label so the doctor always sees what
+          the AI identified, distinct from the natural phrase the speaker used. */}
+      <div style={{ display:'flex', gap:6, alignItems:'center' }}>
+        <span style={{ fontSize:11, color:'var(--text-tertiary)', fontWeight:700,
+                       textTransform:'uppercase', letterSpacing:'0.06em', minWidth:48 }}>
+          drug
+        </span>
+        <input type="text" value={m.name || ''} placeholder="e.g. Pantocid"
+          onChange={(e) => onChange({ ...m, name: e.target.value, text: '' })}
+          style={{ flex:1, height:34, padding:'0 12px',
+                   fontFamily:'inherit', fontSize:14, fontWeight:700,
+                   border:`1.5px solid ${hasCanonical ? 'var(--primary-600)' : 'var(--ai-border)'}`,
+                   borderRadius:8,
+                   background: hasCanonical ? 'var(--primary-50)' : 'var(--ai-bg)',
+                   color: hasCanonical ? 'var(--primary-700)' : 'var(--ai-text)' }}/>
+        <input type="text" value={m.dose || ''} placeholder="dose"
+          onChange={(e) => onChange({ ...m, dose: e.target.value || null, text: '' })}
+          style={{ width:80, height:34, padding:'0 8px', fontFamily:'inherit', fontSize:12,
+                   border:'1px solid var(--border-subtle)', borderRadius:8,
+                   background:'var(--bg-surface)', color:'var(--text-secondary)' }}/>
+        <IconBtn icon="x" onClick={onRemove} title="Remove" danger/>
+      </div>
+      {!hasCanonical && (
+        <div style={{ fontSize:11, color:'var(--ai-text)', fontWeight:600, paddingLeft:54 }}>
+          ⚠ No canonical drug name detected — please type the actual medicine.
+        </div>
+      )}
+      <div style={{ display:'flex', gap:6, alignItems:'center', flexWrap:'wrap' }}>
+        <ChipPicker value={m.route || ''} onChange={(id) => onChange({ ...m, route: id || null, text: '' })}
+          options={[{ id:'', label:'route' },{ id:'oral', label:'PO' },{ id:'iv', label:'IV' },{ id:'im', label:'IM' },{ id:'sc', label:'SC' },{ id:'inh', label:'Inh' },{ id:'topical', label:'Top' }]}/>
+        <ChipPicker value={m.frequency || ''} onChange={(id) => onChange({ ...m, frequency: id || null, text: '' })}
+          options={[{ id:'', label:'freq' },{ id:'OD', label:'OD' },{ id:'BD', label:'BD' },{ id:'TDS', label:'TDS' },{ id:'QID', label:'QID' },{ id:'PRN', label:'PRN' },{ id:'stat', label:'stat' }]}/>
+        <span style={{ marginLeft:'auto' }}/>
+        <ChipPicker value={m.action} onChange={(id) => onChange({ ...m, action: id })}
+          options={[{ id:'continue', label:'continue' },{ id:'start', label:'start' },{ id:'stop', label:'stop' },{ id:'change', label:'change' },{ id:'review', label:'review' }]}/>
+      </div>
+      {/* PRN / conditional trigger — surfaced inline so the doctor can confirm
+          or edit the trigger before signing. Empty input clears the condition. */}
+      <div style={{ display:'flex', gap:6, alignItems:'center' }}>
+        <span style={{ fontSize:11, color:'var(--text-tertiary)', fontWeight:600,
+                       textTransform:'uppercase', letterSpacing:'0.04em', minWidth:48 }}>
+          when
+        </span>
+        <input type="text" value={m.condition || ''} placeholder="optional trigger (e.g. for fever)"
+          onChange={(e) => onChange({ ...m, condition: e.target.value || null })}
+          style={{ flex:1, height:30, padding:'0 10px', fontFamily:'inherit', fontSize:12,
+                   border:'1px solid var(--border-subtle)', borderRadius:8,
+                   background:'var(--bg-surface)', color:'var(--text-secondary)' }}/>
+      </div>
+    </div>
+  );
+}
+
+function PlanRow({ p, onChange, onRemove }) {
+  // Single source of truth for `dueIn`: chips set common presets; the free-
+  // text field accepts anything else (e.g. "Mon 8 AM"). Chips highlight only
+  // when the free-text exactly matches a preset, so the user can never see
+  // both controls disagreeing.
+  const DUE_OPTIONS = [
+    { id:'', label:'now' },
+    { id:'1 h', label:'1 h' },
+    { id:'6 h', label:'6 h' },
+    { id:'today', label:'today' },
+    { id:'tomorrow', label:'tomorrow' },
+  ];
+  const presetIds = new Set(DUE_OPTIONS.map((o) => o.id).filter(Boolean));
+  const chipValue = presetIds.has(p.dueIn || '') ? (p.dueIn || '') : '';
+  return (
+    <div style={{ display:'flex', flexDirection:'column', gap:6, padding:'8px 10px',
+      background:'var(--bg-canvas)', border:'1px solid var(--border-subtle)', borderRadius:10 }}>
+      <div style={{ display:'flex', gap:6, alignItems:'center' }}>
+        <input type="text" value={p.text || ''} placeholder="Plan item (e.g. Repeat CBC)"
+          onChange={(e) => onChange({ ...p, text: e.target.value })}
+          style={{ flex:1, height:32, padding:'0 10px', fontFamily:'inherit', fontSize:13,
+                   border:'1px solid var(--border-subtle)', borderRadius:8,
+                   background:'var(--bg-surface)', color:'var(--text-primary)' }}/>
+        <input type="text" value={p.dueIn || ''} placeholder="due (free text)"
+          title="Free-text override — chips below highlight when this matches a preset."
+          onChange={(e) => onChange({ ...p, dueIn: e.target.value || null })}
+          style={{ width:120, height:32, padding:'0 8px', fontFamily:'inherit', fontSize:12,
+                   border:'1px solid var(--border-subtle)', borderRadius:8,
+                   background:'var(--bg-surface)', color:'var(--text-secondary)' }}/>
+        <IconBtn icon="x" onClick={onRemove} title="Remove" danger/>
+      </div>
+      <div style={{ display:'flex', gap:6, alignItems:'center' }}>
+        <ChipPicker value={chipValue} onChange={(id) => onChange({ ...p, dueIn: id || null })}
+          options={DUE_OPTIONS}/>
+        <span style={{ marginLeft:'auto' }}/>
+        <ChipPicker value={p.category || ''} onChange={(id) => onChange({ ...p, category: id || null })}
+          options={[{ id:'', label:'category' },{ id:'test', label:'test' },{ id:'imaging', label:'imaging' },{ id:'consult', label:'consult' },{ id:'med-change', label:'med' },{ id:'discharge', label:'disch' },{ id:'follow-up', label:'f/u' }]}/>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+ * Mic-snippet modal — opens Deepgram WS, captures a short utterance,
+ * posts to /api/v1/ai/extract-snippet, returns proposed items.
+ * ============================================================ */
+function MicSnippetModal({ field, fieldLabel, patientHeader, onAccept, onClose }) {
+  const [phase, setPhase] = useState('idle');
+  const [interim, setInterim] = useState('');
+  const [finals, setFinals] = useState([]);
+  const [err, setErr] = useState('');
+  const [proposed, setProposed] = useState(null);
+  const sessionRef = useRef(null);
+  const finalsRef = useRef([]);
+
+  useEffect(() => () => {
+    try { sessionRef.current?.stop(); } catch {}
+  }, []);
+
+  async function start() {
+    setErr(''); setInterim(''); setFinals([]); finalsRef.current = []; setProposed(null);
+    setPhase('starting');
+    try {
+      const { access_token, keyterms } = await getDeepgramToken();
+      const ws = new WebSocket(buildDeepgramWsUrl(keyterms), ['bearer', access_token]);
+      ws.binaryType = 'arraybuffer';
+      ws.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          const alt = msg.channel?.alternatives?.[0];
+          if (!alt) return;
+          if (msg.is_final) {
+            if (alt.transcript) {
+              finalsRef.current = [...finalsRef.current, alt.transcript];
+              setFinals(finalsRef.current);
+            }
+            setInterim('');
+          } else if (alt.transcript) {
+            setInterim(alt.transcript);
+          }
+        } catch {}
+      };
+      ws.onerror = () => setErr('Live transcription error');
+      ws.onopen = () => setPhase('recording');
+
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const rec = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+      rec.ondataavailable = async (e) => {
+        if (e.data && e.data.size > 0 && ws.readyState === 1) {
+          const buf = await e.data.arrayBuffer();
+          ws.send(buf);
+        }
+      };
+      rec.start(250);
+
+      sessionRef.current = {
+        stop: () => {
+          try { rec.stop(); } catch {}
+          try { stream.getTracks().forEach((t) => t.stop()); } catch {}
+          try { if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'Finalize' })); } catch {}
+          setTimeout(() => { try { ws.close(); } catch {} }, 250);
+        },
+      };
+    } catch (e) {
+      setErr(e.message || 'Could not start mic');
+      setPhase('idle');
+    }
+  }
+
+  async function stopAndExtract() {
+    if (!sessionRef.current) return;
+    setPhase('extracting');
+    try { sessionRef.current.stop(); } catch {}
+    sessionRef.current = null;
+    await new Promise((r) => setTimeout(r, 400));
+    const snippet = finalsRef.current.join(' ').trim() || interim.trim();
+    if (!snippet) {
+      setErr('No speech captured. Try again.');
+      setPhase('idle');
+      return;
+    }
+    try {
+      const r = await fetch(`${API_BASE}/api/v1/ai/extract-snippet`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          snippet, field,
+          patientId: PATIENT_ID,
+          displayName: patientHeader?.displayName,
+          mrn: patientHeader?.mrn,
+          audit: true,
+        }),
+      });
+      if (r.status === 503) { setErr('OpenAI not configured'); setPhase('idle'); return; }
+      const j = await r.json();
+      if (!r.ok) { setErr(j.error || 'extract-snippet failed'); setPhase('idle'); return; }
+      setProposed(Array.isArray(j.items) ? j.items : []);
+      setPhase('preview');
+    } catch (e) {
+      setErr(e.message || 'extract-snippet failed');
+      setPhase('idle');
+    }
+  }
+
+  function previewLine(it) {
+    if (field === 'symptoms')    return symptomDisplay(coerceSymptom(it)) + ' · severity ' + (it.severity ?? 5);
+    if (field === 'vitals')      return vitalDisplay(coerceVital(it));
+    if (field === 'medications') return medicationDisplay(coerceMedication(it));
+    return coercePlan(it).text + (it.dueIn ? ` · due ${it.dueIn}` : '');
+  }
+
+  const fullTranscript = (finals.join(' ') + (interim ? ' ' + interim : '')).trim();
+
+  return (
+    <div style={{
+      position:'fixed', inset:0, background:'rgba(15,31,44,0.55)', zIndex:50,
+      display:'flex', alignItems:'center', justifyContent:'center', padding:20,
+    }} onClick={(e) => { if (e.target === e.currentTarget && phase !== 'recording') onClose(); }}>
+      <div style={{
+        width:520, maxWidth:'100%', background:'var(--bg-surface)', borderRadius:16,
+        boxShadow:'0 20px 60px rgba(0,0,0,0.3)', padding:'18px 20px',
+        display:'flex', flexDirection:'column', gap:14,
+      }}>
+        <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+          <HIcon name="mic" size={18} color="var(--ai-text)"/>
+          <div style={{ fontSize:15, fontWeight:700 }}>Add {fieldLabel} by voice</div>
+          <div style={{ marginLeft:'auto' }}>
+            <IconBtn icon="x" onClick={onClose} title="Close"/>
+          </div>
+        </div>
+
+        <div style={{ fontSize:12, color:'var(--text-tertiary)' }}>
+          Speak the {fieldLabel.toLowerCase()} only — e.g.{' '}
+          {field === 'vitals' && <em>"BP one-twenty over eighty, pulse ninety-two, sat ninety-six on room air"</em>}
+          {field === 'symptoms' && <em>"Cough since two days, severity six. Mild chest pain on exertion"</em>}
+          {field === 'medications' && <em>"Continue paracetamol five hundred milligrams oral TDS. Start amoxicillin one gram IV BD"</em>}
+          {field === 'plan' && <em>"Repeat CBC in six hours. Chest x-ray PA view today. Cardiology consult tomorrow"</em>}
+        </div>
+
+        <div style={{
+          minHeight:96, padding:'10px 12px', borderRadius:10,
+          border:'1px solid var(--border-subtle)', background:'var(--bg-sunken)',
+          fontSize:13, color:'var(--text-primary)', lineHeight:'20px',
+        }}>
+          {fullTranscript || <span style={{ color:'var(--text-tertiary)', fontStyle:'italic' }}>
+            {phase === 'recording' ? 'Listening…' : 'Press the mic to start.'}
+          </span>}
+        </div>
+
+        {err && <div style={{ fontSize:12, color:'var(--critical-600)', fontWeight:600 }}>{err}</div>}
+
+        {phase === 'preview' && proposed && (
+          <div style={{
+            background:'var(--ai-bg)', border:'1px solid var(--ai-border)', borderRadius:10,
+            padding:'10px 12px', display:'flex', flexDirection:'column', gap:6,
+          }}>
+            <div style={{ fontSize:11, fontWeight:700, color:'var(--ai-text)', letterSpacing:'0.06em', textTransform:'uppercase' }}>
+              Proposed {fieldLabel.toLowerCase()} ({proposed.length})
+            </div>
+            {proposed.length === 0 && (
+              <div style={{ fontSize:12, color:'var(--text-secondary)' }}>
+                The model didn't find any {fieldLabel.toLowerCase()} in that snippet.
+              </div>
+            )}
+            {proposed.map((it, i) => (
+              <div key={i} style={{ fontSize:13, color:'var(--text-primary)' }}>• {previewLine(it)}</div>
+            ))}
+          </div>
+        )}
+
+        <div style={{ display:'flex', gap:8, justifyContent:'flex-end' }}>
+          {phase === 'idle' && (
+            <Button variant="primary" icon="mic" onClick={start}>Start</Button>
+          )}
+          {phase === 'starting' && (
+            <Button variant="primary" disabled>Connecting…</Button>
+          )}
+          {phase === 'recording' && (
+            <Button variant="verified" icon="square" onClick={stopAndExtract}>Stop & extract</Button>
+          )}
+          {phase === 'extracting' && (
+            <Button variant="primary" disabled>Extracting…</Button>
+          )}
+          {phase === 'preview' && (
+            <>
+              <Button variant="ghost" onClick={() => { setPhase('idle'); setProposed(null); }}>Try again</Button>
+              <Button variant="verified" icon="check" onClick={() => { onAccept(proposed || []); onClose(); }}>
+                Add {proposed?.length || 0} item{proposed?.length === 1 ? '' : 's'}
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [pending, setPending] = useState(null);
+  const [header, setHeader] = useState(null);
+  const [transcript, setTranscript] = useState('');
+  const [rawTranscript, setRawTranscript] = useState('');
+  const [translated, setTranslated] = useState(false);
+  const [translateStatus, setTranslateStatus] = useState('idle');
+  const [summary, setSummary] = useState('');
+  const [summaryStatus, setSummaryStatus] = useState('idle');
+  const [summaryProvider, setSummaryProvider] = useState(null);
+  const [summaryFellBackFrom, setSummaryFellBackFrom] = useState(null);
+  const [extraction, setExtraction] = useState({ symptoms: [], vitals: [], medications: [], plan: [] });
+  const [concerns, setConcerns] = useState([]);
+  const [confidence, setConfidence] = useState(null);
+  const [finalExtractStatus, setFinalExtractStatus] = useState('idle');
+  // 'live' = fast on-the-wire extraction. 'full' = two-pass cleanup +
+  // re-extraction with translation/mishearing-fix. Default is 'live' so
+  // the page never blocks; user can flip to 'full' next to the LRG label.
+  const [extractionMode, setExtractionMode] = useState('live');
+  const [fullPassStatus, setFullPassStatus] = useState('idle');
+  const [fullPassRanFor, setFullPassRanFor] = useState('');
+  const [draftId, setDraftId] = useState(null);
+  const [signed, setSigned] = useState(null);
+  const [signing, setSigning] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [practitioner, setPractitioner] = useState('');
+  const [micField, setMicField] = useState(null);
+  // Belt-and-braces guard against a re-entrant click — useState is async,
+  // so a fast double-click on the Sign button can fire two requests before
+  // the first setSigning(true) flushes. The ref blocks the second call
+  // synchronously and is the primary idempotency line on the client side.
+  const signInFlightRef = useRef(false);
+
+  function readPendingFromStorage() {
+    // Priority: sessionStorage (just-finished capture from this session) →
+    // localStorage pendingCapture mirror (cross-reload) → in-flight liveCapture.
+    try {
+      const raw = sessionStorage.getItem('healther.pendingCapture');
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    try {
+      const raw = localStorage.getItem(`healther.pendingCapture.${PATIENT_ID}`);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    try {
+      const raw = localStorage.getItem(`healther.liveCapture.${PATIENT_ID}`);
+      if (raw) {
+        const live = JSON.parse(raw);
+        const transcript = [
+          (live.lines || []).map((l) => l.text).join(' '),
+          live.pendingUtterance || '',
+        ].filter(Boolean).join(' ').trim();
+        if (transcript) {
+          return {
+            transcript,
+            extraction: live.extraction || null,
+            patientId: live.patientId,
+            displayName: live.displayName,
+            mrn: live.mrn,
+            encounterId: live.encounterId,
+            durationSec: live.durationSec,
+            from: 'live-capture-resume',
+          };
+        }
+      }
+    } catch {}
+    return null;
+  }
+
+  function applyPending(p) {
+    if (!p) return;
+    setPending(p);
+    const initialText = p.transcript || p.ocrText || '';
+    setTranscript(initialText);
+    setRawTranscript(initialText);
+    if (p.extraction) {
+      setExtraction({
+        symptoms:    (p.extraction.symptoms || []).map(coerceSymptom),
+        vitals:      (p.extraction.vitals || []).map(coerceVital),
+        medications: (p.extraction.medications || []).map(coerceMedication),
+        plan:        (p.extraction.plan || []).map(coercePlan),
+      });
+      if (Array.isArray(p.extraction.concerns)) setConcerns(p.extraction.concerns);
+      if (p.extraction.confidence) setConfidence(p.extraction.confidence);
+    }
+    // Honour the choice the doctor made on the Record screen — if they
+    // ran a recording in Final mode, AI Review opens already in Full
+    // pathway so the user doesn't have to flip the toggle again.
+    if (p.requestedExtractionMode === 'full' || p.extractionSource === 'pending-final') {
+      setExtractionMode('full');
+    } else if (p.requestedExtractionMode === 'live') {
+      setExtractionMode('live');
+    }
+  }
+
+  useEffect(() => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (!data) return;
+        setHeader(data.header || null);
+        if (data.header?.attending) setPractitioner(data.header.attending);
+      }).catch(() => {});
+    applyPending(readPendingFromStorage());
+
+    // Re-read pending when the shell signals a refresh (e.g. capture-ready
+    // arrived after this iframe was already mounted in the background).
+    const onMsg = (ev) => {
+      const m = ev.data;
+      if (!m || typeof m !== 'object') return;
+      if (m.type === 'healther:refresh') {
+        const p = readPendingFromStorage();
+        if (p) applyPending(p);
+      }
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  /**
+   * Pipeline on mount, once we have a transcript:
+   *   1. If non-Latin > 20 chars → /ai/translate (swap transcript, keep raw under <details>)
+   *   2. Final /ai/extract pass (merged into editable facts, user edits preserved)
+   *   3. /ai/summarize (provider = SUMMARY_PROVIDER, may fall back to openai)
+   * Translate must complete before re-extract. Summarize runs in parallel with re-extract
+   * on the (now English) text to keep total latency down.
+   */
+  useEffect(() => {
+    if (!pending || !rawTranscript) return;
+    let cancelled = false;
+
+    (async () => {
+      let working = rawTranscript;
+
+      if (needsTranslation(rawTranscript)) {
+        setTranslateStatus('working');
+        try {
+          const r = await fetch(`${API_BASE}/api/v1/ai/translate`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: rawTranscript,
+              patientId: PATIENT_ID,
+              displayName: header?.displayName,
+              mrn: header?.mrn,
+              audit: true,
+            }),
+          });
+          if (r.status === 503) {
+            if (!cancelled) setTranslateStatus('unavailable');
+          } else if (r.ok) {
+            const j = await r.json();
+            if (!cancelled && j.text && !j.passthrough) {
+              working = j.text;
+              setTranscript(j.text);
+              setTranslated(true);
+            }
+            if (!cancelled) setTranslateStatus('idle');
+          } else {
+            if (!cancelled) setTranslateStatus('error');
+          }
+        } catch {
+          if (!cancelled) setTranslateStatus('error');
+        }
+      }
+
+      setSummaryStatus('working');
+
+      // In Full pathway the dedicated /extract-final effect handles
+      // structured extraction (cleanup + re-extract in one call). Skip
+      // the live /ai/extract here so we don't fire two parallel passes.
+      const extractP = (extractionMode === 'full')
+        ? Promise.resolve()
+        : (setFinalExtractStatus('working'), fetch(`${API_BASE}/api/v1/ai/extract`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              transcript: working,
+              patientId: PATIENT_ID,
+              displayName: header?.displayName,
+              mrn: header?.mrn,
+              encounterId: pending.encounterId,
+              audit: true,
+            }),
+          }).then(async (r) => {
+            if (cancelled) return;
+            if (r.status === 503) { setFinalExtractStatus('unavailable'); return; }
+            const j = await r.json();
+            if (j.extraction) {
+              setExtraction((curr) => ({
+                symptoms:    mergeFactsBy(curr.symptoms,    j.extraction.symptoms,    symptomKey,    coerceSymptom),
+                vitals:      mergeFactsBy(curr.vitals,      j.extraction.vitals,      vitalKey,      coerceVital),
+                medications: mergeFactsBy(curr.medications, j.extraction.medications, medicationKey, coerceMedication),
+                plan:        mergeFactsBy(curr.plan,        j.extraction.plan,        planKey,       coercePlan),
+              }));
+              if (j.extraction.concerns) setConcerns(j.extraction.concerns);
+              if (j.extraction.confidence) setConfidence(j.extraction.confidence);
+            }
+            setFinalExtractStatus('idle');
+          }).catch(() => { if (!cancelled) setFinalExtractStatus('error'); }));
+
+      const summarizeP = fetch(`${API_BASE}/api/v1/ai/summarize`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: working,
+          task: 'event_summary',
+          patientId: PATIENT_ID,
+          displayName: header?.displayName,
+          mrn: header?.mrn,
+          audit: true,
+        }),
+      }).then(async (r) => {
+        if (cancelled) return;
+        if (r.status === 503) { setSummaryStatus('unavailable'); return; }
+        const j = await r.json();
+        if (j.text) setSummary(j.text);
+        if (j.provider) setSummaryProvider(j.provider);
+        if (j.fellBackFrom) setSummaryFellBackFrom(j.fellBackFrom);
+        setSummaryStatus('idle');
+      }).catch(() => { if (!cancelled) setSummaryStatus('error'); });
+
+      await Promise.allSettled([extractP, summarizeP]);
+    })();
+
+    return () => { cancelled = true; };
+  }, [pending, rawTranscript, header]);
+
+  /**
+   * Optional second pass — fires only when the user flips the Live ↔ Full
+   * toggle to "Full". Runs /ai/extract-final, which:
+   *   - PII-redacts the transcript
+   *   - sends it to an LLM for translation + mishearing-fix + speaker
+   *     turn normalisation (clinical-aware cleanup, NOT elaboration)
+   *   - re-extracts structured facts from the cleaned text
+   *
+   * The page is NEVER blocked while this runs — a small toast in the
+   * top-right shows progress. If it fails or returns nothing useful, the
+   * existing live extraction is kept as-is.
+   */
+  useEffect(() => {
+    if (extractionMode !== 'full') return;
+    if (!rawTranscript) return;
+    // Don't rerun if we already have the result for this transcript.
+    if (fullPassRanFor === rawTranscript) return;
+
+    let cancelled = false;
+    setFullPassStatus('working');
+
+    (async () => {
+      try {
+        const r = await fetch(`${API_BASE}/api/v1/ai/extract-final`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            transcript: rawTranscript,
+            patientId: PATIENT_ID,
+            displayName: header?.displayName,
+            mrn: header?.mrn,
+            audit: true,
+            encounterId: pending?.encounterId,
+            now: new Date().toISOString(),
+          }),
+        });
+        if (cancelled) return;
+        if (r.status === 503) { setFullPassStatus('unavailable'); return; }
+        if (!r.ok) { setFullPassStatus('error'); return; }
+        const j = await r.json();
+        if (cancelled) return;
+        if (j?.cleanedTranscript && typeof j.cleanedTranscript === 'string') {
+          setTranscript(j.cleanedTranscript);
+        }
+        if (j?.extraction) {
+          setExtraction({
+            symptoms:    (j.extraction.symptoms || []).map(coerceSymptom),
+            vitals:      (j.extraction.vitals || []).map(coerceVital),
+            medications: (j.extraction.medications || []).map(coerceMedication),
+            plan:        (j.extraction.plan || []).map(coercePlan),
+          });
+          if (Array.isArray(j.extraction.concerns)) setConcerns(j.extraction.concerns);
+          if (j.extraction.confidence) setConfidence(j.extraction.confidence);
+        }
+        setFullPassStatus('done');
+        setFullPassRanFor(rawTranscript);
+      } catch {
+        if (!cancelled) setFullPassStatus('error');
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, [extractionMode, rawTranscript, header]);
+
+  /**
+   * Save draft to /record/draft-composition. Returns the draft id (or null
+   * if Medplum was offline and the server fell through to a local id) so
+   * approveAndSign can use the freshly-minted id without waiting for React
+   * state to flush. Throws on failure so the caller can abort the sign.
+   *
+   * Fixes B3.1 (stale React state) and B3.2 (silent draft failure).
+   */
+  async function saveDraft() {
+    setErrorMsg('');
+    const r = await fetch(`${API_BASE}/api/v1/record/draft-composition`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        patientId: PATIENT_ID, encounterId: pending?.encounterId,
+        title: pending?.sourceFile?.name ? `Uploaded ${pending.sourceFile.name}` : 'Event summary draft',
+        type: pending?.from === 'upload' ? 'Uploaded clinical note' : 'Event summary',
+        text: summary || transcript,
+        sourceFile: pending?.sourceFile || null,
+        documentDate: pending?.documentDate || null,
+      }),
+    });
+    let j = {};
+    try { j = await r.json(); } catch (_) { /* may be empty body on 5xx */ }
+    if (!r.ok) {
+      const err = new Error(j.error || `draft failed (${r.status})`);
+      err.status = r.status;
+      throw err;
+    }
+    if (j.id) setDraftId(j.id);
+    return j.id || null;
+  }
+
+  function downloadJson() {
+    const payload = {
+      patient: header ? {
+        id: PATIENT_ID,
+        displayName: header.displayName,
+        mrn: header.mrn,
+        bedLabel: header.bedLabel,
+        primaryCondition: header.primaryCondition,
+      } : { id: PATIENT_ID },
+      encounterId: pending?.encounterId || null,
+      capturedAt: pending?.at || new Date().toISOString(),
+      source: pending?.from || 'unknown',
+      transcript,
+      rawTranscript: translated ? rawTranscript : null,
+      translated,
+      summary,
+      summaryProvider,
+      summaryFellBackFrom,
+      extraction,
+      practitionerDisplay: practitioner || null,
+      signedAt: signed ? new Date().toISOString() : null,
+      signed: signed ? { compositionId: signed.compositionId || signed.id || null, source: signed.source || null } : null,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    a.href = url;
+    a.download = `healther-event-${PATIENT_ID}-${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /**
+   * Hand the in-progress draft back to Live Capture so the clinician can
+   * append more spoken context. Preserves edits the user has already made
+   * by writing the current transcript + extraction into the same localStorage
+   * key Live Capture restores from. Live Capture appends new utterances to
+   * the existing buffer instead of replacing it.
+   */
+  function continueRecording() {
+    try {
+      const liveKey = `healther.liveCapture.${PATIENT_ID}`;
+      const baseLines = Array.isArray(pending?.lines) && pending.lines.length
+        ? pending.lines
+        : (transcript ? [{ who: 'doctor', t: '00:00', text: transcript }] : []);
+      const payload = {
+        lines: baseLines,
+        pendingUtterance: '',
+        pendingWho: 'doctor',
+        pendingStartedAt: '00:00',
+        durationSec: pending?.durationSec || 0,
+        confidenceAvg: pending?.sttConfidenceAvg ?? null,
+        extraction,
+        patientId: PATIENT_ID,
+        displayName: header?.displayName || pending?.displayName,
+        mrn: header?.mrn || pending?.mrn,
+        encounterId: pending?.encounterId,
+        savedAt: new Date().toISOString(),
+      };
+      localStorage.setItem(liveKey, JSON.stringify(payload));
+    } catch (_) {}
+    try {
+      window.parent && window.parent.postMessage({ type: 'healther:goto', tab: 'record' }, '*');
+    } catch (_) {}
+  }
+
+  /**
+   * Two-phase commit: draft preliminary Composition, then flip to final
+   * with Provenance + AuditEvent + per-fact fan-out.
+   *
+   * Always re-saves the draft right before signing so the Composition's
+   * narrative reflects the latest summary edits the clinician made
+   * (B3.3). Reads the freshly-returned id directly instead of relying
+   * on React state (B3.1). Aborts on draft failure instead of falling
+   * back to a synthetic local id that Medplum has never seen (B3.2).
+   */
+  async function approveAndSign() {
+    // Idempotency: refuse re-entry if a sign request is already in flight,
+    // or if this composition has already been signed in this session.
+    // Prevents the timeline from being decorated with two identical
+    // Composition rows when the user clicks twice (or the first click was
+    // already processed but the UI hadn't yet updated).
+    if (signInFlightRef.current) return;
+    if (signed) return;
+    signInFlightRef.current = true;
+    setSigning(true);
+    setErrorMsg('');
+    let id = null;
+    try {
+      // Always refresh the draft so the persisted Composition body matches
+      // the summary text we're about to sign — even if a draft was saved
+      // earlier with stale text.
+      id = await saveDraft();
+    } catch (e) {
+      setErrorMsg(`Could not save draft before sign: ${e.message}. Try again.`);
+      signInFlightRef.current = false;
+      setSigning(false);
+      return;
+    }
+    try {
+      // If the server gave us no id (rare — every code path returns one),
+      // synthesise a local id but make it deterministic so audit trails
+      // can correlate it to this attempt.
+      const compositionId = id || `local-${Date.now()}-${PATIENT_ID}`;
+      const r = await fetch(`${API_BASE}/api/v1/record/sign-composition`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          compositionId,
+          patientId: PATIENT_ID,
+          practitionerDisplay: practitioner || 'Clinician',
+          title: pending?.sourceFile?.name
+            ? `Uploaded ${pending.sourceFile.name}`
+            : 'Morning round · Event summary',
+          type: pending?.from === 'upload' ? 'Uploaded clinical note' : 'Event summary',
+          text: summary || transcript,
+          extraction,
+          sourceFile: pending?.sourceFile || null,
+          documentDate: pending?.documentDate || null,
+        }),
+      });
+      let j = {};
+      try { j = await r.json(); } catch (_) {}
+      if (!r.ok) throw new Error(j.error || `sign failed (${r.status})`);
+      // Charter principle 4: every layer must show approved-vs-AI distinctly.
+      // We trust the server's sign response, but for the Medplum path we
+      // also re-fetch the Composition to confirm `status === 'final'`. If
+      // the verification fails we still mark the UI signed (the sign call
+      // succeeded) but flag a warning so the clinician knows to inspect.
+      let verified = j;
+      if (j?.source === 'medplum' && j?.compositionId && !String(j.compositionId).startsWith('local-')) {
+        try {
+          const v = await fetch(`${API_BASE}/fhir/R4/Composition/${encodeURIComponent(j.compositionId)}`);
+          if (v.ok) {
+            const comp = await v.json();
+            verified = { ...j, compositionStatus: comp.status || j.compositionStatus };
+          }
+        } catch (_) { /* network errors don't block sign UX */ }
+      }
+      setSigned(verified);
+      try { sessionStorage.removeItem('healther.pendingCapture'); } catch {}
+      try {
+        window.parent && window.parent.postMessage({
+          type: 'healther:record-updated', patientId: PATIENT_ID, source: j.source,
+        }, '*');
+      } catch {}
+    } catch (e) {
+      setErrorMsg(e.message);
+    } finally {
+      // Always release the in-flight lock. We deliberately do NOT reset
+      // `signed` — once signed in this session, the button stays disabled
+      // so a stale tab can't double-sign minutes later.
+      signInFlightRef.current = false;
+      setSigning(false);
+    }
+  }
+
+  const haveCapture = !!(pending && (pending.transcript || pending.ocrText));
+
+  return (
+    <>
+      <div style={{
+        padding: '16px 28px 14px', borderBottom: '1px solid var(--border-subtle)',
+        background: 'var(--bg-surface)', flex: 'none',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: '-0.01em' }}>Review AI draft</div>
+          {pending?.sourceFile && (pending.sourceFile.name || pending.sourceFile.url) && (() => {
+            const sf = pending.sourceFile;
+            const isImage = (sf.mimetype || '').startsWith('image/');
+            return (
+              <span
+                onClick={(e) => { e.stopPropagation(); if (sf.url) window.open(sf.url, '_blank', 'noopener,noreferrer'); }}
+                title={sf.name ? `Open ${sf.name}` : 'Source attachment'}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  padding: '4px 10px', borderRadius: 999,
+                  background: 'var(--primary-50)', color: 'var(--primary-700)',
+                  border: '1px solid #BFDFEB',
+                  fontSize: 12, fontWeight: 700, cursor: sf.url ? 'pointer' : 'default',
+                  maxWidth: 320, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                }}>
+                <HIcon name={isImage ? 'image' : 'paperclip'} size={12} strokeWidth={2}/>
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  Source · {sf.name || 'attachment'}
+                </span>
+              </span>
+            );
+          })()}
+        </div>
+        <div style={{ fontSize: 13, color: 'var(--text-tertiary)', marginTop: 3, fontWeight: 500 }}>
+          {haveCapture
+            ? (pending?.from === 'upload'
+                ? 'Drafted from an uploaded file. Edit the facts below, then approve & sign.'
+                : 'Edit the facts below, then approve & sign to commit the record.')
+            : 'No pending capture. Start a recording or upload a file to produce a draft.'}
+        </div>
+      </div>
+
+      <div className="thin-scroll" style={{ flex: 1, overflow: 'auto', padding: '20px 28px', display:'grid', gridTemplateColumns:'1.6fr 1fr', gap:20 }}>
+        {/* LEFT — summary + transcript */}
+        <div style={{ display:'flex', flexDirection:'column', gap:16, minWidth:0 }}>
+          <div style={{
+            background: signed ? 'var(--verified-bg)' : 'var(--ai-bg)',
+            border: '1px solid var(--border-subtle)',
+            borderLeft: `4px solid ${signed ? 'var(--verified-border)' : 'var(--ai-border)'}`,
+            borderRadius: 14, padding: '18px 20px',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+              <HIcon name={signed ? 'check-circle' : 'sparkles'} size={18} color={signed ? 'var(--verified-text)' : 'var(--ai-text)'}/>
+              <span style={{
+                fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase',
+                color: signed ? 'var(--verified-text)' : 'var(--ai-text)',
+              }}>{signed ? 'Signed' : 'AI summary draft'}</span>
+              <span style={{ marginLeft: 'auto', display:'inline-flex', gap:6, alignItems:'center', flexWrap:'wrap', justifyContent:'flex-end' }}>
+                {/* Extraction-mode toggle. Sits next to the LRG / provider
+                    chip so the user always sees which pathway is producing
+                    the structured facts below. Switching to "Full" fires
+                    /ai/extract-final once and shows a non-blocking toast. */}
+                {!signed && haveCapture && (
+                  <span style={{
+                    display:'inline-flex', alignItems:'center', borderRadius:999,
+                    border:'1px solid var(--border-default)', overflow:'hidden',
+                    fontSize:11.5, fontWeight:700, height:24, background:'var(--bg-surface)',
+                  }} title="Live = fast on-the-wire extraction. Full = transcript cleaned + re-extracted (slower, higher quality).">
+                    <button type="button" onClick={() => setExtractionMode('live')}
+                      style={{
+                        border:'none', cursor:'pointer', padding:'0 10px', height:'100%',
+                        background: extractionMode === 'live' ? 'var(--ai-text)' : 'transparent',
+                        color: extractionMode === 'live' ? '#fff' : 'var(--text-secondary)',
+                        fontWeight:700, letterSpacing:'0.04em',
+                      }}>LIVE</button>
+                    <button type="button" onClick={() => setExtractionMode('full')}
+                      style={{
+                        border:'none', cursor:'pointer', padding:'0 10px', height:'100%',
+                        background: extractionMode === 'full' ? 'var(--ai-text)' : 'transparent',
+                        color: extractionMode === 'full' ? '#fff' : 'var(--text-secondary)',
+                        fontWeight:700, letterSpacing:'0.04em',
+                      }}>FULL</button>
+                  </span>
+                )}
+                {extractionMode === 'full' && fullPassStatus === 'working' && (
+                  <Chip variant="ai" icon="loader">Refining transcript…</Chip>
+                )}
+                {extractionMode === 'full' && fullPassStatus === 'done' && (
+                  <Chip variant="verified" icon="check">Cleaned · re-extracted</Chip>
+                )}
+                {extractionMode === 'full' && fullPassStatus === 'error' && (
+                  <Chip variant="warning" icon="alert-triangle">Cleanup failed · using live</Chip>
+                )}
+                {translated && <Chip variant="neutral" icon="languages">Auto-translated · original below</Chip>}
+                {summaryProvider && !signed && (
+                  <Chip variant={summaryFellBackFrom ? 'warning' : 'ai'} icon={summaryFellBackFrom ? 'alert-triangle' : 'sparkles'}>
+                    {summaryFellBackFrom
+                      ? `${summaryFellBackFrom} missing → fell back to ${summaryProvider}`
+                      : `Summary · ${summaryProvider}`}
+                  </Chip>
+                )}
+                {signed ? <Chip variant="verified" icon="lock">Signed · locked</Chip> :
+                  <Chip variant="ai" icon="sparkles">
+                    {summaryStatus === 'working' ? 'Generating…' :
+                     summaryStatus === 'unavailable' ? 'OpenAI not configured' :
+                     summaryStatus === 'error' ? 'Failed — edit manually' : 'Editable before sign-off'}
+                  </Chip>}
+              </span>
+            </div>
+            <textarea
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+              placeholder={haveCapture ? 'Summary will appear here…' : 'Type your own summary or start by recording / uploading.'}
+              style={{
+                width:'100%', minHeight:280, padding:'14px 16px', borderRadius:10,
+                border:'1px solid var(--border-subtle)', background:'var(--bg-surface)', color:'var(--text-primary)',
+                fontFamily:'inherit', fontSize:14.5, lineHeight:'24px', resize:'vertical',
+              }}
+            />
+            {header && (
+              <div style={{ marginTop: 12, display:'flex', alignItems:'center', gap:8, fontSize:12, color:'var(--text-tertiary)' }}>
+                <HIcon name="user" size={12}/>
+                {header.displayName} · {header.bedLabel} · {header.primaryCondition}
+              </div>
+            )}
+          </div>
+
+          <details open>
+            <summary style={{ cursor:'pointer', fontSize:13, fontWeight:600, color:'var(--text-secondary)' }}>
+              Show {translated ? 'translated' : 'raw'} transcript ({transcript.length} chars)
+              {translateStatus === 'working' ? ' · translating…' : ''}
+            </summary>
+            <textarea
+              value={transcript}
+              onChange={(e) => setTranscript(e.target.value)}
+              style={{
+                marginTop:10, width:'100%', minHeight:240, padding:'12px 14px', borderRadius:10,
+                border:'1px solid var(--border-subtle)', background:'var(--bg-sunken)', color:'var(--text-primary)',
+                fontFamily:'inherit', fontSize:13.5, lineHeight:'21px', resize:'vertical',
+              }}
+            />
+          </details>
+
+          {translated && (
+            <details>
+              <summary style={{ cursor:'pointer', fontSize:13, fontWeight:600, color:'var(--text-secondary)' }}>
+                Show original (pre-translation) · {rawTranscript.length} chars
+              </summary>
+              <textarea
+                readOnly
+                value={rawTranscript}
+                style={{
+                  marginTop:10, width:'100%', minHeight:120, padding:'10px 12px', borderRadius:10,
+                  border:'1px solid var(--border-subtle)', background:'var(--bg-subtle)', color:'var(--text-secondary)',
+                  fontFamily:'inherit', fontSize:13, lineHeight:'20px', resize:'vertical',
+                }}
+              />
+            </details>
+          )}
+
+          <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+            <label style={{ fontSize:12, color:'var(--text-tertiary)', fontWeight:600 }}>Sign as</label>
+            <input
+              type="text" value={practitioner}
+              onChange={(e) => setPractitioner(e.target.value)}
+              placeholder="Clinician name"
+              style={{
+                flex:1, height:34, padding:'0 10px', borderRadius:8,
+                border:'1px solid var(--border-subtle)', background:'var(--bg-surface)',
+                fontFamily:'inherit', fontSize:13,
+              }}
+            />
+          </div>
+        </div>
+
+        {/* RIGHT — typed editable facts */}
+        <div style={{ display:'flex', flexDirection:'column', gap:12, minWidth:0 }}>
+          {confidence && (
+            <div style={{
+              padding:'8px 12px', borderRadius:10,
+              background: confidence === 'high' ? 'var(--verified-bg)' : confidence === 'low' ? 'var(--critical-bg)' : 'var(--ai-bg)',
+              border:`1px solid ${confidence === 'high' ? 'var(--verified-border)' : confidence === 'low' ? 'var(--critical-600)' : 'var(--ai-border)'}`,
+              fontSize:12, fontWeight:600,
+              color: confidence === 'high' ? 'var(--verified-text)' : confidence === 'low' ? 'var(--critical-600)' : 'var(--ai-text)',
+              display:'flex', alignItems:'center', gap:8,
+            }}>
+              <HIcon name={confidence === 'high' ? 'check-circle' : confidence === 'low' ? 'alert-triangle' : 'sparkles'} size={14}/>
+              Extraction confidence: {confidence}
+            </div>
+          )}
+          {concerns.length > 0 && (
+            <div style={{
+              background:'var(--critical-bg)', border:'1px solid var(--critical-600)',
+              borderRadius:10, padding:'10px 12px', display:'flex', flexDirection:'column', gap:4,
+            }}>
+              <div style={{ fontSize:11, fontWeight:700, color:'var(--critical-600)', letterSpacing:'0.06em', textTransform:'uppercase' }}>
+                Red flags
+              </div>
+              {concerns.map((c, i) => (
+                <div key={i} style={{ fontSize:13, color:'var(--text-primary)' }}>• {c}</div>
+              ))}
+            </div>
+          )}
+
+          <CardShell title="Symptoms" icon="activity" count={extraction.symptoms.length}
+            micBusy={micField === 'symptoms'}
+            populating={fullPassStatus === 'working'}
+            onMic={() => setMicField('symptoms')}
+            onAdd={() => setExtraction((s) => ({ ...s, symptoms: [...s.symptoms, coerceSymptom({ name:'' })] }))}>
+            {extraction.symptoms.map((s, i) => (
+              <SymptomRow key={i} s={s}
+                onChange={(next) => setExtraction((st) => ({ ...st, symptoms: st.symptoms.map((x, j) => j === i ? next : x) }))}
+                onRemove={() => setExtraction((st) => ({ ...st, symptoms: st.symptoms.filter((_, j) => j !== i) }))}/>
+            ))}
+          </CardShell>
+
+          <CardShell title="Vitals" icon="thermometer" count={extraction.vitals.length}
+            micBusy={micField === 'vitals'}
+            populating={fullPassStatus === 'working'}
+            onMic={() => setMicField('vitals')}
+            onAdd={() => setExtraction((s) => ({ ...s, vitals: [...s.vitals, coerceVital({ kind:'hr', value:80, unit:'bpm' })] }))}>
+            {extraction.vitals.map((v, i) => (
+              <VitalRow key={i} v={v}
+                onChange={(next) => setExtraction((st) => ({ ...st, vitals: st.vitals.map((x, j) => j === i ? next : x) }))}
+                onRemove={() => setExtraction((st) => ({ ...st, vitals: st.vitals.filter((_, j) => j !== i) }))}/>
+            ))}
+          </CardShell>
+
+          <CardShell title="Medications" icon="pill" count={extraction.medications.length}
+            micBusy={micField === 'medications'}
+            populating={fullPassStatus === 'working'}
+            onMic={() => setMicField('medications')}
+            onAdd={() => setExtraction((s) => ({ ...s, medications: [...s.medications, coerceMedication({ name:'', action:'continue' })] }))}>
+            {extraction.medications.map((m, i) => (
+              <MedicationRow key={i} m={m}
+                onChange={(next) => setExtraction((st) => ({ ...st, medications: st.medications.map((x, j) => j === i ? next : x) }))}
+                onRemove={() => setExtraction((st) => ({ ...st, medications: st.medications.filter((_, j) => j !== i) }))}/>
+            ))}
+          </CardShell>
+
+          <CardShell title="Plan" icon="clipboard" count={extraction.plan.length}
+            micBusy={micField === 'plan'}
+            populating={fullPassStatus === 'working'}
+            onMic={() => setMicField('plan')}
+            onAdd={() => setExtraction((s) => ({ ...s, plan: [...s.plan, coercePlan({ text:'' })] }))}>
+            {extraction.plan.map((p, i) => (
+              <PlanRow key={i} p={p}
+                onChange={(next) => setExtraction((st) => ({ ...st, plan: st.plan.map((x, j) => j === i ? next : x) }))}
+                onRemove={() => setExtraction((st) => ({ ...st, plan: st.plan.filter((_, j) => j !== i) }))}/>
+            ))}
+          </CardShell>
+        </div>
+      </div>
+
+      {micField && (
+        <MicSnippetModal
+          field={micField}
+          fieldLabel={
+            micField === 'symptoms' ? 'Symptoms'
+            : micField === 'vitals' ? 'Vitals'
+            : micField === 'medications' ? 'Medications'
+            : 'Plan'
+          }
+          patientHeader={header}
+          onClose={() => setMicField(null)}
+          onAccept={(items) => {
+            setExtraction((curr) => {
+              if (micField === 'symptoms')    return { ...curr, symptoms:    mergeFactsBy(curr.symptoms,    items, symptomKey,    coerceSymptom) };
+              if (micField === 'vitals')      return { ...curr, vitals:      mergeFactsBy(curr.vitals,      items, vitalKey,      coerceVital) };
+              if (micField === 'medications') return { ...curr, medications: mergeFactsBy(curr.medications, items, medicationKey, coerceMedication) };
+              if (micField === 'plan')        return { ...curr, plan:        mergeFactsBy(curr.plan,        items, planKey,       coercePlan) };
+              return curr;
+            });
+          }}
+        />
+      )}
+
+      <div style={{
+        padding: '14px 28px', borderTop: '1px solid var(--border-subtle)',
+        background: 'var(--bg-surface)', flex: 'none',
+        display:'flex', alignItems:'center', justifyContent:'flex-end', gap:12,
+      }}>
+        {errorMsg && (
+          <div style={{ marginRight:'auto', fontSize:12, color:'var(--critical-600)', fontWeight:600 }}>{errorMsg}</div>
+        )}
+        {signed ? (
+          <>
+            <div style={{ marginRight:'auto', fontSize: 14, color: 'var(--verified-text)', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <HIcon name="lock" size={18}/> Record updated · visible on timeline{signed.source === 'local' ? ' (local)' : ''}
+              </div>
+              {Array.isArray(signed.fhirFailures) && signed.fhirFailures.length > 0 && (
+                <div style={{
+                  display: 'flex', alignItems: 'center', gap: 6,
+                  fontSize: 12, fontWeight: 600,
+                  color: 'var(--critical-600)',
+                }}>
+                  <HIcon name="alert-triangle" size={14}/>
+                  {signed.fhirFailures.length} item{signed.fhirFailures.length === 1 ? '' : 's'} did not save to Medplum
+                  <span style={{ fontWeight: 400, color: 'var(--text-tertiary)' }}>
+                    ({signed.fhirFailures.map((f) => f.kind || 'unknown').join(', ')})
+                  </span>
+                </div>
+              )}
+            </div>
+            <Button variant="secondary" onClick={() => {
+              try { window.parent && window.parent.postMessage({ type: 'healther:goto', tab: 'timeline' }, '*'); } catch (_) {}
+            }}>Go to timeline</Button>
+            <Button variant="primary" icon="mic" onClick={() => {
+              try { window.parent && window.parent.postMessage({ type: 'healther:goto', tab: 'record' }, '*'); } catch (_) {}
+            }}>New capture</Button>
+          </>
+        ) : (
+          <>
+            <Button variant="ghost" icon="download" onClick={downloadJson} disabled={!transcript && !summary}>Download JSON</Button>
+            <Button variant="secondary" icon="mic" onClick={continueRecording} disabled={!transcript && !summary}>
+              Continue recording
+            </Button>
+            <Button variant="secondary" onClick={saveDraft} disabled={signing || !!signed || (!transcript && !summary)}>Save draft</Button>
+            <Button variant="verified" icon="signature" onClick={approveAndSign} disabled={signing || !!signed || (!transcript && !summary)}>
+              {signed ? 'Signed' : (signing ? 'Signing…' : 'Approve & sign')}
+            </Button>
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

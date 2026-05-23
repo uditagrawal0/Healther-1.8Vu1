@@ -1,0 +1,1089 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healther IPD — Patient Glance</title>
+  <link rel="stylesheet" href="./colors_and_type.css">
+  <style>
+    html, body {
+      margin: 0; height: 100%;
+      background: #0F1F2C;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .frame {
+      width: 390px; height: 844px;
+      background: var(--bg-canvas);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      border-radius: 44px;
+      display: flex; flex-direction: column;
+      position: relative;
+      isolation: isolate;
+    }
+    .notch {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 32px; background: #0F1F2C; border-radius: 999px;
+      z-index: 50; pointer-events: none;
+    }
+    .frame *::-webkit-scrollbar { display: none; }
+    .frame * { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 480px) {
+      html, body { background: var(--bg-canvas); }
+      .frame { width: 100vw; height: 100vh; border-radius: 0; }
+      .notch { display: none; }
+    }
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+</head>
+<body>
+  <div class="frame" data-screen-label="Doctor Mobile — Patient Glance 390x844">
+    <div class="notch"></div>
+    <div id="root" style="display:flex;flex-direction:column;height:100%;"></div>
+  </div>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+const API_BASE = (typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined) ? window.__HEALTHER_FHIR_BASE__ : '';
+
+const params = new URLSearchParams(window.location.search);
+const PATIENT_ID = params.get('patient') || window.__HEALTHER_PATIENT_ID__ || 'ramesh-kumar-sharma';
+const BED_PARAM = params.get('bed') || '';
+
+/* ---------------- Lucide icon ---------------- */
+function HIcon({ name, size = 20, strokeWidth = 1.75, color, style }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const pn = name.split('-').map(p => p[0].toUpperCase() + p.slice(1)).join('');
+      const icon = window.lucide.icons[pn];
+      if (icon) {
+        const svg = window.lucide.createElement(icon);
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} aria-hidden="true" style={{ display: 'inline-flex', color: color || 'currentColor', lineHeight: 0, ...style }} />;
+}
+
+function Chip({ variant = 'neutral', icon, children, size = 'sm' }) {
+  const palettes = {
+    ai:        { bg: 'var(--ai-chip-bg)',       fg: 'var(--ai-text)' },
+    verified:  { bg: 'var(--verified-chip-bg)', fg: 'var(--verified-text)' },
+    neutral:   { bg: 'var(--bg-subtle)',        fg: 'var(--text-secondary)' },
+    warning:   { bg: '#FCEBC8',                 fg: 'var(--warning-600)' },
+    critical:  { bg: 'var(--critical-bg)',      fg: 'var(--critical-600)' },
+    info:      { bg: 'var(--primary-50)',       fg: 'var(--primary-700)' },
+  };
+  const p = palettes[variant] || palettes.neutral;
+  const sz = size === 'md' ? { h: 24, fs: 12, px: 10, gap: 6, ic: 14 } : { h: 22, fs: 11, px: 8, gap: 5, ic: 12 };
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: sz.gap,
+      height: sz.h, padding: `0 ${sz.px}px`, borderRadius: 999,
+      background: p.bg, color: p.fg,
+      fontSize: sz.fs, fontWeight: 600, whiteSpace: 'nowrap', letterSpacing: '0.01em',
+    }}>
+      {icon && <HIcon name={icon} size={sz.ic} strokeWidth={2}/>}
+      {children}
+    </span>
+  );
+}
+
+function StatusBar() {
+  return (
+    <div style={{
+      height: 44, padding: '0 24px', display: 'flex', alignItems: 'center',
+      justifyContent: 'space-between', background: 'var(--bg-canvas)',
+      fontSize: 15, fontWeight: 600, color: 'var(--text-primary)',
+      fontVariantNumeric: 'tabular-nums', flex: 'none',
+    }}>
+      <span>{new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+          <rect x="0" y="8"  width="3" height="3" rx="0.5" fill="currentColor"/>
+          <rect x="4.5" y="5.5" width="3" height="5.5" rx="0.5" fill="currentColor"/>
+          <rect x="9" y="3" width="3" height="8" rx="0.5" fill="currentColor"/>
+          <rect x="13.5" y="0" width="3" height="11" rx="0.5" fill="currentColor"/>
+        </svg>
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+          <path d="M7.5 10.2a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zM3.2 6.2a6 6 0 018.6 0l-1.2 1.2a4.3 4.3 0 00-6.2 0L3.2 6.2zM.5 3.5a9.9 9.9 0 0114 0l-1.2 1.2a8.2 8.2 0 00-11.6 0L.5 3.5z" fill="currentColor"/>
+        </svg>
+        <svg width="25" height="11" viewBox="0 0 25 11" fill="none">
+          <rect x="0.5" y="0.5" width="21" height="10" rx="2.5" stroke="currentColor" opacity="0.4"/>
+          <rect x="2" y="2" width="18" height="7" rx="1.5" fill="currentColor"/>
+          <rect x="22.5" y="3.5" width="1.5" height="4" rx="0.5" fill="currentColor" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function Header({ header }) {
+  const display = header?.displayName || 'Patient';
+  const initials = (header?.initials || display.split(' ').map(s => s[0]).join('').slice(0, 2)).toUpperCase();
+  return (
+    <div style={{
+      flex: 'none', padding: '8px 16px 16px', background: 'var(--bg-canvas)',
+      borderBottom: '1px solid var(--border-subtle)',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+        <button onClick={() => window.location.href = './Patient%20List.html'} aria-label="Back" style={{
+          width: 36, height: 36, borderRadius: 999,
+          border: '1px solid var(--border-subtle)', background: 'var(--bg-surface)',
+          color: 'var(--text-primary)', cursor: 'pointer',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+        }}>
+          <HIcon name="arrow-left" size={18}/>
+        </button>
+        <div style={{ flex: 1, fontSize: 13, color: 'var(--text-tertiary)', fontWeight: 600 }}>
+          Patient glance
+        </div>
+        {BED_PARAM && <Chip variant="info" icon="bed-double" size="sm">Bed {BED_PARAM.replace(/^bed-?/, '')}</Chip>}
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{
+          width: 48, height: 48, borderRadius: 999, background: 'var(--primary-50)',
+          color: 'var(--primary-700)', fontWeight: 700, fontSize: 17,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none',
+        }}>{initials}</div>
+        <div style={{ minWidth: 0 }}>
+          <div style={{
+            fontSize: 20, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em',
+            whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+          }}>{display}</div>
+          <div className="t-num" style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 500, marginTop: 2 }}>
+            {(header?.ageYears != null ? `${header.ageYears} ` : '')}{(header?.sex || '')}
+            {header?.mrn ? ` · MRN ${header.mrn}` : ''}
+            {header?.admissionDay ? ` · Day ${header.admissionDay}` : ''}
+          </div>
+        </div>
+      </div>
+      {(header?.primaryCondition || header?.allergyLabel) && (
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 12 }}>
+          {header?.primaryCondition && <Chip variant="info" icon="stethoscope">{header.primaryCondition}</Chip>}
+          {header?.allergyLabel && header.allergyLabel !== '—' && (
+            <Chip variant="critical" icon="alert-triangle">Allergy · {header.allergyLabel}</Chip>
+          )}
+          {header?.attending && <Chip variant="neutral" icon="user">Attending: {header.attending}</Chip>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Section({ title, count, children, action }) {
+  return (
+    <div style={{ padding: '14px 16px 4px' }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 8 }}>
+        <div style={{
+          fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)',
+          textTransform: 'uppercase', letterSpacing: '0.08em',
+        }}>
+          {title}{count != null && <span style={{ marginLeft: 8, color: 'var(--text-secondary)' }}>{count}</span>}
+        </div>
+        {action}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function SourceChip({ source, onOpen }) {
+  if (!source || !(source.name || source.url || source.documentReferenceId)) return null;
+  const isImage = (source.mimetype || '').startsWith('image/');
+  return (
+    <span
+      onClick={(e) => {
+        e.stopPropagation();
+        if (source.url) (onOpen ? onOpen(source) : window.open(source.url, '_blank', 'noopener,noreferrer'));
+      }}
+      title={source.name ? `Open ${source.name}` : 'Source attachment'}
+      style={{
+        display: 'inline-flex', alignItems: 'center', gap: 4,
+        padding: '2px 7px', borderRadius: 999,
+        background: 'var(--primary-50)', color: 'var(--primary-700)',
+        border: '1px solid #BFDFEB',
+        fontSize: 10, fontWeight: 700, cursor: source.url ? 'pointer' : 'default',
+        maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+      }}>
+      <HIcon name={isImage ? 'image' : 'paperclip'} size={10} strokeWidth={2}/>
+      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{source.name || 'attachment'}</span>
+    </span>
+  );
+}
+
+function PendingDraftCard({ ev, onPreview }) {
+  const cid = ev.compositionId || ev.id;
+  return (
+    <button onClick={() => {
+      const qs = new URLSearchParams({ patient: PATIENT_ID, compositionId: cid });
+      window.location.href = `${API_BASE}/Quick%20Approve.html?${qs.toString()}`;
+    }} style={{
+      width: '100%', textAlign: 'left', padding: '12px 14px', borderRadius: 12,
+      background: 'var(--ai-bg)', border: '1px solid #EBD5A8', borderLeft: '3px solid var(--ai-border)',
+      display: 'flex', alignItems: 'center', gap: 12, fontFamily: 'inherit', cursor: 'pointer',
+      marginBottom: 8,
+    }}>
+      <div style={{
+        width: 32, height: 32, borderRadius: 8, background: 'var(--ai-chip-bg)',
+        color: 'var(--ai-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none',
+      }}>
+        <HIcon name={ev.sourceFile ? 'file-text' : 'sparkles'} size={16}/>
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>
+          {ev.title || 'AI draft'}
+        </div>
+        <div style={{
+          fontSize: 12, color: 'var(--text-secondary)', marginTop: 2,
+          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+        }}>
+          {ev.summary || 'Tap to review and sign'}
+        </div>
+        {ev.sourceFile && (
+          <div style={{ marginTop: 6 }}>
+            <SourceChip source={ev.sourceFile} onOpen={onPreview}/>
+          </div>
+        )}
+      </div>
+      <HIcon name="chevron-right" size={16} style={{ color: 'var(--text-tertiary)' }}/>
+    </button>
+  );
+}
+
+function EventRow({ ev, onPreview, sortMode = 'recorded', activeIsoStr, altIsoStr, hasDivergence }) {
+  const verified = ev.state === 'verified';
+  const headerLabel = (() => {
+    const iso = activeIsoStr || ev.at;
+    if (!iso) return ev.day || '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return ev.day || '';
+    const sameDay = d.toDateString() === new Date().toDateString();
+    const dayLab = sameDay ? 'Today' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    const timeLab = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    return `${dayLab} · ${timeLab}`;
+  })();
+  const divergenceLabel = (() => {
+    if (!hasDivergence || !altIsoStr) return null;
+    const d = new Date(altIsoStr);
+    if (Number.isNaN(d.getTime())) return null;
+    const sameDay = d.toDateString() === new Date().toDateString();
+    const datePart = sameDay
+      ? d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
+      : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    return sortMode === 'recorded' ? `Retroactive · ${datePart}` : `Recorded later · ${datePart}`;
+  })();
+  return (
+    <div style={{
+      padding: '10px 12px', borderRadius: 10,
+      background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+      borderLeft: `3px solid ${verified ? 'var(--verified-border)' : 'var(--ai-border)'}`,
+      marginBottom: 8,
+    }}>
+      <div className="t-num" style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 600 }}>
+        {headerLabel}
+      </div>
+      <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', marginTop: 2 }}>
+        {ev.title || ev.typeLabel || 'Event'}
+      </div>
+      {ev.summary && (
+        <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.4,
+          display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          {ev.summary}
+        </div>
+      )}
+      <div style={{ marginTop: 6, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        {ev.sourceFile && <SourceChip source={ev.sourceFile} onOpen={onPreview}/>}
+        {divergenceLabel && (
+          <span style={{
+            display: 'inline-flex', alignItems: 'center', gap: 4,
+            padding: '2px 7px', borderRadius: 999,
+            background: 'var(--bg-subtle)', color: 'var(--text-secondary)',
+            border: '1px dashed var(--border-subtle)',
+            fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap',
+          }}>
+            <HIcon name="clock" size={10} strokeWidth={2}/>
+            {divergenceLabel}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function VitalTile({ vk, value, unit }) {
+  return (
+    <div style={{
+      flex: 1, minWidth: 0, padding: '10px 12px', borderRadius: 10,
+      background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+    }}>
+      <div style={{
+        fontSize: 10, color: 'var(--text-tertiary)', fontWeight: 700,
+        textTransform: 'uppercase', letterSpacing: '0.08em',
+      }}>{vk}</div>
+      <div className="t-num" style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)', marginTop: 2 }}>
+        {value ?? '—'}<span style={{ fontSize: 11, color: 'var(--text-tertiary)', marginLeft: 4 }}>{unit || ''}</span>
+      </div>
+    </div>
+  );
+}
+
+function PreviewModal({ source, onClose }) {
+  if (!source) return null;
+  const isImage = (source.mimetype || '').startsWith('image/');
+  return (
+    <div onClick={onClose} style={{
+      position: 'fixed', inset: 0, zIndex: 100,
+      background: 'rgba(15,31,44,0.72)', display: 'flex',
+      alignItems: 'center', justifyContent: 'center', padding: 24,
+    }}>
+      <div onClick={(e) => e.stopPropagation()} style={{
+        background: '#fff', borderRadius: 14, padding: 14, maxWidth: 360, width: '100%',
+        boxShadow: '0 30px 80px rgba(0,0,0,.45)',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+          <HIcon name={isImage ? 'image' : 'file-text'} size={16} style={{ color: 'var(--primary-700)' }}/>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {source.name || 'Source attachment'}
+          </div>
+          <button onClick={onClose} aria-label="Close" style={{
+            width: 28, height: 28, borderRadius: 999, border: '1px solid var(--border-subtle)',
+            background: 'var(--bg-surface)', cursor: 'pointer', color: 'var(--text-primary)',
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <HIcon name="x" size={14}/>
+          </button>
+        </div>
+        {isImage && source.url ? (
+          <img src={source.url} alt="" style={{ display: 'block', width: '100%', borderRadius: 8 }}/>
+        ) : source.url ? (
+          <a href={source.url} target="_blank" rel="noopener noreferrer" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--primary-700)',
+            fontWeight: 700, fontSize: 13, textDecoration: 'none', padding: '10px 12px',
+            borderRadius: 8, background: 'var(--primary-50)', border: '1px solid #BFDFEB',
+          }}>
+            <HIcon name="external-link" size={14}/> Open file
+          </a>
+        ) : (
+          <div style={{ fontSize: 12, color: 'var(--text-tertiary)', padding: '8px 0' }}>
+            No preview URL on this attachment.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Upcoming dock (mobile) ----------------
+ *
+ * Mirrors the bedside tablet's bottom dock but tuned for the 390px-wide
+ * mobile shell:
+ *   • shorter pill labels (e.g. "Pantocid 14:00" instead of
+ *     "Pantocid · BD · next 14:00"); full label revealed in a popover
+ *     on tap;
+ *   • height capped at 76px to stay within the spec budget;
+ *   • horizontal scroll inside the strip — the page never scrolls.
+ *
+ * Pill classification rules — identical to the bedside dock:
+ *   1. med.overdue                                            → 'crit'
+ *   2. nextDueIso within next 30 min                          → 'warn'
+ *   3. administrationsToday >= expectedAdministrationsToday   → 'ok'
+ *   4. frequency in {PRN, SOS}                                → 'info'
+ *   5. tests / procedures                                     → 'info'
+ *   default                                                   → 'neutral'
+ *
+ * Visible-pill ordering: overdue → due≤4h → PRN → tests → procedures.
+ * Click a med pill to log an administration via
+ * /api/v1/record/log-administration; pill optimistically dims for 1s,
+ * then we refetch.
+ */
+function UpcomingDock({ patientId }) {
+  const [payload, setPayload] = useState(null);
+  const [err, setErr] = useState(false);
+  const [busy, setBusy] = useState({});
+  const [pop, setPop] = useState(null); // { idx, item }
+  const [popMsg, setPopMsg] = useState(null); // { tone: 'ok'|'err', text }
+  // Locally-tracked optimistic admins so a just-given dose stays visible in
+  // the "Given today" sub-strip even before the next /upcoming refetch
+  // reconciles. Keyed by canonical name.
+  const [optimistic, setOptimistic] = useState({}); // key -> { name, dose, route, frequency, prescriptionId, atIso }
+  const popRef = useRef(null);
+  const dockKey = (m) => String((m && (m.name || '')) || '').toLowerCase()
+    .replace(/\s+(dsr|mr|sr|xl|er|cr|la)\b/gi, '').trim();
+
+  const load = () => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(patientId)}/upcoming`)
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (!j || !j.ok) { setErr(true); return; } setErr(false); setPayload(j); })
+      .catch(() => setErr(true));
+  };
+  useEffect(() => {
+    if (!patientId) return;
+    load();
+    const id = setInterval(load, 30000);
+    return () => clearInterval(id);
+  }, [patientId]);
+
+  useEffect(() => {
+    if (!pop) return;
+    const onDoc = (e) => {
+      if (popRef.current && !popRef.current.contains(e.target)) setPop(null);
+    };
+    document.addEventListener('mousedown', onDoc);
+    document.addEventListener('touchstart', onDoc);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      document.removeEventListener('touchstart', onDoc);
+    };
+  }, [pop]);
+
+  const fmtTime = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  };
+  const classifyMed = (m) => {
+    if (m.overdue) return 'crit';
+    if (m.nextDueIso) {
+      const dt = Date.parse(m.nextDueIso) - Date.now();
+      if (Number.isFinite(dt) && dt <= 30*60*1000 && dt >= -60*1000) return 'warn';
+    }
+    const done = Number(m.administrationsToday) || 0;
+    const want = Number(m.expectedAdministrationsToday) || 0;
+    if (want > 0 && done >= want) return 'ok';
+    const f = String(m.frequency || '').toUpperCase();
+    if (f === 'PRN' || f === 'SOS') return 'info';
+    return '';
+  };
+  const medPriority = (m) => {
+    if (m.overdue) return 1;
+    if (m.nextDueIso) {
+      const dt = Date.parse(m.nextDueIso) - Date.now();
+      if (Number.isFinite(dt) && dt <= 4*60*60*1000) return 2;
+    }
+    const f = String(m.frequency || '').toUpperCase();
+    if (f === 'PRN' || f === 'SOS') return 3;
+    return 9;
+  };
+
+  const meds = (payload?.meds || [])
+    .map(m => ({ m, p: medPriority(m) }))
+    .filter(x => x.p < 9)
+    .sort((a, b) => {
+      if (a.p !== b.p) return a.p - b.p;
+      const ta = Date.parse(a.m.nextDueIso) || Infinity;
+      const tb = Date.parse(b.m.nextDueIso) || Infinity;
+      return ta - tb;
+    })
+    .map(x => x.m);
+  const tests = payload?.tests || [];
+  const procs = payload?.procedures || [];
+  const items = [
+    ...meds.map(m => ({ kind: 'med', data: m })),
+    ...tests.map(t => ({ kind: 'test', data: t })),
+    ...procs.map(p => ({ kind: 'proc', data: p })),
+  ];
+
+  // Build the "Given today" set. Server-confirmed administrations come from
+  // any med whose lastAdministeredIso is within the last 24h. We layer the
+  // optimistic map on top so a dose tapped 200ms ago stays pinned in the
+  // sub-strip until the next server refetch reconciles. When the server has
+  // already caught up, clear the optimistic entry so we don't double-render.
+  const dayAgoTs = Date.now() - 24 * 60 * 60 * 1000;
+  const seenKeys = new Set();
+  const doneItems = [];
+  (payload?.meds || []).forEach((m) => {
+    const lastTs = Date.parse(m.lastAdministeredIso || '') || 0;
+    if (lastTs >= dayAgoTs) {
+      doneItems.push({ m, atIso: m.lastAdministeredIso });
+      seenKeys.add(dockKey(m));
+    }
+  });
+  // Reconcile optimistic entries the server has caught up with — done in an
+  // effect so the render is pure.
+  useEffect(() => {
+    const acknowledged = [];
+    Object.keys(optimistic).forEach((k) => {
+      if (seenKeys.has(k)) acknowledged.push(k);
+    });
+    if (acknowledged.length) {
+      setOptimistic((o) => {
+        const n = { ...o };
+        acknowledged.forEach((k) => delete n[k]);
+        return n;
+      });
+    }
+  }, [payload]);
+  Object.entries(optimistic).forEach(([k, entry]) => {
+    if (seenKeys.has(k)) return;
+    const ts = Date.parse(entry.atIso || '') || 0;
+    if (ts < dayAgoTs) return;
+    doneItems.push({ m: entry, atIso: entry.atIso, optimistic: true });
+  });
+  doneItems.sort((a, b) => (Date.parse(b.atIso) || 0) - (Date.parse(a.atIso) || 0));
+
+  const palettes = {
+    crit:    { bg: '#3a1f1f', bd: '#6b2a2a', fg: '#ffc6c0', meta: '#e89992' },
+    warn:    { bg: '#2e2615', bd: '#5a4620', fg: '#f0c987', meta: '#c79a5a' },
+    ok:      { bg: '#163024', bd: '#25543e', fg: '#8fd9b3', meta: '#6ab491' },
+    info:    { bg: '#1a2a36', bd: '#2f4a5c', fg: '#b9d3e3', meta: '#8aa6b9' },
+    neutral: { bg: '#1b232d', bd: '#2f3a46', fg: '#d5dde5', meta: '#8b99a7' },
+  };
+  const iconFor = (cls, kind) => {
+    if (kind === 'test') return '🧪';
+    if (kind === 'proc') return '✂';
+    if (cls === 'crit') return '⚠';
+    if (cls === 'warn') return '⏰';
+    if (cls === 'ok')   return '✓';
+    return '💊';
+  };
+
+  // Mobile-tuned short label
+  const shortLabel = (item) => {
+    if (item.kind === 'med') {
+      const m = item.data;
+      if (m.overdue) return `${m.name} overdue`;
+      const f = String(m.frequency || '').toUpperCase();
+      if (f === 'PRN' || f === 'SOS') return `${m.name} PRN`;
+      const t = fmtTime(m.nextDueIso);
+      if (t) return `${m.name} ${t}`;
+      const done = Number(m.administrationsToday) || 0;
+      const want = Number(m.expectedAdministrationsToday) || 0;
+      if (want > 0 && done >= want) return `${m.name} ✓`;
+      return m.name || 'Med';
+    }
+    return item.data.name || item.data.label || (item.kind === 'test' ? 'Test' : 'Procedure');
+  };
+  const fullLabel = (item) => {
+    if (item.kind === 'med') {
+      const m = item.data;
+      const parts = [m.name, m.dose, m.route, m.frequency].filter(Boolean);
+      if (m.overdue) parts.push(`overdue ${fmtTime(m.nextDueIso) || ''}`.trim());
+      else if (m.nextDueIso) parts.push(`next ${fmtTime(m.nextDueIso)}`);
+      const done = Number(m.administrationsToday) || 0;
+      const want = Number(m.expectedAdministrationsToday) || 0;
+      if (want > 0) parts.push(`${done}/${want} today`);
+      if (m.condition) parts.push(m.condition);
+      return parts.join(' · ');
+    }
+    const d = item.data;
+    return [d.name || d.label || item.kind, d.status || (item.kind === 'test' ? 'pending' : 'planned')].join(' · ');
+  };
+
+  const logDose = (m) => {
+    const key = m.prescriptionId || `${m.name}|${m.dose}|${m.frequency}`;
+    setBusy(b => ({ ...b, [key]: true }));
+    setPopMsg(null);
+    const nowIso = new Date().toISOString();
+    // Optimistic: stash the just-given admin so the pill jumps to the
+    // "Given today" sub-strip immediately. Cleared on the next refetch
+    // when the server's lastAdministeredIso catches up.
+    const optKey = dockKey(m);
+    setOptimistic(o => ({ ...o, [optKey]: {
+      name: m.name, dose: m.dose || null, route: m.route || null,
+      frequency: m.frequency || null, prescriptionId: m.prescriptionId || null,
+      atIso: nowIso,
+    } }));
+    fetch(`${API_BASE}/api/v1/record/log-administration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        patientId,
+        prescriptionId: m.prescriptionId || null,
+        name: m.name,
+        dose: m.dose || null,
+        route: m.route || null,
+        frequency: m.frequency || null,
+        administeredAtIso: nowIso,
+      }),
+    }).then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      setPopMsg({ tone: 'ok', text: `Logged at ${fmtTime(nowIso)} · moved to Given today` });
+      setTimeout(() => { load(); }, 600);
+      // Auto-close popover after a confirmation window so the user sees
+      // the success state but the popover doesn't linger.
+      setTimeout(() => { setPop(null); setPopMsg(null); }, 1400);
+    }).catch(() => {
+      // Roll back the optimistic placeholder and surface the error.
+      setOptimistic(o => { const n = { ...o }; delete n[optKey]; return n; });
+      setPopMsg({ tone: 'err', text: 'Could not log dose. Try again.' });
+    }).finally(() => {
+      setTimeout(() => {
+        setBusy(b => { const n = { ...b }; delete n[key]; return n; });
+      }, 600);
+    });
+  };
+
+  const stripStyle = {
+    display: 'flex', alignItems: 'center', gap: 6,
+    overflowX: 'auto', overflowY: 'hidden', flex: 1, minWidth: 0,
+    scrollbarWidth: 'none',
+  };
+
+  return (
+    <div style={{
+      flex: 'none', position: 'relative',
+      background: '#141b23', borderTop: '1px solid #2a3440',
+      maxHeight: 76, height: 60,
+      display: 'flex', alignItems: 'center', gap: 8,
+      padding: '0 12px',
+    }}>
+      <span style={{
+        fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em',
+        color: '#6f7b87', flex: 'none',
+      }}>Next</span>
+
+      {payload === null && !err && (
+        <div style={stripStyle}>
+          {[0,1,2].map(i => (
+            <span key={i} style={{
+              flex: 'none', width: 100, height: 30, borderRadius: 999,
+              background: 'linear-gradient(90deg, #1b232d 0%, #243040 50%, #1b232d 100%)',
+              backgroundSize: '200% 100%',
+              animation: 'glanceDockShimmer 1.2s ease-in-out infinite',
+            }}/>
+          ))}
+        </div>
+      )}
+
+      {err && payload === null && (
+        <span title="Upcoming feed is unavailable" style={{
+          fontSize: 12, fontWeight: 600, color: '#8b99a7', padding: '0 6px',
+        }}>—</span>
+      )}
+
+      {payload && items.length === 0 && (
+        <span style={{
+          flex: 1, minWidth: 0, fontSize: 11, fontWeight: 500, color: '#8b99a7',
+          whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+        }}>All scheduled meds and orders are caught up.</span>
+      )}
+
+      {payload && items.length > 0 && (
+        <div style={stripStyle}>
+          {items.map((item, idx) => {
+            const cls = item.kind === 'med' ? (classifyMed(item.data) || 'neutral') : 'info';
+            const pal = palettes[cls] || palettes.neutral;
+            const key = item.kind === 'med'
+              ? (item.data.prescriptionId || `${item.data.name}|${item.data.dose}|${item.data.frequency}`)
+              : `${item.kind}-${idx}`;
+            const dim = busy[key];
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => { setPopMsg(null); setPop({ idx, item }); }}
+                style={{
+                  flex: 'none', height: 30, padding: '0 10px', borderRadius: 999,
+                  border: `1px solid ${pal.bd}`, background: pal.bg, color: pal.fg,
+                  fontFamily: 'inherit', fontSize: 11, fontWeight: 600,
+                  display: 'inline-flex', alignItems: 'center', gap: 5, cursor: 'pointer',
+                  whiteSpace: 'nowrap', opacity: dim ? 0.4 : 1,
+                  transition: 'opacity 200ms ease',
+                }}>
+                <span style={{ fontSize: 12, lineHeight: 1 }}>{iconFor(cls, item.kind)}</span>
+                <span>{shortLabel(item)}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* "Given today" sub-strip — pills move here once a dose is logged.
+         Stays visible so the user can see the action persisted instead of
+         the pill seeming to disappear. */}
+      {doneItems.length > 0 && (
+        <>
+          <div style={{ flex: 'none', width: 1, alignSelf: 'stretch', margin: '8px 4px', background: '#2a3440' }}/>
+          <span style={{
+            fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em',
+            color: '#6f7b87', flex: 'none',
+          }}>Given</span>
+          <div style={{ ...stripStyle, maxWidth: '40%', flex: 'none' }}>
+            {doneItems.map(({ m, atIso }, idx) => {
+              const pal = palettes.ok;
+              const item = { kind: 'med', data: m };
+              return (
+                <button
+                  key={`done-${m.prescriptionId || m.name}-${idx}`}
+                  type="button"
+                  onClick={() => { setPopMsg(null); setPop({ idx: -1 - idx, item }); }}
+                  style={{
+                    flex: 'none', height: 30, padding: '0 10px', borderRadius: 999,
+                    border: `1px solid ${pal.bd}`, background: pal.bg, color: pal.fg,
+                    fontFamily: 'inherit', fontSize: 11, fontWeight: 600,
+                    display: 'inline-flex', alignItems: 'center', gap: 5, cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                  }}>
+                  <span style={{ fontSize: 12, lineHeight: 1 }}>✓</span>
+                  <span>{m.name} {fmtTime(atIso)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      <style>{`@keyframes glanceDockShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }`}</style>
+
+      {pop && (
+        <div ref={popRef} style={{
+          position: 'absolute', bottom: 'calc(100% + 6px)', left: 12, right: 12,
+          background: '#1b232d', border: '1px solid #2f3a46',
+          borderRadius: 12, padding: '10px 12px',
+          boxShadow: '0 12px 32px rgba(0,0,0,0.45)',
+          color: '#e8edf2', zIndex: 80,
+        }}>
+          <div style={{
+            fontSize: 13, fontWeight: 700, color: '#fff', marginBottom: 4,
+          }}>{pop.item.kind === 'med' ? pop.item.data.name : (pop.item.data.name || pop.item.data.label)}</div>
+          <div style={{ fontSize: 11, color: '#a8b3bf', fontWeight: 500, lineHeight: 1.4 }}>
+            {fullLabel(pop.item)}
+          </div>
+          {pop.item.kind === 'med' && (
+            <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+              <button
+                onClick={() => logDose(pop.item.data)}
+                disabled={!!busy[pop.item.data.prescriptionId || `${pop.item.data.name}|${pop.item.data.dose}|${pop.item.data.frequency}`]}
+                style={{
+                  flex: 1, height: 34, borderRadius: 8, border: 0,
+                  background: 'var(--verified-border)', color: '#fff',
+                  fontFamily: 'inherit', fontSize: 12, fontWeight: 700, cursor: 'pointer',
+                }}>
+                {busy[pop.item.data.prescriptionId || `${pop.item.data.name}|${pop.item.data.dose}|${pop.item.data.frequency}`]
+                  ? (popMsg?.tone === 'ok' ? 'Logged ✓' : 'Logging…')
+                  : 'Log dose now'}
+              </button>
+              <button
+                onClick={() => { setPop(null); setPopMsg(null); }}
+                style={{
+                  height: 34, padding: '0 12px', borderRadius: 8,
+                  border: '1px solid #2f3a46', background: '#0F1F2C', color: '#e8edf2',
+                  fontFamily: 'inherit', fontSize: 12, fontWeight: 600, cursor: 'pointer',
+                }}>
+                Close
+              </button>
+            </div>
+          )}
+          {popMsg && (
+            <div style={{
+              marginTop: 8, fontSize: 11, fontWeight: 500,
+              color: popMsg.tone === 'ok' ? '#8fd9b3' : (popMsg.tone === 'err' ? '#ffc6c0' : '#8b99a7'),
+            }}>{popMsg.text}</div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function App() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(false);
+  const [preview, setPreview] = useState(null);
+  // Mirrors the bedside toggle: 'recorded' (default — activity feed) vs.
+  // 'effective' (clinical history). Persisted per-device so the doctor
+  // doesn't have to re-pick on every patient hop.
+  const [sortMode, setSortMode] = useState(() => {
+    try {
+      const v = localStorage.getItem('healther_glance_sort_v2');
+      return v === 'effective' || v === 'recorded' ? v : 'recorded';
+    } catch (e) { return 'recorded'; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('healther_glance_sort_v2', sortMode); } catch(e){}
+  }, [sortMode]);
+
+  const load = () => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`)
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (!j) { setError(true); return; } setData(j); })
+      .catch(() => setError(true));
+  };
+
+  useEffect(() => {
+    load();
+    const id = setInterval(load, 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  const events = data?.timelineEvents || [];
+  const activeIso = (ev) => sortMode === 'recorded'
+    ? (ev?.recordedAt || ev?.at)
+    : (ev?.at || ev?.recordedAt);
+  const altIso = (ev) => sortMode === 'recorded'
+    ? (ev?.at || ev?.recordedAt)
+    : (ev?.recordedAt || ev?.at);
+  const RETRO_MS = 5 * 60 * 1000;
+  const hasTimeDivergence = (ev) => {
+    const a = ev?.recordedAt; const b = ev?.at;
+    if (!a || !b) return false;
+    const ta = Date.parse(a); const tb = Date.parse(b);
+    if (!Number.isFinite(ta) || !Number.isFinite(tb)) return false;
+    return Math.abs(ta - tb) >= RETRO_MS;
+  };
+  const isOnTodayByActive = (ev) => {
+    const iso = activeIso(ev);
+    if (!iso) return false;
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return false;
+    return d.toDateString() === new Date().toDateString();
+  };
+  const sortByActive = (arr) => [...arr].sort((a, b) => {
+    const ta = Date.parse(activeIso(a)) || 0;
+    const tb = Date.parse(activeIso(b)) || 0;
+    return tb - ta;
+  });
+
+  const pendingForPatient = events.filter(e => e && e.state !== 'verified' && (e.kind === 'composition' || e.kind === 'upload'));
+  const verifiedToday = sortByActive(events.filter(e => e && e.state === 'verified' && isOnTodayByActive(e))).slice(0, 4);
+  // Backdated content: anything whose *active* timestamp is older than
+  // a week. In "When recorded" sort this almost never fires (recordedAt
+  // is always ~now); in "When it happened" it's how a 2024 prescription
+  // ends up in the Earlier history group instead of pretending to be
+  // today's clinical event.
+  const HISTORICAL_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+  const isHistoricalByActive = (ev) => {
+    const iso = activeIso(ev);
+    if (!iso) return false;
+    const t = Date.parse(iso);
+    if (!Number.isFinite(t)) return false;
+    return (Date.now() - t) >= HISTORICAL_WINDOW_MS;
+  };
+  const recentVerified = events.filter(e => e && e.state === 'verified' && !isHistoricalByActive(e));
+  const recent = sortByActive(recentVerified).slice(0, 6);
+  const historical = sortByActive(events.filter(e => e && e.state === 'verified' && isHistoricalByActive(e))).slice(0, 6);
+
+  const summary = data?.summary || {};
+  const vitals = summary.latestVitals || {};
+  const meds = summary.activeMedications || [];
+
+  const firstPending = pendingForPatient[0];
+  const cid = firstPending?.compositionId || firstPending?.id;
+
+  return (
+    <>
+      <StatusBar/>
+      <Header header={data?.header}/>
+      <div style={{ flex: 1, overflowY: 'auto', background: 'var(--bg-canvas)', paddingBottom: 100 }}>
+        {error && (
+          <div style={{
+            margin: '12px 16px', padding: '10px 12px', borderRadius: 10,
+            background: 'var(--critical-bg)', color: 'var(--critical-600)',
+            border: '1px solid #F4B9B4', fontSize: 12, fontWeight: 600,
+          }}>Backend offline · context unavailable</div>
+        )}
+
+        {/* Sort toggle — mirrors the bedside Patient Timeline. Default
+            'When recorded' shows the activity feed (last actions first);
+            'When it happened' switches to clinical-history order so a
+            backdated upload (e.g. last year's prescription photo) drops
+            into its real day-band. */}
+        <div style={{ padding: '12px 16px 4px' }}>
+          <div role="tablist" style={{
+            display: 'flex', background: 'var(--bg-surface)',
+            border: '1px solid var(--border-subtle)', borderRadius: 10, padding: 3, gap: 3,
+          }}>
+            {[
+              { key: 'recorded',  label: 'When recorded',    hint: 'Activity feed' },
+              { key: 'effective', label: 'When it happened', hint: 'Clinical history' },
+            ].map((opt) => {
+              const active = sortMode === opt.key;
+              return (
+                <button
+                  key={opt.key}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSortMode(opt.key)}
+                  style={{
+                    flex: 1, fontFamily: 'inherit', cursor: 'pointer',
+                    padding: '7px 8px', borderRadius: 8, border: 0,
+                    background: active ? 'var(--primary-50)' : 'transparent',
+                    color: active ? 'var(--primary-700)' : 'var(--text-secondary)',
+                    fontWeight: 700, fontSize: 12, lineHeight: '14px',
+                  }}>
+                  <div>{opt.label}</div>
+                  <div style={{ fontSize: 10, fontWeight: 500, color: 'var(--text-tertiary)', marginTop: 2 }}>
+                    {opt.hint}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {pendingForPatient.length > 0 && (
+          <Section title="Pending sign-off" count={pendingForPatient.length}>
+            {pendingForPatient.map((ev, i) => <PendingDraftCard key={i} ev={ev} onPreview={setPreview}/>)}
+          </Section>
+        )}
+
+        <Section title="Today" count={verifiedToday.length || null}>
+          {verifiedToday.length === 0 && (
+            <div style={{ fontSize: 12, color: 'var(--text-tertiary)', padding: '8px 0' }}>
+              No verified events today yet.
+            </div>
+          )}
+          {verifiedToday.map((ev, i) => (
+            <EventRow
+              key={i}
+              ev={ev}
+              onPreview={setPreview}
+              sortMode={sortMode}
+              activeIsoStr={activeIso(ev)}
+              altIsoStr={altIso(ev)}
+              hasDivergence={hasTimeDivergence(ev)}
+            />
+          ))}
+        </Section>
+
+        <Section title="Latest vitals">
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <VitalTile vk="HR"
+              value={vitals.heartRate?.value ?? vitals['heart-rate']?.value}
+              unit="bpm"/>
+            <VitalTile vk="BP"
+              value={vitals.bloodPressure?.value ?? vitals['blood-pressure']?.value}
+              unit="mmHg"/>
+            <VitalTile vk="Temp"
+              value={vitals.temperature?.value}
+              unit="°C"/>
+            <VitalTile vk="SpO₂"
+              value={vitals.spo2?.value ?? vitals.oxygenSaturation?.value}
+              unit="%"/>
+          </div>
+        </Section>
+
+        <Section title="Active medications" count={meds.length || null}>
+          {meds.length === 0 && (
+            <div style={{ fontSize: 12, color: 'var(--text-tertiary)', padding: '8px 0' }}>
+              No active medications recorded.
+            </div>
+          )}
+          {meds.slice(0, 6).map((m, i) => (
+            <div key={i} style={{
+              padding: '8px 12px', borderRadius: 10, background: 'var(--bg-surface)',
+              border: '1px solid var(--border-subtle)', fontSize: 13, fontWeight: 600,
+              color: 'var(--text-primary)', marginBottom: 6,
+              display: 'flex', alignItems: 'center', gap: 8,
+            }}>
+              <HIcon name="pill" size={14} style={{ color: 'var(--primary-700)' }}/>
+              <span>{m.name || m.label || 'Medication'}</span>
+              {m.dose && <span style={{ color: 'var(--text-tertiary)', fontWeight: 500, fontSize: 12 }}>{m.dose}</span>}
+            </div>
+          ))}
+        </Section>
+
+        <Section title="Recent">
+          {recent.map((ev, i) => (
+            <EventRow
+              key={i}
+              ev={ev}
+              onPreview={setPreview}
+              sortMode={sortMode}
+              activeIsoStr={activeIso(ev)}
+              altIsoStr={altIso(ev)}
+              hasDivergence={hasTimeDivergence(ev)}
+            />
+          ))}
+          {recent.length === 0 && (
+            <div style={{ fontSize: 12, color: 'var(--text-tertiary)', padding: '8px 0' }}>
+              No verified events yet.
+            </div>
+          )}
+        </Section>
+
+        {historical.length > 0 && (
+          <div style={{
+            marginTop: 14,
+            background: 'var(--bg-subtle)',
+            border: '1px solid var(--border-subtle)',
+            borderLeft: '3px solid var(--border-default)',
+            borderRadius: 12,
+            padding: '10px 12px 6px 12px',
+          }}>
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: 8,
+              padding: '4px 0 8px 0',
+              borderBottom: '1px solid var(--border-default)',
+              marginBottom: 8,
+            }}>
+              <HIcon name="archive" size={14} style={{ color: 'var(--text-tertiary)' }}/>
+              <div style={{
+                fontSize: 11, fontWeight: 700, color: 'var(--text-secondary)',
+                textTransform: 'uppercase', letterSpacing: '0.1em',
+              }}>Earlier history</div>
+              <div style={{ flex: 1 }}/>
+              <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>
+                Outside this admission
+              </div>
+            </div>
+            {historical.map((ev, i) => (
+              <EventRow
+                key={`h-${i}`}
+                ev={ev}
+                onPreview={setPreview}
+                sortMode={sortMode}
+                activeIsoStr={activeIso(ev)}
+                altIsoStr={altIso(ev)}
+                hasDivergence={hasTimeDivergence(ev)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+      {preview && <PreviewModal source={preview} onClose={() => setPreview(null)}/>}
+
+      {data?.header && <UpcomingDock patientId={PATIENT_ID}/>}
+
+      {/* Sticky bottom action bar */}
+      <div style={{
+        flex: 'none', background: '#fff', borderTop: '1px solid var(--border-subtle)',
+        padding: '10px 16px 26px', display: 'flex', gap: 10,
+      }}>
+        {firstPending && (
+          <button onClick={() => {
+            const qs = new URLSearchParams({ patient: PATIENT_ID, compositionId: cid });
+            window.location.href = `${API_BASE}/Quick%20Approve.html?${qs.toString()}`;
+          }} style={{
+            flex: 1, height: 48, borderRadius: 12, border: 0,
+            background: 'var(--verified-border)', color: '#fff',
+            fontFamily: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer',
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+            boxShadow: '0 4px 12px rgba(46,157,107,0.25)',
+          }}>
+            <HIcon name="signature" size={16}/> Quick approve
+          </button>
+        )}
+        <button onClick={() => {
+          const qs = new URLSearchParams({ patient: PATIENT_ID, tab: 'timeline' });
+          if (BED_PARAM) qs.set('bed', BED_PARAM);
+          window.location.href = `${API_BASE}/prototypes/02-bedside-tablet/index.html?${qs.toString()}`;
+        }} style={{
+          flex: firstPending ? 1 : 2, height: 48, borderRadius: 12,
+          border: '1px solid var(--primary-600)', background: firstPending ? 'var(--bg-surface)' : 'var(--primary-600)',
+          color: firstPending ? 'var(--primary-700)' : '#fff',
+          fontFamily: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer',
+          display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+        }}>
+          <HIcon name="external-link" size={16}/> Open bedside
+        </button>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

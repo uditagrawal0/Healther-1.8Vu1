@@ -1,0 +1,1419 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier1"
+  ],
+  "elapsedMs": 20391.5,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 20391.47,
+    "byTier": {
+      "tier1": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 20391.47,
+        "prompts": 1,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "clinical-elder-confusion",
+        "tier": "tier1",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "clinical-elder-confusion",
+      "title": "Elder confusion with urinary symptoms",
+      "lang": "hinglish",
+      "garbleLevel": "medium",
+      "tier": "tier1",
+      "elapsedMs": 20391.47,
+      "labElapsedMs": 20391.27,
+      "inputChars": 272,
+      "promptSummary": {
+        "suggested": 1,
+        "deferred": 0,
+        "blocked": 0,
+        "skippedNoGap": 4,
+        "repeated": 0
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 57,
+          "transcript": "Saraswati 82 confused hai, daughter speaking, urine smell",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 63,
+          "transcript": "two days confusion, burning urine maybe, fever 100, eating less",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 2,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 49,
+          "transcript": "diabetes BP dementia mild, family mother dementia",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 43,
+          "transcript": "metformin telmisartan donepezil, allergy no",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 56,
+          "transcript": "dependent for medicines, water kam, sleep day night ulta",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": "Aapne lifestyle bataya. Chahein to sleep, work, exercise, smoking, ya alcohol details add kar dein.",
+            "tier": "tier1",
+            "dimension": "lifestyle",
+            "card": "lifestyle",
+            "reason": "Patient introduced lifestyle; grouped neutral completion prompt.",
+            "language": "hinglish",
+            "step": 5,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier1",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted",
+              "dimension": "lifestyle",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [
+                "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+            ],
+            "blockedAlternatives": []
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 14,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Saraswati",
+          "82",
+          "confused",
+          "urine",
+          "donepezil",
+          "dependent"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Saraswati",
+            "captured": true
+          },
+          {
+            "expected": "82",
+            "captured": true
+          },
+          {
+            "expected": "confused",
+            "captured": true
+          },
+          {
+            "expected": "urine",
+            "captured": true
+          },
+          {
+            "expected": "donepezil",
+            "captured": true
+          },
+          {
+            "expected": "dependent",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Saraswati",
+          "82",
+          "confused",
+          "urine",
+          "donepezil",
+          "dependent"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Saraswati",
+            "captured": true
+          },
+          {
+            "expected": "82",
+            "captured": true
+          },
+          {
+            "expected": "confused",
+            "captured": true
+          },
+          {
+            "expected": "urine",
+            "captured": true
+          },
+          {
+            "expected": "donepezil",
+            "captured": true
+          },
+          {
+            "expected": "dependent",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "Saraswati 82 confused hai, daughter speaking, urine smell"
+          },
+          {
+            "step": 2,
+            "transcript": "two days confusion, burning urine maybe, fever 100, eating less"
+          },
+          {
+            "step": 3,
+            "transcript": "diabetes BP dementia mild, family mother dementia"
+          },
+          {
+            "step": 4,
+            "transcript": "metformin telmisartan donepezil, allergy no"
+          },
+          {
+            "step": 5,
+            "transcript": "dependent for medicines, water kam, sleep day night ulta"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02625,
+        "verifierOk": false,
+        "verifierWarningCount": 1,
+        "verifierMissingCount": 0,
+        "clinicalOk": false,
+        "clinicalIssueCount": 1,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "present"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Saraswati",
+          "age": "82",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Saraswati · 82 years",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Saraswati",
+              "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "82",
+              "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Confusion and urine smell",
+          "doctor": "Confusion and urine smell",
+          "patient": "Saraswati 82 confused hai, daughter speaking, urine smell",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Confusion and urine smell",
+              "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.5
+            },
+            {
+              "field": "doctor",
+              "value": "Confusion and urine smell",
+              "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.5
+            },
+            {
+              "field": "patient",
+              "value": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient reports experiencing confusion for two days, along with burning sensation during urination and a fever of 100 degrees. They have also been eating less than usual.",
+          "structured": {
+            "onset": "two days",
+            "location": "urine",
+            "character": "burning",
+            "severity": null,
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": "fever 100, eating less",
+            "timing": null
+          },
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "two days",
+              "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.location",
+              "value": "urine",
+              "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "burning",
+              "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "fever 100, eating less",
+              "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "allergy no",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "metformin telmisartan donepezil, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "metformin telmisartan donepezil, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "diabetes",
+              "since": null,
+              "status": null
+            },
+            {
+              "condition": "BP",
+              "since": null,
+              "status": null
+            },
+            {
+              "condition": "dementia mild",
+              "since": null,
+              "status": null
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "diabetes",
+              "quote": "diabetes BP dementia mild, family mother dementia",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].condition",
+              "value": "BP",
+              "quote": "diabetes BP dementia mild, family mother dementia",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].condition",
+              "value": "dementia mild",
+              "quote": "diabetes BP dementia mild, family mother dementia",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "diabetes BP dementia mild, family mother dementia",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "diabetes BP dementia mild, family mother dementia",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "metformin",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            },
+            {
+              "name": "telmisartan",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            },
+            {
+              "name": "donepezil",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "metformin",
+              "quote": "metformin telmisartan donepezil, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].name",
+              "value": "telmisartan",
+              "quote": "metformin telmisartan donepezil, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].name",
+              "value": "donepezil",
+              "quote": "metformin telmisartan donepezil, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "metformin telmisartan donepezil, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "metformin telmisartan donepezil, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "mother",
+              "condition": "dementia"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "mother",
+              "quote": "diabetes BP dementia mild, family mother dementia",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "dementia",
+              "quote": "diabetes BP dementia mild, family mother dementia",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "diabetes BP dementia mild, family mother dementia",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "diabetes BP dementia mild, family mother dementia",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": null,
+          "alcohol": null,
+          "exercise": null,
+          "sleep": "day night ulta",
+          "diet": null,
+          "work": null,
+          "confidence": 0.8,
+          "status": "present",
+          "_evidence": []
+        },
+        "additional_information": {
+          "items": [
+            {
+              "label": "Caregiver",
+              "value": "dependent for medicines, water kam, sleep day night ulta",
+              "reason": "dependent for medicines, water kam, sleep day night ulta"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].label",
+              "value": "Caregiver",
+              "quote": "dependent for medicines, water kam, sleep day night ulta",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "items[0].value",
+              "value": "dependent for medicines, water kam, sleep day night ulta",
+              "quote": "dependent for medicines, water kam, sleep day night ulta",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].reason",
+              "value": "dependent for medicines, water kam, sleep day night ulta",
+              "quote": "dependent for medicines, water kam, sleep day night ulta",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "dependent for medicines, water kam, sleep day night ulta",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "dependent for medicines, water kam, sleep day night ulta",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Saraswati",
+            "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "82",
+            "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Confusion and urine smell",
+            "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.5,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Confusion and urine smell",
+            "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.5,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Saraswati 82 confused hai, daughter speaking, urine smell",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "two days",
+            "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.location",
+            "value": "urine",
+            "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "burning",
+            "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "fever 100, eating less",
+            "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "two days confusion, burning urine maybe, fever 100, eating less",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "metformin telmisartan donepezil, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "metformin telmisartan donepezil, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "diabetes",
+            "quote": "diabetes BP dementia mild, family mother dementia",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].condition",
+            "value": "BP",
+            "quote": "diabetes BP dementia mild, family mother dementia",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].condition",
+            "value": "dementia mild",
+            "quote": "diabetes BP dementia mild, family mother dementia",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "diabetes BP dementia mild, family mother dementia",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "diabetes BP dementia mild, family mother dementia",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "metformin",
+            "quote": "metformin telmisartan donepezil, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].name",
+            "value": "telmisartan",
+            "quote": "metformin telmisartan donepezil, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].name",
+            "value": "donepezil",
+            "quote": "metformin telmisartan donepezil, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "metformin telmisartan donepezil, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "metformin telmisartan donepezil, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "mother",
+            "quote": "diabetes BP dementia mild, family mother dementia",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "dementia",
+            "quote": "diabetes BP dementia mild, family mother dementia",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "diabetes BP dementia mild, family mother dementia",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "diabetes BP dementia mild, family mother dementia",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [],
+        "additional_information": [
+          {
+            "field": "items[0].label",
+            "value": "Caregiver",
+            "quote": "dependent for medicines, water kam, sleep day night ulta",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].value",
+            "value": "dependent for medicines, water kam, sleep day night ulta",
+            "quote": "dependent for medicines, water kam, sleep day night ulta",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].reason",
+            "value": "dependent for medicines, water kam, sleep day night ulta",
+            "quote": "dependent for medicines, water kam, sleep day night ulta",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "dependent for medicines, water kam, sleep day night ulta",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "dependent for medicines, water kam, sleep day night ulta",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ]
+      },
+      "verifier": {
+        "ok": false,
+        "warnings": [
+          {
+            "card": "lifestyle",
+            "severity": "high",
+            "message": "Present card has no transcript evidence."
+          }
+        ],
+        "unsupported": [
+          {
+            "card": "lifestyle",
+            "reason": "no-evidence"
+          }
+        ],
+        "missing": [],
+        "retryCards": [
+          "lifestyle"
+        ],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 6,
+          "allergies": 2,
+          "past_conditions": 5,
+          "current_medications": 5,
+          "family_history": 4,
+          "lifestyle": 0,
+          "additional_information": 5
+        }
+      },
+      "clinicalSense": {
+        "ok": false,
+        "issues": [
+          {
+            "severity": "high",
+            "code": "present-without-evidence",
+            "message": "Card lifestyle is populated without evidence.",
+            "card": "lifestyle"
+          }
+        ],
+        "checks": [
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "1 clinical sense issue(s) found."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 68,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-postpass"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 968,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 768,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02625,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier1",
+        "dimension": "lifestyle",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted"
+      },
+      "category": "clinical_edge",
+      "risk": "high",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "clinical_edge": 1
+    },
+    "byRisk": {
+      "high": 1
+    },
+    "byGarble": {
+      "medium": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "clinical-elder-confusion"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

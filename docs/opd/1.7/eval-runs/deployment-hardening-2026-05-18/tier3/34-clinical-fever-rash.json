@@ -1,0 +1,1628 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier3"
+  ],
+  "elapsedMs": 19435.31,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 19435.26,
+    "byTier": {
+      "tier3": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 19435.26,
+        "prompts": 1,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "clinical-fever-rash",
+        "tier": "tier3",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "clinical-fever-rash",
+      "title": "Fever with rash",
+      "lang": "hinglish",
+      "garbleLevel": "medium",
+      "tier": "tier3",
+      "elapsedMs": 19435.26,
+      "labElapsedMs": 19434.99,
+      "inputChars": 189,
+      "promptSummary": {
+        "suggested": 1,
+        "deferred": 0,
+        "blocked": 0,
+        "skippedNoGap": 1,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 28,
+          "transcript": "Nikhil 24 fever and red rash",
+          "elapsedMs": 0.03,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 59,
+          "transcript": "three days fever, rash arms chest, itching mild, joint pain",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": "Is knee pain ke liye jo detail important lage add karein, jaise injury, swelling, ya standing/walking se change.",
+            "tier": "tier3",
+            "dimension": "pain",
+            "card": "chief_complaint",
+            "reason": "Patient introduced pain; model-proposed lab prompt passed safety.",
+            "language": "hinglish",
+            "step": 2,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted_tier3",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier3",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted_tier3",
+              "dimension": "pain",
+              "proposedBy": "model-proposed-lab-heuristic",
+              "protocol": null,
+              "reasons": [
+                "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 29,
+          "transcript": "past dengue once, family none",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 23,
+          "transcript": "paracetamol, no allergy",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 46,
+          "transcript": "hostel, mosquito bites, alcohol no, sleep poor",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 14,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Nikhil",
+          "red rash",
+          "joint pain",
+          "dengue",
+          "paracetamol",
+          "mosquito"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Nikhil",
+            "captured": true
+          },
+          {
+            "expected": "red rash",
+            "captured": true
+          },
+          {
+            "expected": "joint pain",
+            "captured": true
+          },
+          {
+            "expected": "dengue",
+            "captured": true
+          },
+          {
+            "expected": "paracetamol",
+            "captured": true
+          },
+          {
+            "expected": "mosquito",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Nikhil",
+          "red rash",
+          "joint pain",
+          "dengue",
+          "paracetamol",
+          "mosquito"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Nikhil",
+            "captured": true
+          },
+          {
+            "expected": "red rash",
+            "captured": true
+          },
+          {
+            "expected": "joint pain",
+            "captured": true
+          },
+          {
+            "expected": "dengue",
+            "captured": true
+          },
+          {
+            "expected": "paracetamol",
+            "captured": true
+          },
+          {
+            "expected": "mosquito",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "Nikhil 24 fever and red rash"
+          },
+          {
+            "step": 2,
+            "transcript": "three days fever, rash arms chest, itching mild, joint pain"
+          },
+          {
+            "step": 3,
+            "transcript": "past dengue once, family none"
+          },
+          {
+            "step": 4,
+            "transcript": "paracetamol, no allergy"
+          },
+          {
+            "step": 5,
+            "transcript": "hostel, mosquito bites, alcohol no, sleep poor"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 1,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "present"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Nikhil",
+          "age": "24",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Nikhil · 24 years",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Nikhil",
+              "quote": "Nikhil 24 fever and red rash",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "24",
+              "quote": "Nikhil 24 fever and red rash",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "Nikhil 24 fever and red rash",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Nikhil 24 fever and red rash",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Fever and red rash",
+          "doctor": "Fever and red rash",
+          "patient": "Nikhil 24 fever and red rash",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Fever and red rash",
+              "quote": "Nikhil 24 fever and red rash",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "doctor",
+              "value": "Fever and red rash",
+              "quote": "Nikhil 24 fever and red rash",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "patient",
+              "value": "Nikhil 24 fever and red rash",
+              "quote": "Nikhil 24 fever and red rash",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Nikhil 24 fever and red rash",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Nikhil 24 fever and red rash",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient presents with a fever for three days, accompanied by a rash on the arms and chest. There is mild itching and joint pain.",
+          "structured": {
+            "onset": "three days",
+            "location": "arms, chest",
+            "character": "rash, itching",
+            "severity": "mild",
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": "joint pain",
+            "timing": null
+          },
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "three days",
+              "quote": "three days fever, rash arms chest, itching mild, joint pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.location",
+              "value": "arms, chest",
+              "quote": "three days fever, rash arms chest, itching mild, joint pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "rash, itching",
+              "quote": "three days fever, rash arms chest, itching mild, joint pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.severity",
+              "value": "mild",
+              "quote": "three days fever, rash arms chest, itching mild, joint pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "joint pain",
+              "quote": "three days fever, rash arms chest, itching mild, joint pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "three days fever, rash arms chest, itching mild, joint pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "three days fever, rash arms chest, itching mild, joint pain",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "no allergy",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "paracetamol, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "paracetamol, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "dengue",
+              "since": null,
+              "status": "resolved"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "dengue",
+              "quote": "past dengue once, family none",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "past dengue once, family none",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "past dengue once, family none",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "paracetamol",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "paracetamol",
+              "quote": "paracetamol, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "paracetamol, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "paracetamol, no allergy",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "family",
+              "condition": "past dengue once, family none"
+            }
+          ],
+          "confidence": 0.45,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "family",
+              "quote": "past dengue once, family none",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "past dengue once, family none",
+              "quote": "past dengue once, family none",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.45",
+              "quote": "past dengue once, family none",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "past dengue once, family none",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": null,
+          "alcohol": "no",
+          "exercise": null,
+          "sleep": "poor",
+          "diet": null,
+          "work": null,
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "alcohol",
+              "value": "no",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "poor",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [
+            {
+              "label": "Living situation",
+              "value": "Hostel mein rehta hoon.",
+              "reason": "hostel"
+            },
+            {
+              "label": "Insect bites",
+              "value": "Mujhe mosquito bites ho rahe hain.",
+              "reason": "mosquito bites"
+            },
+            {
+              "label": "Alcohol use",
+              "value": "Main alcohol nahi peeta.",
+              "reason": "alcohol no"
+            },
+            {
+              "label": "Sleep quality",
+              "value": "Meri neend poor hai.",
+              "reason": "sleep poor"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].label",
+              "value": "Living situation",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "items[0].value",
+              "value": "Hostel mein rehta hoon.",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "items[0].reason",
+              "value": "hostel",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].label",
+              "value": "Insect bites",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.5
+            },
+            {
+              "field": "items[1].value",
+              "value": "Mujhe mosquito bites ho rahe hain.",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "items[1].reason",
+              "value": "mosquito bites",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].label",
+              "value": "Alcohol use",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.5
+            },
+            {
+              "field": "items[2].value",
+              "value": "Main alcohol nahi peeta.",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "items[2].reason",
+              "value": "alcohol no",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[3].label",
+              "value": "Sleep quality",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.5
+            },
+            {
+              "field": "items[3].value",
+              "value": "Meri neend poor hai.",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "items[3].reason",
+              "value": "sleep poor",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Nikhil",
+            "quote": "Nikhil 24 fever and red rash",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "24",
+            "quote": "Nikhil 24 fever and red rash",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "Nikhil 24 fever and red rash",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Nikhil 24 fever and red rash",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Fever and red rash",
+            "quote": "Nikhil 24 fever and red rash",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Fever and red rash",
+            "quote": "Nikhil 24 fever and red rash",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Nikhil 24 fever and red rash",
+            "quote": "Nikhil 24 fever and red rash",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Nikhil 24 fever and red rash",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Nikhil 24 fever and red rash",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "three days",
+            "quote": "three days fever, rash arms chest, itching mild, joint pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.location",
+            "value": "arms, chest",
+            "quote": "three days fever, rash arms chest, itching mild, joint pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "rash, itching",
+            "quote": "three days fever, rash arms chest, itching mild, joint pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.severity",
+            "value": "mild",
+            "quote": "three days fever, rash arms chest, itching mild, joint pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "joint pain",
+            "quote": "three days fever, rash arms chest, itching mild, joint pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "three days fever, rash arms chest, itching mild, joint pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "three days fever, rash arms chest, itching mild, joint pain",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "paracetamol, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "paracetamol, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "dengue",
+            "quote": "past dengue once, family none",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "past dengue once, family none",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "past dengue once, family none",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "paracetamol",
+            "quote": "paracetamol, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "paracetamol, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "paracetamol, no allergy",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "family",
+            "quote": "past dengue once, family none",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "past dengue once, family none",
+            "quote": "past dengue once, family none",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.45",
+            "quote": "past dengue once, family none",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "past dengue once, family none",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "alcohol",
+            "value": "no",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "poor",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": [
+          {
+            "field": "items[0].label",
+            "value": "Living situation",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].value",
+            "value": "Hostel mein rehta hoon.",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].reason",
+            "value": "hostel",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].label",
+            "value": "Insect bites",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.5,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].value",
+            "value": "Mujhe mosquito bites ho rahe hain.",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].reason",
+            "value": "mosquito bites",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].label",
+            "value": "Alcohol use",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.5,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].value",
+            "value": "Main alcohol nahi peeta.",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].reason",
+            "value": "alcohol no",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[3].label",
+            "value": "Sleep quality",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.5,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[3].value",
+            "value": "Meri neend poor hai.",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[3].reason",
+            "value": "sleep poor",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "hostel, mosquito bites, alcohol no, sleep poor",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ]
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 7,
+          "allergies": 2,
+          "past_conditions": 3,
+          "current_medications": 3,
+          "family_history": 4,
+          "lifestyle": 4,
+          "additional_information": 14
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [
+          {
+            "severity": "medium",
+            "code": "pain-dimension-missing",
+            "message": "Pain is present but timing/severity/modifier details are not clearly stated.",
+            "card": "history_present_illness"
+          }
+        ],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          },
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "1 clinical sense issue(s) found."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 48,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "heuristic-fallback"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 948,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 748,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02624,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier3",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted_tier3"
+      },
+      "category": "clinical_edge",
+      "risk": "medium",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "clinical_edge": 1
+    },
+    "byRisk": {
+      "medium": 1
+    },
+    "byGarble": {
+      "medium": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "clinical-fever-rash"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

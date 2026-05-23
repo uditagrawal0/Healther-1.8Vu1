@@ -1,0 +1,1421 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-hardening-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier1"
+  ],
+  "elapsedMs": 20884.67,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 20884.64,
+    "byTier": {
+      "tier1": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 20884.64,
+        "prompts": 1,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "clinical-renal-polypharmacy",
+        "tier": "tier1",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "clinical-renal-polypharmacy",
+      "title": "CKD patient with polypharmacy",
+      "lang": "hinglish",
+      "garbleLevel": "medium",
+      "tier": "tier1",
+      "elapsedMs": 20884.64,
+      "labElapsedMs": 20884.41,
+      "inputChars": 253,
+      "promptSummary": {
+        "suggested": 1,
+        "deferred": 0,
+        "blocked": 0,
+        "skippedNoGap": 4,
+        "repeated": 0
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 31,
+          "transcript": "Bashir 69 weakness and swelling",
+          "elapsedMs": 0.03,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 58,
+          "transcript": "one month weakness, ankle swelling, urine kam, breath okay",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 2,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 58,
+          "transcript": "kidney disease stage 3, diabetes BP, father kidney failure",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 52,
+          "transcript": "insulin, telmisartan, torsemide, calcium, allergy no",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 50,
+          "transcript": "salt restricted, dialysis nahi, walk kam, sleep ok",
+          "elapsedMs": 0.07,
+          "followup": {
+            "prompt": "Aapne lifestyle bataya. Chahein to sleep, work, exercise, smoking, ya alcohol details add kar dein.",
+            "tier": "tier1",
+            "dimension": "lifestyle",
+            "card": "lifestyle",
+            "reason": "Patient introduced lifestyle; grouped neutral completion prompt.",
+            "language": "hinglish",
+            "step": 5,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier1",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted",
+              "dimension": "lifestyle",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [
+                "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+            ],
+            "blockedAlternatives": []
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 14,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Bashir",
+          "kidney disease",
+          "urine kam",
+          "torsemide",
+          "father kidney",
+          "salt"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Bashir",
+            "captured": true
+          },
+          {
+            "expected": "kidney disease",
+            "captured": true
+          },
+          {
+            "expected": "urine kam",
+            "captured": true
+          },
+          {
+            "expected": "torsemide",
+            "captured": true
+          },
+          {
+            "expected": "father kidney",
+            "captured": true
+          },
+          {
+            "expected": "salt",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Bashir",
+          "kidney disease",
+          "urine kam",
+          "torsemide",
+          "father kidney",
+          "salt"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Bashir",
+            "captured": true
+          },
+          {
+            "expected": "kidney disease",
+            "captured": true
+          },
+          {
+            "expected": "urine kam",
+            "captured": true
+          },
+          {
+            "expected": "torsemide",
+            "captured": true
+          },
+          {
+            "expected": "father kidney",
+            "captured": true
+          },
+          {
+            "expected": "salt",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "Bashir 69 weakness and swelling"
+          },
+          {
+            "step": 2,
+            "transcript": "one month weakness, ankle swelling, urine kam, breath okay"
+          },
+          {
+            "step": 3,
+            "transcript": "kidney disease stage 3, diabetes BP, father kidney failure"
+          },
+          {
+            "step": 4,
+            "transcript": "insulin, telmisartan, torsemide, calcium, allergy no"
+          },
+          {
+            "step": 5,
+            "transcript": "salt restricted, dialysis nahi, walk kam, sleep ok"
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02625,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 0,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Bashir",
+          "age": "69",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Bashir · 69 years",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Bashir",
+              "quote": "Bashir 69 weakness and swelling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "69",
+              "quote": "Bashir 69 weakness and swelling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "Bashir 69 weakness and swelling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Bashir 69 weakness and swelling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Weakness and swelling",
+          "doctor": "Weakness and swelling",
+          "patient": "Bashir 69 weakness and swelling",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Weakness and swelling",
+              "quote": "Bashir 69 weakness and swelling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "doctor",
+              "value": "Weakness and swelling",
+              "quote": "Bashir 69 weakness and swelling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "patient",
+              "value": "Bashir 69 weakness and swelling",
+              "quote": "Bashir 69 weakness and swelling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Bashir 69 weakness and swelling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Bashir 69 weakness and swelling",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient reports experiencing weakness and ankle swelling for one month. They also mention reduced urine output but no issues with breathing.",
+          "structured": {
+            "onset": "one month",
+            "location": "ankle",
+            "character": "swelling",
+            "severity": null,
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": "weakness, urine kam",
+            "timing": null
+          },
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "one month",
+              "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.location",
+              "value": "ankle",
+              "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "swelling",
+              "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "weakness, urine kam",
+              "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "allergy no",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "kidney disease stage 3",
+              "since": null,
+              "status": "unknown"
+            },
+            {
+              "condition": "diabetes",
+              "since": null,
+              "status": "unknown"
+            },
+            {
+              "condition": "BP",
+              "since": null,
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "kidney disease stage 3",
+              "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].condition",
+              "value": "diabetes",
+              "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].condition",
+              "value": "BP",
+              "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "insulin",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            },
+            {
+              "name": "telmisartan",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            },
+            {
+              "name": "torsemide",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            },
+            {
+              "name": "calcium",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "insulin",
+              "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].name",
+              "value": "telmisartan",
+              "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].name",
+              "value": "torsemide",
+              "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[3].name",
+              "value": "calcium",
+              "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+              "sentenceId": "s4",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "father",
+              "condition": "kidney failure"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "father",
+              "quote": "father kidney failure",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "kidney failure",
+              "quote": "father kidney failure",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "father kidney failure",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "father kidney failure",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": null,
+          "alcohol": null,
+          "exercise": "walk kam",
+          "sleep": "sleep ok",
+          "diet": "salt restricted",
+          "work": null,
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "exercise",
+              "value": "walk kam",
+              "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "sleep ok",
+              "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "diet",
+              "value": "salt restricted",
+              "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+              "sentenceId": "s5",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0.9,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Bashir",
+            "quote": "Bashir 69 weakness and swelling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "69",
+            "quote": "Bashir 69 weakness and swelling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "Bashir 69 weakness and swelling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Bashir 69 weakness and swelling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Weakness and swelling",
+            "quote": "Bashir 69 weakness and swelling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Weakness and swelling",
+            "quote": "Bashir 69 weakness and swelling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Bashir 69 weakness and swelling",
+            "quote": "Bashir 69 weakness and swelling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Bashir 69 weakness and swelling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Bashir 69 weakness and swelling",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "one month",
+            "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.location",
+            "value": "ankle",
+            "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "swelling",
+            "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "weakness, urine kam",
+            "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "one month weakness, ankle swelling, urine kam, breath okay",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "kidney disease stage 3",
+            "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].condition",
+            "value": "diabetes",
+            "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].condition",
+            "value": "BP",
+            "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "kidney disease stage 3, diabetes BP, father kidney failure",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "insulin",
+            "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].name",
+            "value": "telmisartan",
+            "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].name",
+            "value": "torsemide",
+            "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[3].name",
+            "value": "calcium",
+            "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "insulin, telmisartan, torsemide, calcium, allergy no",
+            "sentenceId": "s4",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "father",
+            "quote": "father kidney failure",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "kidney failure",
+            "quote": "father kidney failure",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "father kidney failure",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "father kidney failure",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "exercise",
+            "value": "walk kam",
+            "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "sleep ok",
+            "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "diet",
+            "value": "salt restricted",
+            "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "salt restricted, dialysis nahi, walk kam, sleep ok",
+            "sentenceId": "s5",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 6,
+          "allergies": 2,
+          "past_conditions": 5,
+          "current_medications": 6,
+          "family_history": 4,
+          "lifestyle": 5,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [],
+        "checks": [
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "Clinical sense checks passed for this lab run."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 64,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 964,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 764,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02625,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier1",
+        "dimension": "lifestyle",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted"
+      },
+      "category": "clinical_edge",
+      "risk": "high",
+      "estimatedSpeakSeconds": 18
+    }
+  ],
+  "hardeningSummary": {
+    "count": 1,
+    "byCategory": {
+      "clinical_edge": 1
+    },
+    "byRisk": {
+      "high": 1
+    },
+    "byGarble": {
+      "medium": 1
+    },
+    "estimatedSpeakSeconds": 18,
+    "estimatedSpeakMinutes": 0.3
+  },
+  "filters": {
+    "caseIds": [
+      "clinical-renal-polypharmacy"
+    ],
+    "categories": [],
+    "risks": [],
+    "limit": null
+  }
+}

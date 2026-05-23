@@ -1,0 +1,36 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "_demo": {
+    "name": "Suman Devi OPD demo seed",
+    "note": "Used by scripts/demo-suman.mjs to walk the full OPD flow."
+  },
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "suman-devi",
+        "identifier": [{ "system": "urn:hospital:mrn", "value": "UH-2026-04-2103" }],
+        "name": [{ "text": "Suman Devi", "family": "Devi", "given": ["Suman"] }],
+        "gender": "female",
+        "birthDate": "1984-01-01",
+        "telecom": [{ "system": "phone", "value": "+91 98XXX 98470" }],
+        "address": [{ "city": "Jodhpur", "state": "Rajasthan", "country": "IN" }],
+        "_healther": { "age": 42, "language": "hi" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-suman-demo",
+        "status": "booked",
+        "_demo": true,
+        "serviceCategory": [{ "text": "General Medicine" }],
+        "participant": [
+          { "actor": { "reference": "Patient/suman-devi" }, "status": "accepted" },
+          { "actor": { "reference": "Practitioner/sharma", "display": "Dr. Arvind Sharma" }, "status": "accepted" }
+        ]
+      }
+    }
+  ]
+}

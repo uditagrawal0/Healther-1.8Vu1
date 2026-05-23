@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healther IPD — Admit patient</title>
+  <link rel="stylesheet" href="./colors_and_type.css">
+  <style>
+    html, body {
+      margin: 0; min-height: 100%; color: var(--text-primary);
+      background:
+        radial-gradient(120% 80% at 80% -10%, rgba(15,109,140,0.10) 0%, rgba(15,109,140,0) 55%),
+        var(--bg-canvas);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 24px 64px; }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-600) 0%, #0A5570 100%);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; letter-spacing: 0.04em;
+    }
+    .brand-text { font-size: 16px; font-weight: 700; }
+    .brand-sub { font-size: 11px; color: var(--text-tertiary); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .topright { font-size: 12px; color: var(--text-tertiary); font-weight: 600; }
+
+    .hero { margin-bottom: 24px; }
+    .hero h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
+    .hero p { font-size: 15px; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+
+    .bed-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--primary-50); color: var(--primary-700);
+      font-size: 13px; font-weight: 700; margin-top: 12px;
+      border: 1px solid #BFE0EE;
+    }
+    .bed-pill .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--primary-600); }
+
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 24px; margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h2 {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--text-tertiary);
+      margin: 0 0 14px;
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+    .row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 720px) { .row, .row.three { grid-template-columns: 1fr; } }
+
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    label .req { color: #C8342B; margin-left: 2px; }
+    input, select, textarea {
+      height: 40px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--border-default); background: var(--bg-surface);
+      font: 500 14px var(--font-sans); color: var(--text-primary);
+    }
+    textarea { height: auto; padding: 10px 12px; min-height: 64px; resize: vertical; line-height: 1.5; }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary-600); outline-offset: 1px;
+      border-color: var(--primary-600);
+    }
+    .actions {
+      display: flex; gap: 12px; align-items: center; justify-content: flex-end;
+      margin-top: 18px;
+    }
+    .btn-primary {
+      height: 44px; padding: 0 22px; border-radius: 10px;
+      background: var(--primary-600); color: #fff; border: 0;
+      font: 700 14px var(--font-sans); cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15,109,140,0.25);
+    }
+    .btn-primary:hover { background: var(--primary-700); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-link {
+      background: transparent; border: 0; color: var(--text-secondary);
+      font: 600 13px var(--font-sans); cursor: pointer;
+    }
+
+    .status {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; display: none;
+    }
+    .status.ok   { background: var(--verified-bg); color: var(--verified-text); border: 1px solid #BEE0CD; display: block; }
+    .status.bad  { background: var(--critical-bg); color: var(--critical-600); border: 1px solid #F4B9B4; display: block; }
+    .status.busy { background: var(--ai-bg); color: var(--ai-text); border: 1px solid #F3D799; display: block; }
+
+    .helper { font-size: 11px; color: var(--text-tertiary); font-weight: 500; margin-top: 4px; }
+
+    /* Post-admit confirmation card (replaces the form on success) */
+    .confirm {
+      display: none; padding: 24px; border-radius: 14px;
+      background: var(--verified-bg); border: 1px solid #BEE0CD;
+      box-shadow: var(--shadow-sm); margin-bottom: 16px;
+    }
+    .confirm.open { display: block; }
+    .confirm h2 {
+      font-size: 18px; font-weight: 700; margin: 0 0 6px;
+      color: var(--verified-text);
+    }
+    .confirm p {
+      font-size: 13px; color: var(--text-secondary); margin: 0 0 14px; line-height: 1.5;
+    }
+    .confirm .who {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 10px;
+      background: var(--bg-surface); border: 1px solid #BEE0CD;
+      margin-bottom: 14px;
+    }
+    .confirm .who .avatar {
+      width: 40px; height: 40px; border-radius: 999px;
+      background: var(--primary-50); color: var(--primary-700);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px; flex: none;
+    }
+    .confirm .who .meta { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+    .confirm .actions {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .confirm .btn-primary, .confirm .btn-secondary {
+      height: 42px; padding: 0 18px; border-radius: 10px;
+      border: 0; font: 700 13px var(--font-sans); cursor: pointer;
+    }
+    .confirm .btn-primary {
+      background: var(--primary-600); color: #fff;
+      box-shadow: 0 4px 12px rgba(15,109,140,0.20);
+    }
+    .confirm .btn-primary:hover { background: var(--primary-700); }
+    .confirm .btn-secondary {
+      background: var(--bg-surface); color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+    .confirm .btn-secondary:hover { background: var(--bg-subtle); }
+
+    label .helper { display: block; }
+    .name-or-mrn {
+      font-size: 11px; color: var(--text-tertiary); margin-top: -4px; margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./index.html" style="text-decoration:none;color:inherit;">
+        <div class="brand-mark">H</div>
+        <div>
+          <div class="brand-text">Healther IPD</div>
+          <div class="brand-sub">Admit patient · Bed enrolment</div>
+        </div>
+      </a>
+      <div class="topright" id="now-indicator">—</div>
+    </header>
+
+    <section class="hero">
+      <h1>Admit a patient to this bed</h1>
+      <p>Fill the signboard fields once. Everything captured during this stay — rounds, vitals, meds, uploads — gets attached to this patient until you discharge them.</p>
+      <div class="bed-pill"><span class="dot"></span><span id="bed-pill-text">Bed —</span></div>
+    </section>
+
+    <section class="confirm" id="confirm-card" aria-live="polite">
+      <h2>✓ Patient admitted</h2>
+      <p>The bed is now bound to this patient. Captures, uploads, and AI drafts will attach to this admission until you discharge.</p>
+      <div class="who">
+        <div class="avatar" id="confirm-initials">PT</div>
+        <div>
+          <div style="font-size:15px;font-weight:700;color:var(--text-primary);" id="confirm-name">—</div>
+          <div class="meta" id="confirm-meta">—</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="confirm-bedside">Open bedside</button>
+        <button type="button" class="btn-secondary" id="confirm-another">Add another patient</button>
+        <button type="button" class="btn-secondary" id="confirm-back">Back to ward</button>
+      </div>
+    </section>
+
+    <section class="card voice-card" id="voice-card" aria-label="Voice fill">
+      <h2 style="display:flex; align-items:center; gap:10px;">
+        <span style="display:inline-flex; width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#0F6D8C 0%,#0A5570 100%); color:#fff; align-items:center; justify-content:center; font-size:12px;">AI</span>
+        <span>Voice fill — let the conversation do the typing</span>
+      </h2>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--text-secondary); line-height:1.55;">
+        Hit record and have a normal admit chat with the patient (name, MRN/ABHA, age, sex, allergy, attending&hellip;). On stop we transcribe with Deepgram, extract structured fields with GPT, and fill the form below. Anything still missing for admit gets flagged in red. You can edit anything before pressing <em>Admit</em>.
+      </p>
+      <div class="voice-controls">
+        <button type="button" id="voice-record" class="btn-record">
+          <span class="dot-rec"></span>
+          <span id="voice-record-label">Start recording</span>
+        </button>
+        <span id="voice-state" class="voice-state">Ready</span>
+        <button type="button" id="voice-clear" class="btn-link" style="display:none;">Clear</button>
+      </div>
+      <div id="voice-transcript-wrap" style="display:none; margin-top:14px;">
+        <div style="font:600 11px var(--font-sans); color:var(--text-tertiary); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:6px;">Transcript</div>
+        <textarea id="voice-transcript" rows="3" style="width:100%; box-sizing:border-box;"></textarea>
+      </div>
+      <div id="voice-summary" style="display:none; margin-top:12px; font-size:13px; color:var(--text-primary); line-height:1.55;"></div>
+      <div id="voice-verifier" style="display:none; margin-top:14px; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:#FAFBFC;"></div>
+    </section>
+
+    <style>
+      .voice-card { border-color: #BFE0EE; }
+      .voice-controls { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+      .btn-record {
+        height: 44px; padding: 0 18px; border-radius: 999px;
+        background: #C8342B; color:#fff; border: 0;
+        font: 700 14px var(--font-sans); cursor: pointer;
+        display: inline-flex; align-items: center; gap: 10px;
+        box-shadow: 0 4px 12px rgba(200,52,43,0.25);
+      }
+      .btn-record:disabled { opacity: 0.5; cursor: not-allowed; }
+      .btn-record.is-recording { background: #0F6D8C; box-shadow: 0 4px 12px rgba(15,109,140,0.30); }
+      .btn-record .dot-rec {
+        width: 10px; height: 10px; border-radius: 999px; background: #fff;
+      }
+      .btn-record.is-recording .dot-rec { animation: pulse 1.0s ease-in-out infinite; }
+      @keyframes pulse { 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.4; transform:scale(1.4);} }
+      .voice-state {
+        font: 600 12px var(--font-sans); color: var(--text-tertiary);
+        letter-spacing: 0.04em; text-transform: uppercase;
+      }
+      .voice-state.is-active { color: #0F6D8C; }
+      .voice-state.is-error { color: #C8342B; }
+      input.field-missing, select.field-missing {
+        border-color: #C8342B !important;
+        background: #FEF2F2 !important;
+      }
+      input.field-filled, select.field-filled {
+        border-color: #0F6D8C;
+        background: #F0F9FB;
+      }
+    </style>
+
+    <form id="admit-form" autocomplete="off">
+      <div class="card">
+        <h2>Bed</h2>
+        <div class="row">
+          <label>Bed ID <span class="req">*</span>
+            <input id="bedId" name="bedId" required placeholder="e.g. GM-3B-12">
+            <div class="helper">Stable identifier for this physical bed (the URL anchor).</div>
+          </label>
+          <label>Bed label
+            <input id="bedLabel" name="bedLabel" placeholder="e.g. Bed 12">
+          </label>
+          <label>Ward
+            <input id="ward" name="ward" placeholder="e.g. Ward 3B · General Medicine">
+          </label>
+          <label>Department
+            <input id="department" name="department" placeholder="e.g. General Medicine">
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Patient</h2>
+        <div class="name-or-mrn">Provide either the full name or an MRN — both are fine, only one is required.</div>
+        <div class="row">
+          <label>Full name <span class="req">*</span>
+            <input id="displayName" name="displayName" placeholder="e.g. Ramesh Kumar Sharma">
+          </label>
+          <label>MRN / UHID
+            <input id="mrn" name="mrn" placeholder="e.g. UH-204321">
+            <div class="helper">If provided, used to deduplicate readmissions in Medplum.</div>
+          </label>
+        </div>
+        <div class="row three" style="margin-top: 14px;">
+          <label>Sex
+            <select id="sex" name="sex">
+              <option value="">—</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="U">Other / unknown</option>
+            </select>
+          </label>
+          <label>Age (years)
+            <input id="ageYears" name="ageYears" type="number" min="0" max="120" placeholder="58">
+          </label>
+          <label>Date of birth
+            <input id="birthDate" name="birthDate" type="date">
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Signboard</h2>
+        <div class="row">
+          <label>Primary condition / reason for admission
+            <input id="primaryCondition" name="primaryCondition" placeholder="e.g. Acute pneumonia, day 3">
+          </label>
+          <label>Allergies
+            <input id="allergyLabel" name="allergyLabel" placeholder="e.g. Penicillin">
+          </label>
+          <label>Attending doctor
+            <input id="attendingDisplay" name="attendingDisplay" placeholder="e.g. Dr Arvind Sharma">
+          </label>
+          <label>Admission day
+            <input id="admissionDay" name="admissionDay" type="number" min="1" max="120" value="1">
+          </label>
+        </div>
+      </div>
+
+      <div class="card" id="consent-card">
+        <h2>Recording consent <span style="color:#C8342B; font-weight:700;">(required)</span></h2>
+        <p style="margin:0 0 14px; font-size:13px; color:var(--text-secondary); line-height:1.55;">
+          Read the consent script aloud in the patient&rsquo;s preferred language. Print
+          the signed copy if the patient asks for one
+          (<a href="#" id="preview-consent-link" style="color:var(--primary-700); font-weight:600;">preview&nbsp;PDF</a>).
+        </p>
+        <div class="row">
+          <label>Who is granting consent
+            <select id="consentGrantedBy">
+              <option value="patient">The patient</option>
+              <option value="spouse">Spouse</option>
+              <option value="son">Son</option>
+              <option value="daughter">Daughter</option>
+              <option value="guardian">Legal guardian</option>
+              <option value="other">Other (note below)</option>
+            </select>
+          </label>
+          <label>Language used
+            <select id="consentLanguage">
+              <option value="mixed" selected>English + Hindi (mixed)</option>
+              <option value="en">English only</option>
+              <option value="hi">Hindi only</option>
+              <option value="other">Other (note below)</option>
+            </select>
+          </label>
+          <label>Witnessed by (clinician name)
+            <input id="consentWitness" placeholder="e.g. Dr Arvind Sharma">
+          </label>
+          <label>Notes (optional)
+            <input id="consentNotes" placeholder="e.g. Hearing aid issue — wife re-explained">
+          </label>
+        </div>
+        <label style="display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:13px; font-weight:600; color:var(--text-primary); line-height:1.45;">
+          <input type="checkbox" id="consentGranted" style="height:18px; width:18px; margin-top:2px; flex:none;">
+          <span>
+            I confirm the recording-consent script was read in the patient&rsquo;s preferred
+            language and the patient (or guardian) verbally agreed to bedside audio
+            recording and AI summaries being added to their hospital record.
+          </span>
+        </label>
+        <p class="helper" style="margin-top:8px;">
+          Without this tick, the bedside record button stays locked. Consent is logged
+          to the patient&rsquo;s FHIR record and the local audit log on admit.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-link" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn-primary" id="submit-btn">Admit & open bedside</button>
+      </div>
+      <div class="status" id="status"></div>
+    </form>
+  </div>
+
+  <script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const bedId = (params.get('bed') || '').trim();
+    document.getElementById('bedId').value = bedId;
+    document.getElementById('bedLabel').value = bedId ? `Bed ${bedId}` : '';
+    document.getElementById('bed-pill-text').textContent = bedId ? `Bed ${bedId}` : 'Bed (set bedId)';
+
+    function tick() {
+      const now = new Date();
+      document.getElementById('now-indicator').textContent =
+        now.toLocaleString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+    tick(); setInterval(tick, 60_000);
+
+    document.getElementById('cancel-btn').addEventListener('click', () => {
+      window.location.href = './index.html';
+    });
+
+    // Pre-fill from any existing bed entry, so editing existing admissions
+    // is non-destructive.
+    if (bedId) {
+      fetch(`/api/v1/beds/${encodeURIComponent(bedId)}`)
+        .then((r) => r.ok ? r.json() : null)
+        .then((b) => {
+          if (!b) return;
+          if (b.bedLabel) document.getElementById('bedLabel').value = b.bedLabel;
+          if (b.ward) document.getElementById('ward').value = b.ward;
+          if (b.department) document.getElementById('department').value = b.department;
+          if (b.patient) {
+            const p = b.patient;
+            if (p.displayName) document.getElementById('displayName').value = p.displayName;
+            if (p.mrn) document.getElementById('mrn').value = p.mrn;
+            if (p.sex) document.getElementById('sex').value = p.sex;
+            if (p.ageYears != null) document.getElementById('ageYears').value = p.ageYears;
+            if (p.birthDate) document.getElementById('birthDate').value = p.birthDate;
+            if (p.primaryCondition) document.getElementById('primaryCondition').value = p.primaryCondition;
+            if (p.allergyLabel) document.getElementById('allergyLabel').value = p.allergyLabel;
+            if (p.attendingDisplay) document.getElementById('attendingDisplay').value = p.attendingDisplay;
+          }
+          if (b.admissionDay) document.getElementById('admissionDay').value = b.admissionDay;
+        })
+        .catch(() => {});
+    }
+
+    function setStatus(kind, msg) {
+      const el = document.getElementById('status');
+      el.className = `status ${kind}`;
+      el.textContent = msg;
+    }
+
+    function initialsFor(name) {
+      const parts = String(name || '').trim().split(/\s+/);
+      return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'PT';
+    }
+
+    function showConfirm(bed, payload) {
+      const card = document.getElementById('confirm-card');
+      const form = document.getElementById('admit-form');
+      const display = bed?.patient?.displayName || payload.displayName || payload.mrn || bed?.patientId;
+      document.getElementById('confirm-name').textContent = display;
+      document.getElementById('confirm-initials').textContent = initialsFor(display);
+      const metaParts = [];
+      if (payload.mrn) metaParts.push(`MRN ${payload.mrn}`);
+      metaParts.push(`Bed ${bed.bedId}`);
+      if (payload.ward) metaParts.push(payload.ward);
+      if (payload.primaryCondition) metaParts.push(payload.primaryCondition);
+      document.getElementById('confirm-meta').textContent = metaParts.join(' · ');
+
+      const pid = bed.patientId;
+      const bedside = new URL('./prototypes/02-bedside-tablet/index.html', window.location.href);
+      bedside.searchParams.set('patient', pid);
+      bedside.searchParams.set('bed', bed.bedId);
+      bedside.searchParams.set('tab', 'timeline');
+
+      document.getElementById('confirm-bedside').onclick = () => {
+        window.location.href = bedside.toString();
+      };
+      document.getElementById('confirm-another').onclick = () => {
+        // Reset form; keep ward/dept/attending defaults so the next admit is faster.
+        for (const id of ['displayName', 'mrn', 'sex', 'ageYears', 'birthDate', 'primaryCondition', 'allergyLabel']) {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        }
+        document.getElementById('admissionDay').value = 1;
+        // Clear bedId so the operator picks the next bed.
+        document.getElementById('bedId').value = '';
+        document.getElementById('bedLabel').value = '';
+        document.getElementById('bed-pill-text').textContent = 'Bed (set bedId)';
+        card.classList.remove('open');
+        form.style.display = '';
+        document.getElementById('submit-btn').disabled = false;
+        setStatus('', '');
+        document.getElementById('status').className = 'status';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      document.getElementById('confirm-back').onclick = () => {
+        window.location.href = './index.html';
+      };
+
+      form.style.display = 'none';
+      card.classList.add('open');
+    }
+
+    /* ----------------------------------------------------------------- */
+    /* Voice fill — record → transcribe → extract → autofill              */
+    /*                                                                    */
+    /* Map from the API response shape to existing form ids, with a tiny  */
+    /* normaliser for the sex enum (API: male/female/other; form: M/F/U). */
+    /* ----------------------------------------------------------------- */
+
+    const FIELD_MAP = {
+      displayName: 'displayName',
+      mrn: 'mrn',
+      ageYears: 'ageYears',
+      birthDate: 'birthDate',
+      primaryCondition: 'primaryCondition',
+      allergyLabel: 'allergyLabel',
+      attendingDisplay: 'attendingDisplay',
+      ward: 'ward',
+      department: 'department',
+    };
+    const SEX_API_TO_FORM = { male: 'M', female: 'F', other: 'U' };
+    const REQUIRED_FOR_ADMIT = ['bedId', 'displayName-or-mrn', 'consentGranted'];
+
+    // Auto-suggest a bedId if none came in via ?bed=…
+    if (!bedId) {
+      fetch('/api/v1/admit/next-bed-id')
+        .then((r) => r.ok ? r.json() : null)
+        .then((b) => {
+          if (!b || !b.bedId) return;
+          const bidEl = document.getElementById('bedId');
+          if (!bidEl.value) {
+            bidEl.value = b.bedId;
+            document.getElementById('bedLabel').value = b.bedLabel || `Bed ${b.bedId}`;
+            document.getElementById('bed-pill-text').textContent = b.bedLabel || `Bed ${b.bedId}`;
+            bidEl.classList.add('field-filled');
+            setTimeout(() => bidEl.classList.remove('field-filled'), 1500);
+          }
+        }).catch(() => {});
+    }
+
+    function setVoiceState(text, kind) {
+      const el = document.getElementById('voice-state');
+      el.textContent = text;
+      el.classList.toggle('is-active', kind === 'active');
+      el.classList.toggle('is-error', kind === 'error');
+    }
+
+    function applyExtractedFields(fields) {
+      const filled = [];
+      for (const [apiKey, formId] of Object.entries(FIELD_MAP)) {
+        const v = fields[apiKey];
+        if (v == null || String(v).trim() === '') continue;
+        const el = document.getElementById(formId);
+        if (!el || el.value) continue; // never clobber operator typing
+        el.value = v;
+        el.classList.add('field-filled');
+        filled.push(apiKey);
+      }
+      // Sex enum normalisation.
+      if (fields.sex) {
+        const sx = SEX_API_TO_FORM[String(fields.sex).toLowerCase()];
+        const sel = document.getElementById('sex');
+        if (sx && !sel.value) {
+          sel.value = sx;
+          sel.classList.add('field-filled');
+          filled.push('sex');
+        }
+      }
+      // ABHA isn't a form field today — drop it into the MRN helper area
+      // so the operator sees the agent caught it.
+      const summary = document.getElementById('voice-summary');
+      const filledLabels = filled.map((k) => `<strong>${k}</strong>`).join(', ');
+      const abhaTail = fields.abhaId
+        ? ` &nbsp;·&nbsp; ABHA noted: <code>${fields.abhaId}</code>`
+        : '';
+      summary.innerHTML = filled.length
+        ? `Filled ${filled.length} field${filled.length === 1 ? '' : 's'}: ${filledLabels}.${abhaTail}<br>Review the form, edit anything, then admit.`
+        : `Nothing usable extracted yet. Edit the transcript and press <em>Re-extract</em>, or fill the form by hand.${abhaTail}`;
+      summary.style.display = '';
+    }
+
+    function highlightMissingRequired() {
+      const bedIdEl = document.getElementById('bedId');
+      const dn = document.getElementById('displayName');
+      const mrnEl = document.getElementById('mrn');
+      bedIdEl.classList.toggle('field-missing', !bedIdEl.value.trim());
+      const noNameNoMrn = !dn.value.trim() && !mrnEl.value.trim();
+      dn.classList.toggle('field-missing', noNameNoMrn);
+      mrnEl.classList.toggle('field-missing', noNameNoMrn);
+    }
+    // Clear the missing flag the moment the operator types into a flagged box.
+    ['bedId', 'displayName', 'mrn'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        document.getElementById(id).classList.remove('field-missing');
+      });
+    });
+
+    let mediaRecorder = null;
+    let mediaStream = null;
+    let chunks = [];
+    let isRecording = false;
+
+    async function runExtractFromTranscript(transcript) {
+      if (!transcript || !transcript.trim()) {
+        setVoiceState('No transcript yet', 'error');
+        return;
+      }
+      setVoiceState('Extracting fields…', 'active');
+      const r = await fetch('/api/v1/admit/voice-extract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ transcript }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        setVoiceState(err.error || 'Extract failed', 'error');
+        return;
+      }
+      const j = await r.json();
+      applyExtractedFields(j.fields || {});
+      highlightMissingRequired();
+      renderVerifier(j.verification, j.source);
+      setVoiceState('Fields filled — review and admit', 'active');
+      if (!document.getElementById('bedId').value && j.bedHint?.bedId) {
+        const bidEl = document.getElementById('bedId');
+        bidEl.value = j.bedHint.bedId;
+        bidEl.classList.add('field-filled');
+        document.getElementById('bedLabel').value = j.bedHint.bedLabel || `Bed ${j.bedHint.bedId}`;
+        document.getElementById('bed-pill-text').textContent = j.bedHint.bedLabel || `Bed ${j.bedHint.bedId}`;
+      }
+    }
+
+    function renderVerifier(verification, source) {
+      const box = document.getElementById('voice-verifier');
+      if (!verification) {
+        if (source?.verifierError) {
+          box.style.display = '';
+          box.innerHTML = `<div style="font:600 12px var(--font-sans); color:#C8342B; letter-spacing:0.04em; text-transform:uppercase;">Verifier unavailable</div><div style="margin-top:4px; font-size:13px; color:var(--text-secondary);">${source.verifierError}</div>`;
+        } else {
+          box.style.display = 'none';
+        }
+        return;
+      }
+      const verdictColor = { ok: '#0F6D8C', 'needs-review': '#B45309', reject: '#C8342B' }[verification.verdict] || '#475569';
+      const verdictLabel = { ok: 'Looks good', 'needs-review': 'Worth a review', reject: 'Issues found' }[verification.verdict] || verification.verdict;
+      const conf = verification.confidence || 'medium';
+
+      const checks = (verification.fieldChecks || []).filter((c) => c && c.field);
+      const flagged = checks.filter((c) => c.status !== 'supported');
+      const checksHtml = flagged.length
+        ? `<ul style="margin:6px 0 0 0; padding-left:18px; font-size:13px; color:var(--text-primary); line-height:1.5;">${flagged.map((c) => {
+            const icon = ({
+              partial: '◐',
+              unsupported: '✕',
+              missing: '○',
+            })[c.status] || '·';
+            const colour = ({ partial: '#B45309', unsupported: '#C8342B', missing: '#64748B' })[c.status] || '#475569';
+            return `<li style="margin:2px 0;"><strong style="color:${colour};">${icon}</strong> <strong>${c.field}</strong> <span style="color:var(--text-secondary);">— ${c.note || c.status}</span></li>`;
+          }).join('')}</ul>`
+        : `<div style="margin-top:6px; font-size:13px; color:var(--text-secondary);">All non-null fields are supported by the transcript.</div>`;
+
+      const questions = (verification.questionsForOperator || []).filter((q) => q && q.trim());
+      const askHtml = questions.length
+        ? `<div style="margin-top:10px;"><div style="font:600 11px var(--font-sans); color:var(--text-tertiary); letter-spacing:0.06em; text-transform:uppercase;">Ask the patient</div><ul style="margin:6px 0 0 0; padding-left:18px; font-size:13px; color:var(--text-primary); line-height:1.5;">${questions.map((q) => `<li style="margin:2px 0;">${q}</li>`).join('')}</ul></div>`
+        : '';
+
+      box.style.display = '';
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:${verdictColor}1A; color:${verdictColor}; font:700 11px var(--font-sans); letter-spacing:0.04em; text-transform:uppercase;">Verifier · ${verdictLabel}</span>
+          <span style="font:600 11px var(--font-sans); color:var(--text-tertiary); letter-spacing:0.04em; text-transform:uppercase;">Confidence: ${conf}</span>
+        </div>
+        ${checksHtml}
+        ${askHtml}
+      `;
+    }
+
+    async function startRecording() {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (e) {
+        setVoiceState('Microphone blocked — allow access and retry', 'error');
+        return;
+      }
+      chunks = [];
+      // Pick a mime type the platform actually supports. Safari prefers mp4,
+      // Chrome/Firefox prefer webm/opus. Defaulting to a no-arg constructor
+      // works on all three but the resulting blob type is browser-defined,
+      // so we read it back from mediaRecorder.mimeType when uploading.
+      const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+      let mime = '';
+      for (const m of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) { mime = m; break; }
+      }
+      try {
+        mediaRecorder = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
+      } catch (e) {
+        setVoiceState('Recorder unavailable on this browser', 'error');
+        return;
+      }
+      mediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+      mediaRecorder.onstop = async () => {
+        try {
+          mediaStream.getTracks().forEach((t) => t.stop());
+        } catch (_) {}
+        const blob = new Blob(chunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+        chunks = [];
+        if (blob.size === 0) {
+          setVoiceState('No audio captured', 'error');
+          return;
+        }
+        setVoiceState('Transcribing…', 'active');
+        const fd = new FormData();
+        const ext = (blob.type.split('/')[1] || 'webm').replace(/;.*$/, '');
+        fd.append('audio', blob, `admit-voice.${ext}`);
+        let transcript = '';
+        try {
+          const r = await fetch('/api/v1/stt/transcribe', { method: 'POST', body: fd });
+          if (!r.ok) {
+            const err = await r.json().catch(() => ({}));
+            setVoiceState(err.error || `Transcribe failed (${r.status})`, 'error');
+            return;
+          }
+          const j = await r.json();
+          transcript = j.transcript || j.text || '';
+        } catch (e) {
+          setVoiceState('Transcribe error: ' + e.message, 'error');
+          return;
+        }
+        const ta = document.getElementById('voice-transcript');
+        ta.value = transcript;
+        document.getElementById('voice-transcript-wrap').style.display = '';
+        document.getElementById('voice-clear').style.display = '';
+        await runExtractFromTranscript(transcript);
+      };
+      mediaRecorder.start();
+      isRecording = true;
+      const btn = document.getElementById('voice-record');
+      btn.classList.add('is-recording');
+      document.getElementById('voice-record-label').textContent = 'Stop & extract';
+      setVoiceState('Recording — speak naturally', 'active');
+    }
+
+    function stopRecording() {
+      if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
+      mediaRecorder.stop();
+      isRecording = false;
+      const btn = document.getElementById('voice-record');
+      btn.classList.remove('is-recording');
+      document.getElementById('voice-record-label').textContent = 'Start recording';
+    }
+
+    document.getElementById('voice-record').addEventListener('click', () => {
+      if (isRecording) stopRecording(); else startRecording();
+    });
+
+    document.getElementById('voice-clear').addEventListener('click', () => {
+      document.getElementById('voice-transcript').value = '';
+      document.getElementById('voice-transcript-wrap').style.display = 'none';
+      document.getElementById('voice-summary').style.display = 'none';
+      document.getElementById('voice-clear').style.display = 'none';
+      setVoiceState('Ready');
+    });
+
+    // Re-extract when the operator edits the transcript and blurs out.
+    document.getElementById('voice-transcript').addEventListener('change', (ev) => {
+      runExtractFromTranscript(ev.target.value);
+    });
+
+    // Consent-checkbox visual + button state plumbing.
+    const consentBox = document.getElementById('consentGranted');
+    const submitBtn = document.getElementById('submit-btn');
+    function syncConsentVisual() {
+      submitBtn.disabled = !consentBox.checked;
+      submitBtn.title = consentBox.checked
+        ? 'Admit and open the bedside workspace'
+        : 'Tick the recording-consent confirmation first';
+    }
+    consentBox.addEventListener('change', syncConsentVisual);
+    syncConsentVisual();
+
+    // PDF preview link — opens an unfilled consent template in a new tab so
+    // the operator can show / print it before the patient signs. After admit,
+    // the same URL with the patientId returns a filled copy.
+    document.getElementById('preview-consent-link').addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const previewId = encodeURIComponent('preview-' + (document.getElementById('mrn').value || 'unsigned'));
+      window.open(`/api/v1/patient/${previewId}/consent-pdf`, '_blank', 'noopener');
+    });
+
+    document.getElementById('admit-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const submit = document.getElementById('submit-btn');
+      submit.disabled = true;
+      setStatus('busy', 'Admitting patient and binding to bed…');
+
+      const f = (id) => (document.getElementById(id).value || '').trim();
+      const bedIdVal = f('bedId');
+      if (!bedIdVal) { setStatus('bad', 'Bed ID is required.'); submit.disabled = false; return; }
+      const displayNameVal = f('displayName');
+      const mrnVal = f('mrn');
+      if (!displayNameVal && !mrnVal) {
+        setStatus('bad', 'Provide either a full name or an MRN.');
+        submit.disabled = false;
+        return;
+      }
+      const consentGranted = document.getElementById('consentGranted').checked;
+      if (!consentGranted) {
+        setStatus('bad', 'Tick the recording-consent confirmation before admitting.');
+        submit.disabled = false;
+        document.getElementById('consent-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const payload = {
+        bedLabel: f('bedLabel') || `Bed ${bedIdVal}`,
+        ward: f('ward'),
+        department: f('department'),
+        displayName: displayNameVal,
+        mrn: mrnVal,
+        sex: f('sex') || null,
+        ageYears: f('ageYears') ? Number(f('ageYears')) : null,
+        birthDate: f('birthDate') || null,
+        primaryCondition: f('primaryCondition'),
+        allergyLabel: f('allergyLabel'),
+        attendingDisplay: f('attendingDisplay'),
+        admissionDay: f('admissionDay') ? Number(f('admissionDay')) : 1,
+        admissionDateLabel: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        consent: {
+          granted: true,
+          grantedBy: document.getElementById('consentGrantedBy').value,
+          grantorName: displayNameVal,
+          language: document.getElementById('consentLanguage').value,
+          witnessedBy: (document.getElementById('consentWitness').value || '').trim() || null,
+          notes: (document.getElementById('consentNotes').value || '').trim() || null,
+          consentVersion: 'pilot-1.8-draft',
+        },
+      };
+
+      try {
+        const r = await fetch(`/api/v1/beds/${encodeURIComponent(bedIdVal)}/admit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!r.ok) {
+          const err = await r.json().catch(() => ({}));
+          setStatus('bad', err.error || `Admit failed (${r.status}).`);
+          submit.disabled = false;
+          return;
+        }
+        const j = await r.json();
+        const bed = j?.bed;
+        const pid = bed?.patientId;
+        if (!pid) {
+          setStatus('bad', 'Admit succeeded but no patient id was returned.');
+          submit.disabled = false;
+          return;
+        }
+        try { localStorage.setItem('healther:patientId', pid); } catch (_) {}
+        setStatus('ok', `Admitted ${displayNameVal || mrnVal}.`);
+        showConfirm(bed, payload);
+      } catch (e) {
+        setStatus('bad', `Admit failed: ${e.message || e}`);
+        submit.disabled = false;
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

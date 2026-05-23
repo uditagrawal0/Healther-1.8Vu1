@@ -1,0 +1,1163 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healther IPD — Live Capture</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+:root {
+  --bg-canvas:#FAFBFC; --bg-surface:#FFFFFF; --bg-subtle:#F3F5F7; --bg-sunken:#EDF0F3;
+  --text-primary:#0F1F2C; --text-secondary:#4A5968; --text-tertiary:#7A8896; --text-on-primary:#FFFFFF;
+  --primary-600:#0F6D8C; --primary-700:#0A5570; --primary-100:#D6EDF5; --primary-50:#EAF5FA;
+  --ai-border:#E8A13D; --ai-bg:#FEF7EC; --ai-text:#8B5A0B; --ai-chip-bg:#FCEBC8;
+  --verified-border:#2E9D6B; --verified-bg:#EAF6F0; --verified-text:#0E5E3A; --verified-chip-bg:#CBE8D7;
+  --warning-600:#C9810F; --critical-600:#C8342B; --critical-bg:#FDECEA; --recording:#D93025;
+  --border-subtle:#E3E8ED; --border-default:#CDD5DD;
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-deva:'Noto Sans Devanagari','Inter',system-ui,sans-serif;
+}
+html,body{margin:0;height:100%;background:#0F1F2C;font-family:var(--font-sans);color:var(--text-primary);-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss01','ss03';}
+.frame{width:1280px;height:100%;min-height:560px;max-height:800px;margin:0 auto;background:var(--bg-canvas);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;}
+.t-deva{font-family:var(--font-deva);}
+.t-num{font-variant-numeric:tabular-nums;}
+/* Scrollbar styling */
+.thin-scroll::-webkit-scrollbar{width:8px;}
+.thin-scroll::-webkit-scrollbar-thumb{background:var(--border-default);border-radius:4px;}
+.thin-scroll::-webkit-scrollbar-track{background:transparent;}
+
+@keyframes pulseRec { 0%,100%{opacity:1} 50%{opacity:0.45} }
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(217,48,37,0.5); }
+  70% { box-shadow: 0 0 0 14px rgba(217,48,37,0); }
+  100% { box-shadow: 0 0 0 0 rgba(217,48,37,0); }
+}
+@keyframes justAdded {
+  0% { box-shadow: 0 0 0 0 rgba(232,161,61,0); transform: translateY(4px); opacity:0; }
+  20% { opacity:1; transform: translateY(0); box-shadow: 0 0 0 6px rgba(232,161,61,0.22); }
+  100% { box-shadow: 0 0 0 0 rgba(232,161,61,0); transform: translateY(0); opacity:1; }
+}
+@keyframes barWave {
+  0%,100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+@keyframes caretBlink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+*:focus-visible { outline: 2px solid var(--primary-600); outline-offset: 2px; border-radius: inherit; }
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+</head>
+<body>
+  <div class="frame" data-screen-label="Live Capture 1280x800">
+    <div id="root" style="display:flex;flex-direction:column;height:100%;"></div>
+  </div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+
+const API_BASE = (typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined) ? window.__HEALTHER_FHIR_BASE__ : '';
+const PATIENT_ID = (typeof window !== 'undefined' && window.__HEALTHER_PATIENT_ID__) || 'ramesh-kumar-sharma';
+
+/* ---------- Icon ---------- */
+function HIcon({ name, size = 20, strokeWidth = 1.75, color, style }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const pn = name.split('-').map(p => p[0].toUpperCase()+p.slice(1)).join('');
+      const icon = window.lucide.icons[pn];
+      if (icon) {
+        const svg = window.lucide.createElement(icon);
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} aria-hidden="true" style={{ display:'inline-flex', color: color || 'currentColor', lineHeight:0, ...style }}/>;
+}
+
+async function getDeepgramToken() {
+  const r = await fetch(`${API_BASE}/api/v1/stt/deepgram-token?ttl=30`);
+  if (r.status === 503) throw new Error('Deepgram token not configured (503)');
+  if (!r.ok) throw new Error('Deepgram token request failed: ' + r.status);
+  return await r.json();
+}
+
+function buildDeepgramWsUrl(keyterms) {
+  // Streaming defaults must mirror the server batch path (server/stt/deepgram.mjs)
+  // so live capture and uploaded recordings produce comparable transcripts.
+  const params = new URLSearchParams({
+    model: 'nova-3',
+    language: 'multi',
+    punctuate: 'true',
+    smart_format: 'true',
+    numerals: 'true',
+    diarize: 'true',
+    utterances: 'true',
+    interim_results: 'true',
+    vad_events: 'true',
+    filler_words: 'false',
+    profanity_filter: 'false',
+    endpointing: '600',
+    utterance_end_ms: '1200',
+  });
+  // Clinical keyterm boost — appended one query param per term so commonly-spoken
+  // ward-round drug names (Pantocid, Augmentin, Telma…) get recognised even
+  // when the speaker garbles them. Source: server/clinical-dictionary.json,
+  // surfaced through GET /api/v1/stt/deepgram-token { keyterms: [...] }.
+  if (Array.isArray(keyterms)) {
+    for (const t of keyterms) {
+      if (t && typeof t === 'string') params.append('keyterm', t);
+    }
+  }
+  return `wss://api.deepgram.com/v1/listen?${params.toString()}`;
+}
+
+/* ---------- Confidence bucketing ----------
+ * Deepgram returns alternatives[0].confidence ∈ [0,1] on every is_final message.
+ * We roll a running average across finals and bucket it for the recording banner.
+ */
+function confidenceBucket(avg) {
+  if (avg == null || Number.isNaN(avg)) return { label: '—', tone: 'neutral' };
+  if (avg >= 0.85) return { label: 'High',   tone: 'ok' };
+  if (avg >= 0.65) return { label: 'Medium', tone: 'warn' };
+  return { label: 'Low', tone: 'bad' };
+}
+
+async function startStreamingStt({ onMessage, onError, onClose }) {
+  const { access_token, keyterms } = await getDeepgramToken();
+  const ws = new WebSocket(buildDeepgramWsUrl(keyterms), ['bearer', access_token]);
+  ws.binaryType = 'arraybuffer';
+  let intentionalClose = false;
+  ws.onmessage = (ev) => {
+    try { onMessage && onMessage(JSON.parse(ev.data)); }
+    catch { /* ignore */ }
+  };
+  ws.onerror = () => onError && onError(new Error('Deepgram websocket error'));
+  // Surface unexpected disconnects (network drop, deepgram restart, etc.)
+  // so the UI can stop pretending to record. Intentional stops set
+  // intentionalClose=true and are silenced.
+  ws.onclose = (ev) => {
+    if (!intentionalClose && onClose) {
+      onClose({ code: ev?.code, reason: ev?.reason || 'connection lost' });
+    }
+  };
+
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const rec = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+  rec.ondataavailable = async (e) => {
+    if (e.data && e.data.size > 0 && ws.readyState === 1) {
+      const buf = await e.data.arrayBuffer();
+      ws.send(buf);
+    }
+  };
+  rec.start(250);
+
+  const stop = () => {
+    intentionalClose = true;
+    try { rec.stop(); } catch(e) {}
+    try { stream.getTracks().forEach(t => t.stop()); } catch(e) {}
+    try { if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'Finalize' })); } catch(e) {}
+    try { ws.close(); } catch(e) {}
+  };
+
+  // Real pause: stop both audio chunks AND streaming so the consent banner
+  // reflects reality. MediaRecorder.pause halts ondataavailable; we also
+  // stop sending to ws to avoid edge cases where the buffer is still flushing.
+  const pause = () => {
+    try { if (rec.state === 'recording') rec.pause(); } catch(e) {}
+  };
+  const resume = () => {
+    try { if (rec.state === 'paused') rec.resume(); } catch(e) {}
+  };
+
+  return { ws, rec, stream, stop, pause, resume };
+}
+
+/* ---------- Patient header (compact, data-driven) ---------- */
+function PatientHeaderCompact({ header }) {
+  const h = header || {};
+  return (
+    <div style={{
+      display:'flex', alignItems:'center', justifyContent:'space-between',
+      padding:'10px 20px', background:'var(--bg-surface)',
+      borderBottom:'1px solid var(--border-subtle)', gap:20, flexShrink:0,
+    }}>
+      <div style={{ display:'flex', alignItems:'center', gap:14, minWidth:0 }}>
+        <div style={{
+          width:40, height:40, borderRadius:999, background:'var(--primary-50)',
+          color:'var(--primary-700)', fontWeight:600, fontSize:14,
+          display:'flex', alignItems:'center', justifyContent:'center', flex:'none',
+        }}>{h.initials || '—'}</div>
+        <div style={{ display:'flex', flexDirection:'column', gap:2, minWidth:0 }}>
+          <div style={{ fontSize:17, fontWeight:600, letterSpacing:'-0.005em', color:'var(--text-primary)' }}>
+            {h.displayName || 'Patient'}
+          </div>
+          <div className="t-num" style={{ display:'flex', gap:10, fontSize:12, color:'var(--text-tertiary)', fontWeight:500 }}>
+            {h.ageYears && <span>{h.ageYears} / {h.sex || ''}</span>}
+            {h.bedLabel && <><span style={{color:'var(--border-default)'}}>·</span><span>{h.bedLabel} · {h.wardLabel || ''}</span></>}
+            {h.admissionDay && <><span style={{color:'var(--border-default)'}}>·</span><span>Day {h.admissionDay} of admission</span></>}
+            {h.primaryCondition && <><span style={{color:'var(--border-default)'}}>·</span><span>{h.primaryCondition}</span></>}
+          </div>
+        </div>
+      </div>
+      {h.allergyLabel && (
+        <div style={{
+          display:'inline-flex', alignItems:'center', gap:6, padding:'5px 10px 5px 8px',
+          background:'var(--critical-bg)', border:'1px solid #F4B9B4',
+          borderRadius:999, color:'var(--critical-600)', fontSize:12, fontWeight:600,
+        }}>
+          <HIcon name="alert-triangle" size={14} strokeWidth={2.25}/>
+          Allergy · {h.allergyLabel}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Recording banner ---------- */
+function RecordingBanner({ elapsed, confidenceAvg }) {
+  const b = confidenceBucket(confidenceAvg);
+  const chipStyle = {
+    ok:      { bg:'var(--verified-bg)',    fg:'var(--verified-text)', bd:'#BEE0CD' },
+    warn:    { bg:'var(--ai-bg)',          fg:'var(--ai-text)',       bd:'#F3D799' },
+    bad:     { bg:'var(--critical-bg)',    fg:'var(--critical-600)',  bd:'#F4B9B4' },
+    neutral: { bg:'var(--bg-subtle)',      fg:'var(--text-tertiary)', bd:'var(--border-subtle)' },
+  }[b.tone];
+  const pct = confidenceAvg == null ? null : Math.round(confidenceAvg * 100);
+  return (
+    <div style={{
+      display:'flex', alignItems:'stretch',
+      background:'#FFF3F1',
+      borderBottom:'1px solid #F4D1CD',
+      flexShrink:0,
+    }}>
+      <div style={{ width:4, background:'var(--recording)', animation:'pulseRec 1.4s ease-in-out infinite' }}/>
+      <div style={{
+        flex:1, padding:'10px 16px', display:'flex', alignItems:'center', gap:12,
+      }}>
+        <span style={{
+          width:10, height:10, borderRadius:'50%', background:'var(--recording)',
+          animation:'pulseRec 1.4s ease-in-out infinite', flex:'none',
+        }}/>
+        <div style={{ fontSize:14, fontWeight:700, color:'var(--recording)', letterSpacing:'0.02em' }}>
+          Recording
+        </div>
+        <div style={{ width:1, height:14, background:'#F4B9B4' }}/>
+        <div style={{ fontSize:13, color:'var(--text-secondary)', fontWeight:500 }}>
+          Patient & family informed · consent on file
+        </div>
+        <div style={{ flex:1 }}/>
+        <div
+          title={pct != null ? `Average Deepgram confidence across final phrases: ${pct}%` : 'Confidence will update after the first finalised phrase'}
+          style={{
+            display:'inline-flex', alignItems:'center', gap:6,
+            height:22, padding:'0 10px',
+            background: chipStyle.bg, border: `1px solid ${chipStyle.bd}`,
+            color: chipStyle.fg, fontSize:11, fontWeight:700,
+            borderRadius:999, letterSpacing:'0.04em', textTransform:'uppercase',
+          }}>
+          <HIcon name="gauge" size={12} strokeWidth={2.25}/>
+          Confidence · {b.label}{pct != null ? ` · ${pct}%` : ''}
+        </div>
+        <div className="t-num" style={{
+          fontSize:15, fontWeight:700, color:'var(--recording)', letterSpacing:'0.04em',
+        }}>{elapsed}</div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Speaker swatch + bubble ---------- */
+const SPEAKERS = {
+  doctor:  { name:'Dr. Sharma',  role:'Attending',   initials:'DS',
+             bg:'var(--primary-50)', fg:'var(--primary-700)', dot:'var(--primary-600)',
+             bubbleBg:'var(--primary-50)', bubbleBd:'#BFDFEB', textC:'var(--text-primary)' },
+  patient: { name:'Patient',     role:'Ramesh ji',   initials:'RS',
+             bg:'var(--bg-subtle)', fg:'var(--text-secondary)', dot:'var(--text-tertiary)',
+             bubbleBg:'var(--bg-surface)', bubbleBd:'var(--border-subtle)', textC:'var(--text-primary)' },
+  nurse:   { name:'Nurse Priya', role:'Verified staff', initials:'NP',
+             bg:'var(--verified-bg)', fg:'var(--verified-text)', dot:'var(--verified-border)',
+             bubbleBg:'var(--verified-bg)', bubbleBd:'#BEE0CD', textC:'var(--text-primary)' },
+};
+
+// Cycle order for the inline speaker correction button.
+const SPEAKER_CYCLE = ['doctor', 'patient', 'nurse'];
+function nextSpeaker(who) {
+  const i = SPEAKER_CYCLE.indexOf(who);
+  return SPEAKER_CYCLE[(i + 1) % SPEAKER_CYCLE.length];
+}
+
+function Bubble({ who, time, text, partial, onChangeSpeaker }) {
+  const sp = SPEAKERS[who];
+  const [hover, setHover] = useState(false);
+  const editable = typeof onChangeSpeaker === 'function';
+  return (
+    <div
+      onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}
+      style={{ display:'grid', gridTemplateColumns:'36px 1fr', gap:12 }}>
+      {/* Avatar dot */}
+      <div style={{
+        width:36, height:36, borderRadius:999, background:sp.bg, color:sp.fg,
+        fontSize:12, fontWeight:700, letterSpacing:'0.02em',
+        display:'flex', alignItems:'center', justifyContent:'center', flex:'none',
+        border: `1.5px solid ${sp.dot}`,
+      }}>{sp.initials}</div>
+
+      <div style={{ minWidth:0 }}>
+        <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4, height:18 }}>
+          <span style={{ fontSize:12, fontWeight:700, color:sp.fg, letterSpacing:'0.005em' }}>
+            {sp.name}
+          </span>
+          {who === 'nurse' && (
+            <HIcon name="check-circle" size={12} color="var(--verified-border)" strokeWidth={2.5}/>
+          )}
+          <span className="t-num" style={{ fontSize:11, color:'var(--text-tertiary)', fontWeight:500 }}>{time}</span>
+          {editable && (
+            <button
+              aria-label={`Edit speaker (currently ${sp.name}; click to cycle)`}
+              title={`Click to change speaker — next: ${SPEAKERS[nextSpeaker(who)].name}`}
+              onClick={(e) => { e.stopPropagation(); onChangeSpeaker(nextSpeaker(who)); }}
+              style={{
+                width:20, height:20, borderRadius:4, border:0, background:'transparent',
+                display:'inline-flex', alignItems:'center', justifyContent:'center',
+                cursor:'pointer', color:'var(--text-tertiary)',
+                opacity: hover ? 1 : 0, transition:'opacity 120ms ease-out',
+                padding:0,
+              }}>
+              <HIcon name="pencil" size={12}/>
+            </button>
+          )}
+        </div>
+        <div style={{
+          background: sp.bubbleBg, border: `1px solid ${sp.bubbleBd}`,
+          borderRadius: 12, borderTopLeftRadius: 4,
+          padding: '10px 14px',
+          fontSize: 15, lineHeight: '22px', color: sp.textC,
+          opacity: partial ? 0.75 : 1,
+          fontStyle: partial ? 'italic' : 'normal',
+        }} className="t-deva">
+          {text}
+          {partial && (
+            <span style={{
+              display:'inline-block', width:2, height:14, background:'var(--primary-600)',
+              marginLeft:4, verticalAlign:'middle',
+              animation:'caretBlink 1s step-end infinite',
+            }}/>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Transcript column ---------- */
+function TranscriptColumn({ elapsed, onToggleRec, paused, onTogglePause, isRecording, lines, pendingUtterance, pendingWho, partialText, errorMsg, canRecord, onChangeLineSpeaker, onClearTranscript, extractionMode, onChangeExtractionMode }) {
+  const scrollRef = useRef(null);
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+  }, [lines, pendingUtterance, partialText]);
+
+  // Combine the buffered finalised text with the live interim into one growing bubble
+  const liveBubbleText = [pendingUtterance, partialText].filter(Boolean).join(' ').trim();
+
+  return (
+    <div style={{
+      display:'flex', flexDirection:'column', minHeight:0, height:'100%',
+      background:'var(--bg-canvas)',
+      borderRight:'1px solid var(--border-subtle)',
+    }}>
+      <div
+        ref={scrollRef}
+        className="thin-scroll"
+        style={{
+          flex:1, minHeight:0, overflowY:'auto',
+          padding:'18px 24px 12px',
+          display:'flex', flexDirection:'column', gap:16,
+        }}>
+        {errorMsg && (
+          <div style={{
+            background: 'var(--critical-bg)', border: '1px solid #F4B9B4',
+            color: 'var(--critical-600)', padding: '10px 14px', borderRadius: 10,
+            fontSize: 13, fontWeight: 600,
+          }}>{errorMsg}</div>
+        )}
+        {(!isRecording && lines.length === 0 && !errorMsg) && (
+          <div style={{ color: 'var(--text-tertiary)', fontSize: 14, lineHeight: '22px', paddingTop: 24 }}>
+            {canRecord
+              ? 'Tap the red button to begin. Speak naturally in English, Hindi, or mixed. The transcript appears here and is structured on the right.'
+              : 'Deepgram key not configured on server. You can still type the transcript manually in AI Review.'}
+          </div>
+        )}
+        {lines.map((l,i) => (
+          <Bubble
+            key={i}
+            who={l.who || 'doctor'}
+            time={l.t}
+            text={l.text}
+            onChangeSpeaker={onChangeLineSpeaker ? (next) => onChangeLineSpeaker(i, next) : undefined}
+          />
+        ))}
+        {liveBubbleText && (
+          <Bubble who={pendingWho || 'doctor'} time={elapsed} text={liveBubbleText} partial/>
+        )}
+      </div>
+
+      {/* Waveform + record controls */}
+      <div style={{
+        flexShrink:0, padding:'10px 24px 12px',
+        borderTop:'1px solid var(--border-subtle)',
+        background:'var(--bg-surface)',
+      }}>
+        {/* Extraction mode toggle — sits in the bottom-left so the user
+            decides BEFORE recording whether structured facts come out as
+            we go (Live) or only after the recording stops and the full
+            transcript has been cleaned + translated (Final). The toggle
+            is always editable, even mid-recording, but switching off Live
+            mid-recording only stops new live extraction calls — already
+            extracted facts stay until the user clears or stops. */}
+        <div style={{
+          display:'flex', alignItems:'center', gap:10, marginBottom:8,
+          fontSize:11, fontWeight:600, color:'var(--text-tertiary)',
+          letterSpacing:'0.06em', textTransform:'uppercase',
+        }}>
+          <span style={{ marginRight:2 }}>Extraction</span>
+          <span style={{
+            display:'inline-flex', alignItems:'center', borderRadius:999,
+            border:'1px solid var(--border-default)', overflow:'hidden',
+            height:24, background:'var(--bg-canvas)', textTransform:'none', letterSpacing:0,
+          }} title="Live: extract structured facts every few seconds during recording. Final: only extract once, after Stop, from the cleaned full transcript (slower but more accurate).">
+            <button type="button"
+              onClick={() => onChangeExtractionMode && onChangeExtractionMode('live')}
+              style={{
+                border:'none', cursor:'pointer', padding:'0 12px', height:'100%',
+                background: extractionMode === 'live' ? 'var(--ai-text)' : 'transparent',
+                color: extractionMode === 'live' ? '#fff' : 'var(--text-secondary)',
+                fontFamily:'inherit', fontSize:11.5, fontWeight:700, letterSpacing:'0.06em',
+              }}>LIVE</button>
+            <button type="button"
+              onClick={() => onChangeExtractionMode && onChangeExtractionMode('final')}
+              style={{
+                border:'none', cursor:'pointer', padding:'0 12px', height:'100%',
+                background: extractionMode === 'final' ? 'var(--ai-text)' : 'transparent',
+                color: extractionMode === 'final' ? '#fff' : 'var(--text-secondary)',
+                fontFamily:'inherit', fontSize:11.5, fontWeight:700, letterSpacing:'0.06em',
+              }}>FINAL</button>
+          </span>
+          <span style={{ color:'var(--text-tertiary)', fontWeight:500, textTransform:'none', letterSpacing:0, fontSize:11.5 }}>
+            {extractionMode === 'live'
+              ? 'Facts appear as you speak'
+              : 'Facts extracted after Stop, from the cleaned transcript'}
+          </span>
+        </div>
+        {/* Waveform */}
+        <div style={{
+          display:'flex', alignItems:'center', gap:16, marginBottom:10,
+        }}>
+          <div style={{
+            flex:1, height:28, display:'flex', alignItems:'center', gap:2,
+          }}>
+            {Array.from({length:64}).map((_,i) => {
+              const base = 4 + Math.abs(Math.sin(i*0.52 + (i%4)*0.9)) * 20 + (i%9===0?4:0);
+              const live = isRecording && !paused;
+              return (
+                <div key={i} style={{
+                  flex:1, height: base,
+                  background: isRecording ? 'var(--primary-600)' : 'var(--border-default)',
+                  opacity: isRecording ? (0.3 + (i%5)*0.12) : (0.35 + (i%5)*0.08),
+                  borderRadius:2,
+                  transformOrigin:'center',
+                  animation: live ? `barWave ${0.6 + (i%5)*0.12}s ease-in-out infinite` : 'none',
+                  animationDelay: live ? `${(i%7)*0.08}s` : '0s',
+                  transition: 'background-color 200ms ease, opacity 200ms ease',
+                }}/>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={onClearTranscript}
+            disabled={isRecording || (lines.length === 0 && !pendingUtterance && !partialText)}
+            title={isRecording ? 'Stop recording first' : 'Discard the in-memory transcript and start fresh'}
+            style={{
+              fontSize:11, fontWeight:600, color:'var(--text-tertiary)',
+              textTransform:'uppercase', letterSpacing:'0.08em',
+              background:'transparent', border:0, padding:0,
+              cursor: (isRecording || (lines.length === 0 && !pendingUtterance && !partialText)) ? 'default' : 'pointer',
+              fontFamily:'inherit',
+            }}>
+            Input · <span style={{
+              color: (isRecording || (lines.length === 0 && !pendingUtterance && !partialText))
+                ? 'var(--text-tertiary)' : 'var(--verified-text)'
+            }}>Clear</span>
+          </button>
+        </div>
+
+        {/* Controls */}
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:20 }}>
+          {/* Pause */}
+          <button
+            onClick={onTogglePause}
+            aria-label={paused ? 'Resume' : 'Pause'}
+            style={{
+              width:56, height:56, borderRadius:999,
+              background:'var(--bg-surface)', border:'1px solid var(--border-default)',
+              color:'var(--text-primary)', cursor:'pointer',
+              display:'flex', alignItems:'center', justifyContent:'center',
+              fontFamily:'inherit',
+            }}>
+            <HIcon name={paused ? 'play' : 'pause'} size={22} strokeWidth={2}/>
+          </button>
+
+          {/* Stop (big) */}
+          <button
+            onClick={onToggleRec}
+            style={{
+              position:'relative',
+              width:76, height:76, borderRadius:999,
+              background:'var(--recording)', border:'3px solid #fff',
+              color:'#fff', cursor:'pointer', fontFamily:'inherit',
+              display:'flex', alignItems:'center', justifyContent:'center',
+              boxShadow:'0 6px 16px rgba(217,48,37,0.35)',
+              animation: (paused || !isRecording) ? 'none' : 'pulseRing 1.8s ease-out infinite',
+              opacity: isRecording ? 1 : 0.65,
+            }}>
+            {/* Inner stop square */}
+            <span style={{
+              width:22, height:22, borderRadius:4, background:'#fff',
+            }}/>
+          </button>
+
+          {/* Label */}
+          <div style={{ display:'flex', flexDirection:'column', gap:2 }}>
+            <div style={{ fontSize:14, fontWeight:700, color:'var(--recording)', letterSpacing:'0.01em' }}>
+              {!isRecording ? 'Tap red to start recording' : paused ? 'Paused — mic muted · tap pause to resume or red to stop' : 'Recording — tap to stop'}
+            </div>
+            <div style={{ fontSize:12, color:'var(--text-tertiary)', fontWeight:500 }}>
+              Speak naturally · English, Hindi, or mixed
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Right column: live extraction ---------- */
+function ChipAI({ text, justAdded, critical, delay=0 }) {
+  return (
+    <span style={{
+      display:'inline-flex', alignItems:'center', gap:6,
+      height:28, padding:'0 10px',
+      background: critical ? '#FDECEA' : 'var(--bg-surface)',
+      border: `1px solid ${critical ? '#F4B9B4' : 'var(--ai-border)'}`,
+      color: critical ? 'var(--critical-600)' : 'var(--ai-text)',
+      fontSize:13, fontWeight:600, borderRadius:999,
+      letterSpacing:'0.005em', whiteSpace:'nowrap',
+      animation: justAdded ? `justAdded 1.8s ease-out ${delay}s both` : 'none',
+    }}>
+      {critical && <HIcon name="plus-circle" size={13} strokeWidth={2.25}/>}
+      {text}
+    </span>
+  );
+}
+
+function ExtractionCard({ icon, title, chips, count }) {
+  return (
+    <div style={{
+      background:'var(--ai-bg)',
+      border:'1px solid var(--border-subtle)',
+      borderLeft:'4px solid var(--ai-border)',
+      borderRadius:12,
+      padding:'14px 16px',
+    }}>
+      <div style={{
+        display:'flex', alignItems:'center', justifyContent:'space-between',
+        gap:10, marginBottom:10,
+      }}>
+        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+          <HIcon name={icon} size={16} color="var(--ai-text)" strokeWidth={2}/>
+          <div style={{ fontSize:14, fontWeight:700, color:'var(--ai-text)', letterSpacing:'0.005em' }}>
+            {title}
+          </div>
+        </div>
+        <div style={{
+          fontSize:11, fontWeight:700, color:'var(--ai-text)',
+          background:'var(--ai-chip-bg)', padding:'2px 7px', borderRadius:999,
+          letterSpacing:'0.04em',
+        }}>{count}</div>
+      </div>
+      <div style={{ display:'flex', flexWrap:'wrap', gap:6 }}>
+        {chips.map((c,i) => <ChipAI key={i} {...c}/>)}
+      </div>
+    </div>
+  );
+}
+
+function chipText(x) {
+  if (!x) return '';
+  if (typeof x === 'string') return x;
+  if (x.text) return x.text;
+  const name = x.name || x.drug || x.label || '';
+  const val = x.value != null ? String(x.value) + (x.unit ? ' ' + x.unit : '') : '';
+  const dose = [x.dose, x.frequency].filter(Boolean).join(' ');
+  return [name, val || dose].filter(Boolean).join(' · ');
+}
+
+function ExtractionColumn({ extraction, status, extractionMode }) {
+  const ex = extraction || {};
+  const groups = [
+    { key:'symptoms',    title:'Symptoms',            icon:'activity',     items: ex.symptoms },
+    { key:'vitals',      title:'Vitals mentioned',    icon:'thermometer',  items: ex.vitals },
+    { key:'medications', title:'Medication changes',  icon:'pill',         items: ex.medications },
+    { key:'plan',        title:'Plan',                icon:'clipboard',    items: ex.plan },
+  ];
+  const anyContent = groups.some((g) => Array.isArray(g.items) && g.items.length);
+  const isFinalMode = extractionMode === 'final';
+
+  return (
+    <div style={{
+      display:'flex', flexDirection:'column', minHeight:0, height:'100%',
+      background:'var(--bg-canvas)',
+    }}>
+      <div style={{
+        padding:'16px 22px 12px',
+        borderBottom:'1px solid var(--border-subtle)',
+        flexShrink:0,
+      }}>
+        <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4 }}>
+          <HIcon name="sparkles" size={18} color="var(--ai-text)" strokeWidth={2}/>
+          <div style={{ fontSize:18, fontWeight:700, color:'var(--ai-text)', letterSpacing:'-0.005em' }}>
+            {isFinalMode ? 'Clinical extraction' : 'Live clinical extraction'}
+          </div>
+          <div style={{
+            display:'inline-flex', alignItems:'center', gap:4,
+            marginLeft:4, padding:'2px 8px', height:20,
+            background:'var(--ai-chip-bg)', color:'var(--ai-text)',
+            borderRadius:999, fontSize:11, fontWeight:700, letterSpacing:'0.04em',
+          }}>
+            <span style={{
+              width:6, height:6, borderRadius:'50%', background:'var(--ai-text)',
+              animation: isFinalMode ? 'none' : 'pulseRec 1.4s ease-in-out infinite',
+            }}/>
+            {isFinalMode ? 'AFTER STOP'
+              : status === 'working' ? 'EXTRACTING'
+              : status === 'error' ? 'OFFLINE' : 'LIVE'}
+          </div>
+        </div>
+        <div style={{ fontSize:13, fontStyle:'italic', color:'var(--text-tertiary)', fontWeight:400 }}>
+          {isFinalMode
+            ? 'Facts will be extracted from the cleaned full transcript when you stop.'
+            : status === 'error'
+              ? 'OpenAI key not configured or unreachable — you can edit facts in AI Review.'
+              : anyContent
+                ? 'Facts structured from what you said. Editable in AI Review before sign-off.'
+                : 'Waiting for speech to arrive…'}
+        </div>
+      </div>
+
+      <div className="thin-scroll" style={{
+        flex:1, minHeight:0, overflowY:'auto',
+        padding:'14px 22px',
+        display:'flex', flexDirection:'column', gap:12,
+      }}>
+        {groups.map((g) => (
+          Array.isArray(g.items) && g.items.length ? (
+            <ExtractionCard
+              key={g.key}
+              icon={g.icon}
+              title={g.title}
+              count={String(g.items.length)}
+              chips={g.items.map((it) => ({ text: chipText(it) }))}
+            />
+          ) : null
+        ))}
+        {!anyContent && (
+          <div style={{
+            padding:'18px', border:'1px dashed var(--border-default)', borderRadius:12,
+            fontSize:13, color:'var(--text-tertiary)',
+          }}>
+            {isFinalMode
+              ? 'In Final mode the right column stays empty during recording. The whole conversation is cleaned and re-extracted in one shot when you press Stop, then it lands in AI Review.'
+              : 'No facts extracted yet. Speak clearly — mention symptoms, vitals, meds, or plan items.'}
+          </div>
+        )}
+      </div>
+
+      <div style={{
+        padding:'10px 22px 14px',
+        borderTop:'1px solid var(--border-subtle)',
+        flexShrink:0, background:'var(--bg-surface)',
+      }}>
+        <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+          <div style={{
+            width:22, height:22, borderRadius:999,
+            background:'var(--ai-chip-bg)', color:'var(--ai-text)',
+            display:'flex', alignItems:'center', justifyContent:'center', flex:'none',
+          }}>
+            <HIcon name="sparkles" size={12} strokeWidth={2.25}/>
+          </div>
+          <div style={{ fontSize:12, lineHeight:'16px', color:'var(--ai-text)', fontWeight:500 }}>
+            Stop recording to review, edit, and sign this event.
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- App ---------- */
+function speakerFromDg(words) {
+  if (!Array.isArray(words) || !words.length) return 'doctor';
+  const s = words[0].speaker;
+  if (s == null) return 'doctor';
+  return s % 3 === 0 ? 'doctor' : s % 3 === 1 ? 'patient' : 'nurse';
+}
+
+function fmtClock(s) {
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return mm + ':' + ss;
+}
+
+function App() {
+  const LIVE_KEY = `healther.liveCapture.${PATIENT_ID}`;
+
+  const [elapsed, setElapsed] = useState('00:00');
+  const [paused, setPaused] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [lines, setLines] = useState([]);      // [{ who, t, text }] — committed on speech_final
+  const [pendingUtterance, setPendingUtterance] = useState('');  // accumulating is_final segments
+  const [pendingWho, setPendingWho] = useState('doctor');
+  const [partial, setPartial] = useState('');  // interim only
+  const [errorMsg, setErrorMsg] = useState('');
+  const [header, setHeader] = useState(null);
+  const [extraction, setExtraction] = useState(null);
+  const [extractionStatus, setExtractionStatus] = useState('idle');
+  // 'live'  = poll /ai/extract every few seconds during recording so the
+  //           right column populates as the doctor speaks.
+  // 'final' = no live extraction; on Stop we hand the full transcript to
+  //           /ai/extract-final (cleanup + re-extract) and AI Review shows
+  //           a non-blocking "populating…" placeholder while that runs.
+  // The choice is sticky per-device so a doctor's preference survives
+  // navigation between patients.
+  const [extractionMode, setExtractionModeRaw] = useState(() => {
+    try {
+      const v = localStorage.getItem('healther.extractionMode');
+      return v === 'final' ? 'final' : 'live';
+    } catch { return 'live'; }
+  });
+  const setExtractionMode = (m) => {
+    setExtractionModeRaw(m);
+    try { localStorage.setItem('healther.extractionMode', m); } catch {}
+  };
+  const [canRecord, setCanRecord] = useState(true);
+  const [confidenceAvg, setConfidenceAvg] = useState(null);
+  const [encounterId, setEncounterId] = useState(null);
+  const [displayName, setDisplayName] = useState(null);
+  const [mrn, setMrn] = useState(null);
+
+  const sttRef = useRef(null);
+  const startSecRef = useRef(0);
+  const linesRef = useRef([]);
+  linesRef.current = lines;
+  const pendingRef = useRef({ text: '', who: 'doctor', startedAt: '00:00' });
+  const lastExtractLenRef = useRef(0);
+  const extractTimerRef = useRef(null);
+  const confRef = useRef({ sum: 0, n: 0 });
+  const persistTimerRef = useRef(null);
+  const restoredRef = useRef(false);
+  // Tracks the freshest extraction object so the Stop handler can hand the
+  // up-to-date chips to AI Review without waiting for React to flush state.
+  const lastExtractionRef = useRef(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (!data) return;
+        setHeader(data.header || null);
+        if (data.encounter?.id) setEncounterId(data.encounter.id);
+        if (data.header?.displayName) setDisplayName(data.header.displayName);
+        if (data.header?.mrn) setMrn(data.header.mrn);
+      })
+      .catch(() => {});
+    fetch(`${API_BASE}/api/v1/health`).then((r) => r.json()).then((h) => {
+      if (!h.deepgram) setCanRecord(false);
+    }).catch(() => {});
+
+    // Restore in-progress capture from previous tab visit (never auto-restart mic).
+    function restoreFromStorage() {
+      try {
+        const raw = localStorage.getItem(LIVE_KEY);
+        if (!raw) return false;
+        const saved = JSON.parse(raw);
+        if (!saved || !Array.isArray(saved.lines)) return false;
+        setLines(saved.lines);
+        linesRef.current = saved.lines;
+        if (saved.extraction) setExtraction(saved.extraction);
+        if (saved.pendingUtterance) {
+          setPendingUtterance(saved.pendingUtterance);
+          setPendingWho(saved.pendingWho || 'doctor');
+          pendingRef.current = {
+            text: saved.pendingUtterance,
+            who: saved.pendingWho || 'doctor',
+            startedAt: saved.pendingStartedAt || '00:00',
+          };
+        } else {
+          setPendingUtterance('');
+          pendingRef.current = { text: '', who: 'doctor', startedAt: '00:00' };
+        }
+        if (typeof saved.durationSec === 'number') {
+          startSecRef.current = saved.durationSec;
+          setElapsed(fmtClock(saved.durationSec));
+        }
+        if (typeof saved.confidenceAvg === 'number') setConfidenceAvg(saved.confidenceAvg);
+        restoredRef.current = true;
+        return true;
+      } catch (_) { return false; }
+    }
+    restoreFromStorage();
+
+    // Listen for shell-broadcast refreshes (e.g. patient switch, AI Review
+    // returning the user here via "Continue recording").
+    const onMsg = (ev) => {
+      const m = ev.data;
+      if (!m || typeof m !== 'object') return;
+      if (m.type === 'healther:refresh' && !isRecording) {
+        // Re-read any draft AI Review wrote back so the next take appends to
+        // it, and re-fetch the header in case patient/practitioner changed.
+        restoreFromStorage();
+        fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`)
+          .then((r) => r.ok ? r.json() : null)
+          .then((data) => { if (data?.header) setHeader(data.header); })
+          .catch(() => {});
+      }
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  // Persist working state to localStorage on every change so switching tabs doesn't lose it.
+  useEffect(() => {
+    if (persistTimerRef.current) clearTimeout(persistTimerRef.current);
+    persistTimerRef.current = setTimeout(() => {
+      try {
+        const payload = {
+          patientId: PATIENT_ID, displayName, mrn, encounterId,
+          lines: linesRef.current,
+          pendingUtterance: pendingRef.current.text || '',
+          pendingWho: pendingRef.current.who || 'doctor',
+          pendingStartedAt: pendingRef.current.startedAt || '00:00',
+          extraction, durationSec: startSecRef.current,
+          confidenceAvg, updatedAt: new Date().toISOString(),
+        };
+        if (linesRef.current.length === 0 && !pendingRef.current.text && !extraction) {
+          // nothing to save — drop the key so AI Review doesn't see stale data
+          localStorage.removeItem(LIVE_KEY);
+        } else {
+          localStorage.setItem(LIVE_KEY, JSON.stringify(payload));
+        }
+      } catch (_) {}
+    }, 250);
+    return () => persistTimerRef.current && clearTimeout(persistTimerRef.current);
+  }, [lines, pendingUtterance, extraction, confidenceAvg, displayName, mrn, encounterId]);
+
+  useEffect(() => {
+    try { window.parent && window.parent.postMessage({ type: 'healther:recording-state', recording: isRecording, elapsed }, '*'); } catch (_) {}
+  }, [isRecording, elapsed]);
+
+  useEffect(() => {
+    if (paused || !isRecording) return;
+    const id = setInterval(() => {
+      startSecRef.current += 1;
+      setElapsed(fmtClock(startSecRef.current));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [paused, isRecording]);
+
+  // Honor pause/resume on the actual mic + stream. Without this, "Paused"
+  // was a UI fiction — Deepgram kept receiving audio and the consent banner
+  // misrepresented what the device was doing.
+  useEffect(() => {
+    if (!isRecording || !sttRef.current) return;
+    if (paused) {
+      try { sttRef.current.pause?.(); } catch (_) {}
+    } else {
+      try { sttRef.current.resume?.(); } catch (_) {}
+    }
+  }, [paused, isRecording]);
+
+  function joinedTranscript() {
+    const committed = linesRef.current.map((l) => l.text).join(' ');
+    const buffered = pendingRef.current.text || '';
+    return [committed, buffered].filter(Boolean).join(' ').trim();
+  }
+
+  function flushPendingUtterance(force = false) {
+    const text = (pendingRef.current.text || '').trim();
+    if (!text) return;
+    const who = pendingRef.current.who || 'doctor';
+    const t = pendingRef.current.startedAt || fmtClock(startSecRef.current);
+    setLines((prev) => [...prev, { who, t, text }]);
+    pendingRef.current = { text: '', who: 'doctor', startedAt: '00:00' };
+    setPendingUtterance('');
+  }
+
+  async function runExtractionIfDue() {
+    const joined = joinedTranscript();
+    if (joined.length - lastExtractLenRef.current < 60) return;
+    lastExtractLenRef.current = joined.length;
+    setExtractionStatus('working');
+    try {
+      const r = await fetch(`${API_BASE}/api/v1/ai/extract`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          transcript: joined, patientId: PATIENT_ID, displayName, mrn,
+          encounterId, audit: true,
+        }),
+      });
+      if (r.status === 503) { setExtractionStatus('error'); return; }
+      // Any non-2xx (500, 429, network glitch parsed as JSON error) must be
+      // surfaced as 'error' so the LIVE chip flips to OFFLINE — previously
+      // these silently fell through to 'idle' and the UI looked healthy.
+      if (!r.ok) { setExtractionStatus('error'); return; }
+      const j = await r.json();
+      if (j && j.extraction) {
+        setExtraction(j.extraction);
+        lastExtractionRef.current = j.extraction;
+        setExtractionStatus('idle');
+      } else {
+        setExtractionStatus('error');
+      }
+    } catch (e) {
+      setExtractionStatus('error');
+    }
+  }
+
+  useEffect(() => {
+    // Only poll the live-extraction endpoint when the user opted into Live.
+    // In Final mode we keep the right column quiet and surface a single
+    // post-stop extraction inside AI Review instead.
+    if (!isRecording || extractionMode !== 'live') {
+      if (extractTimerRef.current) clearInterval(extractTimerRef.current);
+      return;
+    }
+    extractTimerRef.current = setInterval(runExtractionIfDue, 6000);
+    return () => clearInterval(extractTimerRef.current);
+  }, [isRecording, extractionMode]);
+
+  const toggleRec = async () => {
+    if (isRecording) {
+      try { sttRef.current?.stop?.(); } catch (_) {}
+      sttRef.current = null;
+      setIsRecording(false);
+      // Commit any in-flight utterance buffer before handing off
+      flushPendingUtterance(true);
+      setPartial('');
+      // In Live mode we run the standard /ai/extract one last time so the
+      // handoff carries the freshest live snapshot. In Final mode we skip
+      // the live pass entirely — AI Review will request /extract-final
+      // itself and show a populating placeholder while that runs.
+      if (extractionMode === 'live') {
+        await runExtractionIfDue();
+      }
+      const joined = joinedTranscript();
+      if (joined.length === 0) {
+        setErrorMsg('No speech captured. Try again or type manually in AI Review.');
+        return;
+      }
+      try {
+        window.parent && window.parent.postMessage({
+          type: 'healther:capture-ready',
+          from: 'record',
+          payload: {
+            transcript: joined,
+            lines: linesRef.current,
+            // In Final mode we send no extraction — AI Review reads
+            // requestedExtractionMode and runs /extract-final itself,
+            // showing a non-blocking populating state on the empty cards.
+            extraction: extractionMode === 'final'
+              ? null
+              : (lastExtractionRef.current || extraction),
+            extractionSource: extractionMode === 'final' ? 'pending-final' : 'live',
+            // Tells AI Review which pathway the doctor chose so its own
+            // Live ↔ Full toggle starts in the right position.
+            requestedExtractionMode: extractionMode === 'final' ? 'full' : 'live',
+            encounterId,
+            durationSec: startSecRef.current,
+            patientId: PATIENT_ID,
+            displayName,
+            mrn,
+            // Audio for live capture is streamed direct browser→Deepgram and
+            // is not yet persisted as a Media resource (BACKLOG.md §1).
+            // Keep the field present so AI Review and downstream consumers
+            // see a uniform payload shape vs the upload path.
+            sourceRefs: [],
+            sttConfidenceAvg: confRef.current.n ? confRef.current.sum / confRef.current.n : null,
+          },
+        }, '*');
+      } catch (_) {}
+      return;
+    }
+
+    // Starting a fresh recording — but keep restored content if user is
+    // continuing an in-progress session and the buffer has data.
+    setErrorMsg('');
+    setPartial('');
+    if (!restoredRef.current || linesRef.current.length === 0) {
+      setLines([]);
+      setExtraction(null);
+      pendingRef.current = { text: '', who: 'doctor', startedAt: '00:00' };
+      setPendingUtterance('');
+      lastExtractLenRef.current = 0;
+      startSecRef.current = 0;
+      setElapsed('00:00');
+      confRef.current = { sum: 0, n: 0 };
+      setConfidenceAvg(null);
+    } else {
+      // Continuing — keep elapsed where it left off, but extraction debounce restarts.
+      lastExtractLenRef.current = joinedTranscript().length;
+    }
+    restoredRef.current = false;
+
+    try {
+      const stt = await startStreamingStt({
+        onMessage: (msg) => {
+          // Deepgram may send VAD / metadata / utterance-end frames without a transcript.
+          if (msg?.type === 'UtteranceEnd') {
+            flushPendingUtterance(true);
+            return;
+          }
+          const alt = msg?.channel?.alternatives?.[0];
+          const transcript = alt?.transcript || '';
+
+          // Track confidence on every is_final segment, even if we don't commit it as a line.
+          if (msg?.is_final && typeof alt?.confidence === 'number' && !Number.isNaN(alt.confidence)) {
+            confRef.current.sum += alt.confidence;
+            confRef.current.n += 1;
+            setConfidenceAvg(confRef.current.sum / confRef.current.n);
+          }
+
+          if (!transcript) return;
+          const who = speakerFromDg(alt.words);
+
+          if (msg.is_final) {
+            // Append this finalised segment to the current utterance buffer.
+            const previousText = pendingRef.current.text || '';
+            const newText = previousText ? `${previousText} ${transcript}`.replace(/\s+/g, ' ').trim() : transcript;
+            // Keep the "started at" stamp from the first segment, set who from the latest segment.
+            const startedAt = pendingRef.current.startedAt && pendingRef.current.text
+              ? pendingRef.current.startedAt
+              : fmtClock(startSecRef.current);
+            pendingRef.current = { text: newText, who, startedAt };
+            setPendingUtterance(newText);
+            setPendingWho(who);
+            setPartial(''); // interim is now superseded by the finalised segment
+
+            if (msg.speech_final) {
+              flushPendingUtterance(true);
+            }
+          } else {
+            // Interim — show as italic caret on top of any accumulated buffer.
+            setPartial(transcript);
+          }
+        },
+        onError: (e) => setErrorMsg('Streaming error: ' + (e?.message || 'unknown')),
+        onClose: ({ reason }) => {
+          // Mid-stream disconnect: tear down local state so the UI stops
+          // claiming to record. Without this the red banner stayed up while
+          // Deepgram had already dropped the connection.
+          setErrorMsg('Connection to Deepgram lost (' + (reason || 'unknown') + '). Stop and try again.');
+          try { sttRef.current?.stop?.(); } catch (_) {}
+          sttRef.current = null;
+          setIsRecording(false);
+          setPaused(false);
+          setPartial('');
+        },
+      });
+      sttRef.current = stt;
+      setIsRecording(true);
+    } catch (e) {
+      if (e?.name === 'NotAllowedError' || String(e?.message).includes('denied')) {
+        setErrorMsg('Microphone access denied. Allow the mic and try again.');
+      } else if (String(e?.message).includes('token')) {
+        setErrorMsg('Deepgram key not configured on server. Record is disabled — you can still type in AI Review.');
+        setCanRecord(false);
+      } else {
+        setErrorMsg('Could not start recording: ' + (e?.message || 'unknown'));
+      }
+    }
+  };
+
+  // Inline correction for committed lines. Clinicians can click the pencil
+  // on any speaker bubble to cycle doctor → patient → nurse if Deepgram's
+  // diarization indices were wrong.
+  function changeLineSpeaker(idx, next) {
+    setLines((prev) => prev.map((l, i) => (i === idx ? { ...l, who: next } : l)));
+  }
+
+  // Clear the in-memory transcript and persisted snapshot. Disabled while
+  // recording; otherwise it lets a clinician throw away a botched take and
+  // start fresh without leaving the screen.
+  function clearTranscript() {
+    if (isRecording) return;
+    setLines([]);
+    setExtraction(null);
+    setPendingUtterance('');
+    pendingRef.current = { text: '', who: 'doctor', startedAt: '00:00' };
+    lastExtractLenRef.current = 0;
+    lastExtractionRef.current = null;
+    startSecRef.current = 0;
+    setElapsed('00:00');
+    confRef.current = { sum: 0, n: 0 };
+    setConfidenceAvg(null);
+    setErrorMsg('');
+    setPartial('');
+    try { localStorage.removeItem(LIVE_KEY); } catch (_) {}
+  }
+
+  return (
+    <>
+      <PatientHeaderCompact header={header}/>
+      {isRecording && <RecordingBanner elapsed={elapsed} confidenceAvg={confidenceAvg} />}
+      <div style={{
+        flex:1, minHeight:0, display:'grid',
+        gridTemplateColumns:'60fr 40fr',
+      }}>
+        <TranscriptColumn
+          elapsed={elapsed}
+          paused={paused}
+          onTogglePause={() => setPaused((p) => !p)}
+          onToggleRec={toggleRec}
+          isRecording={isRecording}
+          lines={lines}
+          pendingUtterance={pendingUtterance}
+          pendingWho={pendingWho}
+          partialText={partial}
+          errorMsg={errorMsg}
+          canRecord={canRecord}
+          onChangeLineSpeaker={changeLineSpeaker}
+          onClearTranscript={clearTranscript}
+          extractionMode={extractionMode}
+          onChangeExtractionMode={setExtractionMode}
+        />
+        <ExtractionColumn extraction={extraction} status={extractionStatus} extractionMode={extractionMode}/>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

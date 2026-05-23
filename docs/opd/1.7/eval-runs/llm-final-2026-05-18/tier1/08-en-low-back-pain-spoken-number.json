@@ -1,0 +1,1421 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-eval-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier1"
+  ],
+  "elapsedMs": 26864.9,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 26864.83,
+    "byTier": {
+      "tier1": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 26864.83,
+        "prompts": 0,
+        "blocked": 0,
+        "deferred": 1
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "en-low-back-pain-spoken-number",
+        "tier": "tier1",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": [
+          "spoken phone number and age are not normalized in heuristic mode"
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "en-low-back-pain-spoken-number",
+      "title": "English low back pain with spoken-number age",
+      "lang": "en",
+      "garbleLevel": "medium",
+      "tier": "tier1",
+      "elapsedMs": 26864.83,
+      "labElapsedMs": 26864.41,
+      "inputChars": 505,
+      "promptSummary": {
+        "suggested": 0,
+        "deferred": 1,
+        "blocked": 0,
+        "skippedNoGap": 4,
+        "repeated": 0
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 137,
+          "transcript": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+          "elapsedMs": 0.03,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "covered-by-upcoming-script-step",
+            "deferredTo": {
+              "step": 2,
+              "title": "Problem details",
+              "reason": "Step 2 already asks about pain."
+            },
+            "safety": "not-needed",
+            "language": "en",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 116,
+          "transcript": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+          "elapsedMs": 0.05,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "en",
+            "step": 2,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 73,
+          "transcript": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "en",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 92,
+          "transcript": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 83,
+          "transcript": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 15,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "David",
+          "forty eight",
+          "lower back pain",
+          "ten days",
+          "ibuprofen",
+          "amlodipine",
+          "Desk job"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "David",
+            "captured": true
+          },
+          {
+            "expected": "forty eight",
+            "captured": true
+          },
+          {
+            "expected": "lower back pain",
+            "captured": true
+          },
+          {
+            "expected": "ten days",
+            "captured": true
+          },
+          {
+            "expected": "ibuprofen",
+            "captured": true
+          },
+          {
+            "expected": "amlodipine",
+            "captured": true
+          },
+          {
+            "expected": "Desk job",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": [
+          "spoken phone number and age are not normalized in heuristic mode"
+        ]
+      },
+      "captured": {
+        "textHits": [
+          "David",
+          "forty eight",
+          "lower back pain",
+          "ten days",
+          "ibuprofen",
+          "amlodipine",
+          "Desk job"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "David",
+            "captured": true
+          },
+          {
+            "expected": "forty eight",
+            "captured": true
+          },
+          {
+            "expected": "lower back pain",
+            "captured": true
+          },
+          {
+            "expected": "ten days",
+            "captured": true
+          },
+          {
+            "expected": "ibuprofen",
+            "captured": true
+          },
+          {
+            "expected": "amlodipine",
+            "captured": true
+          },
+          {
+            "expected": "Desk job",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain."
+          },
+          {
+            "step": 2,
+            "transcript": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down."
+          },
+          {
+            "step": 3,
+            "transcript": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc."
+          },
+          {
+            "step": 4,
+            "transcript": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy."
+          },
+          {
+            "step": 5,
+            "transcript": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends."
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02627,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 0,
+        "provenanceCounts": {
+          "organic": 6
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "David Fernandes",
+          "age": "forty eight years",
+          "sex": null,
+          "phone": "nine eight six seven zero five five four three two",
+          "locality": null,
+          "text": "David Fernandes · forty eight years · nine eight six seven zero five five four three two",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "David Fernandes",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "forty eight years",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "phone",
+              "value": "nine eight six seven zero five five four three two",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Lower back pain",
+          "doctor": "Lower back pain",
+          "patient": "I came for lower back pain.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Lower back pain",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "doctor",
+              "value": "Lower back pain",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "patient",
+              "value": "I came for lower back pain.",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "The patient reports pain that started ten days ago after lifting a suitcase. The pain is rated seven out of ten and worsens with bending and sitting for long periods. It improves when lying down.",
+          "structured": {
+            "onset": "ten days ago",
+            "location": null,
+            "character": null,
+            "severity": "seven by ten",
+            "duration": null,
+            "aggravating": "bending and sitting long",
+            "relieving": "lying down",
+            "associated": null,
+            "timing": null
+          },
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "ten days ago",
+              "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.severity",
+              "value": "seven by ten",
+              "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.aggravating",
+              "value": "bending and sitting long",
+              "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.relieving",
+              "value": "lying down",
+              "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "no allergy",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "mild hypertension",
+              "since": null,
+              "status": "active"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "mild hypertension",
+              "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "ibuprofen",
+              "dose": null,
+              "frequency": "sometimes after food",
+              "indication": null
+            },
+            {
+              "name": "amlodipine",
+              "dose": "5 mg",
+              "frequency": "morning",
+              "indication": "BP"
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "ibuprofen",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].frequency",
+              "value": "sometimes after food",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].name",
+              "value": "amlodipine",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].dose",
+              "value": "5 mg",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].frequency",
+              "value": "morning",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].indication",
+              "value": "BP",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "brother",
+              "condition": "slip disc"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "brother",
+              "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "slip disc",
+              "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": null,
+          "alcohol": "weekends",
+          "exercise": "no exercise",
+          "sleep": "okay six hours",
+          "diet": null,
+          "work": "Desk job, sitting eight hours",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "alcohol",
+              "value": "weekends",
+              "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "exercise",
+              "value": "no exercise",
+              "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "okay six hours",
+              "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "Desk job, sitting eight hours",
+              "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "David Fernandes",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "forty eight years",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "phone",
+            "value": "nine eight six seven zero five five four three two",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Lower back pain",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Lower back pain",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "I came for lower back pain.",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Name is David Fernandes, I am forty eight years old, mobile nine eight six seven zero five five four three two, came for lower back pain.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "ten days ago",
+            "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.severity",
+            "value": "seven by ten",
+            "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.aggravating",
+            "value": "bending and sitting long",
+            "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.relieving",
+            "value": "lying down",
+            "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Started ten days ago after lifting a suitcase, pain seven by ten, worse bending and sitting long, better lying down.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "mild hypertension",
+            "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "ibuprofen",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].frequency",
+            "value": "sometimes after food",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].name",
+            "value": "amlodipine",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].dose",
+            "value": "5 mg",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].frequency",
+            "value": "morning",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].indication",
+            "value": "BP",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Taking ibuprofen tablet sometimes after food, BP tablet amlodipine 5 mg morning, no allergy.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "brother",
+            "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "slip disc",
+            "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "No diabetes, BP yes mild hypertension, no surgery. Brother had slip disc.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "alcohol",
+            "value": "weekends",
+            "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "exercise",
+            "value": "no exercise",
+            "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "okay six hours",
+            "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "Desk job, sitting eight hours",
+            "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Desk job, sitting eight hours, no exercise, sleep okay six hours, alcohol weekends.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 5,
+          "chief_complaint": 5,
+          "history_present_illness": 6,
+          "allergies": 2,
+          "past_conditions": 3,
+          "current_medications": 8,
+          "family_history": 4,
+          "lifestyle": 6,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          },
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "Clinical sense checks passed for this lab run."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 127,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 1027,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 827,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02627,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier1",
+        "reason": "no-safe-gap-detected",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted"
+      }
+    }
+  ]
+}

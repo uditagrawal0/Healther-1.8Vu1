@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280">
+  <title>Healther IPD — Bedside workspace</title>
+  <link rel="stylesheet" href="../../colors_and_type.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0F1F2C; font-family: var(--font-sans); color: #e8edf2; }
+    .shell { display: flex; flex-direction: column; height: 100vh; }
+
+    /* ------------------------------------------------------------------
+     * Topbar
+     * ------------------------------------------------------------------
+     * The bar is organised as three groups (Capture · Views · Session)
+     * separated by 1px dividers, plus a right-aligned cluster. Spacing
+     * follows the 8px grid (--sp-* tokens):
+     *   • intra-group:   6px (var(--sp-1)+2) between buttons in a group
+     *   • group-label → first button: 8px (--sp-2)
+     *   • inter-group:   16px (--sp-4) on each side of a divider
+     *   • right cluster: 10px between pills (just enough breathing room)
+     * The parent has NO gap so every space is explicit and predictable.
+     * ------------------------------------------------------------------ */
+    .topbar {
+      flex: none; display: flex; align-items: center; gap: 0;
+      padding: var(--sp-2) var(--sp-4);
+      background: #141b23; border-bottom: 1px solid #2a3440;
+      /* Clip horizontal overflow at narrow widths so the bar never wraps,
+       * but keep vertical overflow visible so absolutely-positioned popovers
+       * (practitioner dropdown, etc.) can escape downward. */
+      overflow-x: clip;
+      overflow-y: visible;
+      position: relative;
+      z-index: 50;
+    }
+    .topbar-group {
+      display: inline-flex; align-items: center; gap: 6px;
+      flex: none;
+    }
+    .group-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #6f7b87; margin-right: var(--sp-2);
+      flex: none;
+    }
+    .group-label + .group-label { margin-left: 0; }
+    .tab {
+      height: 34px; padding: 0 var(--sp-3); border-radius: 8px;
+      border: 1px solid #2f3a46;
+      background: #1b232d; color: #d5dde5;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap; flex: none;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .tab:hover { background: #263040; border-color: #3d4a5c; }
+    .tab[aria-pressed="true"] { background: var(--primary-600); border-color: var(--primary-600); color: #fff; }
+    .tab.lock { background: #2a1f1f; border-color: #4a2a2a; color: #f5b8b3; }
+    .tab.lock:hover { background: #3a2828; }
+    .tab.end { background: #3a1f1f; border-color: #6b2a2a; color: #ffc6c0; }
+    .tab.end:hover { background: #4a2828; }
+
+    /* Tiny icon-only home button anchored to the far-left of the topbar so
+     * the demoer can always pop back to the OPD/IPD selector in one tap
+     * without having to End-session or lock. Sized the same as the other
+     * 34px tabs but square so it visually reads as a chrome control rather
+     * than a workspace action. */
+    .home-btn {
+      flex: none; height: 34px; width: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 8px; border: 1px solid #2f3a46;
+      background: #1b232d; color: #d5dde5; cursor: pointer;
+      margin-right: var(--sp-3); padding: 0;
+      text-decoration: none; font-family: inherit;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .home-btn:hover { background: #263040; border-color: #3d4a5c; color: #f0f4f8; }
+    .home-btn svg { display: block; }
+
+    /* Patient pill on the topbar — text-only, name only.
+     * The bound patient's slug / id stays accessible via the pill's `title`
+     * (hover) attribute. We deliberately drop the avatar and the secondary id
+     * line because the name alone identifies the patient and keeps the bar
+     * compact enough to leave room for the practitioner picker and clock. */
+    .patient-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 30px; padding: 0 10px; border-radius: 999px;
+      background: #1b232d; border: 1px solid #2f3a46;
+      color: #e8edf2; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+      flex: none;
+      cursor: default;
+    }
+    .patient-pill .pid-name {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      min-width: 0; flex: none;
+    }
+
+    /* End-session confirmation modal */
+    .end-modal-bg {
+      position: fixed; inset: 0; background: rgba(15, 31, 44, 0.65);
+      display: none; align-items: center; justify-content: center; z-index: 200;
+      backdrop-filter: blur(2px);
+    }
+    .end-modal-bg.open { display: flex; }
+    .end-modal {
+      width: 480px; max-width: calc(100vw - 32px);
+      background: #fff; color: #0F1F2C;
+      border-radius: 16px; padding: 24px 26px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+      font-family: var(--font-sans, system-ui);
+    }
+    .end-modal h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .end-modal p { margin: 0 0 14px; font-size: 13px; color: #4A5968; }
+    .end-modal .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 6px; margin: 12px 0 18px;
+      padding: 10px 12px; border-radius: 10px;
+      background: #F3F5F7; border: 1px solid #E3E8ED;
+    }
+    .end-modal .stats .stat .num { font-size: 16px; font-weight: 700; color: #0F1F2C; }
+    .end-modal .stats .stat .lbl { font-size: 10px; font-weight: 600; color: #7A8896; text-transform: uppercase; letter-spacing: 0.06em; }
+    .end-modal label { display: block; font-size: 11px; font-weight: 600; color: #7A8896; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .end-modal textarea {
+      width: 100%; box-sizing: border-box; min-height: 70px;
+      padding: 8px 10px; border-radius: 8px; border: 1px solid #CDD5DD;
+      font-family: inherit; font-size: 13px; resize: vertical; color: #0F1F2C;
+      background: #fff;
+    }
+    .end-modal textarea:focus { outline: none; border-color: var(--primary-600); }
+    .end-modal .actions {
+      display: flex; gap: 10px; margin-top: 18px;
+    }
+    .end-modal .actions button {
+      flex: 1; height: 40px; border-radius: 10px;
+      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .end-modal .actions .cancel { background: #fff; border-color: #CDD5DD; color: #4A5968; }
+    .end-modal .actions .cancel:hover { background: #F3F5F7; }
+    .end-modal .actions .confirm { background: #C8342B; color: #fff; }
+    .end-modal .actions .confirm:hover { filter: brightness(1.04); }
+    .end-modal .actions .confirm:disabled { opacity: 0.6; cursor: wait; }
+    .end-modal .err { color: #C8342B; font-size: 12px; font-weight: 600; margin-top: 8px; }
+
+    .divider {
+      width: 1px; height: 24px; background: #2a3440;
+      margin: 0 var(--sp-3); flex: none;
+    }
+
+    .topbar .right {
+      margin-left: auto;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding-left: var(--sp-2);
+      flex: 0 1 auto; min-width: 0;
+    }
+    .topbar .right > * { flex: none; }
+    .clock {
+      display: inline-flex; flex-direction: column;
+      padding: 4px 10px; border-radius: 8px;
+      background: #1b232d; border: 1px solid #2f3a46;
+      line-height: 1.1; min-width: 0; flex: none;
+    }
+    .clock .time {
+      font-size: 13px; font-weight: 700; color: #e8edf2;
+      font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+    }
+    .clock .date {
+      font-size: 9px; font-weight: 600; color: #8b99a7;
+      text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px;
+      white-space: nowrap;
+    }
+    .status {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 30px; padding: 0 10px; border-radius: 999px;
+      background: #1b232d; border: 1px solid #2f3a46;
+      font-size: 11px; color: #c8d3dd; font-weight: 600;
+      flex: 0 1 auto; min-width: 0;
+      max-width: 160px;
+      white-space: nowrap; overflow: hidden;
+    }
+    .status #statusText {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #4a5968; flex: none; }
+    .dot.rec { background: #D93025; animation: pulse 1.4s ease-in-out infinite; }
+    .dot.draft { background: #E8A13D; }
+    .dot.ok { background: #2E9D6B; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
+
+    /* Practitioner picker — also shrinkable so it ellipses instead of pushing
+     * the clock off-screen. The dropdown is rendered into .topbar's overflow-y:
+     * visible region so it isn't clipped by neighbouring overflow rules. */
+    .docpicker {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 30px; padding: 0 8px 0 6px; border-radius: 8px;
+      background: #1b232d; border: 1px solid #2f3a46;
+      font-size: 11px; color: #e8edf2; font-weight: 600; cursor: pointer;
+      flex: 0 1 auto; min-width: 56px; max-width: 160px;
+      overflow: visible;
+    }
+    .docpicker:hover { background: #263040; }
+    .docpicker .avatar {
+      width: 22px; height: 22px; border-radius: 999px;
+      background: var(--primary-600); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; flex: none;
+    }
+    .docpicker .label {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      min-width: 0; flex: 0 1 auto;
+    }
+    .docpicker .caret { color: #8b99a7; font-size: 10px; flex: none; }
+
+    .docmenu {
+      position: absolute; top: calc(100% + 6px); right: 0;
+      min-width: 280px; background: #1b232d; border: 1px solid #2f3a46;
+      border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+      z-index: 1000; padding: 6px; display: none;
+    }
+    .docmenu.open { display: block; }
+    .docmenu .item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 8px; cursor: pointer;
+      color: #e8edf2; font-size: 13px; font-weight: 500;
+    }
+    .docmenu .item:hover { background: #263040; }
+    .docmenu .item.active { background: #1f3a4a; }
+    .docmenu .item .role {
+      margin-left: auto; font-size: 11px; color: #8b99a7; font-weight: 500;
+    }
+    .docmenu .add {
+      border-top: 1px solid #2a3440; margin-top: 6px; padding-top: 8px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .docmenu .add input {
+      width: 100%; box-sizing: border-box;
+      height: 30px; padding: 0 10px; border-radius: 6px;
+      background: #0F1F2C; border: 1px solid #2f3a46; color: #e8edf2;
+      font-size: 12px; font-family: inherit;
+    }
+    .docmenu .add input:focus { outline: none; border-color: var(--primary-600); }
+    .docmenu .add button {
+      height: 30px; border-radius: 6px; border: 1px solid var(--primary-600);
+      background: var(--primary-600); color: #fff;
+      font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .docmenu .add button:hover { filter: brightness(1.05); }
+
+    /* Viewport hosts the inner-page iframe. We let the frame stretch to fill
+     * available vertical space (capped at the 800px design height) so screens
+     * with their own bottom controls — Live Capture's record button, AI Review
+     * footer, etc. — never get clipped by the upcoming dock on shorter
+     * browsers. The viewport itself only scrolls as a last resort if the
+     * window is genuinely smaller than the inner page can compress to. */
+    .viewport {
+      flex: 1; min-height: 0; display: flex; align-items: stretch; justify-content: center;
+      padding: 8px; box-sizing: border-box; overflow: auto; position: relative;
+    }
+    .frame-wrap {
+      width: 1280px; flex: none;
+      height: 100%; max-height: 800px; min-height: 560px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.45); border-radius: 4px; overflow: hidden;
+      background: #000; position: relative;
+    }
+    iframe.screen {
+      width: 100%; height: 100%; border: 0; display: block;
+      position: absolute; top: 0; left: 0;
+    }
+    iframe.screen[hidden] { display: none; }
+
+    /* ------------------------------------------------------------------
+     * Upcoming dock — pinned bottom strip mirroring the topbar's surface
+     * tokens. It surfaces the next clinical actions (meds due, tests,
+     * procedures) in colour-coded pills. The dock itself never scrolls
+     * the page; its strip scrolls horizontally on overflow.
+     * ------------------------------------------------------------------ */
+    .dock {
+      flex: none; display: flex; align-items: center; gap: var(--sp-3);
+      padding: 0 var(--sp-4); height: 52px;
+      background: #141b23; border-top: 1px solid #2a3440;
+      color: #d5dde5; position: relative; z-index: 40;
+    }
+    .dock[hidden] { display: none; }
+    .dock-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #6f7b87; flex: none;
+    }
+    .dock-strip {
+      flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: thin; scrollbar-color: #2f3a46 transparent;
+    }
+    .dock-strip::-webkit-scrollbar { height: 4px; }
+    .dock-strip::-webkit-scrollbar-thumb { background: #2f3a46; border-radius: 999px; }
+    /* "Done today" sub-strip on the right side of the dock — once a dose is
+       logged the pill moves here so the user can confirm the action stuck
+       without it disappearing into the regular timeline. */
+    .dock-done-sep {
+      flex: none; width: 1px; align-self: stretch; margin: 8px 4px;
+      background: #2a3440;
+    }
+    .dock-done {
+      flex: none; display: flex; align-items: center; gap: 8px;
+      max-width: 40%; overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: thin; scrollbar-color: #2f3a46 transparent;
+    }
+    .dock-done::-webkit-scrollbar { height: 4px; }
+    .dock-done::-webkit-scrollbar-thumb { background: #2f3a46; border-radius: 999px; }
+    .dock-done-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #6f7b87; flex: none;
+    }
+    .dock-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 34px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid #2f3a46; background: #1b232d; color: #d5dde5;
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      white-space: nowrap; flex: none; cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease, opacity 200ms ease;
+    }
+    .dock-pill:hover { background: #263040; border-color: #3d4a5c; }
+    .dock-pill[disabled] { cursor: default; opacity: 0.5; }
+    .dock-pill .dock-ico { font-size: 13px; line-height: 1; }
+    .dock-pill .dock-meta { color: #8b99a7; font-weight: 500; }
+    .dock-pill.crit  { background: #3a1f1f; border-color: #6b2a2a; color: #ffc6c0; }
+    .dock-pill.crit:hover  { background: #4a2828; }
+    .dock-pill.warn  { background: #2e2615; border-color: #5a4620; color: #f0c987; }
+    .dock-pill.warn:hover  { background: #3a2f1c; }
+    .dock-pill.ok    { background: #163024; border-color: #25543e; color: #8fd9b3; }
+    .dock-pill.ok:hover    { background: #1e3f30; }
+    .dock-pill.info  { background: #1a2a36; border-color: #2f4a5c; color: #b9d3e3; }
+    .dock-pill.info:hover  { background: #213442; }
+    .dock-pill.skel  {
+      width: 140px; cursor: default;
+      background: linear-gradient(90deg, #1b232d 0%, #243040 50%, #1b232d 100%);
+      background-size: 200% 100%;
+      animation: dockShimmer 1.2s ease-in-out infinite;
+    }
+    @keyframes dockShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .dock-empty {
+      flex: 1; min-width: 0; font-size: 12px; color: #8b99a7; font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dock-err {
+      font-size: 12px; color: #8b99a7; font-weight: 600; padding: 0 8px;
+    }
+    /* Drop-up popover: anchored above the clicked pill, NOT a full-screen
+       modal. The screen behind stays interactive (the dock keeps polling,
+       the timeline stays visible). Outside-click closes. */
+    .dock-pop {
+      position: fixed; z-index: 60;
+      width: 320px; max-width: calc(100vw - 24px);
+      background: #1b232d; color: #e6edf3;
+      border: 1px solid #2f3a46; border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.35);
+      padding: 14px 16px 12px;
+      font-family: inherit;
+    }
+    .dock-pop[hidden] { display: none; }
+    .dock-pop::after {
+      content: ''; position: absolute; left: var(--arrow-x, 24px); bottom: -7px;
+      width: 12px; height: 12px; background: #1b232d;
+      border-right: 1px solid #2f3a46; border-bottom: 1px solid #2f3a46;
+      transform: rotate(45deg);
+    }
+    .dock-pop-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .dock-pop-name { font-size: 14px; font-weight: 700; color: #f0f4f8; }
+    .dock-pop-dose { font-size: 12px; color: #8b99a7; font-weight: 500; }
+    .dock-pop-grid {
+      display: grid; grid-template-columns: 78px 1fr; row-gap: 4px; column-gap: 10px;
+      font-size: 11.5px; margin-bottom: 12px;
+    }
+    .dock-pop-grid dt {
+      color: #8b99a7; text-transform: uppercase; font-weight: 600;
+      letter-spacing: 0.06em; font-size: 10px; padding-top: 2px;
+    }
+    .dock-pop-grid dd { color: #d5dde5; margin: 0; font-weight: 600; }
+    .dock-pop-grid dd.crit { color: #ffc6c0; }
+    .dock-pop-grid dd.warn { color: #f0c987; }
+    .dock-pop-grid dd.ok   { color: #8fd9b3; }
+    .dock-pop-actions { display: flex; gap: 8px; align-items: center; }
+    .dock-pop-btn {
+      flex: 1; height: 36px; border-radius: 8px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: background-color 120ms ease, transform 60ms ease;
+      border: 1px solid transparent;
+    }
+    .dock-pop-btn.primary { background: #1d6f4a; color: #f0fff5; border-color: #2a8a5d; }
+    .dock-pop-btn.primary:hover { background: #248558; }
+    .dock-pop-btn.primary:disabled { background: #2a3440; color: #8b99a7; border-color: #2a3440; cursor: default; }
+    .dock-pop-btn.secondary { background: transparent; color: #8b99a7; border-color: #2f3a46; flex: 0 0 auto; padding: 0 12px; }
+    .dock-pop-btn.secondary:hover { background: #232c38; color: #d5dde5; }
+    .dock-pop-msg { font-size: 11px; color: #8b99a7; margin-top: 6px; min-height: 14px; }
+    .dock-pop-msg.ok   { color: #8fd9b3; }
+    .dock-pop-msg.err  { color: #ffc6c0; }
+  </style>
+  <script>window.__HEALTHER_FHIR_BASE__ = '';</script>
+  <script src="/healther-config.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="Bedside workspace" id="topbar">
+      <a class="home-btn" id="homeBtn" href="../../index.html" title="Home — OPD / IPD selector" aria-label="Home — OPD / IPD selector">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11.5 12 4l9 7.5"/>
+          <path d="M5 10v10h14V10"/>
+          <path d="M10 20v-6h4v6"/>
+        </svg>
+      </a>
+
+      <div class="topbar-group" role="group" aria-label="Capture">
+        <span class="group-label">Capture</span>
+        <button type="button" class="tab" data-tab="record">● Record</button>
+        <button type="button" class="tab" data-tab="upload">↑ Upload</button>
+        <button type="button" class="tab" data-tab="ai-review">✦ AI review</button>
+      </div>
+
+      <span class="divider" aria-hidden="true"></span>
+
+      <div class="topbar-group" role="group" aria-label="Views">
+        <span class="group-label">Views</span>
+        <button type="button" class="tab" data-tab="timeline">◷ Timeline</button>
+        <button type="button" class="tab" data-tab="context">◉ Context</button>
+        <button type="button" class="tab" data-tab="daily">☀ Daily</button>
+        <button type="button" class="tab" data-tab="trends">⇡ Trends</button>
+      </div>
+
+      <span class="divider" aria-hidden="true"></span>
+
+      <div class="topbar-group" role="group" aria-label="Session">
+        <button type="button" class="tab lock" data-tab="lock" title="Lock workspace">⏻ Lock</button>
+        <button type="button" class="tab end" id="endSessionBtn"
+                title="End session and discharge this patient">⏏ End session</button>
+      </div>
+
+      <span class="right">
+        <span class="patient-pill" id="patientPill" title="Patient bound to this bedside">
+          <span class="pid-name" id="pidName">Loading…</span>
+        </span>
+        <span class="status" id="status">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Ready</span>
+        </span>
+        <div class="docpicker" id="docpicker">
+          <span class="avatar" id="docAvatar">—</span>
+          <span class="label" id="docLabel">Loading…</span>
+          <span class="caret">▾</span>
+          <div class="docmenu" id="docmenu" role="menu"></div>
+        </div>
+        <div class="clock">
+          <div class="time" id="clockTime">--:--</div>
+          <div class="date" id="clockDate">—</div>
+        </div>
+      </span>
+    </nav>
+
+    <div class="viewport">
+      <div class="frame-wrap" id="frameWrap"></div>
+    </div>
+
+    <aside class="dock" id="dock" aria-label="Upcoming clinical activity">
+      <span class="dock-label">Upcoming</span>
+      <div class="dock-strip" id="dockStrip" role="list">
+        <span class="dock-pill skel" aria-hidden="true"></span>
+        <span class="dock-pill skel" aria-hidden="true"></span>
+        <span class="dock-pill skel" aria-hidden="true"></span>
+      </div>
+      <div class="dock-done-sep" id="dockDoneSep" hidden></div>
+      <span class="dock-done-label" id="dockDoneLabel" hidden>Given today</span>
+      <div class="dock-done" id="dockDone" role="list" aria-label="Doses given today"></div>
+    </aside>
+
+    <div class="dock-pop" id="dockPop" role="dialog" aria-labelledby="dockPopName" hidden></div>
+  </div>
+
+  <div class="end-modal-bg" id="endModalBg" role="dialog" aria-modal="true" aria-labelledby="endModalTitle">
+    <div class="end-modal">
+      <h3 id="endModalTitle">End session for this patient?</h3>
+      <p>
+        This closes the current encounter, writes a discharge summary, and returns
+        you to the patient picker. New recordings will go to whatever patient you
+        choose next — not this one.
+      </p>
+      <div class="stats" id="endModalStats">
+        <div class="stat"><div class="num" id="endStatRounds">—</div><div class="lbl">Rounds</div></div>
+        <div class="stat"><div class="num" id="endStatVitals">—</div><div class="lbl">Vitals</div></div>
+        <div class="stat"><div class="num" id="endStatMeds">—</div><div class="lbl">Meds</div></div>
+        <div class="stat"><div class="num" id="endStatNotes">—</div><div class="lbl">Notes</div></div>
+        <div class="stat"><div class="num" id="endStatUploads">—</div><div class="lbl">Uploads</div></div>
+        <div class="stat"><div class="num" id="endStatPlan">—</div><div class="lbl">Plan items</div></div>
+      </div>
+      <label for="endModalNote">Discharge note (optional)</label>
+      <textarea id="endModalNote" placeholder="e.g. Stable on oral antibiotics, discharged home with 5-day course of amoxicillin. Follow-up in 1 week."></textarea>
+      <div class="err" id="endModalErr" style="display:none"></div>
+      <div class="actions">
+        <button type="button" class="cancel" id="endModalCancel">Cancel</button>
+        <button type="button" class="confirm" id="endModalConfirm">End &amp; discharge</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCREENS = {
+      lock:        { src: '../../Bedside%20Lock%20Screen.html',   allow: '' },
+      record:      { src: '../../Live%20Capture.html',            allow: 'microphone; camera; autoplay; clipboard-read; clipboard-write' },
+      upload:      { src: '../../Upload%20and%20Capture.html',    allow: 'camera; microphone; clipboard-read; clipboard-write' },
+      'ai-review': { src: '../../AI%20Event%20Summary%20Review.html', allow: 'microphone; clipboard-read; clipboard-write' },
+      timeline:    { src: '../../Patient%20Timeline.html',        allow: '' },
+      context:     { src: '../../Patient%20Context.html',         allow: '' },
+      daily:       { src: '../../Daily%20Summary%20Handoff.html', allow: '' },
+      trends:      { src: '../../Trends.html',                    allow: '' },
+    };
+    /**
+     * The bedside is a *single-patient session*. The patient is bound for the
+     * lifetime of this tab via the `?patient=` URL parameter.
+     *
+     * Resolution order:
+     *   1. `?patient=` on the URL  (canonical — set by the portal picker)
+     *   2. `sessionStorage` (this tab only — survives a soft reload)
+     *   3. fallback to ramesh-kumar-sharma demo patient
+     *
+     * We deliberately do NOT fall back to localStorage so a stale id from a
+     * previous tab can't silently rebind this session to the wrong patient.
+     */
+    const PATIENT_ID = (() => {
+      const url = new URLSearchParams(window.location.search).get('patient');
+      if (url && url.trim()) {
+        try { sessionStorage.setItem('healther:tabPatientId', url.trim()); } catch {}
+        return url.trim();
+      }
+      try {
+        const tab = sessionStorage.getItem('healther:tabPatientId');
+        if (tab && tab.trim()) return tab.trim();
+      } catch {}
+      return 'ramesh-kumar-sharma';
+    })();
+
+    const tabbar = document.getElementById('topbar');
+    const buttons = document.querySelectorAll('.tab[data-tab]');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const frameWrap = document.getElementById('frameWrap');
+    const clockTime = document.getElementById('clockTime');
+    const clockDate = document.getElementById('clockDate');
+
+    const iframes = {};   // tab -> HTMLIFrameElement (mounted lazily, kept alive)
+    let currentTab = null;
+    let lastSyncAt = null;
+    let recordingState = { recording: false, elapsed: '' };
+
+    function patientQs() {
+      return '?patient=' + encodeURIComponent(PATIENT_ID);
+    }
+
+    function ensureFrame(tab) {
+      if (iframes[tab]) return iframes[tab];
+      const def = SCREENS[tab];
+      if (!def) return null;
+      const f = document.createElement('iframe');
+      f.className = 'screen';
+      f.title = `${tab} screen`;
+      if (def.allow) f.setAttribute('allow', def.allow);
+      f.src = def.src + patientQs();
+      f.hidden = true;
+      frameWrap.appendChild(f);
+      iframes[tab] = f;
+      return f;
+    }
+
+    function show(tab) {
+      if (!SCREENS[tab]) tab = 'timeline';
+      currentTab = tab;
+      ensureFrame(tab);
+      Object.entries(iframes).forEach(([k, el]) => { el.hidden = (k !== tab); });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+      const dockEl = document.getElementById('dock');
+      if (dockEl) dockEl.hidden = (tab === 'lock');
+      const qs = new URLSearchParams(window.location.search);
+      qs.set('tab', tab);
+      if (PATIENT_ID) qs.set('patient', PATIENT_ID);
+      history.replaceState(null, '', `${window.location.pathname}?${qs.toString()}`);
+      renderStatus();
+      // Nudge the newly-shown iframe so it re-pulls fresh patient state.
+      setTimeout(() => {
+        try { iframes[tab]?.contentWindow?.postMessage({ type: 'healther:refresh' }, '*'); } catch (_) {}
+      }, 80);
+    }
+
+    function pendingCaptureKey() { return `healther.pendingCapture`; }
+    function liveCaptureKey() { return `healther.liveCapture.${PATIENT_ID}`; }
+
+    function renderStatus(state, text) {
+      if (state) {
+        statusDot.className = 'dot ' + state;
+        statusText.textContent = text;
+        return;
+      }
+      const pending = sessionStorage.getItem(pendingCaptureKey());
+      if (recordingState.recording) {
+        statusDot.className = 'dot rec';
+        statusText.textContent = `Recording · ${recordingState.elapsed || ''}`.trim();
+      } else if (pending && currentTab !== 'ai-review') {
+        statusDot.className = 'dot draft';
+        statusText.textContent = 'Draft waiting for review';
+      } else if (lastSyncAt) {
+        statusDot.className = 'dot ok';
+        const t = new Date(lastSyncAt);
+        statusText.textContent = `Last synced ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+      } else {
+        statusDot.className = 'dot';
+        statusText.textContent = 'Ready';
+      }
+    }
+
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const tab = b.dataset.tab;
+      if (tab === 'lock') return lockAndSignOut();
+      show(tab);
+    }));
+
+    /**
+     * "Lock" hits the auth-layer logout endpoint, drops the session cookie,
+     * and bounces to the login page. Falls back to the local lock-screen
+     * iframe when auth is disabled in dev (so the existing UX still works).
+     */
+    async function lockAndSignOut() {
+      try {
+        const status = await fetch('/api/v1/auth/status', { credentials: 'include' })
+          .then((r) => r.json()).catch(() => ({ enabled: false }));
+        if (!status || !status.enabled) {
+          // Auth wall not configured — preserve legacy in-app lock UX.
+          sessionStorage.removeItem(pendingCaptureKey());
+          return show('lock');
+        }
+        await fetch('/api/v1/auth/logout', { method: 'POST', credentials: 'include' })
+          .catch(() => {});
+      } finally {
+        sessionStorage.removeItem(pendingCaptureKey());
+        const next = encodeURIComponent(window.location.pathname + window.location.search);
+        window.location.replace(`/login.html?next=${next}`);
+      }
+    }
+
+    /* ---- Clock ---- */
+    function tickClock() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      clockTime.textContent = `${hh}:${mm}`;
+      clockDate.textContent = d.toLocaleDateString(undefined, { day: '2-digit', month: 'short' });
+    }
+    tickClock();
+    setInterval(tickClock, 30 * 1000);
+
+    /* ---- Practitioners ---- */
+    const docPicker = document.getElementById('docpicker');
+    const docMenu = document.getElementById('docmenu');
+    const docAvatar = document.getElementById('docAvatar');
+    const docLabel = document.getElementById('docLabel');
+    let practitioners = { attending: null, list: [] };
+
+    function initialsOf(name) {
+      if (!name) return '—';
+      const parts = String(name).replace(/^Dr\.?\s+/i, '').trim().split(/\s+/);
+      return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || '—';
+    }
+    function shortDocName(name) {
+      if (!name) return '';
+      // Drop the "Dr." honorific and keep just the first name so the picker
+      // doesn't fight the clock for horizontal space.
+      const cleaned = String(name).replace(/^Dr\.?\s+/i, '').trim();
+      const first = cleaned.split(/\s+/)[0] || cleaned;
+      return first;
+    }
+    function paintPicker() {
+      const a = practitioners.attending;
+      docAvatar.textContent = initialsOf(a?.displayName);
+      docLabel.textContent = a?.displayName ? shortDocName(a.displayName) : 'Set attending';
+      const picker = document.getElementById('docpicker');
+      if (picker) picker.title = a?.displayName || 'Choose attending';
+      // Build menu
+      docMenu.innerHTML = '';
+      practitioners.list.forEach((p) => {
+        const row = document.createElement('div');
+        row.className = 'item' + (a && a.id === p.id ? ' active' : '');
+        row.innerHTML = `<span class="avatar" style="width:22px;height:22px;border-radius:999px;background:#1f3a4a;color:#cbe8f5;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;">${initialsOf(p.displayName)}</span><span>${p.displayName}</span><span class="role">${p.role || 'Doctor'}</span>`;
+        row.addEventListener('click', () => setAttending(p.id));
+        docMenu.appendChild(row);
+      });
+      const add = document.createElement('div');
+      add.className = 'add';
+      add.innerHTML = `
+        <input id="addDocName" type="text" placeholder="Dr. Full Name" autocomplete="off" />
+        <input id="addDocRole" type="text" placeholder="Role (e.g. Pulmonology fellow)" autocomplete="off" />
+        <button type="button" id="addDocBtn">+ Add doctor</button>
+      `;
+      docMenu.appendChild(add);
+      add.querySelector('#addDocBtn').addEventListener('click', addDoctor);
+      add.querySelector('#addDocName').addEventListener('keydown', (e) => { if (e.key === 'Enter') addDoctor(); });
+      add.querySelector('#addDocRole').addEventListener('keydown', (e) => { if (e.key === 'Enter') addDoctor(); });
+    }
+    docPicker.addEventListener('click', (e) => {
+      if (e.target.closest('.add') || e.target.closest('.item')) return;
+      docMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!docPicker.contains(e.target)) docMenu.classList.remove('open');
+    });
+
+    async function loadPractitioners() {
+      try {
+        const r = await fetch(`/api/v1/patient/${encodeURIComponent(PATIENT_ID)}/practitioners`);
+        if (!r.ok) return;
+        practitioners = await r.json();
+        paintPicker();
+      } catch (_) {}
+    }
+    async function setAttending(id) {
+      try {
+        const r = await fetch(`/api/v1/patient/${encodeURIComponent(PATIENT_ID)}/practitioners`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ attendingId: id }),
+        });
+        if (r.ok) { practitioners = await r.json(); paintPicker(); broadcastRefresh(); }
+      } catch (_) {}
+    }
+    async function addDoctor() {
+      const name = document.getElementById('addDocName').value.trim();
+      const role = document.getElementById('addDocRole').value.trim() || 'Doctor';
+      if (!name) return;
+      try {
+        const r = await fetch(`/api/v1/patient/${encodeURIComponent(PATIENT_ID)}/practitioners`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ add: { displayName: name, role } }),
+        });
+        if (r.ok) {
+          practitioners = await r.json();
+          paintPicker();
+          docMenu.classList.remove('open');
+          broadcastRefresh();
+        }
+      } catch (_) {}
+    }
+    function broadcastRefresh() {
+      Object.values(iframes).forEach((f) => {
+        try { f.contentWindow && f.contentWindow.postMessage({ type: 'healther:refresh' }, '*'); } catch (_) {}
+      });
+    }
+
+    /* ---- postMessage from iframes ---- */
+    window.addEventListener('message', (ev) => {
+      const msg = ev.data;
+      if (!msg || typeof msg !== 'object' || !msg.type) return;
+      switch (msg.type) {
+        case 'healther:unlock':
+          show('timeline');
+          break;
+        case 'healther:lock':
+          sessionStorage.removeItem(pendingCaptureKey());
+          show('lock');
+          break;
+        case 'healther:goto':
+          show(msg.tab);
+          break;
+        case 'healther:capture-ready': {
+          const payload = { ...msg.payload, from: msg.from, at: new Date().toISOString() };
+          try { sessionStorage.setItem(pendingCaptureKey(), JSON.stringify(payload)); } catch {}
+          try { localStorage.setItem(`healther.pendingCapture.${PATIENT_ID}`, JSON.stringify(payload)); } catch {}
+          renderStatus('draft', 'Capture ready — opening AI Review');
+          show('ai-review');
+          // Tell the AI Review iframe to re-read pending
+          setTimeout(() => {
+            try { iframes['ai-review']?.contentWindow?.postMessage({ type: 'healther:refresh' }, '*'); } catch (_) {}
+          }, 50);
+          break;
+        }
+        case 'healther:record-updated':
+          // Sign-off / quick-note clears the pending capture; an inline upload
+          // completing does not, because the user may still be mid-recording.
+          if (msg.from !== 'upload') {
+            sessionStorage.removeItem(pendingCaptureKey());
+            try { localStorage.removeItem(`healther.pendingCapture.${PATIENT_ID}`); } catch {}
+            try { localStorage.removeItem(liveCaptureKey()); } catch {}
+          }
+          lastSyncAt = new Date().toISOString();
+          renderStatus('ok', msg.from === 'upload' ? 'Upload saved' : 'Record updated');
+          broadcastRefresh();
+          setTimeout(() => renderStatus(), 1200);
+          break;
+        case 'healther:recording-state':
+          recordingState = { recording: !!msg.recording, elapsed: msg.elapsed || '' };
+          renderStatus();
+          break;
+      }
+    });
+
+    /* ---- Patient pill: paint the bound patient on the topbar ----
+     * The topbar has to also host Lock / End-session / status / practitioner
+     * / clock, so the patient pill renders ONLY the patient's initials
+     * (e.g. "RS" for Ramesh Kumar Sharma). Full name + slug stay on
+     * the pill's `title` attribute so anyone unsure can hover to confirm
+     * the binding. */
+    function patientInitials(name) {
+      if (!name) return '—';
+      const parts = String(name).trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return '—';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return ((parts[0][0] || '') + (parts[parts.length - 1][0] || '')).toUpperCase() || '—';
+    }
+    function paintPatientPill(header) {
+      const elName = document.getElementById('pidName');
+      const elPill = document.getElementById('patientPill');
+      const display = header?.displayName || PATIENT_ID;
+      elName.textContent = patientInitials(display);
+      elPill.title = `${display} · ${PATIENT_ID}`;
+    }
+    async function loadPatientHeader() {
+      try {
+        const r = await fetch(`/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`);
+        if (!r.ok) { paintPatientPill(null); return null; }
+        const j = await r.json();
+        paintPatientPill(j.header);
+        return j;
+      } catch (_) { paintPatientPill(null); return null; }
+    }
+
+    /* ---- End-session modal ---- */
+    const endBtn = document.getElementById('endSessionBtn');
+    const endBg = document.getElementById('endModalBg');
+    const endCancel = document.getElementById('endModalCancel');
+    const endConfirm = document.getElementById('endModalConfirm');
+    const endErr = document.getElementById('endModalErr');
+    const endNote = document.getElementById('endModalNote');
+
+    function showEndStat(id, value) { document.getElementById(id).textContent = (value ?? 0); }
+
+    async function openEndSession() {
+      endErr.style.display = 'none';
+      endErr.textContent = '';
+      endNote.value = '';
+      endConfirm.disabled = false;
+      endConfirm.textContent = 'End & discharge';
+      try {
+        const r = await fetch(`/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/events`);
+        const j = r.ok ? await r.json() : null;
+        const c = j?.summary?.counts || j?.filterCounts || {};
+        showEndStat('endStatRounds', c.rounds);
+        showEndStat('endStatVitals', c.vitals);
+        showEndStat('endStatMeds', c.meds);
+        showEndStat('endStatNotes', c.notes);
+        showEndStat('endStatUploads', c.uploads);
+        showEndStat('endStatPlan', (c.tests || 0) + (c.procedures || 0));
+      } catch (_) {}
+      endBg.classList.add('open');
+    }
+
+    function closeEndSession() {
+      endBg.classList.remove('open');
+    }
+
+    async function confirmEndSession() {
+      endErr.style.display = 'none';
+      endConfirm.disabled = true;
+      endConfirm.textContent = 'Ending…';
+      try {
+        const att = practitioners?.attending?.displayName || practitioners?.list?.[0]?.displayName || 'Clinician';
+        const r = await fetch(`/api/v1/patient/${encodeURIComponent(PATIENT_ID)}/discharge`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            practitionerDisplay: att,
+            summary: endNote.value.trim() || undefined,
+          }),
+        });
+        if (!r.ok) {
+          const j = await r.json().catch(() => ({}));
+          throw new Error(j.error || `Discharge failed (HTTP ${r.status})`);
+        }
+        // Release the bed so it shows as empty in the portal launcher and the
+        // next admission can take it. Best-effort — discharge already succeeded.
+        try {
+          const bedFromUrl = new URLSearchParams(window.location.search).get('bed');
+          if (bedFromUrl) {
+            await fetch(`/api/v1/beds/${encodeURIComponent(bedFromUrl)}/release`, { method: 'POST' });
+          }
+        } catch (_) {}
+        // Wipe every per-patient local key so the next bedside session starts clean.
+        try {
+          localStorage.removeItem(`healther.liveCapture.${PATIENT_ID}`);
+          localStorage.removeItem(`healther.pendingCapture.${PATIENT_ID}`);
+          sessionStorage.removeItem(pendingCaptureKey());
+          sessionStorage.removeItem('healther:tabPatientId');
+          // Stale cross-tab default; remove so portal picker doesn't auto-rebind.
+          if (localStorage.getItem('healther:patientId') === PATIENT_ID) {
+            localStorage.removeItem('healther:patientId');
+          }
+        } catch (_) {}
+        // Hand off to the portal with a banner cue.
+        const portalUrl = `../../index.html?ended=${encodeURIComponent(PATIENT_ID)}`;
+        window.location.replace(portalUrl);
+      } catch (e) {
+        endErr.textContent = e.message || 'Could not end session';
+        endErr.style.display = 'block';
+        endConfirm.disabled = false;
+        endConfirm.textContent = 'End & discharge';
+      }
+    }
+
+    endBtn.addEventListener('click', openEndSession);
+    endCancel.addEventListener('click', closeEndSession);
+    endBg.addEventListener('click', (ev) => { if (ev.target === endBg) closeEndSession(); });
+    endConfirm.addEventListener('click', confirmEndSession);
+
+    /* ---- Boot ---- */
+    const sp = new URLSearchParams(location.search);
+    // Back-compat with old ?screen=N param
+    let initial = sp.get('tab');
+    if (!initial) {
+      const sq = sp.get('screen');
+      if (sq != null) {
+        const n = parseInt(sq, 10);
+        const map = ['lock','context','record','ai-review','upload','timeline','daily','trends'];
+        if (!Number.isNaN(n) && n >= 0 && n < map.length) initial = map[n];
+      }
+    }
+    if (!initial || !SCREENS[initial]) initial = 'timeline';
+
+    // Pre-mount the most-used tabs so switching is instant + state is preserved
+    ['timeline', 'record', 'ai-review', 'upload'].forEach((k) => ensureFrame(k));
+
+    show(initial);
+    loadPractitioners();
+    loadPatientHeader();
+
+    /* ---- Upcoming dock ----
+     *
+     * Fetches /healther/v1/patient/:id/upcoming every 30s and renders
+     * colour-coded pills. Click a med pill to log an administration via
+     * /api/v1/record/log-administration; the pill optimistically dims for
+     * 1s, then we refetch.
+     *
+     * Pill classification rules (in order of precedence):
+     *   1. med.overdue === true                                  → 'crit' (critical/red)
+     *   2. nextDueIso within next 30 min                         → 'warn' (amber)
+     *   3. administrationsToday >= expectedAdministrationsToday  → 'ok'  (verified/green)
+     *   4. frequency in {PRN, SOS}                               → 'info' (grey-blue)
+     *   5. tests / procedures                                    → 'info'
+     *   default                                                  → '' (neutral)
+     *
+     * Visible-pill ordering (priority groups, capped at 8 visible —
+     * remainder reachable via the strip's horizontal scroll):
+     *   p1 overdue meds · p2 meds due within 4h · p3 PRN meds ·
+     *   p4 tests · p5 procedures
+     */
+    const dockEl = document.getElementById('dock');
+    const dockStrip = document.getElementById('dockStrip');
+    const dockDone = document.getElementById('dockDone');
+    const dockDoneSep = document.getElementById('dockDoneSep');
+    const dockDoneLabel = document.getElementById('dockDoneLabel');
+    const dockPop = document.getElementById('dockPop');
+    let dockFirstLoad = true;
+    let dockBusy = false;
+    // Locally-tracked optimistic admins so a just-given dose stays visible in
+    // the "Given today" sub-strip even before the next /upcoming refetch
+    // reconciles. Keyed by canonical med name (lowercased, brand-suffix
+    // stripped) so a dose logged for "Pantocid DSR" coalesces with the
+    // server's "Pantocid" entry on the next refetch.
+    //   key -> { name, dose, route, frequency, prescriptionId, atIso }
+    const dockOptimistic = new Map();
+    function dockKey(m) {
+      return String((m && (m.name || '')) || '').toLowerCase()
+        .replace(/\s+(dsr|mr|sr|xl|er|cr|la)\b/gi, '')
+        .trim();
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }
+
+    function classifyMed(m) {
+      if (m.overdue) return 'crit';
+      if (m.nextDueIso) {
+        const dt = Date.parse(m.nextDueIso) - Date.now();
+        if (Number.isFinite(dt) && dt <= 30 * 60 * 1000 && dt >= -60 * 1000) return 'warn';
+      }
+      const done = Number(m.administrationsToday) || 0;
+      const want = Number(m.expectedAdministrationsToday) || 0;
+      if (want > 0 && done >= want) return 'ok';
+      const f = String(m.frequency || '').toUpperCase();
+      if (f === 'PRN' || f === 'SOS') return 'info';
+      return '';
+    }
+
+    function medPriority(m) {
+      if (m.overdue) return 1;
+      if (m.nextDueIso) {
+        const dt = Date.parse(m.nextDueIso) - Date.now();
+        if (Number.isFinite(dt) && dt <= 4 * 60 * 60 * 1000) return 2;
+      }
+      const f = String(m.frequency || '').toUpperCase();
+      if (f === 'PRN' || f === 'SOS') return 3;
+      return 9;
+    }
+
+    function medSubLabel(m) {
+      if (m.overdue) return `overdue ${fmtTime(m.nextDueIso) || ''}`.trim();
+      const f = String(m.frequency || '').toUpperCase();
+      if (f === 'PRN' || f === 'SOS') return 'PRN';
+      const done = Number(m.administrationsToday) || 0;
+      const want = Number(m.expectedAdministrationsToday) || 0;
+      if (want > 0 && done >= want) return 'done for now';
+      if (m.nextDueIso) return `next ${fmtTime(m.nextDueIso)}`;
+      if (m.frequency) return m.frequency;
+      return '';
+    }
+
+    function medIcon(cls) {
+      if (cls === 'crit') return '⚠';
+      if (cls === 'warn') return '⏰';
+      if (cls === 'ok')   return '✓';
+      return '💊';
+    }
+
+    let renderLastPayload = null;
+    function renderDock(payload) {
+      renderLastPayload = payload;
+      dockStrip.innerHTML = '';
+      dockDone.innerHTML = '';
+      const meds = (payload && Array.isArray(payload.meds)) ? payload.meds : [];
+      const tests = (payload && Array.isArray(payload.tests)) ? payload.tests : [];
+      const procs = (payload && Array.isArray(payload.procedures)) ? payload.procedures : [];
+
+      const sortedMeds = meds
+        .map(m => ({ m, p: medPriority(m) }))
+        .filter(x => x.p < 9)
+        .sort((a, b) => {
+          if (a.p !== b.p) return a.p - b.p;
+          const ta = Date.parse(a.m.nextDueIso) || Infinity;
+          const tb = Date.parse(b.m.nextDueIso) || Infinity;
+          return ta - tb;
+        })
+        .map(x => x.m);
+
+      // Build the "Given today" set:
+      //  1. Server-side: any med whose lastAdministeredIso is in the last 24h.
+      //  2. Local optimistic: anything in dockOptimistic whose key the server
+      //     hasn't yet acknowledged (or whose acknowledged time is older than
+      //     our optimistic stamp). This way a dose tapped 200ms ago doesn't
+      //     vanish for the 30s polling window.
+      const doneItems = [];
+      const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+      const seenKeys = new Set();
+      meds.forEach((m) => {
+        const lastTs = Date.parse(m.lastAdministeredIso || '') || 0;
+        if (lastTs >= dayAgo) {
+          doneItems.push({ m, atIso: m.lastAdministeredIso });
+          seenKeys.add(dockKey(m));
+        }
+      });
+      dockOptimistic.forEach((entry, key) => {
+        const ts = Date.parse(entry.atIso || '') || 0;
+        if (ts < dayAgo) { dockOptimistic.delete(key); return; }
+        if (!seenKeys.has(key)) {
+          // Server hasn't reported it yet — show our local copy so the user
+          // can confirm the click landed.
+          doneItems.push({ m: entry, atIso: entry.atIso, optimistic: true });
+        } else {
+          // Server has caught up; clear the optimistic placeholder so we
+          // don't double-render and so future refetches use the canonical
+          // server timestamp.
+          dockOptimistic.delete(key);
+        }
+      });
+      doneItems.sort((a, b) => (Date.parse(b.atIso) || 0) - (Date.parse(a.atIso) || 0));
+
+      const items = [];
+      sortedMeds.forEach(m => items.push({ kind: 'med', data: m }));
+      tests.forEach(t => items.push({ kind: 'test', data: t }));
+      procs.forEach(p => items.push({ kind: 'proc', data: p }));
+
+      if (items.length === 0) {
+        const empty = document.createElement('span');
+        empty.className = 'dock-empty';
+        empty.textContent = 'All scheduled meds and orders are caught up.';
+        dockStrip.appendChild(empty);
+      } else {
+        items.forEach((item) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'dock-pill';
+          pill.setAttribute('role', 'listitem');
+
+          if (item.kind === 'med') {
+            const m = item.data;
+            const cls = classifyMed(m);
+            if (cls) pill.classList.add(cls);
+            const sub = medSubLabel(m);
+            const freq = m.frequency ? ` · ${m.frequency}` : '';
+            pill.innerHTML = `<span class="dock-ico">${medIcon(cls)}</span><span>${escapeHtml(m.name || 'Med')}</span>${freq ? `<span class="dock-meta">${escapeHtml(freq.replace(/^ · /, '· '))}</span>` : ''}${sub ? `<span class="dock-meta">· ${escapeHtml(sub)}</span>` : ''}`;
+            pill.title = [m.name, m.dose, m.route, m.frequency, sub].filter(Boolean).join(' · ');
+            pill.addEventListener('click', (ev) => { ev.stopPropagation(); openDockPop(m, pill); });
+          } else if (item.kind === 'test') {
+            pill.classList.add('info');
+            const label = item.data.name || item.data.label || 'Test';
+            const status = item.data.status ? ` · ${item.data.status}` : ' · pending';
+            pill.innerHTML = `<span class="dock-ico">🧪</span><span>${escapeHtml(label)}</span><span class="dock-meta">${escapeHtml(status)}</span>`;
+            pill.title = `${label}${status}`;
+            pill.disabled = true;
+          } else {
+            pill.classList.add('info');
+            const label = item.data.name || item.data.label || 'Procedure';
+            const status = item.data.status ? ` · ${item.data.status}` : ' · planned';
+            pill.innerHTML = `<span class="dock-ico">✂</span><span>${escapeHtml(label)}</span><span class="dock-meta">${escapeHtml(status)}</span>`;
+            pill.title = `${label}${status}`;
+            pill.disabled = true;
+          }
+
+          dockStrip.appendChild(pill);
+        });
+      }
+
+      // Render "Given today" pills.
+      const hasDone = doneItems.length > 0;
+      dockDoneSep.hidden = !hasDone;
+      dockDoneLabel.hidden = !hasDone;
+      doneItems.forEach(({ m, atIso }) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'dock-pill ok';
+        pill.setAttribute('role', 'listitem');
+        const t = fmtTime(atIso);
+        const freq = m.frequency ? ` · ${m.frequency}` : '';
+        pill.innerHTML = `<span class="dock-ico">✓</span><span>${escapeHtml(m.name || 'Med')}</span>${freq ? `<span class="dock-meta">${escapeHtml(freq.replace(/^ · /, '· '))}</span>` : ''}<span class="dock-meta">· given ${escapeHtml(t)}</span>`;
+        pill.title = `${m.name}${freq} · given ${t}`;
+        pill.addEventListener('click', (ev) => { ev.stopPropagation(); openDockPop(m, pill); });
+        dockDone.appendChild(pill);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    async function loadDock() {
+      if (dockBusy) return;
+      dockBusy = true;
+      try {
+        const r = await fetch(`/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/upcoming`);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        if (!j || !j.ok) throw new Error('payload not ok');
+        renderDock(j);
+        dockFirstLoad = false;
+      } catch (_) {
+        if (dockFirstLoad) {
+          dockStrip.innerHTML = '';
+          const err = document.createElement('span');
+          err.className = 'dock-err';
+          err.title = 'Upcoming feed is unavailable';
+          err.textContent = '—';
+          dockStrip.appendChild(err);
+        }
+      } finally {
+        dockBusy = false;
+      }
+    }
+
+    /* ---- Popover (drop-up) ----
+     * Anchored above the clicked pill. Doesn't block the rest of the page
+     * (no backdrop, dock keeps polling, timeline stays interactive).
+     * Outside-click / Esc closes. The "Log dose now" button is the ONLY
+     * thing that writes to the server — a bare pill click can no longer
+     * accidentally log a dose. */
+    let popOpen = false;
+    let popOpenedAt = 0;
+    let popAnchorEl = null;
+
+    function popField(label, value, cls) {
+      const dt = document.createElement('dt'); dt.textContent = label;
+      const dd = document.createElement('dd'); dd.textContent = value || '—';
+      if (cls) dd.classList.add(cls);
+      return [dt, dd];
+    }
+
+    function openDockPop(med, anchorEl) {
+      popAnchorEl = anchorEl;
+      const cls = classifyMed(med);
+      const last = med.lastAdministeredIso ? fmtTime(med.lastAdministeredIso) : '—';
+      const next = med.nextDueIso ? fmtTime(med.nextDueIso) : (med.frequency && /PRN|SOS/i.test(med.frequency) ? 'PRN' : '—');
+      const done = Number(med.administrationsToday) || 0;
+      const want = Number(med.expectedAdministrationsToday) || 0;
+      const todayLabel = want > 0 ? `${done} / ${want}` : (med.frequency && /PRN|SOS/i.test(med.frequency) ? 'on demand' : `${done}`);
+      const nextCls = med.overdue ? 'crit' : (cls === 'warn' ? 'warn' : (cls === 'ok' ? 'ok' : ''));
+
+      dockPop.innerHTML = '';
+      const head = document.createElement('div'); head.className = 'dock-pop-head';
+      const name = document.createElement('div'); name.className = 'dock-pop-name'; name.id = 'dockPopName';
+      name.textContent = med.name || 'Med';
+      const dose = document.createElement('div'); dose.className = 'dock-pop-dose';
+      dose.textContent = [med.dose, med.route, med.frequency].filter(Boolean).join(' · ');
+      head.appendChild(name); head.appendChild(dose);
+      dockPop.appendChild(head);
+
+      const grid = document.createElement('dl'); grid.className = 'dock-pop-grid';
+      grid.append(...popField('Frequency', med.frequency || '—'));
+      grid.append(...popField('Last given', last));
+      const nextField = popField('Next due', next, nextCls);
+      grid.append(...nextField);
+      grid.append(...popField('Today', todayLabel));
+      if (med.condition) grid.append(...popField('PRN trigger', med.condition));
+      dockPop.appendChild(grid);
+
+      const actions = document.createElement('div'); actions.className = 'dock-pop-actions';
+      const logBtn = document.createElement('button'); logBtn.type = 'button';
+      logBtn.className = 'dock-pop-btn primary'; logBtn.textContent = 'Log dose now';
+      const closeBtn = document.createElement('button'); closeBtn.type = 'button';
+      closeBtn.className = 'dock-pop-btn secondary'; closeBtn.textContent = 'Close';
+      closeBtn.addEventListener('click', closeDockPop);
+      actions.appendChild(logBtn); actions.appendChild(closeBtn);
+      dockPop.appendChild(actions);
+
+      const msg = document.createElement('div'); msg.className = 'dock-pop-msg';
+      dockPop.appendChild(msg);
+
+      logBtn.addEventListener('click', () => doLogAdministration(med, logBtn, msg));
+
+      // Position: drop-up above the anchor, clamped to viewport.
+      dockPop.hidden = false;
+      const anchorRect = anchorEl.getBoundingClientRect();
+      const popRect = dockPop.getBoundingClientRect();
+      const margin = 12;
+      let left = Math.round(anchorRect.left + anchorRect.width / 2 - popRect.width / 2);
+      left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+      const top = Math.round(anchorRect.top - popRect.height - 12);
+      dockPop.style.left = left + 'px';
+      dockPop.style.top = top + 'px';
+      const arrowX = Math.round(anchorRect.left + anchorRect.width / 2 - left - 6);
+      dockPop.style.setProperty('--arrow-x', `${arrowX}px`);
+
+      popOpen = true;
+      popOpenedAt = Date.now();
+    }
+
+    function closeDockPop() {
+      if (!popOpen) return;
+      popOpen = false;
+      dockPop.hidden = true;
+      popAnchorEl = null;
+    }
+
+    document.addEventListener('click', (ev) => {
+      // Ignore the click that opened the popover (it can bubble up here
+      // before our stopPropagation runs in some browsers / shadow trees).
+      if (!popOpen) return;
+      if (Date.now() - popOpenedAt < 50) return;
+      if (dockPop.contains(ev.target)) return;
+      closeDockPop();
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && popOpen) closeDockPop();
+    });
+    window.addEventListener('resize', closeDockPop);
+    // Also close when the iframe-tabs change so the popover can't end up
+    // floating over a different screen.
+    document.querySelectorAll('.tab[data-tab]').forEach((b) => {
+      b.addEventListener('click', closeDockPop);
+    });
+
+    async function doLogAdministration(med, btnEl, msgEl) {
+      if (!med || !med.name) return;
+      btnEl.disabled = true; btnEl.textContent = 'Logging…';
+      msgEl.className = 'dock-pop-msg'; msgEl.textContent = '';
+      // Optimistic: stash the "given just now" admin so the pill jumps to the
+      // Done sub-strip immediately, even before the server roundtrip.
+      const nowIso = new Date().toISOString();
+      const key = dockKey(med);
+      dockOptimistic.set(key, {
+        name: med.name, dose: med.dose || null, route: med.route || null,
+        frequency: med.frequency || null, prescriptionId: med.prescriptionId || null,
+        atIso: nowIso,
+      });
+      // Re-render with the optimistic state — this also moves the pill to
+      // the Given-today section right away.
+      // NB: we deliberately don't call loadDock() yet because that'd flicker
+      // the dock; we'll let the post-success refetch reconcile.
+      const lastPayload = renderLastPayload;
+      if (lastPayload) renderDock(lastPayload);
+      try {
+        const r = await fetch('/api/v1/record/log-administration', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            patientId: PATIENT_ID,
+            prescriptionId: med.prescriptionId || null,
+            name: med.name,
+            dose: med.dose || null,
+            route: med.route || null,
+            frequency: med.frequency || null,
+            administeredAtIso: nowIso,
+          }),
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        msgEl.className = 'dock-pop-msg ok';
+        msgEl.textContent = `Logged at ${fmtTime(nowIso)} · moved to Given today`;
+        btnEl.textContent = 'Logged ✓';
+      } catch (e) {
+        // Roll back the optimistic state and surface the failure.
+        dockOptimistic.delete(key);
+        if (lastPayload) renderDock(lastPayload);
+        msgEl.className = 'dock-pop-msg err';
+        msgEl.textContent = 'Could not log dose. Try again.';
+        btnEl.disabled = false; btnEl.textContent = 'Log dose now';
+        return;
+      }
+      // Refetch so the server's canonical lastAdministeredIso replaces our
+      // optimistic stamp on the next render. Close the popover after a
+      // short confirmation window so the user sees the success message.
+      setTimeout(() => { loadDock(); broadcastRefresh(); }, 600);
+      setTimeout(closeDockPop, 1400);
+    }
+
+    loadDock();
+    setInterval(loadDock, 30 * 1000);
+  </script>
+</body>
+</html>

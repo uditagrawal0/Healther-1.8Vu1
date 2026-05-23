@@ -1,0 +1,123 @@
+/* ============================================================
+   Healther IPD — Colors & Type
+   Source of truth for all surfaces (tablet, mobile, desktop).
+   ============================================================ */
+
+/* Inter + Noto Sans Devanagari via Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+:root {
+  /* -------- Surfaces -------- */
+  --bg-canvas: #FAFBFC;   /* page background */
+  --bg-surface: #FFFFFF;  /* cards */
+  --bg-subtle: #F3F5F7;   /* hover, secondary surfaces */
+  --bg-sunken: #EDF0F3;   /* input fields */
+
+  /* -------- Text -------- */
+  --text-primary: #0F1F2C;
+  --text-secondary: #4A5968;
+  --text-tertiary: #7A8896;
+  --text-on-primary: #FFFFFF;
+
+  /* -------- Brand (Primary) -------- */
+  --primary-600: #0F6D8C;   /* CTAs */
+  --primary-700: #0A5570;   /* pressed */
+  --primary-100: #D6EDF5;   /* tint backgrounds */
+  --primary-50:  #EAF5FA;
+
+  /* -------- AI Draft (unverified) -------- */
+  --ai-border:   #E8A13D;   /* 4px left border */
+  --ai-bg:       #FEF7EC;
+  --ai-text:     #8B5A0B;
+  --ai-chip-bg:  #FCEBC8;
+
+  /* -------- Verified / Signed -------- */
+  --verified-border:  #2E9D6B;
+  --verified-bg:      #EAF6F0;
+  --verified-text:    #0E5E3A;
+  --verified-chip-bg: #CBE8D7;
+
+  /* -------- Semantic -------- */
+  --warning-600:  #C9810F;
+  --critical-600: #C8342B;
+  --critical-bg:  #FDECEA;
+  --recording:    #D93025;
+
+  /* -------- Borders -------- */
+  --border-subtle:  #E3E8ED;
+  --border-default: #CDD5DD;
+
+  /* -------- Typography — families -------- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-deva: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* -------- Typography — scale (size / line-height) -------- */
+  --fs-xs:   12px;  --lh-xs:   16px;  /* metadata only */
+  --fs-sm:   14px;  --lh-sm:   20px;  /* secondary labels */
+  --fs-base: 16px;  --lh-base: 24px;  /* minimum body */
+  --fs-md:   18px;  --lh-md:   28px;  /* preferred body on tablet */
+  --fs-lg:   20px;  --lh-lg:   28px;  /* subheadings */
+  --fs-xl:   24px;  --lh-xl:   32px;  /* section headings */
+  --fs-2xl:  28px;  --lh-2xl:  36px;  /* page titles */
+  --fs-3xl:  36px;  --lh-3xl:  44px;  /* patient name in header */
+
+  /* -------- Weights -------- */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* -------- Spacing (8px grid) -------- */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* -------- Radii -------- */
+  --r-sm:    6px;
+  --r-md:   10px;   /* cards/inputs */
+  --r-lg:   14px;   /* modals */
+  --r-xl:   20px;   /* hero cards */
+  --r-pill: 999px;
+
+  /* -------- Shadows -------- */
+  --shadow-sm: 0 1px 2px rgba(15, 31, 44, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 31, 44, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 31, 44, 0.12);
+
+  /* -------- Touch -------- */
+  --touch-min:   44px;
+  --touch-pref:  48px;
+}
+
+/* ============================================================
+   Semantic type roles
+   ============================================================ */
+html, body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+}
+
+.t-patient-name { font-size: var(--fs-3xl); line-height: var(--lh-3xl); font-weight: var(--fw-semibold); letter-spacing: -0.01em; }
+.t-page-title   { font-size: var(--fs-2xl); line-height: var(--lh-2xl); font-weight: var(--fw-semibold); letter-spacing: -0.005em; }
+.t-section      { font-size: var(--fs-xl);  line-height: var(--lh-xl);  font-weight: var(--fw-semibold); }
+.t-subheading   { font-size: var(--fs-lg);  line-height: var(--lh-lg);  font-weight: var(--fw-semibold); }
+.t-body-lg      { font-size: var(--fs-md);  line-height: var(--lh-md);  font-weight: var(--fw-regular); }
+.t-body         { font-size: var(--fs-base);line-height: var(--lh-base);font-weight: var(--fw-regular); }
+.t-label        { font-size: var(--fs-sm);  line-height: var(--lh-sm);  font-weight: var(--fw-medium); color: var(--text-secondary); }
+.t-meta         { font-size: var(--fs-xs);  line-height: var(--lh-xs);  font-weight: var(--fw-medium); color: var(--text-tertiary); letter-spacing: 0.02em; }
+
+.t-deva { font-family: var(--font-deva); }
+.t-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.t-num  { font-variant-numeric: tabular-nums; }

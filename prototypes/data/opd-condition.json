@@ -1,0 +1,5159 @@
+{
+  "condition-d03f70bf": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-8f956882"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f8874012-74a4-4a9d-bae9-66767ef6c9d3"
+    },
+    "recordedDate": "2026-05-15T09:09:22.252Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-dc48855f"
+      }
+    ],
+    "_encounterId": "opd-f8874012-74a4-4a9d-bae9-66767ef6c9d3",
+    "id": "condition-d03f70bf",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:09:22.253Z"
+    }
+  },
+  "condition-ab0e3b07": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-7ae84e06-e4a7-487e-b397-d12123ec1df6"
+    },
+    "recordedDate": "2026-05-15T09:10:01.732Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8d29af8b"
+      }
+    ],
+    "_encounterId": "opd-7ae84e06-e4a7-487e-b397-d12123ec1df6",
+    "id": "condition-ab0e3b07",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:10:01.734Z"
+    }
+  },
+  "condition-7cb714e3": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-7ae84e06-e4a7-487e-b397-d12123ec1df6"
+    },
+    "recordedDate": "2026-05-15T09:10:01.732Z",
+    "code": {
+      "text": "No surgeries"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8d29af8b"
+      }
+    ],
+    "_encounterId": "opd-7ae84e06-e4a7-487e-b397-d12123ec1df6",
+    "id": "condition-7cb714e3",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:10:01.734Z"
+    }
+  },
+  "condition-07774cc0": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-1678c4fa-76ba-466b-9882-07410598cdfe"
+    },
+    "recordedDate": "2026-05-15T09:10:21.429Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-efdca3b7"
+      }
+    ],
+    "_encounterId": "opd-1678c4fa-76ba-466b-9882-07410598cdfe",
+    "id": "condition-07774cc0",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:10:21.431Z"
+    }
+  },
+  "condition-0dacef75": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-1678c4fa-76ba-466b-9882-07410598cdfe"
+    },
+    "recordedDate": "2026-05-15T09:10:21.429Z",
+    "code": {
+      "text": "No surgeries"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-efdca3b7"
+      }
+    ],
+    "_encounterId": "opd-1678c4fa-76ba-466b-9882-07410598cdfe",
+    "id": "condition-0dacef75",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:10:21.431Z"
+    }
+  },
+  "condition-65b80e92": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b88d6ce6-9338-424a-bea5-aa50e0445b00"
+    },
+    "recordedDate": "2026-05-15T09:10:33.675Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-7c1a7957"
+      }
+    ],
+    "_encounterId": "opd-b88d6ce6-9338-424a-bea5-aa50e0445b00",
+    "id": "condition-65b80e92",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:10:33.677Z"
+    }
+  },
+  "condition-9fdb60fe": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-8d0f0a33"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-882ee848-8c0a-46b8-ba76-a6050ce39c68"
+    },
+    "recordedDate": "2026-05-15T09:28:28.834Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-29ceeb5e"
+      }
+    ],
+    "_encounterId": "opd-882ee848-8c0a-46b8-ba76-a6050ce39c68",
+    "id": "condition-9fdb60fe",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:28:28.836Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-9fdb60fe"
+      }
+    ],
+    "_opdSlug": "condition-9fdb60fe"
+  },
+  "condition-11cbe17a": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-ff0d42a9-92d4-4bc3-aa21-92723a1e8051"
+    },
+    "recordedDate": "2026-05-15T09:29:06.133Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b02a1a78"
+      }
+    ],
+    "_encounterId": "opd-ff0d42a9-92d4-4bc3-aa21-92723a1e8051",
+    "id": "condition-11cbe17a",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:29:06.136Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-11cbe17a"
+      }
+    ],
+    "_opdSlug": "condition-11cbe17a"
+  },
+  "condition-38a0b880": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-d93fac76-e17c-450e-bf40-4b3d3d9b1043"
+    },
+    "recordedDate": "2026-05-15T09:29:22.631Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-e801d26e"
+      }
+    ],
+    "_encounterId": "opd-d93fac76-e17c-450e-bf40-4b3d3d9b1043",
+    "id": "condition-38a0b880",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:29:22.633Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-38a0b880"
+      }
+    ],
+    "_opdSlug": "condition-38a0b880"
+  },
+  "condition-802b70a0": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-4ddbd07f-6585-4b11-8018-08856d4751af"
+    },
+    "recordedDate": "2026-05-15T09:29:50.409Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-a42ab35d"
+      }
+    ],
+    "_encounterId": "opd-4ddbd07f-6585-4b11-8018-08856d4751af",
+    "id": "condition-802b70a0",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:29:50.412Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-802b70a0"
+      }
+    ],
+    "_opdSlug": "condition-802b70a0"
+  },
+  "condition-c367a3da": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-4ddbd07f-6585-4b11-8018-08856d4751af"
+    },
+    "recordedDate": "2026-05-15T09:29:50.409Z",
+    "code": {
+      "text": "No surgeries"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-a42ab35d"
+      }
+    ],
+    "_encounterId": "opd-4ddbd07f-6585-4b11-8018-08856d4751af",
+    "id": "condition-c367a3da",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:29:50.413Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-c367a3da"
+      }
+    ],
+    "_opdSlug": "condition-c367a3da"
+  },
+  "condition-9d1112e5": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-e6f4ae62"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-d738675c-cbfd-4978-ab51-16d47b6e1698"
+    },
+    "recordedDate": "2026-05-15T09:30:32.388Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-64a16f35"
+      }
+    ],
+    "_encounterId": "opd-d738675c-cbfd-4978-ab51-16d47b6e1698",
+    "id": "condition-9d1112e5",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:30:32.390Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-9d1112e5"
+      }
+    ],
+    "_opdSlug": "condition-9d1112e5"
+  },
+  "condition-29047c47": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-5565b131-a88f-4b52-a8d5-4acac6b324f6"
+    },
+    "recordedDate": "2026-05-15T09:31:04.404Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-fc68101d"
+      }
+    ],
+    "_encounterId": "opd-5565b131-a88f-4b52-a8d5-4acac6b324f6",
+    "id": "condition-29047c47",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:31:04.407Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-29047c47"
+      }
+    ],
+    "_opdSlug": "condition-29047c47"
+  },
+  "condition-c7f0b381": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-eb96dcd0-6a2e-4775-b8eb-45a2cd79af92"
+    },
+    "recordedDate": "2026-05-15T09:31:18.763Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-3aee047e"
+      }
+    ],
+    "_encounterId": "opd-eb96dcd0-6a2e-4775-b8eb-45a2cd79af92",
+    "id": "condition-c7f0b381",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:31:18.765Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-c7f0b381"
+      }
+    ],
+    "_opdSlug": "condition-c7f0b381"
+  },
+  "condition-6b9d4383": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2fc7e242-c404-48b3-b80a-fbde2c62ce85"
+    },
+    "recordedDate": "2026-05-15T09:31:28.059Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-dfb89a3d"
+      }
+    ],
+    "_encounterId": "opd-2fc7e242-c404-48b3-b80a-fbde2c62ce85",
+    "id": "condition-6b9d4383",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:31:28.062Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-6b9d4383"
+      }
+    ],
+    "_opdSlug": "condition-6b9d4383"
+  },
+  "condition-40ad170a": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-b29aa802"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-c6f2159f-a57d-45f4-bf64-0db7f7996d5b"
+    },
+    "recordedDate": "2026-05-15T10:01:00.477Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-c2434b99"
+      }
+    ],
+    "_encounterId": "opd-c6f2159f-a57d-45f4-bf64-0db7f7996d5b",
+    "id": "condition-40ad170a",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:01:00.480Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-40ad170a"
+      }
+    ],
+    "_opdSlug": "condition-40ad170a"
+  },
+  "condition-29f5d12b": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-1529d000-5a26-4437-ac12-b46299f64cbd"
+    },
+    "recordedDate": "2026-05-15T10:01:38.514Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5809b430"
+      }
+    ],
+    "_encounterId": "opd-1529d000-5a26-4437-ac12-b46299f64cbd",
+    "id": "condition-29f5d12b",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:01:38.516Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-29f5d12b"
+      }
+    ],
+    "_opdSlug": "condition-29f5d12b"
+  },
+  "condition-dca5fbab": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-553796ea-a62d-4088-8d5d-e463da45009a"
+    },
+    "recordedDate": "2026-05-15T10:01:50.506Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-7795b677"
+      }
+    ],
+    "_encounterId": "opd-553796ea-a62d-4088-8d5d-e463da45009a",
+    "id": "condition-dca5fbab",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:01:50.509Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-dca5fbab"
+      }
+    ],
+    "_opdSlug": "condition-dca5fbab"
+  },
+  "condition-b6857273": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-553796ea-a62d-4088-8d5d-e463da45009a"
+    },
+    "recordedDate": "2026-05-15T10:01:50.506Z",
+    "code": {
+      "text": "No surgeries"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-7795b677"
+      }
+    ],
+    "_encounterId": "opd-553796ea-a62d-4088-8d5d-e463da45009a",
+    "id": "condition-b6857273",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:01:50.509Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-b6857273"
+      }
+    ],
+    "_opdSlug": "condition-b6857273"
+  },
+  "condition-481eaac1": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-fcb7f6a5-2d6e-463c-9bf0-2b2c0ad8d1b1"
+    },
+    "recordedDate": "2026-05-15T10:02:03.522Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-efcf18fb"
+      }
+    ],
+    "_encounterId": "opd-fcb7f6a5-2d6e-463c-9bf0-2b2c0ad8d1b1",
+    "id": "condition-481eaac1",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:02:03.526Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-481eaac1"
+      }
+    ],
+    "_opdSlug": "condition-481eaac1"
+  },
+  "condition-18e0c5e2": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-0520babd"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-413c7b81-495e-4671-989b-3323f41fed77"
+    },
+    "recordedDate": "2026-05-15T10:06:13.393Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-13227835"
+      }
+    ],
+    "_encounterId": "opd-413c7b81-495e-4671-989b-3323f41fed77",
+    "id": "condition-18e0c5e2",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:06:13.395Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-18e0c5e2"
+      }
+    ],
+    "_opdSlug": "condition-18e0c5e2"
+  },
+  "condition-bb0bfafc": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9ed6a640-1972-4f5e-96f2-7722d3c24856"
+    },
+    "recordedDate": "2026-05-15T10:06:47.336Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-1a530e85"
+      }
+    ],
+    "_encounterId": "opd-9ed6a640-1972-4f5e-96f2-7722d3c24856",
+    "id": "condition-bb0bfafc",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:06:47.340Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-bb0bfafc"
+      }
+    ],
+    "_opdSlug": "condition-bb0bfafc"
+  },
+  "condition-191b644a": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f7a3ee03-6808-4334-a525-48f947beb0ca"
+    },
+    "recordedDate": "2026-05-15T10:06:59.242Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-f8fdc435"
+      }
+    ],
+    "_encounterId": "opd-f7a3ee03-6808-4334-a525-48f947beb0ca",
+    "id": "condition-191b644a",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:06:59.245Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-191b644a"
+      }
+    ],
+    "_opdSlug": "condition-191b644a"
+  },
+  "condition-ce439df9": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-833ce2b9-3ecf-4ae9-b286-4fff650e9abc"
+    },
+    "recordedDate": "2026-05-15T10:07:11.947Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-f0d48675"
+      }
+    ],
+    "_encounterId": "opd-833ce2b9-3ecf-4ae9-b286-4fff650e9abc",
+    "id": "condition-ce439df9",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:07:11.950Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-ce439df9"
+      }
+    ],
+    "_opdSlug": "condition-ce439df9"
+  },
+  "condition-05055d30": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-1419190d"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-a93d1afb-00bc-4e5a-bcc2-85a925b87994"
+    },
+    "recordedDate": "2026-05-15T10:53:38.423Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8d05face"
+      }
+    ],
+    "_encounterId": "opd-a93d1afb-00bc-4e5a-bcc2-85a925b87994",
+    "id": "condition-05055d30",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:53:38.425Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-05055d30"
+      }
+    ],
+    "_opdSlug": "condition-05055d30"
+  },
+  "condition-afdd07d5": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-430147fe-c0ff-41fb-b28c-eeee413eb590"
+    },
+    "recordedDate": "2026-05-15T10:54:09.583Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-925805c5"
+      }
+    ],
+    "_encounterId": "opd-430147fe-c0ff-41fb-b28c-eeee413eb590",
+    "id": "condition-afdd07d5",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:54:09.586Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-afdd07d5"
+      }
+    ],
+    "_opdSlug": "condition-afdd07d5"
+  },
+  "condition-3640aacc": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-ece39ec8-9577-466d-a9ff-4b803d9a1536"
+    },
+    "recordedDate": "2026-05-15T10:54:22.570Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ee9b9648"
+      }
+    ],
+    "_encounterId": "opd-ece39ec8-9577-466d-a9ff-4b803d9a1536",
+    "id": "condition-3640aacc",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:54:22.574Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-3640aacc"
+      }
+    ],
+    "_opdSlug": "condition-3640aacc"
+  },
+  "condition-743d7b68": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-31922a4b-bb89-445e-a4f3-f7dbf81077d8"
+    },
+    "recordedDate": "2026-05-15T10:54:36.708Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-4d2f5316"
+      }
+    ],
+    "_encounterId": "opd-31922a4b-bb89-445e-a4f3-f7dbf81077d8",
+    "id": "condition-743d7b68",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:54:36.711Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-743d7b68"
+      }
+    ],
+    "_opdSlug": "condition-743d7b68"
+  },
+  "condition-91dac1b4": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-325e77b1"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-3d5124cf-0035-46ef-b80a-9d780159ad02"
+    },
+    "recordedDate": "2026-05-15T10:55:00.104Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-4ba9f4e3"
+      }
+    ],
+    "_encounterId": "opd-3d5124cf-0035-46ef-b80a-9d780159ad02",
+    "id": "condition-91dac1b4",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:55:00.108Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-91dac1b4"
+      }
+    ],
+    "_opdSlug": "condition-91dac1b4"
+  },
+  "condition-fb270891": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-c2809518"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f63126ea-79a0-4f15-b918-75653944b745"
+    },
+    "recordedDate": "2026-05-15T11:14:05.369Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-6a78186b"
+      }
+    ],
+    "_encounterId": "opd-f63126ea-79a0-4f15-b918-75653944b745",
+    "id": "condition-fb270891",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:14:05.372Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-fb270891"
+      }
+    ],
+    "_opdSlug": "condition-fb270891"
+  },
+  "condition-73464de0": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-13247b7c-cc0c-4d71-927f-620db2308d92"
+    },
+    "recordedDate": "2026-05-15T11:14:39.564Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-4624e716"
+      }
+    ],
+    "_encounterId": "opd-13247b7c-cc0c-4d71-927f-620db2308d92",
+    "id": "condition-73464de0",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:14:39.567Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-73464de0"
+      }
+    ],
+    "_opdSlug": "condition-73464de0"
+  },
+  "condition-3242dacf": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f0915422-bbf3-484e-aa11-22901c78a2fc"
+    },
+    "recordedDate": "2026-05-15T11:14:50.577Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ba87b7b3"
+      }
+    ],
+    "_encounterId": "opd-f0915422-bbf3-484e-aa11-22901c78a2fc",
+    "id": "condition-3242dacf",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:14:50.580Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-3242dacf"
+      }
+    ],
+    "_opdSlug": "condition-3242dacf"
+  },
+  "condition-21772bc2": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-c693b515-484e-4f17-841e-aa76c80f3443"
+    },
+    "recordedDate": "2026-05-15T11:15:01.474Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ebbdf772"
+      }
+    ],
+    "_encounterId": "opd-c693b515-484e-4f17-841e-aa76c80f3443",
+    "id": "condition-21772bc2",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:15:01.479Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-21772bc2"
+      }
+    ],
+    "_opdSlug": "condition-21772bc2"
+  },
+  "condition-32a4f87f": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-9d1c724f"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-20959196-85b5-4501-b877-1210ae6642ac"
+    },
+    "recordedDate": "2026-05-15T11:15:30.143Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-c3ce0252"
+      }
+    ],
+    "_encounterId": "opd-20959196-85b5-4501-b877-1210ae6642ac",
+    "id": "condition-32a4f87f",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:15:30.146Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-32a4f87f"
+      }
+    ],
+    "_opdSlug": "condition-32a4f87f"
+  },
+  "condition-617e8b5d": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-1a817412"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f98d0e3b-3c04-49ee-92ac-4c7f35e032c0"
+    },
+    "recordedDate": "2026-05-15T11:17:30.657Z",
+    "code": {
+      "text": "ligament injury"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-c27feb28"
+      }
+    ],
+    "_encounterId": "opd-f98d0e3b-3c04-49ee-92ac-4c7f35e032c0",
+    "id": "condition-617e8b5d",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:17:31.723Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-617e8b5d"
+      }
+    ],
+    "_opdSlug": "condition-617e8b5d"
+  },
+  "condition-c34a6724": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-1a817412"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f98d0e3b-3c04-49ee-92ac-4c7f35e032c0"
+    },
+    "recordedDate": "2026-05-15T11:17:44.808Z",
+    "code": {
+      "text": "ligament injury"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-06f8d10a"
+      }
+    ],
+    "_encounterId": "opd-f98d0e3b-3c04-49ee-92ac-4c7f35e032c0",
+    "id": "condition-c34a6724",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:17:45.872Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-c34a6724"
+      }
+    ],
+    "_opdSlug": "condition-c34a6724"
+  },
+  "condition-38a91751": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-33d21db8"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-cb980d29-90fd-4317-8bf8-53df66ed0557"
+    },
+    "recordedDate": "2026-05-15T11:56:16.357Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-3e122983"
+      }
+    ],
+    "_encounterId": "opd-cb980d29-90fd-4317-8bf8-53df66ed0557",
+    "id": "condition-38a91751",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:56:16.359Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-38a91751"
+      }
+    ],
+    "_opdSlug": "condition-38a91751"
+  },
+  "condition-7fa46172": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-e7b2754f-08c0-4600-b0aa-0b179ec8adb6"
+    },
+    "recordedDate": "2026-05-15T11:56:52.533Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-390da8bf"
+      }
+    ],
+    "_encounterId": "opd-e7b2754f-08c0-4600-b0aa-0b179ec8adb6",
+    "id": "condition-7fa46172",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:56:52.537Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-7fa46172"
+      }
+    ],
+    "_opdSlug": "condition-7fa46172"
+  },
+  "condition-decaa783": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-1e058fef-3172-40e2-9795-52afa8f6a8d0"
+    },
+    "recordedDate": "2026-05-15T11:57:03.248Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-2f86cc39"
+      }
+    ],
+    "_encounterId": "opd-1e058fef-3172-40e2-9795-52afa8f6a8d0",
+    "id": "condition-decaa783",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:57:03.251Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-decaa783"
+      }
+    ],
+    "_opdSlug": "condition-decaa783"
+  },
+  "condition-fb0e34ad": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8feedc17-aea3-49e5-b2e4-1ab7531d82d0"
+    },
+    "recordedDate": "2026-05-15T11:57:15.314Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-0f4a5d25"
+      }
+    ],
+    "_encounterId": "opd-8feedc17-aea3-49e5-b2e4-1ab7531d82d0",
+    "id": "condition-fb0e34ad",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:57:15.317Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-fb0e34ad"
+      }
+    ],
+    "_opdSlug": "condition-fb0e34ad"
+  },
+  "condition-a05c32d2": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-75ab225d"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b9278869-29a8-439f-9505-026086a0bc7d"
+    },
+    "recordedDate": "2026-05-15T13:08:52.701Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-700fef0f"
+      }
+    ],
+    "_encounterId": "opd-b9278869-29a8-439f-9505-026086a0bc7d",
+    "id": "condition-a05c32d2",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:08:52.706Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-a05c32d2"
+      }
+    ],
+    "_opdSlug": "condition-a05c32d2"
+  },
+  "condition-c328426a": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-a3f27ee3-b9b2-4e54-82cc-c5c5044a7027"
+    },
+    "recordedDate": "2026-05-15T13:09:25.977Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-34699bf6"
+      }
+    ],
+    "_encounterId": "opd-a3f27ee3-b9b2-4e54-82cc-c5c5044a7027",
+    "id": "condition-c328426a",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:09:25.982Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-c328426a"
+      }
+    ],
+    "_opdSlug": "condition-c328426a"
+  },
+  "condition-7b2c1c30": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9e73fd82-28aa-4642-b992-0dcf2af0a76c"
+    },
+    "recordedDate": "2026-05-15T13:09:39.448Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-80c0ad20"
+      }
+    ],
+    "_encounterId": "opd-9e73fd82-28aa-4642-b992-0dcf2af0a76c",
+    "id": "condition-7b2c1c30",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:09:39.453Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-7b2c1c30"
+      }
+    ],
+    "_opdSlug": "condition-7b2c1c30"
+  },
+  "condition-7e5f332b": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-4592a38b-70d0-4845-a6eb-6ce476cd9c8b"
+    },
+    "recordedDate": "2026-05-15T13:09:50.762Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-d3513fc7"
+      }
+    ],
+    "_encounterId": "opd-4592a38b-70d0-4845-a6eb-6ce476cd9c8b",
+    "id": "condition-7e5f332b",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:09:50.767Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-7e5f332b"
+      }
+    ],
+    "_opdSlug": "condition-7e5f332b"
+  },
+  "condition-21686954": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-68d341ab"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2954a410-d7cf-4775-9687-298d97300386"
+    },
+    "recordedDate": "2026-05-15T13:12:51.250Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-2edf0ee4"
+      }
+    ],
+    "_encounterId": "opd-2954a410-d7cf-4775-9687-298d97300386",
+    "id": "condition-21686954",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:12:51.252Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-21686954"
+      }
+    ],
+    "_opdSlug": "condition-21686954"
+  },
+  "condition-de7a3373": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-64bd7e93-c792-4148-b908-0a19e1bec6e0"
+    },
+    "recordedDate": "2026-05-15T13:13:29.767Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-72098e29"
+      }
+    ],
+    "_encounterId": "opd-64bd7e93-c792-4148-b908-0a19e1bec6e0",
+    "id": "condition-de7a3373",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:13:29.772Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-de7a3373"
+      }
+    ],
+    "_opdSlug": "condition-de7a3373"
+  },
+  "condition-4745b9cf": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-0324a07e-6d45-4b74-8187-8b3932d822a7"
+    },
+    "recordedDate": "2026-05-15T13:13:38.193Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-21019043"
+      }
+    ],
+    "_encounterId": "opd-0324a07e-6d45-4b74-8187-8b3932d822a7",
+    "id": "condition-4745b9cf",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:13:38.198Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-4745b9cf"
+      }
+    ],
+    "_opdSlug": "condition-4745b9cf"
+  },
+  "condition-08877dce": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-54cd165d-eb1e-4e4e-b672-b6a1359a3abc"
+    },
+    "recordedDate": "2026-05-15T13:13:54.688Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-393caeb8"
+      }
+    ],
+    "_encounterId": "opd-54cd165d-eb1e-4e4e-b672-b6a1359a3abc",
+    "id": "condition-08877dce",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:13:54.692Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-08877dce"
+      }
+    ],
+    "_opdSlug": "condition-08877dce"
+  },
+  "condition-711ad9cf": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-e8f70f53-027b-49d6-83a4-d9fbdd7f2f1a"
+    },
+    "recordedDate": "2026-05-15T13:36:47.539Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5d22e946"
+      }
+    ],
+    "_encounterId": "opd-e8f70f53-027b-49d6-83a4-d9fbdd7f2f1a",
+    "id": "condition-711ad9cf",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:36:47.550Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-711ad9cf"
+      }
+    ],
+    "_opdSlug": "condition-711ad9cf"
+  },
+  "condition-720d5555": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b4438e5d-13f5-4da3-b8d5-66b3b6108d57"
+    },
+    "recordedDate": "2026-05-15T13:37:00.200Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-28baa1b5"
+      }
+    ],
+    "_encounterId": "opd-b4438e5d-13f5-4da3-b8d5-66b3b6108d57",
+    "id": "condition-720d5555",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:37:00.211Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-720d5555"
+      }
+    ],
+    "_opdSlug": "condition-720d5555"
+  },
+  "condition-dc0a0f1b": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-08e50e57"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-e5ea2422-cfd5-4a08-8dfb-42aaa798f88b"
+    },
+    "recordedDate": "2026-05-15T13:37:12.525Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-27de8b36"
+      }
+    ],
+    "_encounterId": "opd-e5ea2422-cfd5-4a08-8dfb-42aaa798f88b",
+    "id": "condition-dc0a0f1b",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:37:12.534Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-dc0a0f1b"
+      }
+    ],
+    "_opdSlug": "condition-dc0a0f1b"
+  },
+  "condition-49d27790": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-6c9299ee-c003-45a0-b523-9ebdcab3ef51"
+    },
+    "recordedDate": "2026-05-15T13:37:46.728Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-f6527c42"
+      }
+    ],
+    "_encounterId": "opd-6c9299ee-c003-45a0-b523-9ebdcab3ef51",
+    "id": "condition-49d27790",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:37:46.738Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-49d27790"
+      }
+    ],
+    "_opdSlug": "condition-49d27790"
+  },
+  "condition-dbf48741": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-6001f63e-1687-43e7-9835-53c357435865"
+    },
+    "recordedDate": "2026-05-15T13:37:59.221Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b039085e"
+      }
+    ],
+    "_encounterId": "opd-6001f63e-1687-43e7-9835-53c357435865",
+    "id": "condition-dbf48741",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:37:59.231Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-dbf48741"
+      }
+    ],
+    "_opdSlug": "condition-dbf48741"
+  },
+  "condition-c5678934": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-339744be-b17a-41e6-8c0f-91de064ffbde"
+    },
+    "recordedDate": "2026-05-15T13:38:07.942Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-a8c18130"
+      }
+    ],
+    "_encounterId": "opd-339744be-b17a-41e6-8c0f-91de064ffbde",
+    "id": "condition-c5678934",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:38:07.952Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-c5678934"
+      }
+    ],
+    "_opdSlug": "condition-c5678934"
+  },
+  "condition-6b66959e": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9feeae48-b087-464b-912c-23c70005b792"
+    },
+    "recordedDate": "2026-05-15T13:40:35.380Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8672a748"
+      }
+    ],
+    "_encounterId": "opd-9feeae48-b087-464b-912c-23c70005b792",
+    "id": "condition-6b66959e",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:40:37.384Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-6b66959e"
+      }
+    ],
+    "_opdSlug": "condition-6b66959e"
+  },
+  "condition-31ae2a04": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-93cbe497-78c7-49fb-ab0f-6a37d7f3e44d"
+    },
+    "recordedDate": "2026-05-15T13:42:06.160Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-c3bcd13f"
+      }
+    ],
+    "_encounterId": "opd-93cbe497-78c7-49fb-ab0f-6a37d7f3e44d",
+    "id": "condition-31ae2a04",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:42:18.309Z",
+      "tag": [
+        {
+          "system": "http://healther.io/CodeSystem/opd-tag",
+          "code": "patient-deleted"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-31ae2a04"
+      }
+    ],
+    "_opdSlug": "condition-31ae2a04",
+    "status": "entered-in-error"
+  },
+  "condition-e56965e5": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-93cbe497-78c7-49fb-ab0f-6a37d7f3e44d"
+    },
+    "recordedDate": "2026-05-15T13:42:14.935Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-c3bcd13f"
+      }
+    ],
+    "_encounterId": "opd-93cbe497-78c7-49fb-ab0f-6a37d7f3e44d",
+    "id": "condition-e56965e5",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:42:21.792Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-e56965e5"
+      }
+    ],
+    "_opdSlug": "condition-e56965e5"
+  },
+  "condition-1406bc17": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663"
+    },
+    "recordedDate": "2026-05-15T13:42:56.599Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-adb4d62a"
+      }
+    ],
+    "_encounterId": "opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663",
+    "id": "condition-1406bc17",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:43:25.152Z",
+      "tag": [
+        {
+          "system": "http://healther.io/CodeSystem/opd-tag",
+          "code": "patient-deleted"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-1406bc17"
+      }
+    ],
+    "_opdSlug": "condition-1406bc17",
+    "status": "entered-in-error"
+  },
+  "condition-28534440": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663"
+    },
+    "recordedDate": "2026-05-15T13:43:07.625Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-adb4d62a"
+      }
+    ],
+    "_encounterId": "opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663",
+    "id": "condition-28534440",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:43:25.679Z",
+      "tag": [
+        {
+          "system": "http://healther.io/CodeSystem/opd-tag",
+          "code": "patient-deleted"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-28534440"
+      }
+    ],
+    "_opdSlug": "condition-28534440",
+    "status": "entered-in-error"
+  },
+  "condition-c2da0f16": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663"
+    },
+    "recordedDate": "2026-05-15T13:43:19.538Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-adb4d62a"
+      }
+    ],
+    "_encounterId": "opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663",
+    "id": "condition-c2da0f16",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:43:34.227Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-c2da0f16"
+      }
+    ],
+    "_opdSlug": "condition-c2da0f16"
+  },
+  "condition-17445786": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b8d301b8-28e3-4072-982a-54e3d58f8cc6"
+    },
+    "recordedDate": "2026-05-15T13:53:14.054Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-33fa0a17"
+      }
+    ],
+    "_encounterId": "opd-b8d301b8-28e3-4072-982a-54e3d58f8cc6",
+    "id": "condition-17445786",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:53:15.977Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-17445786"
+      }
+    ],
+    "_opdSlug": "condition-17445786"
+  },
+  "condition-63c4c4c9": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f01843df-5c5a-4519-85d5-915114601012"
+    },
+    "recordedDate": "2026-05-15T13:55:16.106Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8df94c95"
+      }
+    ],
+    "_encounterId": "opd-f01843df-5c5a-4519-85d5-915114601012",
+    "id": "condition-63c4c4c9",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:55:18.136Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-63c4c4c9"
+      }
+    ],
+    "_opdSlug": "condition-63c4c4c9"
+  },
+  "condition-43d66058": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-39110b59-bce0-4dff-85d7-ca774612fafa"
+    },
+    "recordedDate": "2026-05-15T13:56:08.441Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-988b926c"
+      }
+    ],
+    "_encounterId": "opd-39110b59-bce0-4dff-85d7-ca774612fafa",
+    "id": "condition-43d66058",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:56:10.313Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-43d66058"
+      }
+    ],
+    "_opdSlug": "condition-43d66058"
+  },
+  "condition-ad118e79": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b5e4528e-5a70-4c28-b904-ed524c1c158f"
+    },
+    "recordedDate": "2026-05-15T13:58:10.465Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-308c6b85"
+      }
+    ],
+    "_encounterId": "opd-b5e4528e-5a70-4c28-b904-ed524c1c158f",
+    "id": "condition-ad118e79",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:58:12.376Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-ad118e79"
+      }
+    ],
+    "_opdSlug": "condition-ad118e79"
+  },
+  "condition-8fb7688f": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b5e4528e-5a70-4c28-b904-ed524c1c158f"
+    },
+    "recordedDate": "2026-05-15T13:58:28.989Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-e92c9dfc"
+      }
+    ],
+    "_encounterId": "opd-b5e4528e-5a70-4c28-b904-ed524c1c158f",
+    "id": "condition-8fb7688f",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:58:30.915Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-8fb7688f"
+      }
+    ],
+    "_opdSlug": "condition-8fb7688f"
+  },
+  "condition-7f979e66": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b"
+    },
+    "recordedDate": "2026-05-15T13:59:20.858Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5cf9ddf2"
+      }
+    ],
+    "_encounterId": "opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b",
+    "id": "condition-7f979e66",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:59:22.924Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-7f979e66"
+      }
+    ],
+    "_opdSlug": "condition-7f979e66"
+  },
+  "condition-55d19fb2": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b"
+    },
+    "recordedDate": "2026-05-15T13:59:44.846Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b568adf3"
+      }
+    ],
+    "_encounterId": "opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b",
+    "id": "condition-55d19fb2",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:59:47.757Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-55d19fb2"
+      }
+    ],
+    "_opdSlug": "condition-55d19fb2"
+  },
+  "condition-989e37d9": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b"
+    },
+    "recordedDate": "2026-05-15T13:59:53.119Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-55d818c1"
+      }
+    ],
+    "_encounterId": "opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b",
+    "id": "condition-989e37d9",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:59:54.996Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-989e37d9"
+      }
+    ],
+    "_opdSlug": "condition-989e37d9"
+  },
+  "condition-57ed4b85": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-7902afbe"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-5adc1e85-de1f-47c5-a6d1-4e26605a9852"
+    },
+    "recordedDate": "2026-05-15T14:04:10.771Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-699cfeb0"
+      }
+    ],
+    "_encounterId": "opd-5adc1e85-de1f-47c5-a6d1-4e26605a9852",
+    "id": "condition-57ed4b85",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:04:10.780Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-57ed4b85"
+      }
+    ],
+    "_opdSlug": "condition-57ed4b85"
+  },
+  "condition-8cc052ef": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f3fdf2bc-fe29-453f-9860-ce4141ea19cb"
+    },
+    "recordedDate": "2026-05-15T14:04:47.936Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-536251ec"
+      }
+    ],
+    "_encounterId": "opd-f3fdf2bc-fe29-453f-9860-ce4141ea19cb",
+    "id": "condition-8cc052ef",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:04:47.944Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-8cc052ef"
+      }
+    ],
+    "_opdSlug": "condition-8cc052ef"
+  },
+  "condition-34c397f2": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-3f5f6655-bfab-4a97-99fc-1b1f9e8103ef"
+    },
+    "recordedDate": "2026-05-15T14:04:58.615Z",
+    "onsetString": "off and on",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5043ddcb"
+      }
+    ],
+    "_encounterId": "opd-3f5f6655-bfab-4a97-99fc-1b1f9e8103ef",
+    "id": "condition-34c397f2",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:04:58.623Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-34c397f2"
+      }
+    ],
+    "_opdSlug": "condition-34c397f2"
+  },
+  "condition-ea60cc3f": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-452e8404-6b68-45ba-b4d9-f44c760ee05b"
+    },
+    "recordedDate": "2026-05-15T14:05:10.616Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b7263ef4"
+      }
+    ],
+    "_encounterId": "opd-452e8404-6b68-45ba-b4d9-f44c760ee05b",
+    "id": "condition-ea60cc3f",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:05:10.625Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-ea60cc3f"
+      }
+    ],
+    "_opdSlug": "condition-ea60cc3f"
+  },
+  "condition-17a208a9": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-67ef3a74-bf14-4101-b6c4-6ed2f8e46cfa"
+    },
+    "recordedDate": "2026-05-15T14:07:22.200Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-0b8b3294"
+      }
+    ],
+    "_encounterId": "opd-67ef3a74-bf14-4101-b6c4-6ed2f8e46cfa",
+    "id": "condition-17a208a9",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:07:24.111Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-17a208a9"
+      }
+    ],
+    "_opdSlug": "condition-17a208a9"
+  },
+  "condition-bdf724a9": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-7a159e26-f67a-4cb6-9975-4ebaa10cfed7"
+    },
+    "recordedDate": "2026-05-15T14:08:26.287Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8d52938e"
+      }
+    ],
+    "_encounterId": "opd-7a159e26-f67a-4cb6-9975-4ebaa10cfed7",
+    "id": "condition-bdf724a9",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:08:28.171Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-bdf724a9"
+      }
+    ],
+    "_opdSlug": "condition-bdf724a9"
+  },
+  "condition-5643844a": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-3594b0c4"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-dcdb66ef-f87f-47b1-a7e1-b848b8516d27"
+    },
+    "recordedDate": "2026-05-16T12:15:15.495Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-4d60785b"
+      }
+    ],
+    "_encounterId": "opd-dcdb66ef-f87f-47b1-a7e1-b848b8516d27",
+    "id": "condition-5643844a",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:15:15.504Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-5643844a"
+      }
+    ],
+    "_opdSlug": "condition-5643844a"
+  },
+  "condition-99aef376": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-d95784b9-1586-4c20-b05c-92460ca99067"
+    },
+    "recordedDate": "2026-05-16T12:15:50.262Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b8baf212"
+      }
+    ],
+    "_encounterId": "opd-d95784b9-1586-4c20-b05c-92460ca99067",
+    "id": "condition-99aef376",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:15:50.271Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-99aef376"
+      }
+    ],
+    "_opdSlug": "condition-99aef376"
+  },
+  "condition-d0cc2e38": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-5e2e20bc-6b03-4489-a6a3-2f7b0f592eda"
+    },
+    "recordedDate": "2026-05-16T12:16:02.856Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-a0f0784d"
+      }
+    ],
+    "_encounterId": "opd-5e2e20bc-6b03-4489-a6a3-2f7b0f592eda",
+    "id": "condition-d0cc2e38",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:16:02.866Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-d0cc2e38"
+      }
+    ],
+    "_opdSlug": "condition-d0cc2e38"
+  },
+  "condition-7f43cca7": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-473eea69-a0e8-4431-b7f4-f280011e4c59"
+    },
+    "recordedDate": "2026-05-16T12:16:11.141Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-6052dbcf"
+      }
+    ],
+    "_encounterId": "opd-473eea69-a0e8-4431-b7f4-f280011e4c59",
+    "id": "condition-7f43cca7",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:16:11.152Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-7f43cca7"
+      }
+    ],
+    "_opdSlug": "condition-7f43cca7"
+  },
+  "condition-7ce21a31": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8370db89-e13a-45bf-99d1-929602946016"
+    },
+    "recordedDate": "2026-05-16T12:17:45.672Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5a142b4f"
+      }
+    ],
+    "_encounterId": "opd-8370db89-e13a-45bf-99d1-929602946016",
+    "id": "condition-7ce21a31",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:17:47.889Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-7ce21a31"
+      }
+    ],
+    "_opdSlug": "condition-7ce21a31"
+  },
+  "condition-cf6115d5": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-4e0cb631-80a5-49fc-8088-d36aa42c7ceb"
+    },
+    "recordedDate": "2026-05-16T12:19:03.201Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-48159ada"
+      }
+    ],
+    "_encounterId": "opd-4e0cb631-80a5-49fc-8088-d36aa42c7ceb",
+    "id": "condition-cf6115d5",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:19:05.354Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-cf6115d5"
+      }
+    ],
+    "_opdSlug": "condition-cf6115d5"
+  },
+  "condition-dc722b17": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:19:30.184Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ff117a0c"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "condition-dc722b17",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:19:32.020Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-dc722b17"
+      }
+    ],
+    "_opdSlug": "condition-dc722b17"
+  },
+  "condition-a661a9b5": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:19:52.030Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-28dd13a4"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "condition-a661a9b5",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:19:54.344Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-a661a9b5"
+      }
+    ],
+    "_opdSlug": "condition-a661a9b5"
+  },
+  "condition-dc098a1a": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:20:03.277Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-e7b8f112"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "condition-dc098a1a",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:20:05.564Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-dc098a1a"
+      }
+    ],
+    "_opdSlug": "condition-dc098a1a"
+  },
+  "condition-78541554": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:20:05.169Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-09c9ac61"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "condition-78541554",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:20:13.990Z",
+      "tag": [
+        {
+          "system": "http://healther.io/CodeSystem/opd-tag",
+          "code": "patient-deleted"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-78541554"
+      }
+    ],
+    "_opdSlug": "condition-78541554",
+    "status": "entered-in-error"
+  },
+  "condition-85e79e70": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:20:10.890Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-09c9ac61"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "condition-85e79e70",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:20:17.748Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-85e79e70"
+      }
+    ],
+    "_opdSlug": "condition-85e79e70"
+  },
+  "condition-90b6397c": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-18f39f33-712c-4d7a-a3d2-554a92b64f1f"
+    },
+    "recordedDate": "2026-05-16T12:38:33.782Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-3e3d5453"
+      }
+    ],
+    "_encounterId": "opd-18f39f33-712c-4d7a-a3d2-554a92b64f1f",
+    "id": "condition-90b6397c",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:38:35.578Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-90b6397c"
+      }
+    ],
+    "_opdSlug": "condition-90b6397c"
+  },
+  "condition-4b51cf06": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-d940df82-c78a-4ff9-ac37-dbc8b5900628"
+    },
+    "recordedDate": "2026-05-16T12:42:20.636Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-90abf1b6"
+      }
+    ],
+    "_encounterId": "opd-d940df82-c78a-4ff9-ac37-dbc8b5900628",
+    "id": "condition-4b51cf06",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:42:22.466Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-4b51cf06"
+      }
+    ],
+    "_opdSlug": "condition-4b51cf06"
+  },
+  "condition-c6840d6e": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8202fe6a-61d6-4373-ac66-3082276edff3"
+    },
+    "recordedDate": "2026-05-16T13:43:50.332Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-65fbe2b4"
+      }
+    ],
+    "_encounterId": "opd-8202fe6a-61d6-4373-ac66-3082276edff3",
+    "id": "condition-c6840d6e",
+    "meta": {
+      "lastUpdated": "2026-05-16T13:43:52.155Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-c6840d6e"
+      }
+    ],
+    "_opdSlug": "condition-c6840d6e"
+  },
+  "condition-644dd291": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-e6c0f9ce"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-45140483-9ff3-4f8f-bb18-1a464718b301"
+    },
+    "recordedDate": "2026-05-16T14:00:55.857Z",
+    "code": {
+      "text": "HTN"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-eb469ecd"
+      }
+    ],
+    "_encounterId": "opd-45140483-9ff3-4f8f-bb18-1a464718b301",
+    "id": "condition-644dd291",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:00:55.870Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-644dd291"
+      }
+    ],
+    "_opdSlug": "condition-644dd291"
+  },
+  "condition-1a5c22ad": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-ac811248-5701-4082-b6fa-b7ed5a6a7d16"
+    },
+    "recordedDate": "2026-05-16T14:01:34.226Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ca32a82d"
+      }
+    ],
+    "_encounterId": "opd-ac811248-5701-4082-b6fa-b7ed5a6a7d16",
+    "id": "condition-1a5c22ad",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:01:34.240Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-1a5c22ad"
+      }
+    ],
+    "_opdSlug": "condition-1a5c22ad"
+  },
+  "condition-c996a157": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2e1fd23b-2491-46f3-82c4-a719d3f12e17"
+    },
+    "recordedDate": "2026-05-16T14:01:46.383Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-410f6db6"
+      }
+    ],
+    "_encounterId": "opd-2e1fd23b-2491-46f3-82c4-a719d3f12e17",
+    "id": "condition-c996a157",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:01:46.396Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-c996a157"
+      }
+    ],
+    "_opdSlug": "condition-c996a157"
+  },
+  "condition-5482b040": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "provisional"
+        }
+      ]
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+            "code": "problem-list-item"
+          }
+        ]
+      }
+    ],
+    "subject": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-ae948dee-884c-4ffb-9f8f-12078afd417d"
+    },
+    "recordedDate": "2026-05-16T14:01:58.754Z",
+    "code": {
+      "text": "Mild acid reflux"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-902cff87"
+      }
+    ],
+    "_encounterId": "opd-ae948dee-884c-4ffb-9f8f-12078afd417d",
+    "id": "condition-5482b040",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:01:58.763Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "condition-5482b040"
+      }
+    ],
+    "_opdSlug": "condition-5482b040"
+  }
+}

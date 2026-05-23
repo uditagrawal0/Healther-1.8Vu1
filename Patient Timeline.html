@@ -1,0 +1,2765 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healther IPD — Patient Timeline</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+:root {
+  --bg-canvas: #FAFBFC; --bg-surface: #FFFFFF; --bg-subtle: #F3F5F7; --bg-sunken: #EDF0F3;
+  --text-primary: #0F1F2C; --text-secondary: #4A5968; --text-tertiary: #7A8896; --text-on-primary: #FFFFFF;
+  --primary-600: #0F6D8C; --primary-700: #0A5570; --primary-100: #D6EDF5; --primary-50: #EAF5FA;
+  --ai-border: #E8A13D; --ai-bg: #FEF7EC; --ai-text: #8B5A0B; --ai-chip-bg: #FCEBC8;
+  --verified-border: #2E9D6B; --verified-bg: #EAF6F0; --verified-text: #0E5E3A; --verified-chip-bg: #CBE8D7;
+  --warning-600: #C9810F; --critical-600: #C8342B; --critical-bg: #FDECEA; --recording: #D93025;
+  --border-subtle: #E3E8ED; --border-default: #CDD5DD;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-deva: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+  --shadow-sm: 0 1px 2px rgba(15,31,44,.06); --shadow-md: 0 4px 12px rgba(15,31,44,.08); --shadow-lg: 0 12px 32px rgba(15,31,44,.12);
+}
+html, body { font-family: var(--font-sans); color: var(--text-primary); background: var(--bg-canvas); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: 'cv11','ss01','ss03'; }
+.t-deva { font-family: var(--font-deva); }
+.t-num { font-variant-numeric: tabular-nums; }
+  </style>
+  <style>
+    html, body { margin:0; height:100%; background:#0F1F2C; }
+    .frame {
+      width: 1280px; height: 100%; min-height: 560px; max-height: 800px;
+      margin: 0 auto;
+      background: var(--bg-canvas); overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      display: flex; flex-direction: column;
+    }
+    .scroll { flex: 1; overflow-y: auto; }
+    .scroll::-webkit-scrollbar { width: 8px; }
+    .scroll::-webkit-scrollbar-track { background: transparent; }
+    .scroll::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 999px; }
+    @keyframes healtherSlideDown {
+      0% { opacity: 0; transform: translateY(-4px); max-height: 0; }
+      100% { opacity: 1; transform: translateY(0); max-height: 400px; }
+    }
+    /* Source-attachment chip: hover anywhere on the chip to reveal the
+       inline thumbnail preview without taking the user off the timeline. */
+    .src-chip { position: relative; }
+    .src-chip:hover .src-thumb-wrap { display: block !important; }
+
+    /* Split-rail (Meds/Tests): two-lane CSS grid centred on a vertical
+       rail. Falls back to a single column at narrow widths so the layout
+       still reads on the lock-screen / phone form-factors. */
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr;
+      column-gap: 0;
+      align-items: stretch;
+      position: relative;
+      padding: 18px 0 20px 0;
+    }
+    .split-row .split-rail {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .split-row .split-rail::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: -20px;
+      left: 50%; width: 2px;
+      transform: translateX(-50%);
+      background: var(--border-subtle);
+    }
+    .split-row.split-row--last .split-rail::before { bottom: 0; }
+    .split-row .split-lane { min-width: 0; display: flex; }
+    .split-row .split-lane--left { justify-content: flex-end; padding-right: 14px; }
+    .split-row .split-lane--right { justify-content: flex-start; padding-left: 14px; }
+    .split-row .split-card-wrap {
+      width: 100%; max-width: 100%; min-width: 0;
+      position: relative;
+      display: flex;
+    }
+    .split-row .split-card-wrap > div { flex: 1; min-width: 0; }
+    /* Inward-pointing connector: small horizontal line from card edge to
+       the central rail dot, so each card visually anchors to its slot. */
+    .split-row .split-lane--left .split-card-wrap::after,
+    .split-row .split-lane--right .split-card-wrap::after {
+      content: '';
+      position: absolute;
+      top: 28px; height: 2px;
+      background: var(--border-subtle);
+      width: 14px;
+    }
+    .split-row .split-lane--left .split-card-wrap::after { right: -14px; }
+    .split-row .split-lane--right .split-card-wrap::after { left: -14px; }
+    .split-row .split-time {
+      position: absolute;
+      top: -16px;
+      font-size: 11px; font-weight: 700;
+      color: var(--text-tertiary);
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .split-row .split-lane--left .split-time { right: 4px; }
+    .split-row .split-lane--right .split-time { left: 4px; }
+    /* Centred day-header: spans the full row above its day's cards, with
+       a small horizontal divider on each side of the label. */
+    .split-day-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 0 12px 0;
+    }
+    .split-day-header .split-day-line { flex: 1; height: 1px; background: var(--border-subtle); }
+    .split-day-header .split-day-label {
+      font-size: 13px; font-weight: 700; color: var(--text-primary);
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .split-day-header .split-day-sub {
+      font-size: 13px; font-weight: 500; color: var(--text-tertiary);
+    }
+    /* Lane pill shown only when the layout collapses to a single column. */
+    .split-lane-pill { display: none; }
+    @media (max-width: 720px) {
+      .split-row {
+        grid-template-columns: 1fr;
+      }
+      .split-row .split-rail { display: none; }
+      .split-row .split-lane { padding: 0; }
+      .split-row .split-lane--left,
+      .split-row .split-lane--right { justify-content: stretch; }
+      .split-row .split-card-wrap::after { display: none; }
+      .split-row .split-time { position: static; padding: 0 0 6px 0 !important; }
+      .split-lane-pill { display: inline-flex; }
+    }
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+  <div class="frame" data-screen-label="Patient Timeline · 1280x800">
+    <div id="root" style="display:flex;flex-direction:column;height:100%;"></div>
+  </div>
+  <script type="text/babel" data-presets="react">
+const { useState, useMemo, useRef, useEffect } = React;
+
+const API_BASE = typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined ? window.__HEALTHER_FHIR_BASE__ : '';
+const PATIENT_ID = (typeof window !== 'undefined' && window.__HEALTHER_PATIENT_ID__) || 'ramesh-kumar-sharma';
+// Neutral placeholder shown until /context returns. Crucially this carries
+// NO clinical information from any real demo patient — previously this was
+// "Ramesh Kumar Sharma" with full MRN/allergy/ward, which leaked Ramesh's
+// chart onto every other patient for ~300 ms after a reload.
+const PLACEHOLDER_PROFILE = {
+  displayName: 'Loading patient…',
+  initials: '',
+  ageYears: null,
+  sex: null,
+  mrn: null,
+  bedLabel: null,
+  wardLabel: null,
+  admissionDay: null,
+  admissionDateLabel: null,
+  primaryCondition: null,
+  attending: null,
+  allergyLabel: null,
+};
+
+/* ---------------- Lucide icon helper ---------------- */
+function HIcon({ name, size = 20, strokeWidth = 1.75, color, style, className }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const toPascal = s => s.split('-').map(p => p[0].toUpperCase()+p.slice(1)).join('');
+      const svg = window.lucide.icons[toPascal(name)]
+        ? window.lucide.createElement(window.lucide.icons[toPascal(name)])
+        : null;
+      if (svg) {
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} aria-hidden="true" className={className}
+    style={{ display: 'inline-flex', color: color || 'currentColor', lineHeight: 0, ...style }} />;
+}
+
+/* ---------------- Chip ---------------- */
+function Chip({ variant = 'neutral', icon, children, size = 'md', style }) {
+  const palettes = {
+    ai:        { bg: 'var(--ai-chip-bg)',       fg: 'var(--ai-text)',      bd: 'transparent' },
+    verified:  { bg: 'var(--verified-chip-bg)', fg: 'var(--verified-text)',bd: 'transparent' },
+    neutral:   { bg: 'var(--bg-subtle)',        fg: 'var(--text-secondary)',bd: 'var(--border-subtle)' },
+    warning:   { bg: '#FCEBC8',                 fg: 'var(--warning-600)',  bd: 'transparent' },
+    critical:  { bg: 'var(--critical-bg)',      fg: 'var(--critical-600)', bd: 'transparent' },
+    info:      { bg: 'var(--primary-50)',       fg: 'var(--primary-700)',  bd: 'transparent' },
+  };
+  const p = palettes[variant] || palettes.neutral;
+  const sizes = {
+    sm: { h: 20, fs: 11, px: 8, gap: 4, icon: 12 },
+    md: { h: 24, fs: 12, px: 10, gap: 6, icon: 14 },
+    lg: { h: 28, fs: 13, px: 12, gap: 6, icon: 16 },
+  };
+  const s = sizes[size] || sizes.md;
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: s.gap,
+      height: s.h, padding: `0 ${s.px}px`, borderRadius: 999,
+      background: p.bg, color: p.fg, border: `1px solid ${p.bd}`,
+      fontSize: s.fs, fontWeight: 600, whiteSpace: 'nowrap',
+      letterSpacing: '0.01em', ...style,
+    }}>
+      {icon && <HIcon name={icon} size={s.icon} strokeWidth={2}/>}
+      {children}
+    </span>
+  );
+}
+
+/* ---------------- Button ---------------- */
+function Button({ variant = 'primary', size = 'md', icon, iconRight, children, onClick, disabled, style, fullWidth }) {
+  const sizes = {
+    sm: { h: 36, fs: 14, px: 12, gap: 6, icon: 16 },
+    md: { h: 44, fs: 15, px: 16, gap: 8, icon: 18 },
+    lg: { h: 48, fs: 16, px: 20, gap: 8, icon: 20 },
+  };
+  const s = sizes[size] || sizes.md;
+  const [pressed, setPressed] = useState(false);
+  const [hover, setHover] = useState(false);
+  const styles = {
+    primary: { bg: pressed ? 'var(--primary-700)' : hover ? '#0C6180' : 'var(--primary-600)', fg: '#fff', bd: 'transparent' },
+    secondary: { bg: pressed ? 'var(--bg-sunken)' : hover ? 'var(--bg-subtle)' : 'var(--bg-surface)', fg: 'var(--text-primary)', bd: 'var(--border-default)' },
+    ghost: { bg: pressed ? 'var(--bg-sunken)' : hover ? 'var(--bg-subtle)' : 'transparent', fg: 'var(--text-primary)', bd: 'transparent' },
+  }[variant] || {};
+  return (
+    <button onClick={onClick} disabled={disabled}
+      onMouseDown={() => setPressed(true)} onMouseUp={() => setPressed(false)}
+      onMouseLeave={() => { setPressed(false); setHover(false); }}
+      onMouseEnter={() => setHover(true)}
+      style={{
+        height: s.h, padding: `0 ${s.px}px`, borderRadius: 10,
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: s.gap,
+        background: styles.bg, color: styles.fg, border: `1px solid ${styles.bd}`,
+        fontSize: s.fs, fontWeight: 600, fontFamily: 'inherit',
+        cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.5 : 1,
+        transition: 'background 140ms ease-out',
+        width: fullWidth ? '100%' : undefined, letterSpacing: '-0.005em', ...style,
+      }}>
+      {icon && <HIcon name={icon} size={s.icon} strokeWidth={2}/>}
+      {children}
+      {iconRight && <HIcon name={iconRight} size={s.icon} strokeWidth={2}/>}
+    </button>
+  );
+}
+
+/* ---------------- Allergy badge ---------------- */
+function AllergyBadge({ allergen = 'Penicillin' }) {
+  return (
+    <div style={{
+      display: 'inline-flex', alignItems: 'center', gap: 8,
+      padding: '6px 12px 6px 8px',
+      background: 'var(--critical-bg)', border: '1px solid #F4B9B4',
+      borderRadius: 999, color: 'var(--critical-600)',
+      fontSize: 13, fontWeight: 600,
+    }}>
+      <HIcon name="alert-triangle" size={16} strokeWidth={2.25}/>
+      Allergy · {allergen}
+    </div>
+  );
+}
+
+/* ---------------- Live clock pill ---------------- */
+function ClockPill() {
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 30000);
+    return () => clearInterval(id);
+  }, []);
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const dateStr = now.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
+  return (
+    <div style={{
+      display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-end',
+      padding: '6px 14px', borderRadius: 10,
+      background: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)',
+      lineHeight: 1.1, minWidth: 100,
+    }}>
+      <div style={{ fontSize: 16, fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--text-primary)' }}>
+        {hh}:{mm}
+      </div>
+      <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: 2 }}>
+        {dateStr}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Patient header (expanded) ---------------- */
+function PatientHeader({ profile }) {
+  // While `profile` is null (initial load), render the placeholder shell —
+  // never bleed a previously-active patient's data into the new chart.
+  const loaded = !!profile;
+  const p = profile || PLACEHOLDER_PROFILE;
+  const dash = (v) => (v == null || v === '' ? '—' : v);
+  const ageSex = loaded && (p.ageYears != null || p.sex)
+    ? `${p.ageYears ?? '—'} / ${p.sex || '—'}`
+    : '—';
+  const mrnText = loaded ? `MRN ${dash(p.mrn)}` : 'MRN —';
+  const bedLine = loaded ? `${dash(p.bedLabel)} · ${dash(p.wardLabel)}` : '— · —';
+  const dayLine = loaded
+    ? `Day ${dash(p.admissionDay)} · Admitted ${dash(p.admissionDateLabel)}`
+    : 'Day — · Admitted —';
+  const conditionLine = loaded
+    ? `${dash(p.primaryCondition)} · Attending: ${dash(p.attending)}`
+    : '\u00A0';
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      padding: '18px 28px',
+      background: 'var(--bg-surface)',
+      borderBottom: '1px solid var(--border-subtle)', gap: 24,
+      opacity: loaded ? 1 : 0.7,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 24, minWidth: 0 }}>
+        <div style={{
+          width: 56, height: 56, borderRadius: 999, background: 'var(--primary-50)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: 'var(--primary-700)', fontWeight: 600, fontSize: 20, flex: 'none',
+        }}>{p.initials || '·'}</div>
+        <div style={{ minWidth: 0 }}>
+          <div style={{
+            fontSize: 28, fontWeight: 600, letterSpacing: '-0.01em',
+            color: 'var(--text-primary)', whiteSpace: 'nowrap',
+          }}>{p.displayName}</div>
+          <div style={{
+            marginTop: 4, display: 'flex', gap: 16,
+            fontSize: 14, color: 'var(--text-secondary)',
+            fontVariantNumeric: 'tabular-nums', flexWrap: 'wrap',
+          }}>
+            <span>{ageSex}</span><span>·</span>
+            <span>{mrnText}</span><span>·</span>
+            <span>{bedLine}</span><span>·</span>
+            <span>{dayLine}</span>
+          </div>
+          <div style={{
+            marginTop: 6, fontSize: 13, color: 'var(--text-tertiary)', fontWeight: 500,
+            minHeight: '1em',
+          }}>{conditionLine}</div>
+        </div>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        {loaded && p.allergyLabel ? <AllergyBadge allergen={p.allergyLabel}/> : null}
+        <ClockPill/>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Quick note composer ---------------- */
+function QuickNoteComposer({ patientId, onSaved }) {
+  const [text, setText] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState('');
+  const submit = async () => {
+    const t = text.trim();
+    if (!t) return;
+    setSaving(true); setErr('');
+    try {
+      const r = await fetch(`${API_BASE}/api/v1/quick-note`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ patientId, text: t }),
+      });
+      if (!r.ok) throw new Error(await r.text());
+      setText('');
+      onSaved && onSaved();
+      try { window.parent && window.parent.postMessage({ type: 'healther:record-updated', patientId, changed: ['QuickNote'] }, '*'); } catch (_) {}
+    } catch (e) { setErr(e.message || 'failed'); }
+    setSaving(false);
+  };
+  return (
+    <div style={{
+      background: 'var(--bg-surface)',
+      border: '1px solid var(--border-subtle)',
+      borderRadius: 12, padding: '12px 14px', marginBottom: 16,
+      display: 'flex', flexDirection: 'column', gap: 8,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <HIcon name="sticky-note" size={16} color="var(--text-tertiary)"/>
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Quick note</div>
+      </div>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => { if (e.metaKey && e.key === 'Enter') submit(); }}
+        placeholder="Type a quick note — added to the timeline immediately. Use ⌘↵ to save."
+        rows={2}
+        style={{
+          width: '100%', boxSizing: 'border-box',
+          padding: '10px 12px', borderRadius: 8,
+          border: '1px solid var(--border-default)', background: 'var(--bg-canvas)',
+          fontSize: 14, lineHeight: '20px', color: 'var(--text-primary)',
+          fontFamily: 'inherit', resize: 'vertical',
+        }}
+      />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        {err && <span style={{ fontSize: 12, color: 'var(--critical-600)', fontWeight: 600 }}>{err}</span>}
+        <span style={{ flex: 1 }}/>
+        <Button variant="primary" size="sm" icon="check" onClick={submit} disabled={saving || !text.trim()}>
+          {saving ? 'Saving…' : 'Add to timeline'}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Quick capture FAB ---------------- */
+function QuickCaptureFAB() {
+  const goto = (tab) => {
+    try { window.parent && window.parent.postMessage({ type: 'healther:goto', tab }, '*'); } catch (_) {}
+  };
+  const fabBtn = (label, icon, tone, onClick, primary) => (
+    <button onClick={onClick}
+      style={{
+        height: 48, padding: '0 18px', borderRadius: 999,
+        background: primary ? 'var(--recording)' : 'var(--bg-surface)',
+        color: primary ? '#fff' : 'var(--text-primary)',
+        border: primary ? 'none' : '1px solid var(--border-default)',
+        fontSize: 14, fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer',
+        display: 'inline-flex', alignItems: 'center', gap: 8,
+        boxShadow: primary ? '0 8px 24px rgba(217,48,37,0.35)' : '0 6px 18px rgba(15,31,44,0.12)',
+      }}>
+      <HIcon name={icon} size={18} strokeWidth={2.25}/>
+      {label}
+    </button>
+  );
+  return (
+    <div style={{
+      position: 'absolute', right: 24, bottom: 20,
+      display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-end',
+      zIndex: 50,
+    }}>
+      {fabBtn('Take photo / upload', 'camera', 'neutral', () => goto('upload'), false)}
+      {fabBtn('Start recording', 'mic', 'rec', () => goto('record'), true)}
+    </div>
+  );
+}
+
+
+/* ---------------- Filter chip ---------------- */
+function FilterChip({ label, count, active, onClick, icon }) {
+  const [hover, setHover] = useState(false);
+  return (
+    <button
+      onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        height: 40, padding: '0 14px 0 12px',
+        display: 'inline-flex', alignItems: 'center', gap: 8,
+        borderRadius: 999,
+        background: active ? 'var(--primary-600)' : hover ? 'var(--bg-subtle)' : 'var(--bg-surface)',
+        color: active ? '#fff' : 'var(--text-secondary)',
+        border: `1px solid ${active ? 'transparent' : 'var(--border-default)'}`,
+        fontSize: 14, fontWeight: 600, fontFamily: 'inherit', cursor: 'pointer',
+        transition: 'background 140ms ease-out, color 140ms ease-out',
+        letterSpacing: '-0.005em',
+      }}>
+      {icon && <HIcon name={icon} size={16} strokeWidth={2}
+        color={active ? '#fff' : 'var(--text-tertiary)'}/>}
+      <span>{label}</span>
+      <span style={{
+        minWidth: 22, height: 20, padding: '0 6px', borderRadius: 999,
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+        background: active ? 'rgba(255,255,255,0.22)' : 'var(--bg-subtle)',
+        color: active ? '#fff' : 'var(--text-tertiary)',
+        fontSize: 12, fontWeight: 700, fontVariantNumeric: 'tabular-nums',
+      }}>{count}</span>
+    </button>
+  );
+}
+
+/* ---------------- Filter bar ---------------- */
+const FILTERS = [
+  { key: 'all',      label: 'All',        icon: 'layers' },
+  { key: 'rounds',   label: 'Rounds',     icon: 'stethoscope' },
+  { key: 'notes',    label: 'Notes',      icon: 'file-text' },
+  { key: 'meds',     label: 'Meds',       icon: 'pill' },
+  { key: 'symptoms', label: 'Symptoms',   icon: 'activity' },
+  { key: 'vitals',   label: 'Vitals',     icon: 'heart-pulse' },
+  { key: 'tests',    label: 'Tests',      icon: 'clipboard' },
+  { key: 'uploads',  label: 'Uploads',    icon: 'file-text' },
+  { key: 'procedures', label: 'Procedures', icon: 'activity' },
+];
+
+function FilterBar({ active, setActive, counts }) {
+  return (
+    <div style={{
+      padding: '14px 28px',
+      background: 'var(--bg-canvas)',
+      borderBottom: '1px solid var(--border-subtle)',
+      display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'nowrap',
+      overflowX: 'auto',
+    }}>
+      {FILTERS.map(f => (
+        <FilterChip key={f.key}
+          label={f.label}
+          icon={f.icon}
+          count={counts[f.key] || 0}
+          active={active === f.key}
+          onClick={() => setActive(f.key)}/>
+      ))}
+    </div>
+  );
+}
+
+/* ---------------- Timeline dot ---------------- */
+function TimelineDot({ state }) {
+  // state: 'verified' | 'ai' | 'auto'
+  const palette = {
+    verified: { bg: 'var(--verified-border)', ring: 'rgba(46,157,107,0.15)' },
+    ai:       { bg: 'var(--ai-border)',       ring: 'rgba(232,161,61,0.18)' },
+    auto:     { bg: '#9AA6B2',                ring: 'rgba(154,166,178,0.18)' },
+  }[state];
+  return (
+    <div style={{
+      position: 'relative', width: 20, height: 20,
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      flex: 'none',
+    }}>
+      <div style={{
+        position: 'absolute', inset: -6, borderRadius: 999,
+        background: palette.ring,
+      }}/>
+      <div style={{
+        width: 14, height: 14, borderRadius: 999,
+        background: palette.bg,
+        border: '3px solid var(--bg-canvas)',
+        boxShadow: '0 0 0 1.5px ' + palette.bg,
+        position: 'relative', zIndex: 1,
+      }}/>
+    </div>
+  );
+}
+
+/* ---------------- Time stamp column ---------------- */
+function TimeStamp({ day, time, emphasis }) {
+  return (
+    <div style={{
+      width: 104, flex: 'none', textAlign: 'right',
+      paddingTop: 2, paddingRight: 4,
+    }}>
+      <div style={{
+        fontSize: 13, fontWeight: 600,
+        color: emphasis ? 'var(--text-primary)' : 'var(--text-secondary)',
+        letterSpacing: '-0.005em',
+      }}>{day}</div>
+      <div style={{
+        fontSize: 14, fontWeight: 600, color: 'var(--text-tertiary)',
+        fontVariantNumeric: 'tabular-nums', marginTop: 2,
+      }}>{time}</div>
+    </div>
+  );
+}
+
+/* ---------------- Event card ---------------- */
+/**
+ * Tiny label/value table used inside synthetic per-fact rows under the
+ * meds/vitals/symptoms/plan filters. The card already shows the natural-
+ * language phrase as the title; this strip surfaces the AI-extracted
+ * structured fields so the user can see both side-by-side without
+ * having to expand the parent round.
+ */
+function StructuredFactBreakdown({ category, data }) {
+  if (!data) return null;
+  const fields = [];
+  if (category === 'meds') {
+    if (data.dose)      fields.push(['Dose', data.dose]);
+    if (data.route)     fields.push(['Route', String(data.route).toUpperCase()]);
+    if (data.frequency) fields.push(['Frequency', String(data.frequency).toUpperCase()]);
+    if (data.action && data.action !== 'continue') {
+      fields.push(['Action', data.action.charAt(0).toUpperCase() + data.action.slice(1)]);
+    }
+    if (data.condition) fields.push(['For', data.condition]);
+    if (data.actor) {
+      fields.push([data.medClass === 'administered' ? 'Given by'
+                   : data.medClass === 'prescribed' ? 'Prescribed by' : 'By', data.actor]);
+    }
+    if (data.when) {
+      try {
+        const d = new Date(data.when);
+        if (!Number.isNaN(d.getTime())) {
+          fields.push(['When', d.toLocaleString(undefined, {
+            day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit',
+          })]);
+        }
+      } catch (_) { /* ignore */ }
+    }
+  } else if (category === 'vitals') {
+    if (data.kind === 'bp' && data.value != null && data.valueDiastolic != null) {
+      fields.push(['Reading', `${data.value}/${data.valueDiastolic}${data.unit ? ' ' + data.unit : ''}`]);
+    } else if (data.value != null) {
+      fields.push(['Value', `${data.value}${data.unit ? ' ' + data.unit : ''}`]);
+    }
+    if (data.kind) fields.push(['Type', String(data.kind).toUpperCase()]);
+  } else if (category === 'symptoms') {
+    if (data.severity != null) fields.push(['Severity', `${data.severity}/10`]);
+    if (data.onset)            fields.push(['Onset', data.onset]);
+  } else if (category === 'plan') {
+    if (data.dueIn)    fields.push(['Due', data.dueIn]);
+    if (data.category) fields.push(['Type', data.category]);
+  }
+  if (fields.length === 0) return null;
+  return (
+    <div style={{
+      marginTop: 10, padding: '8px 10px',
+      background: 'var(--bg-canvas)',
+      border: '1px solid var(--border-subtle)',
+      borderRadius: 8,
+      display: 'grid',
+      gridTemplateColumns: 'auto 1fr',
+      columnGap: 12, rowGap: 4,
+      fontSize: 12.5,
+    }}>
+      {fields.map(([k, v], i) => (
+        <React.Fragment key={i}>
+          <div style={{ color: 'var(--text-tertiary)', fontWeight: 600, letterSpacing: '0.02em' }}>{k}</div>
+          <div style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{v}</div>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+// CSS-safe id: collapse anything that would break a `#evt-…` selector
+// (slashes from FHIR refs like `Composition/abc` become dashes).
+function cssSafe(s) {
+  return String(s || '').replace(/[^A-Za-z0-9_-]+/g, '-');
+}
+
+/**
+ * Canonical-name key for matching prescribed Rx cards against entries
+ * from GET /upcoming. The server already returns canonical-ish names
+ * ("Pantocid", "Pantocid DSR", "Domperidone"); we additionally lower-
+ * case and strip the brand-suffix modifiers a doctor mentions in
+ * shorthand ("DSR", "MR", "SR", "XL", "ER", "CR", "LA") and a trailing
+ * dose token ("40 mg", "10 ml") so "Pantocid DSR 40 mg" still folds
+ * down to "pantocid" and matches an upcoming entry named "Pantocid".
+ * Returns the empty string when nothing useful is left so callers can
+ * just truthy-check.
+ */
+function canonicalMedKey(name) {
+  if (!name) return '';
+  let s = String(name).toLowerCase().trim();
+  // Drop dose suffixes ("40 mg", "1.5 g", "10 ml" …) and anything after.
+  s = s.replace(/\b\d+(\.\d+)?\s*(mg|g|ml|mcg|iu|cap|tab|tablet|capsule|drop|drops)\b.*$/i, '');
+  // Drop common Indian-ward release-modifier suffixes the doctor
+  // mentions but that the upcoming dock has already collapsed away.
+  s = s.replace(/\b(dsr|mr|sr|xl|er|cr|la)\b/gi, '');
+  return s.replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function formatHHmm(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function SourceChip({ source }) {
+  if (!source || !(source.name || source.url || source.documentReferenceId)) return null;
+  const onClick = (e) => {
+    e.stopPropagation();
+    if (source.url) window.open(source.url, '_blank', 'noopener,noreferrer');
+  };
+  const isImage = (source.mimetype || '').startsWith('image/');
+  const tip = source.url
+    ? `Open ${source.name || 'source file'}`
+    : (source.name || 'Source attachment');
+  return (
+    <span
+      className="src-chip"
+      onClick={onClick}
+      title={tip}
+      style={{
+        display: 'inline-flex', alignItems: 'center', gap: 4,
+        padding: '2px 8px', borderRadius: 999,
+        background: 'var(--primary-50)', color: 'var(--primary-700)',
+        border: '1px solid #BFDFEB',
+        fontSize: 11, fontWeight: 700, cursor: source.url ? 'pointer' : 'default',
+        maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+      }}>
+      <HIcon name={isImage ? 'image' : 'paperclip'} size={11} strokeWidth={2}/>
+      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{source.name || 'attachment'}</span>
+      {isImage && source.url && (
+        <span className="src-thumb-wrap" style={{
+          position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 30,
+          padding: 4, borderRadius: 8, background: '#fff',
+          boxShadow: '0 12px 32px rgba(15,31,44,0.25)', border: '1px solid var(--border-subtle)',
+          display: 'none', pointerEvents: 'none',
+        }}>
+          <img src={source.url} alt="" style={{
+            display: 'block', maxWidth: 220, maxHeight: 180, borderRadius: 4,
+          }}/>
+        </span>
+      )}
+    </span>
+  );
+}
+
+function EventCard({ event, sortMode = 'recorded', altIso, showDivergenceChip = false, upcomingInfo, onLogDose }) {
+  const {
+    state, typeLabel, typeIcon, title, summary, chips = [],
+    meta, action, bodyExtra, details,
+    retroactive, retroactiveAtLabel,
+    structured, parentTitle, parentTypeLabel, naturalPhrase,
+    sourceFile, pillItems, coveredByComposition, linkedCompositionId,
+  } = event;
+  // "Logged ✓" feedback for the Log-dose-given button. Lives here so the
+  // morphed state survives a re-render of the same card while staying
+  // local to the row instance.
+  const [logState, setLogState] = useState('idle'); // 'idle' | 'pending' | 'logged'
+  // Stable DOM id used by the "Linked to round →" jump on Uploads cards
+  // and by the day-anchor scroll. Falls back when the row has no id.
+  const cardDomId = event.id ? `evt-${cssSafe(event.id)}` : undefined;
+  // Track which category chip the user has expanded to reveal its detail strip.
+  const [openChip, setOpenChip] = useState(null);
+  const detailItems =
+    openChip && details && Array.isArray(details[openChip]) ? details[openChip] : null;
+
+  const accent = {
+    verified: 'transparent',
+    ai:       'var(--ai-border)',
+    auto:     'transparent',
+  }[state];
+
+  const bg = {
+    verified: 'var(--bg-surface)',
+    ai:       'var(--ai-bg)',
+    auto:     'var(--bg-surface)',
+  }[state];
+
+  // Med-class accent: prescribed (doctor order) gets an indigo left edge,
+  // administered (dose given) gets a teal left edge. The class is the most
+  // important field for triage on the meds tab — make it impossible to miss.
+  const medClass = event.category === 'meds' ? structured?.medClass : null;
+  const medAccentLeft =
+    medClass === 'prescribed' ? '#5B6FE6' :
+    medClass === 'administered' ? '#0EA5A1' : null;
+
+  return (
+    <div id={cardDomId} style={{
+      flex: 1,
+      background: bg,
+      border: '1px solid var(--border-subtle)',
+      borderLeft: medAccentLeft
+        ? `4px solid ${medAccentLeft}`
+        : state === 'ai' ? `4px solid ${accent}` : '1px solid var(--border-subtle)',
+      borderRadius: 12,
+      padding: '16px 18px',
+      minWidth: 0,
+    }}>
+      {/* Top row: type label + chip on right */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+        <HIcon name={typeIcon} size={16} strokeWidth={2}
+          color={state === 'ai' ? 'var(--ai-text)' : 'var(--text-tertiary)'}/>
+        <span style={{
+          fontSize: 12, fontWeight: 700,
+          color: state === 'ai' ? 'var(--ai-text)' : 'var(--text-tertiary)',
+          textTransform: 'uppercase', letterSpacing: '0.08em',
+        }}>{typeLabel}</span>
+        {medClass && (
+          <span style={{
+            display: 'inline-flex', alignItems: 'center', gap: 4,
+            fontSize: 11, fontWeight: 700,
+            padding: '2px 8px', borderRadius: 999,
+            background: medClass === 'prescribed' ? '#E5E8FB' : '#D1F1EF',
+            color: medClass === 'prescribed' ? '#3F4FB6' : '#06736F',
+            textTransform: 'uppercase', letterSpacing: '0.06em',
+          }}>
+            <HIcon
+              name={medClass === 'prescribed' ? 'scroll-text' : 'syringe'}
+              size={11} strokeWidth={2}/>
+            {medClass}
+            {structured?.actor ? ` · ${structured.actor}` : ''}
+          </span>
+        )}
+        {retroactive && !showDivergenceChip && (
+          <span style={{
+            display: 'inline-flex', alignItems: 'center', gap: 4,
+            fontSize: 11, fontWeight: 600,
+            padding: '2px 8px', borderRadius: 999,
+            background: 'var(--bg-subtle)', color: 'var(--text-secondary)',
+            border: '1px dashed var(--border-subtle)',
+          }}>
+            <HIcon name="clock" size={11} strokeWidth={2}/>
+            Logged retroactively{retroactiveAtLabel ? ` · ${retroactiveAtLabel}` : ''}
+          </span>
+        )}
+        {showDivergenceChip && altIso && (() => {
+          // In 'recorded' sort: the row is anchored at recordedAt; show
+          // when the underlying fact actually happened (its effective time).
+          // In 'effective' sort: the row is anchored at effectiveAt; show
+          // when the entry was actually typed/uploaded.
+          const altDate = new Date(altIso);
+          const sameDay = altDate.toDateString() === new Date().toDateString();
+          const dateLabel = sameDay
+            ? altDate.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })
+            : altDate.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+          const text = sortMode === 'recorded'
+            ? `Retroactive · ${dateLabel}`
+            : `Recorded later · ${dateLabel}`;
+          return (
+            <span
+              title={sortMode === 'recorded'
+                ? `This fact actually happened on ${altDate.toLocaleString()} but the entry was made just now.`
+                : `This fact happened earlier; the entry was added on ${altDate.toLocaleString()}.`}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 4,
+                fontSize: 11, fontWeight: 700,
+                padding: '2px 8px', borderRadius: 999,
+                background: 'var(--bg-subtle)', color: 'var(--text-secondary)',
+                border: '1px dashed var(--border-subtle)',
+              }}>
+              <HIcon name="clock" size={11} strokeWidth={2}/>
+              {text}
+            </span>
+          );
+        })()}
+        <SourceChip source={sourceFile}/>
+        {coveredByComposition && linkedCompositionId && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (typeof window.healtherJumpToEvent === 'function') {
+                window.healtherJumpToEvent(linkedCompositionId);
+              }
+            }}
+            title="Jump to the round that consumed this file"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 4,
+              padding: '2px 8px', borderRadius: 999, border: 0,
+              background: 'var(--primary-50)', color: 'var(--primary-700)',
+              fontSize: 11, fontWeight: 700, cursor: 'pointer',
+              fontFamily: 'inherit',
+            }}>
+            <HIcon name="link-2" size={11} strokeWidth={2}/>
+            Linked to round
+            <HIcon name="arrow-right" size={11} strokeWidth={2}/>
+          </button>
+        )}
+        {state === 'ai' && (
+          <span style={{ marginLeft: 'auto' }}>
+            <Chip variant="ai" icon="sparkles" size="sm">AI draft · pending approval</Chip>
+          </span>
+        )}
+        {state === 'auto' && (
+          <span style={{ marginLeft: 'auto' }}>
+            <Chip variant="neutral" icon="sparkles" size="sm">Auto-classified</Chip>
+          </span>
+        )}
+      </div>
+
+      {/* Title */}
+      <div style={{
+        fontSize: 17, fontWeight: 600, color: 'var(--text-primary)',
+        letterSpacing: '-0.005em', marginBottom: 6,
+      }}>{title}</div>
+
+      {/* Summary one-liner */}
+      {summary && (
+        <div style={{
+          fontSize: 15, lineHeight: '22px',
+          color: 'var(--text-secondary)',
+          textWrap: 'pretty',
+        }}>{summary}</div>
+      )}
+
+      {/* Natural-language phrase — what the speaker actually said. Shown
+          in italics under the structured title so reviewers can verify
+          the AI's interpretation against the raw words. */}
+      {naturalPhrase && (
+        <div style={{
+          marginTop: summary ? 6 : 4,
+          fontSize: 14, lineHeight: '20px',
+          color: 'var(--text-secondary)',
+          fontStyle: 'italic',
+          padding: '6px 10px',
+          borderLeft: '3px solid var(--border-subtle)',
+          background: 'var(--bg-subtle)',
+          borderRadius: 4,
+        }}>
+          “{naturalPhrase.replace(/^["“”]|["“”]$/g, '').trim()}”
+        </div>
+      )}
+
+      {bodyExtra && <div style={{ marginTop: 12 }}>{bodyExtra}</div>}
+
+      {/* Structured breakdown for synthetic per-fact rows.
+          The natural phrase lives in `title`; the AI's structured interpretation
+          (drug/dose/route/frequency, BP systolic/diastolic, severity, etc.)
+          appears here as a small label/value table so reviewers can see both. */}
+      {structured && <StructuredFactBreakdown category={event.category} data={structured}/>}
+
+      {parentTitle && (
+        <div style={{
+          marginTop: 8, fontSize: 12, color: 'var(--text-tertiary)',
+          display: 'inline-flex', alignItems: 'center', gap: 4,
+        }}>
+          <HIcon name="corner-down-right" size={11} strokeWidth={2}/>
+          From {parentTypeLabel?.toLowerCase() || 'round'} · {parentTitle}
+        </div>
+      )}
+
+      {/* Collapsed symptoms/vitals: one card per round, every item from
+          details[symptoms|vitals] rendered here as a small pill. Style
+          mirrors the per-chip detail-strip palette so a Severity 5/10
+          inside the round reads the same as the standalone chip. */}
+      {Array.isArray(pillItems) && pillItems.length > 0 && (
+        <div style={{
+          marginTop: 12,
+          display: 'flex', flexWrap: 'wrap', gap: 6,
+        }}>
+          {pillItems.map((it, idx) => {
+            const palettes = {
+              verified: { bg: 'var(--verified-bg)', fg: 'var(--verified-text)' },
+              neutral:  { bg: 'var(--bg-subtle)',   fg: 'var(--text-secondary)' },
+              warning:  { bg: '#FCEBC8',            fg: 'var(--warning-600)' },
+              critical: { bg: 'var(--critical-bg)', fg: 'var(--critical-600)' },
+              info:     { bg: 'var(--primary-50)',  fg: 'var(--primary-700)' },
+            };
+            const p = palettes[it.variant] || palettes.neutral;
+            return (
+              <span key={idx} style={{
+                display: 'inline-flex', alignItems: 'center', gap: 6,
+                padding: '4px 10px', borderRadius: 999,
+                background: p.bg, color: p.fg,
+                fontSize: 12, fontWeight: 600, lineHeight: '16px',
+                border: '1px solid transparent',
+              }}>
+                <HIcon name={it.icon || 'circle-dot'} size={12} strokeWidth={2}/>
+                <span>{it.label}</span>
+                {it.sub && (
+                  <span style={{
+                    fontSize: 11, fontWeight: 700,
+                    padding: '1px 6px', borderRadius: 999,
+                    background: 'rgba(255,255,255,0.55)',
+                  }}>{it.sub}</span>
+                )}
+              </span>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Chips — chips with a `category` and matching `details[category]` are tappable
+           and slide a per-item strip down inline. */}
+      {chips.length > 0 && (
+        <div style={{ marginTop: 12, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {chips.map((c, i) => {
+            const cat = c.category;
+            const expandable = cat && details && Array.isArray(details[cat]) && details[cat].length > 0;
+            const isOpen = expandable && openChip === cat;
+            if (!expandable) {
+              return <Chip key={i} variant={c.variant || 'neutral'} icon={c.icon} size="sm">{c.label}</Chip>;
+            }
+            const palettes = {
+              ai: { bg: 'var(--ai-chip-bg)', fg: 'var(--ai-text)' },
+              verified: { bg: 'var(--verified-chip-bg)', fg: 'var(--verified-text)' },
+              neutral: { bg: 'var(--bg-subtle)', fg: 'var(--text-secondary)' },
+              warning: { bg: '#FCEBC8', fg: 'var(--warning-600)' },
+              critical: { bg: 'var(--critical-bg)', fg: 'var(--critical-600)' },
+              info: { bg: 'var(--primary-50)', fg: 'var(--primary-700)' },
+            };
+            const p = palettes[c.variant || 'neutral'] || palettes.neutral;
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setOpenChip(isOpen ? null : cat)}
+                aria-expanded={isOpen}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 4,
+                  height: 22, padding: '0 8px 0 8px', borderRadius: 999,
+                  background: p.bg, color: p.fg,
+                  border: `1px solid ${isOpen ? 'currentColor' : 'transparent'}`,
+                  fontSize: 11, fontWeight: 600, fontFamily: 'inherit',
+                  cursor: 'pointer', letterSpacing: '0.01em',
+                  transition: 'border-color 140ms ease-out, transform 140ms ease-out',
+                  transform: isOpen ? 'translateY(-1px)' : 'none',
+                }}
+                onMouseDown={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+                onMouseUp={(e) => e.currentTarget.style.transform = isOpen ? 'translateY(-1px)' : 'none'}
+              >
+                <HIcon name={c.icon} size={12} strokeWidth={2}/>
+                {c.label}
+                <HIcon name={isOpen ? 'chevron-up' : 'chevron-down'} size={12} strokeWidth={2.25}/>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Per-chip detail strip — slides down inline, no nav. */}
+      {detailItems && (
+        <div style={{
+          marginTop: 10,
+          padding: '10px 12px',
+          background: 'var(--bg-sunken)',
+          border: '1px solid var(--border-subtle)',
+          borderRadius: 10,
+          display: 'flex', flexDirection: 'column', gap: 6,
+          animation: 'healtherSlideDown 180ms ease-out',
+        }}>
+          {detailItems.map((it, idx) => {
+            const palettes = {
+              verified: { bg: 'var(--verified-bg)', fg: 'var(--verified-text)' },
+              neutral:  { bg: 'var(--bg-subtle)',   fg: 'var(--text-secondary)' },
+              warning:  { bg: '#FCEBC8',            fg: 'var(--warning-600)' },
+              critical: { bg: 'var(--critical-bg)', fg: 'var(--critical-600)' },
+              info:     { bg: 'var(--primary-50)',  fg: 'var(--primary-700)' },
+            };
+            const p = palettes[it.variant] || palettes.neutral;
+            return (
+              <div key={idx} style={{
+                display: 'flex', alignItems: 'center', gap: 10, minWidth: 0,
+              }}>
+                <span style={{
+                  width: 26, height: 26, borderRadius: 8, flex: 'none',
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  background: p.bg, color: p.fg,
+                }}>
+                  <HIcon name={it.icon || 'circle-dot'} size={14} strokeWidth={2}/>
+                </span>
+                <span style={{
+                  fontSize: 13, fontWeight: 600, color: 'var(--text-primary)',
+                  whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+                  minWidth: 0, flex: 1,
+                }}>{it.label}</span>
+                {it.sub && (
+                  <span style={{
+                    fontSize: 11, fontWeight: 600, color: p.fg,
+                    background: p.bg, padding: '2px 8px', borderRadius: 999,
+                    flex: 'none',
+                  }}>{it.sub}</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Footer: meta + action */}
+      {(meta || action) && (
+        <div style={{
+          marginTop: 12, paddingTop: 12,
+          borderTop: '1px dashed var(--border-subtle)',
+          display: 'flex', alignItems: 'center', gap: 12,
+        }}>
+          {meta && (
+            <div style={{
+              fontSize: 13, color: 'var(--text-tertiary)', fontWeight: 500,
+              display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0,
+            }}>
+              {meta.avatar && (
+                <div style={{
+                  width: 22, height: 22, borderRadius: 999,
+                  background: meta.avatarBg || 'var(--primary-50)',
+                  color: meta.avatarColor || 'var(--primary-700)',
+                  fontSize: 11, fontWeight: 700,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  flex: 'none',
+                }}>{meta.avatar}</div>
+              )}
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {meta.text}
+              </span>
+            </div>
+          )}
+          {action && (
+            <Button variant={action.variant || 'primary'} size="sm" icon={action.icon}>
+              {action.label}
+            </Button>
+          )}
+        </div>
+      )}
+
+      {/* Next-due strip + "Log dose given" CTA — only on prescribed med
+          cards. Lives in its own footer band so it never displaces the
+          existing meta/action footer above. */}
+      {event.category === 'meds' && structured?.medClass === 'prescribed' && (
+        <div style={{
+          marginTop: 12, paddingTop: 12,
+          borderTop: '1px dashed var(--border-subtle)',
+          display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
+        }}>
+          {(() => {
+            const u = upcomingInfo;
+            const freq = String(structured?.frequency || '').toUpperCase();
+            const isPrn = freq === 'SOS' || freq === 'PRN'
+              || (u && u.expectedAdministrationsToday == null && (freq === 'SOS' || freq === 'PRN'));
+            const out = [];
+            if (isPrn) {
+              out.push(
+                <Chip key="prn" variant="info" icon="hand" size="sm">PRN</Chip>,
+              );
+            } else if (u) {
+              if (u.overdue) {
+                const lab = formatHHmm(u.nextDueIso);
+                out.push(
+                  <Chip key="due" variant="critical" icon="alert-circle" size="sm">
+                    Overdue{lab ? ` · ${lab}` : ''}
+                  </Chip>,
+                );
+              } else if (u.nextDueIso) {
+                out.push(
+                  <Chip key="due" variant="info" icon="clock" size="sm">
+                    next due {formatHHmm(u.nextDueIso)}
+                  </Chip>,
+                );
+              }
+              if (u.expectedAdministrationsToday) {
+                out.push(
+                  <Chip key="prog" variant="neutral" icon="check" size="sm">
+                    {u.administrationsToday || 0} / {u.expectedAdministrationsToday} today
+                  </Chip>,
+                );
+              }
+            }
+            return out;
+          })()}
+          <div style={{ flex: 1, minWidth: 8 }}/>
+          <Button
+            variant={logState === 'logged' ? 'secondary' : 'primary'}
+            size="sm"
+            icon={logState === 'logged' ? 'check' : 'syringe'}
+            disabled={logState === 'pending'}
+            onClick={() => {
+              if (logState !== 'idle' || !onLogDose) return;
+              setLogState('pending');
+              Promise.resolve(onLogDose(event)).then((ok) => {
+                if (ok === false) { setLogState('idle'); return; }
+                setLogState('logged');
+                setTimeout(() => setLogState('idle'), 2000);
+              }).catch(() => setLogState('idle'));
+            }}>
+            {logState === 'logged' ? 'Logged' : logState === 'pending' ? 'Logging…' : 'Log dose given'}
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- Day section header ---------------- */
+function DaySectionHeader({ label, sublabel, anchorId }) {
+  return (
+    <div id={anchorId} style={{
+      display: 'flex', alignItems: 'center', gap: 14,
+      padding: '10px 0 12px 0',
+      marginTop: 4,
+    }}>
+      <div style={{ width: 104, flex: 'none' }}/>
+      <div style={{ width: 20, flex: 'none' }}/>
+      <div style={{
+        flex: 1,
+        display: 'flex', alignItems: 'center', gap: 12,
+      }}>
+        <div style={{
+          fontSize: 13, fontWeight: 700, color: 'var(--text-primary)',
+          textTransform: 'uppercase', letterSpacing: '0.1em',
+        }}>{label}</div>
+        <div style={{
+          fontSize: 13, fontWeight: 500, color: 'var(--text-tertiary)',
+        }}>{sublabel}</div>
+        <div style={{ flex: 1, height: 1, background: 'var(--border-subtle)' }}/>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Header for the "Earlier history" / "Earlier entries" group. Sits inside
+ * the sunken-background container that wraps the bucket and signals
+ * "this is from before the current admission/version" without flagging
+ * each row individually. Uses a dot-pill marker in the rail column to
+ * pick up the calm-clinical visual rhythm of the day-band, then a
+ * heavier label + a one-liner explaining what the bucket contains so
+ * a clinician scanning past it knows exactly what they're skipping.
+ */
+function HistoricalBandHeader({ label, sublabel }) {
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'flex-start', gap: 14,
+      padding: '14px 0 14px 0',
+    }}>
+      <div style={{ width: 104, flex: 'none' }}/>
+      <div style={{
+        width: 20, flex: 'none',
+        display: 'flex', justifyContent: 'center', paddingTop: 6,
+      }}>
+        <div style={{
+          width: 10, height: 10, borderRadius: 999,
+          background: 'var(--text-tertiary)',
+          border: '2px solid var(--bg-subtle)',
+          boxShadow: '0 0 0 2px var(--text-tertiary)',
+        }}/>
+      </div>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{
+            fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)',
+            textTransform: 'uppercase', letterSpacing: '0.12em',
+          }}>{label}</div>
+          <div style={{
+            fontSize: 12, fontWeight: 600, color: 'var(--text-tertiary)',
+            padding: '2px 8px', borderRadius: 999,
+            background: 'var(--bg-canvas)',
+            border: '1px solid var(--border-default)',
+          }}>{sublabel}</div>
+          <div style={{ flex: 1, height: 1, background: 'var(--border-default)' }}/>
+        </div>
+        <div style={{
+          fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic',
+        }}>
+          Outside this admission · context only, not part of the current chart
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Lane assignment for split-rail ----------------
+ * Meds: `structured.medClass === 'administered'` (or kind === 'medication'
+ * + medClass === 'administered') goes to the right lane; everything else
+ * (prescribed, default) lands on the left.
+ * Tests: events with a `result` field or `structured.status === 'resulted'`
+ * go to the right lane; orders stay on the left. (We don't currently
+ * track resulted tests as a category, so today every test sits left.)
+ * Returns 'left' | 'right'.
+ */
+function laneForSplit(event, filter) {
+  if (filter === 'meds') {
+    const cls = event?.structured?.medClass;
+    if (cls === 'administered') return 'right';
+    return 'left';
+  }
+  if (filter === 'tests') {
+    const status = event?.structured?.status;
+    if (status === 'resulted' || event?.result) return 'right';
+    return 'left';
+  }
+  return 'left';
+}
+
+/* ---------------- Timeline row ----------------
+ * Two layouts:
+ *   'left-rail'  → original look. Time label on the far left, vertical
+ *                  rail in column 2, card fills the remaining width.
+ *                  Meds with a `structured.medClass` get asymmetric
+ *                  placement (prescribed hugs right edge, administered
+ *                  hugs left edge) so the user can scan
+ *                  prescribed-vs-administered at a glance.
+ *   'split-rail' → centred rail. Card sits in either the left lane
+ *                  (prescribed / ordered) or right lane (administered /
+ *                  resulted). The time label rides above the card on the
+ *                  outer edge so the rhythm of the rail is preserved.
+ */
+function TimelineRow({
+  event, isLast,
+  sortMode = 'recorded',
+  activeIso,
+  altIso,
+  activeTime,
+  activeDayLabel,
+  activeDayEmphasis,
+  showDivergenceChip,
+  layout = 'left-rail',
+  filter = 'all',
+  upcomingInfo,
+  onLogDose,
+}) {
+  const medClass = event?.structured?.medClass;
+  const isAsym = event.category === 'meds' && (medClass === 'prescribed' || medClass === 'administered');
+
+  // Use the active-sort timestamp for the left-rail label so a row anchored
+  // to a 2024 effective date shows "May 24" instead of today's clock when
+  // the user is in 'effective' sort.
+  const dayLabel = activeDayLabel || event.day;
+  const timeLabel = activeTime || event.time;
+  const dayEmphasis = activeDayEmphasis ?? event.dayEmphasis;
+
+  if (layout === 'split-rail') {
+    const lane = laneForSplit(event, filter);
+    const lanePill = filter === 'meds'
+      ? (lane === 'right' ? { label: 'ADMIN', bg: '#D1F1EF', fg: '#06736F' }
+                          : { label: 'RX',    bg: '#E5E8FB', fg: '#3F4FB6' })
+      : (lane === 'right' ? { label: 'RESULT', bg: '#D1F1EF', fg: '#06736F' }
+                          : { label: 'ORDER',  bg: '#E5E8FB', fg: '#3F4FB6' });
+    return (
+      <div className={'split-row' + (isLast ? ' split-row--last' : '')}>
+        <div className={'split-lane split-lane--left'}>
+          {lane === 'left' ? (
+            <div className="split-card-wrap">
+              <span className="split-time">{timeLabel}{dayLabel ? ` · ${dayLabel}` : ''}</span>
+              <span className="split-lane-pill" style={{
+                position: 'absolute', top: -10, right: 8, zIndex: 2,
+                fontSize: 10, fontWeight: 800, letterSpacing: '0.08em',
+                padding: '2px 8px', borderRadius: 999,
+                background: lanePill.bg, color: lanePill.fg,
+              }}>{lanePill.label}</span>
+              <EventCard event={event} sortMode={sortMode} altIso={altIso} showDivergenceChip={showDivergenceChip} upcomingInfo={upcomingInfo} onLogDose={onLogDose}/>
+            </div>
+          ) : null}
+        </div>
+        <div className="split-rail">
+          <div style={{ paddingTop: 4, zIndex: 1 }}>
+            <TimelineDot state={event.state}/>
+          </div>
+        </div>
+        <div className={'split-lane split-lane--right'}>
+          {lane === 'right' ? (
+            <div className="split-card-wrap">
+              <span className="split-time">{timeLabel}{dayLabel ? ` · ${dayLabel}` : ''}</span>
+              <span className="split-lane-pill" style={{
+                position: 'absolute', top: -10, left: 8, zIndex: 2,
+                fontSize: 10, fontWeight: 800, letterSpacing: '0.08em',
+                padding: '2px 8px', borderRadius: 999,
+                background: lanePill.bg, color: lanePill.fg,
+              }}>{lanePill.label}</span>
+              <EventCard event={event} sortMode={sortMode} altIso={altIso} showDivergenceChip={showDivergenceChip} upcomingInfo={upcomingInfo} onLogDose={onLogDose}/>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'flex-start', gap: 14,
+      position: 'relative',
+      paddingBottom: isLast ? 0 : 20,
+    }}>
+      <TimeStamp day={dayLabel} time={timeLabel} emphasis={dayEmphasis}/>
+      {/* Rail + dot */}
+      <div style={{
+        width: 20, flex: 'none', position: 'relative',
+        alignSelf: 'stretch',
+        display: 'flex', justifyContent: 'center',
+      }}>
+        <div style={{
+          position: 'absolute', top: 0, bottom: isLast ? 'auto' : -20,
+          left: '50%', width: 2, transform: 'translateX(-50%)',
+          background: 'var(--border-subtle)',
+          height: isLast ? '100%' : 'auto',
+        }}/>
+        <div style={{ paddingTop: 4, zIndex: 1 }}>
+          <TimelineDot state={event.state}/>
+        </div>
+      </div>
+      {isAsym ? (
+        <div style={{
+          flex: 1, minWidth: 0,
+          display: 'flex',
+          justifyContent: medClass === 'prescribed' ? 'flex-end' : 'flex-start',
+        }}>
+          <div style={{ flex: '0 1 56%', minWidth: 0 }}>
+            <EventCard event={event} sortMode={sortMode} altIso={altIso} showDivergenceChip={showDivergenceChip} upcomingInfo={upcomingInfo} onLogDose={onLogDose}/>
+          </div>
+        </div>
+      ) : (
+        <EventCard event={event} sortMode={sortMode} altIso={altIso} showDivergenceChip={showDivergenceChip} upcomingInfo={upcomingInfo} onLogDose={onLogDose}/>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- Day section header (split-rail variant) ----------------
+ * In split-rail mode the day group title spans the full content area
+ * above its cards rather than living inside the left-rail's text column.
+ */
+function SplitDaySectionHeader({ label, sublabel, anchorId }) {
+  return (
+    <div id={anchorId} className="split-day-header">
+      <div className="split-day-label">{label}</div>
+      {sublabel && <div className="split-day-sub">{sublabel}</div>}
+      <div className="split-day-line"/>
+    </div>
+  );
+}
+
+/* ---------------- Day connector (between day headers) ---------------- */
+function DayConnector() {
+  return (
+    <div style={{ display: 'flex', gap: 14, height: 0 }}>
+      <div style={{ width: 104, flex: 'none' }}/>
+      <div style={{ width: 20, flex: 'none', position: 'relative' }}>
+        <div style={{
+          position: 'absolute', top: -12, bottom: -12,
+          left: '50%', width: 2, transform: 'translateX(-50%)',
+          background: 'var(--border-subtle)',
+        }}/>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Right rail · Jump to day ----------------
+ * Trajectory mini-card is now derived from live events when possible
+ * (B4.10): we look at the earliest and latest vital reading per kind and
+ * show the delta. Falls back to a friendly "—" when the patient has no
+ * vitals captured yet so we never show fake numbers as if they were real.
+ */
+function JumpRail({ activeDay, onJump, counts, events, sortMode, onSortChange }) {
+  const days = [
+    { key: 'today',      label: 'Today',          sub: '', count: counts.today || 0 },
+    { key: 'yesterday',  label: 'Yesterday',      sub: '', count: counts.yesterday || 0 },
+    { key: 'older',      label: 'This week',      sub: 'Older than yesterday', count: counts.older || 0 },
+    { key: 'historical', label: sortMode === 'effective' ? 'Earlier history' : 'Earlier entries',
+                          sub: sortMode === 'effective'
+                            ? 'Backdated to before this admission'
+                            : 'Older entries',
+                          count: counts.historical || 0 },
+  ].filter((d) => d.count > 0);
+  const trajectory = computeTrajectoryFromEvents(events || []);
+  return (
+    <aside style={{
+      width: 280, flex: 'none',
+      padding: '20px 24px 24px',
+      borderLeft: '1px solid var(--border-subtle)',
+      background: 'var(--bg-canvas)',
+      display: 'flex', flexDirection: 'column', gap: 20,
+      overflowY: 'auto',
+    }}>
+      {/* Sort toggle — top of the rail because the day buckets below depend
+          on which timestamp is active. Keep the order: control first, then
+          its consequences. */}
+      <div>
+        <div style={{
+          fontSize: 12, fontWeight: 700, color: 'var(--text-tertiary)',
+          textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10,
+        }}>Sort by</div>
+        <div role="tablist" style={{
+          display: 'flex', background: 'var(--bg-surface)',
+          border: '1px solid var(--border-subtle)', borderRadius: 10, padding: 3, gap: 3,
+        }}>
+          {[
+            { key: 'recorded',  label: 'When recorded',     hint: 'Activity feed' },
+            { key: 'effective', label: 'When it happened',  hint: 'Clinical history' },
+          ].map((opt) => {
+            const active = sortMode === opt.key;
+            return (
+              <button
+                key={opt.key}
+                role="tab"
+                aria-selected={active}
+                onClick={() => onSortChange && onSortChange(opt.key)}
+                title={opt.hint}
+                style={{
+                  flex: 1, fontFamily: 'inherit', cursor: 'pointer',
+                  padding: '8px 8px', borderRadius: 8, border: 0,
+                  background: active ? 'var(--primary-50)' : 'transparent',
+                  color: active ? 'var(--primary-700)' : 'var(--text-secondary)',
+                  fontWeight: 700, fontSize: 12, lineHeight: '14px',
+                  transition: 'background 140ms ease-out',
+                }}>
+                <div>{opt.label}</div>
+                <div style={{ fontSize: 10, fontWeight: 500, color: 'var(--text-tertiary)', marginTop: 2 }}>
+                  {opt.hint}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div>
+        <div style={{
+          fontSize: 12, fontWeight: 700, color: 'var(--text-tertiary)',
+          textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10,
+        }}>Jump to day</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {days.map(d => (
+            <button key={d.key}
+              onClick={() => onJump(d.key)}
+              style={{
+                width: '100%', textAlign: 'left',
+                padding: '12px 14px', borderRadius: 10,
+                background: activeDay === d.key ? 'var(--primary-50)' : 'var(--bg-surface)',
+                border: `1px solid ${activeDay === d.key ? 'var(--primary-100)' : 'var(--border-subtle)'}`,
+                cursor: 'pointer', fontFamily: 'inherit',
+                display: 'flex', alignItems: 'center', gap: 12,
+                transition: 'background 140ms ease-out',
+              }}
+              onMouseEnter={e => { if (activeDay !== d.key) e.currentTarget.style.background = 'var(--bg-subtle)'; }}
+              onMouseLeave={e => { if (activeDay !== d.key) e.currentTarget.style.background = 'var(--bg-surface)'; }}>
+              <div style={{ flex: 1 }}>
+                <div style={{
+                  fontSize: 15, fontWeight: 600,
+                  color: activeDay === d.key ? 'var(--primary-700)' : 'var(--text-primary)',
+                  letterSpacing: '-0.005em',
+                }}>{d.label}</div>
+                <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontWeight: 500, marginTop: 1 }}>
+                  {d.sub}
+                </div>
+              </div>
+              <div style={{
+                minWidth: 24, height: 22, padding: '0 8px', borderRadius: 999,
+                background: activeDay === d.key ? 'var(--primary-100)' : 'var(--bg-subtle)',
+                color: activeDay === d.key ? 'var(--primary-700)' : 'var(--text-tertiary)',
+                fontSize: 12, fontWeight: 700, fontVariantNumeric: 'tabular-nums',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>{d.count}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Trajectory mini-card — wired to live events when present */}
+      <div style={{
+        background: 'var(--bg-surface)',
+        border: '1px solid var(--border-subtle)',
+        borderRadius: 10,
+        padding: '14px 16px',
+      }}>
+        <div style={{
+          fontSize: 12, fontWeight: 700, color: 'var(--text-tertiary)',
+          textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10,
+        }}>Trajectory</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {trajectory.rows.length
+            ? trajectory.rows.map((r) => (
+                <TrajectoryRow
+                  key={r.label}
+                  label={r.label}
+                  from={r.from}
+                  to={r.to}
+                  unit={r.unit}
+                  trend={r.trend}
+                />
+              ))
+            : <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>
+                Trajectory needs at least two vital readings.
+              </div>}
+          <TrajectoryRow label="Events" from="—" to={String(trajectory.eventCount)} unit="" trend="flat"/>
+        </div>
+      </div>
+
+      <div style={{
+        marginTop: 'auto',
+        fontSize: 12, color: 'var(--text-tertiary)', lineHeight: '18px',
+      }}>
+        Auto-captured entries are classified by AI. Doctor signs rounds to lock them to the record.
+      </div>
+    </aside>
+  );
+}
+
+/**
+ * Derive a tiny trajectory summary from the live timeline. Looks for
+ * fever (Temp), SpO₂, and uses event count as a third row. We deliberately
+ * cap this at two metrics so the rail card stays glanceable.
+ */
+function computeTrajectoryFromEvents(events) {
+  const rows = [];
+  const eventCount = (events || []).length;
+  const tempReadings = [];
+  const spo2Readings = [];
+  for (const ev of events || []) {
+    if (ev?.category !== 'vitals') continue;
+    const title = String(ev.title || '');
+    const tempMatch = title.match(/(?:temperature|temp)[:\s]+(\d+(?:\.\d+)?)/i);
+    if (tempMatch) tempReadings.push({ at: ev.at || '', v: Number(tempMatch[1]) });
+    const spo2Match = title.match(/sp[oO][₂2][:\s]+(\d+(?:\.\d+)?)/i);
+    if (spo2Match) spo2Readings.push({ at: ev.at || '', v: Number(spo2Match[1]) });
+  }
+  function trendFrom(arr, label, unit, trendDirIsBetter) {
+    const valid = arr.filter((p) => Number.isFinite(p.v) && p.at).sort((a, b) => a.at.localeCompare(b.at));
+    if (valid.length < 2) return null;
+    const first = valid[0], last = valid[valid.length - 1];
+    const delta = last.v - first.v;
+    const trend = Math.abs(delta) < 0.05
+      ? 'flat'
+      : (trendDirIsBetter === 'down' ? (delta < 0 ? 'down' : 'up') : (delta > 0 ? 'up' : 'down'));
+    return { label, from: String(first.v), to: String(last.v), unit, trend };
+  }
+  const t = trendFrom(tempReadings, 'Fever', '°C', 'down');
+  if (t) rows.push(t);
+  const s = trendFrom(spo2Readings, 'SpO₂', '%', 'up');
+  if (s) rows.push(s);
+  return { rows, eventCount };
+}
+
+function TrajectoryRow({ label, from, to, unit, trend }) {
+  const color = trend === 'down' ? 'var(--verified-text)'
+               : trend === 'up' ? 'var(--verified-text)'
+               : 'var(--text-secondary)';
+  return (
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+      <div style={{ fontSize: 13, color: 'var(--text-secondary)', fontWeight: 500, width: 52 }}>{label}</div>
+      <div style={{ fontSize: 13, color: 'var(--text-tertiary)', fontVariantNumeric: 'tabular-nums' }}>{from}{unit && ` ${unit}`}</div>
+      <HIcon name="arrow-right" size={12} strokeWidth={2} color="var(--text-tertiary)"/>
+      <div style={{ fontSize: 14, fontWeight: 600, color, fontVariantNumeric: 'tabular-nums' }}>{to}{unit && ` ${unit}`}</div>
+    </div>
+  );
+}
+
+/* ---------------- Data (fallback when API unavailable) ----------------
+ * B4.9: this fallback list mirrors the server contract — only verified
+ * events appear on the timeline. Any AI-draft / unsigned items are
+ * intentionally absent so an offline demo doesn't accidentally show
+ * unsigned content as if it were part of the chart.
+ */
+const FALLBACK_EVENTS = [
+  {
+    id: 'e2', day: 'Today', time: '07:30', dayEmphasis: true,
+    dayKey: 'day3',
+    state: 'verified',
+    category: 'notes',
+    typeLabel: 'Nurse observation',
+    typeIcon: 'clipboard',
+    title: 'Vitals stable, patient ate breakfast well, no distress',
+    summary: 'Morning shift check-in. Patient alert and oriented, tolerating oral intake, no fresh complaints. IV cannula site unremarkable.',
+    chips: [
+      { label: 'Vitals logged', icon: 'heart-pulse', variant: 'verified' },
+    ],
+    meta: { text: 'Nurse Priya Patel · signed 07:32', avatar: 'PP', avatarBg: '#EAF6F0', avatarColor: 'var(--verified-text)' },
+  },
+  {
+    id: 'e3', day: 'Today', time: '06:15', dayEmphasis: true,
+    dayKey: 'day3',
+    state: 'verified',
+    category: 'vitals',
+    typeLabel: 'Vitals recorded',
+    typeIcon: 'heart-pulse',
+    title: 'Temp 37.8 °C · BP 128/82 · HR 84 · SpO₂ 96 %',
+    summary: 'Scheduled 6-hourly vitals. Temperature continuing downward trend from evening reading (38.1 °C).',
+    chips: [
+      { label: '4 vitals', icon: 'activity', variant: 'verified' },
+    ],
+    meta: { text: 'Auto-logged from bedside monitor · Nurse Priya Patel', avatar: 'PP', avatarBg: '#EAF6F0', avatarColor: 'var(--verified-text)' },
+  },
+  {
+    id: 'e4', day: 'Yesterday', time: '18:22',
+    dayKey: 'day2',
+    state: 'verified',
+    category: 'rounds',
+    typeLabel: 'Evening round · Day 2',
+    typeIcon: 'stethoscope',
+    title: 'Fever 38.1 °C, slight improvement, continue current regimen',
+    summary: 'Chest examination shows reduced crackles right lower zone. Patient more comfortable. No change to medication plan.',
+    chips: [
+      { label: 'No med changes', icon: 'check-circle', variant: 'verified' },
+    ],
+    meta: { text: 'Dr. Arvind Sharma · 6 min round', avatar: 'AS', avatarBg: 'var(--primary-50)', avatarColor: 'var(--primary-700)' },
+  },
+  {
+    id: 'e5', day: 'Yesterday', time: '14:00',
+    dayKey: 'day2',
+    state: 'auto',
+    category: 'uploads',
+    typeLabel: 'Chest X-ray report uploaded',
+    typeIcon: 'file-text',
+    title: 'Right lower lobe consolidation, consistent with pneumonia',
+    summary: 'Portable AP view. No pneumothorax or pleural effusion. Cardiac silhouette normal. Compared with admission film — mild improvement.',
+    chips: [
+      { label: 'Radiology', icon: 'clipboard', variant: 'info' },
+      { label: 'PDF',       icon: 'file-text', variant: 'neutral' },
+    ],
+    meta: { text: 'Uploaded via radiology portal · auto-classified', avatar: 'RX', avatarBg: 'var(--bg-subtle)', avatarColor: 'var(--text-secondary)' },
+  },
+  {
+    id: 'e6', day: 'Yesterday', time: '09:00',
+    dayKey: 'day2',
+    state: 'verified',
+    category: 'rounds',
+    typeLabel: 'Morning round · Day 2',
+    typeIcon: 'stethoscope',
+    title: 'First full response assessment on ceftriaxone, fever dropping',
+    summary: 'Temperature down from 39.2 °C to 38.6 °C overnight. SpO₂ improving on room air. Clinical response to empiric therapy evident.',
+    chips: [],
+    meta: { text: 'Dr. Arvind Sharma · 5 min round', avatar: 'AS', avatarBg: 'var(--primary-50)', avatarColor: 'var(--primary-700)' },
+  },
+  {
+    id: 'e7', day: '2 days ago', time: '21:40',
+    dayKey: 'day1',
+    state: 'verified',
+    category: 'uploads',
+    typeLabel: 'Wound site photo',
+    typeIcon: 'camera',
+    title: 'IV cannula site clean, no phlebitis',
+    summary: 'Routine check of left forearm cannula (Day 1 of insertion). Skin intact, no erythema, no tenderness reported.',
+    chips: [
+      { label: 'Photo', icon: 'camera', variant: 'info' },
+    ],
+    meta: { text: 'Nurse on duty · evening shift', avatar: 'ND', avatarBg: '#EAF6F0', avatarColor: 'var(--verified-text)' },
+  },
+  {
+    id: 'e8', day: '3 days ago', time: '15:20',
+    dayKey: 'day1',
+    state: 'verified',
+    category: 'notes',
+    typeLabel: 'Admission note',
+    typeIcon: 'file-text',
+    title: '58yo M · 3-day fever + productive cough · hypoxia on presentation',
+    summary: 'Presented via OPD with 3-day history of high-grade fever and productive cough. SpO₂ 92 % on room air at triage. Started empiric IV ceftriaxone + supportive care. Penicillin allergy noted and flagged.',
+    chips: [
+      { label: 'Admission',      icon: 'bed',  variant: 'info' },
+      { label: '4 meds started', icon: 'pill', variant: 'verified' },
+      { label: 'Allergy flagged', icon: 'alert-triangle', variant: 'critical' },
+    ],
+    meta: { text: 'Dr. Arvind Sharma · signed 15:38', avatar: 'AS', avatarBg: 'var(--primary-50)', avatarColor: 'var(--primary-700)' },
+  },
+];
+
+/* ---------------- Meds segmented control (Timeline | Table) ---------------- */
+function MedsViewToggle({ value, onChange }) {
+  const opts = [
+    { key: 'timeline', label: 'Timeline', icon: 'list' },
+    { key: 'table',    label: 'Table',    icon: 'table' },
+  ];
+  return (
+    <div style={{
+      display: 'inline-flex', alignItems: 'center', gap: 4,
+      padding: 3, borderRadius: 10,
+      background: 'var(--bg-subtle)',
+      border: '1px solid var(--border-subtle)',
+    }}>
+      {opts.map((o) => {
+        const active = value === o.key;
+        return (
+          <button
+            key={o.key}
+            type="button"
+            onClick={() => onChange(o.key)}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 6,
+              height: 30, padding: '0 12px', borderRadius: 8,
+              background: active ? 'var(--bg-surface)' : 'transparent',
+              color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+              border: '1px solid ' + (active ? 'var(--border-default)' : 'transparent'),
+              fontSize: 13, fontWeight: 600, fontFamily: 'inherit',
+              cursor: 'pointer', letterSpacing: '0.005em',
+              boxShadow: active ? 'var(--shadow-sm)' : 'none',
+            }}>
+            <HIcon name={o.icon} size={14} strokeWidth={2}/>
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ---------------- Meds table ----------------
+ * Dense, sortable view of unique prescribed medications. Each row joins
+ * the prescription record with its /upcoming entry (last given, next
+ * due, today's progress) so the doctor can scan dosing rhythm without
+ * walking the timeline.
+ *
+ * Columns: Drug | Dose | Route | Freq | Class | Last given | Next due |
+ *          Today | Source. Default sort = Next due ascending: overdue
+ * first, then upcoming, then PRN, then "—" at the bottom.
+ */
+function MedsTable({ events, upcomingByName }) {
+  const [sortKey, setSortKey] = useState('nextDue');
+  const [sortDir, setSortDir] = useState('asc');
+
+  // Build the row set: one row per UNIQUE prescribed med (canonical-name
+  // dedup). When the same canonical med has multiple Rx rows we keep the
+  // most recent by `at` so a re-prescription at a different dose surfaces
+  // on the latest dose.
+  const rows = useMemo(() => {
+    const byCanon = new Map();
+    for (const ev of events) {
+      if (ev.category !== 'meds') continue;
+      const cls = ev?.structured?.medClass;
+      if (cls !== 'prescribed') continue;
+      const key = canonicalMedKey(ev?.structured?.name || ev.title || '');
+      if (!key) continue;
+      const at = Date.parse(ev.at || ev.recordedAt || '') || 0;
+      const cur = byCanon.get(key);
+      if (!cur || at > cur._at) byCanon.set(key, { ev, _at: at, key });
+    }
+    const out = [];
+    for (const { ev, key } of byCanon.values()) {
+      const s = ev.structured || {};
+      const u = upcomingByName.get(key) || null;
+      out.push({
+        key,
+        drug: s.name || ev.title || '—',
+        dose: s.dose || '',
+        route: s.route ? String(s.route).toUpperCase() : '',
+        freq: s.frequency ? String(s.frequency).toUpperCase() : '',
+        cls: 'Rx',
+        lastGiven: u?.lastAdministeredIso || null,
+        nextDueIso: u?.nextDueIso || null,
+        overdue: !!u?.overdue,
+        admToday: u?.administrationsToday ?? null,
+        expToday: u?.expectedAdministrationsToday ?? null,
+        sourceFile: ev.sourceFile || null,
+        isPrn: !u?.expectedAdministrationsToday
+          && /^(SOS|PRN)$/i.test(String(s.frequency || '').trim()),
+      });
+    }
+    return out;
+  }, [events, upcomingByName]);
+
+  // "Next due" sort: overdue first, then earliest upcoming, then PRN
+  // (the row carries no scheduled time but is still active), then no-
+  // schedule rows at the bottom. Other columns use plain string/number
+  // compare with a stable tiebreak by drug name.
+  const sorted = useMemo(() => {
+    const dir = sortDir === 'asc' ? 1 : -1;
+    const arr = rows.slice();
+    const nextDueRank = (r) => {
+      if (r.overdue) return 0;
+      if (r.nextDueIso) return Date.parse(r.nextDueIso);
+      if (r.isPrn) return Number.MAX_SAFE_INTEGER - 1;
+      return Number.MAX_SAFE_INTEGER;
+    };
+    const cmpNum = (a, b) => (a - b);
+    const cmpStr = (a, b) => String(a || '').localeCompare(String(b || ''));
+    const todayNum = (r) => (r.admToday || 0) - (r.expToday || 0);
+    arr.sort((a, b) => {
+      let v = 0;
+      switch (sortKey) {
+        case 'drug':       v = cmpStr(a.drug, b.drug); break;
+        case 'dose':       v = cmpStr(a.dose, b.dose); break;
+        case 'route':      v = cmpStr(a.route, b.route); break;
+        case 'freq':       v = cmpStr(a.freq, b.freq); break;
+        case 'cls':        v = cmpStr(a.cls, b.cls); break;
+        case 'lastGiven':  v = cmpNum(Date.parse(a.lastGiven || '') || -1, Date.parse(b.lastGiven || '') || -1); break;
+        case 'today':      v = cmpNum(todayNum(a), todayNum(b)); break;
+        case 'source':     v = cmpStr(a.sourceFile?.name, b.sourceFile?.name); break;
+        case 'nextDue':
+        default:           v = cmpNum(nextDueRank(a), nextDueRank(b)); break;
+      }
+      if (v === 0) v = cmpStr(a.drug, b.drug);
+      return v * dir;
+    });
+    return arr;
+  }, [rows, sortKey, sortDir]);
+
+  const onHeaderClick = (k) => {
+    if (sortKey === k) {
+      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(k);
+      setSortDir(k === 'nextDue' || k === 'lastGiven' ? 'asc' : 'asc');
+    }
+  };
+
+  const Header = ({ k, children, align = 'left' }) => {
+    const active = sortKey === k;
+    return (
+      <th
+        onClick={() => onHeaderClick(k)}
+        style={{
+          textAlign: align, padding: '10px 12px',
+          fontSize: 11, fontWeight: 700, letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          color: active ? 'var(--text-primary)' : 'var(--text-tertiary)',
+          background: 'var(--bg-subtle)',
+          borderBottom: '1px solid var(--border-subtle)',
+          cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap',
+        }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          {children}
+          {active && (
+            <HIcon name={sortDir === 'asc' ? 'chevron-up' : 'chevron-down'} size={12} strokeWidth={2.5}/>
+          )}
+        </span>
+      </th>
+    );
+  };
+
+  if (sorted.length === 0) {
+    return (
+      <div style={{
+        padding: 40, textAlign: 'center', color: 'var(--text-tertiary)',
+        border: '1px dashed var(--border-default)', borderRadius: 12,
+      }}>
+        No prescribed medications yet.
+      </div>
+    );
+  }
+
+  return (
+    <div style={{
+      background: 'var(--bg-surface)',
+      border: '1px solid var(--border-subtle)',
+      borderRadius: 10,
+      overflow: 'hidden',
+    }}>
+      <table style={{
+        width: '100%', borderCollapse: 'collapse',
+        fontFamily: 'inherit',
+        fontVariantNumeric: 'tabular-nums',
+      }}>
+        <thead>
+          <tr>
+            <Header k="drug">Drug</Header>
+            <Header k="dose">Dose</Header>
+            <Header k="route">Route</Header>
+            <Header k="freq">Freq</Header>
+            <Header k="cls">Class</Header>
+            <Header k="lastGiven">Last given</Header>
+            <Header k="nextDue">Next due</Header>
+            <Header k="today">Today</Header>
+            <Header k="source">Source</Header>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((r, i) => {
+            const cls = r.cls === 'Admin'
+              ? { bg: '#D1F1EF', fg: '#06736F' }
+              : { bg: '#E5E8FB', fg: '#3F4FB6' };
+            const nextDueLabel = r.overdue
+              ? `Overdue ${formatHHmm(r.nextDueIso) || ''}`.trim()
+              : r.nextDueIso
+                ? formatHHmm(r.nextDueIso)
+                : r.isPrn ? 'PRN' : '—';
+            const nextDueColor = r.overdue ? 'var(--critical-600)'
+              : r.isPrn ? 'var(--text-secondary)'
+              : r.nextDueIso ? 'var(--text-primary)'
+              : 'var(--text-tertiary)';
+            const todayLabel = (r.admToday != null && r.expToday != null)
+              ? `${r.admToday}/${r.expToday}`
+              : (r.admToday != null) ? `${r.admToday}/—` : '—';
+            return (
+              <tr key={r.key} style={{
+                background: i % 2 === 0 ? 'var(--bg-surface)' : 'var(--bg-canvas)',
+              }}>
+                <td style={tdStyle('left', { fontWeight: 600, color: 'var(--text-primary)' })}>{r.drug}</td>
+                <td style={tdStyle('left')}>{r.dose || '—'}</td>
+                <td style={tdStyle('left')}>{r.route || '—'}</td>
+                <td style={tdStyle('left')}>{r.freq || '—'}</td>
+                <td style={tdStyle('left')}>
+                  <span style={{
+                    display: 'inline-flex', alignItems: 'center',
+                    height: 20, padding: '0 8px', borderRadius: 999,
+                    background: cls.bg, color: cls.fg,
+                    fontSize: 11, fontWeight: 700, letterSpacing: '0.04em',
+                  }}>{r.cls}</span>
+                </td>
+                <td style={tdStyle('left', { color: r.lastGiven ? 'var(--text-primary)' : 'var(--text-tertiary)' })}>
+                  {r.lastGiven ? formatHHmm(r.lastGiven) : '—'}
+                </td>
+                <td style={tdStyle('left', { color: nextDueColor, fontWeight: r.overdue ? 700 : 500 })}>
+                  {nextDueLabel}
+                </td>
+                <td style={tdStyle('left', { color: 'var(--text-secondary)' })}>{todayLabel}</td>
+                <td style={tdStyle('left')}>
+                  {r.sourceFile && (r.sourceFile.name || r.sourceFile.url)
+                    ? (
+                      <span style={{
+                        display: 'inline-flex', alignItems: 'center', gap: 4,
+                        padding: '2px 8px', borderRadius: 999,
+                        background: 'var(--primary-50)', color: 'var(--primary-700)',
+                        border: '1px solid #BFDFEB',
+                        fontSize: 11, fontWeight: 700,
+                        maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                      }}>
+                        <HIcon name="paperclip" size={11} strokeWidth={2}/>
+                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.sourceFile.name || 'attachment'}</span>
+                      </span>
+                    )
+                    : <span style={{ color: 'var(--text-tertiary)' }}>—</span>}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+function tdStyle(align = 'left', extra) {
+  return {
+    textAlign: align, padding: '10px 12px',
+    fontSize: 13, color: 'var(--text-primary)',
+    borderBottom: '1px solid var(--border-subtle)',
+    whiteSpace: 'nowrap',
+    ...(extra || {}),
+  };
+}
+
+/* ---------------- App ---------------- */
+function App() {
+  const [filter, setFilter] = useState(() => {
+    try { return localStorage.getItem('healther_timeline_filter') || 'all'; } catch(e){ return 'all'; }
+  });
+  // Two ways to read the timeline:
+  //   'recorded'  → sort by when the entry was made (activity feed; default).
+  //                 An uploaded prescription dated last year sits next to the
+  //                 round that uploaded it. Each row gets a "Retroactive ·
+  //                 <date>" chip when its effective time differs.
+  //   'effective' → sort by when the fact actually happened (clinical history).
+  //                 The 2024 prescription drops back to a 2024 day-band; each
+  //                 row gets a "Recorded later · <date>" chip pointing at when
+  //                 the entry hit the chart.
+  const [sortMode, setSortMode] = useState(() => {
+    // Default is 'recorded' (activity feed) — that's the home view a
+    // doctor expects when they sit down at the bedside. The clinical
+    // history view ('effective' = "When it happened") is a deliberate
+    // toggle. We bumped the storage key (suffix `_v2`) once so users
+    // who got pinned to 'effective' during the early prototype reset
+    // back to the right default; the old key is left in place so nothing
+    // else breaks but it's no longer read.
+    try {
+      const v = localStorage.getItem('healther_timeline_sort_v2');
+      return v === 'effective' || v === 'recorded' ? v : 'recorded';
+    } catch (e) { return 'recorded'; }
+  });
+  const [activeDay, setActiveDay] = useState('today');
+  const scrollRef = useRef(null);
+  const [profile, setProfile] = useState(null);
+  // Start empty — never seed FALLBACK_EVENTS as initial state. Those rows
+  // belonged to the Ramesh demo and would briefly leak onto any other
+  // patient on first render. The /context API returns either the demo
+  // seed (for pat-demo) or the patient's real events.
+  const [events, setEvents] = useState([]);
+  const [linkedUploads, setLinkedUploads] = useState([]);
+  const [serverCounts, setServerCounts] = useState(null);
+  // Per-prescription "next due" / overdue / today-progress info from
+  // GET /healther/v1/patient/:id/upcoming. Keyed by the canonical
+  // medication name so a Pantocid card and a Pantocid DSR card both
+  // light up against the same Pantocid schedule entry. Refreshed on
+  // mount + after every loadTimeline tick so the "Next due 14:00"
+  // chips stay current.
+  const [upcomingMeds, setUpcomingMeds] = useState([]);
+  // View mode for the Meds tab — 'timeline' (default) or 'table'.
+  // Persisted so toggling sticks across reloads.
+  const [medsView, setMedsView] = useState(() => {
+    try {
+      const v = localStorage.getItem('healther_meds_view');
+      return v === 'table' ? 'table' : 'timeline';
+    } catch (e) { return 'timeline'; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('healther_meds_view', medsView); } catch (e) {}
+  }, [medsView]);
+
+  const loadUpcoming = React.useCallback(() => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/upcoming`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || !data.ok) return;
+        setUpcomingMeds(Array.isArray(data.meds) ? data.meds : []);
+      })
+      .catch(() => {});
+  }, []);
+
+  const loadTimeline = React.useCallback(() => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (data.header) setProfile(data.header);
+        // B4.1: respect an empty array from the API. Previously we kept
+        // the bundled FALLBACK_EVENTS whenever `timelineEvents.length === 0`,
+        // which meant a brand-new patient still saw the seven demo cards.
+        // Now: if the server returned a list (even empty), trust it.
+        if (Array.isArray(data.timelineEvents)) setEvents(data.timelineEvents);
+        setLinkedUploads(Array.isArray(data.linkedUploads) ? data.linkedUploads : []);
+        if (data.filterCounts) setServerCounts(data.filterCounts);
+      })
+      .catch(() => {});
+    loadUpcoming();
+  }, [loadUpcoming]);
+
+  useEffect(() => {
+    loadTimeline();
+    const onMsg = (ev) => {
+      const msg = ev.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'healther:refresh' || msg.type === 'healther:record-updated') {
+        loadTimeline();
+      }
+    };
+    const onVis = () => { if (!document.hidden) loadTimeline(); };
+    window.addEventListener('message', onMsg);
+    window.addEventListener('focus', loadTimeline);
+    document.addEventListener('visibilitychange', onVis);
+    const tick = setInterval(loadTimeline, 30000);
+    return () => {
+      window.removeEventListener('message', onMsg);
+      window.removeEventListener('focus', loadTimeline);
+      document.removeEventListener('visibilitychange', onVis);
+      clearInterval(tick);
+    };
+  }, [loadTimeline]);
+
+  useEffect(() => {
+    try { localStorage.setItem('healther_timeline_filter', filter); } catch(e){}
+  }, [filter]);
+
+  useEffect(() => {
+    try { localStorage.setItem('healther_timeline_sort_v2', sortMode); } catch(e){}
+  }, [sortMode]);
+
+  // Active timestamp helpers — every consumer downstream (sort, day grouping,
+  // row labels, retro chip) should go through these so changing sortMode
+  // updates one shared source of truth.
+  const activeIso = (ev) => sortMode === 'recorded'
+    ? (ev?.recordedAt || ev?.at)
+    : (ev?.at || ev?.recordedAt);
+  const altIso = (ev) => sortMode === 'recorded'
+    ? (ev?.at || ev?.recordedAt)
+    : (ev?.recordedAt || ev?.at);
+  const formatTimeFromIso = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  };
+  const formatDateFromIso = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+  // True when the row carries a meaningful divergence between its two
+  // timestamps — used to decide whether to render the retro / recorded-later
+  // chip on the row. Matches the server-side RETRO_THRESHOLD_MS (5 minutes).
+  const RETRO_MS = 5 * 60 * 1000;
+  const hasTimeDivergence = (ev) => {
+    const a = ev?.recordedAt;
+    const b = ev?.at;
+    if (!a || !b) return false;
+    const ta = Date.parse(a);
+    const tb = Date.parse(b);
+    if (!Number.isFinite(ta) || !Number.isFinite(tb)) return false;
+    return Math.abs(ta - tb) >= RETRO_MS;
+  };
+
+  const counts = useMemo(() => {
+    const local = events.reduce((a, e) => {
+      const c = e.category || 'other';
+      a[c] = (a[c] || 0) + 1;
+      return a;
+    }, {});
+    return { all: events.length, ...local, ...(serverCounts || {}) };
+  }, [events, serverCounts]);
+
+  // Centred-rail layout for the Meds and Tests tabs only — the rest of
+  // the timeline keeps the original left-rail rhythm.
+  const useSplitRail = filter === 'meds' || filter === 'tests';
+
+  // Canonical-name lookup for the next-due chip on Rx cards. We strip
+  // brand suffixes ("DSR", "MR", "SR") and dose tokens so a "Pantocid"
+  // upcoming entry matches a "Pantocid DSR 40 mg" prescription card.
+  // The match is case-insensitive on both sides.
+  const upcomingByName = useMemo(() => {
+    const m = new Map();
+    for (const u of upcomingMeds) {
+      const key = canonicalMedKey(u.name);
+      if (key) m.set(key, u);
+    }
+    return m;
+  }, [upcomingMeds]);
+
+  // Look up the upcoming-dock entry for a given Rx card. Returns the
+  // `meds[i]` row from /upcoming when its canonical name matches.
+  const upcomingFor = (event) => {
+    if (!event) return null;
+    const name = event?.structured?.name || event?.title || '';
+    const key = canonicalMedKey(name);
+    if (!key) return null;
+    return upcomingByName.get(key) || null;
+  };
+
+  // Log a single nurse-administration against a prescribed Rx card.
+  // Optimistically appends a synthetic admin row on the right lane at
+  // "now", POSTs to /api/v1/record/log-administration, and triggers a
+  // timeline reload on success so the synthetic row is replaced by the
+  // canonical server-side row.
+  const logDose = React.useCallback((rxEvent) => {
+    if (!rxEvent) return Promise.resolve(false);
+    const s = rxEvent.structured || {};
+    const name = s.name || rxEvent.title || '';
+    const dose = s.dose || null;
+    const route = s.route || null;
+    const frequency = s.frequency || null;
+    const condition = s.condition || null;
+    const nowIso = new Date().toISOString();
+    // Optimistic synthetic admin row so the right lane lights up
+    // immediately. Reload will replace it with the server-canonical
+    // version. Use a pseudo-id so React keying stays stable.
+    const synthId = `optimistic-admin-${Date.now()}`;
+    setEvents((prev) => ([
+      {
+        id: synthId,
+        category: 'meds',
+        kind: 'medication',
+        state: 'verified',
+        typeLabel: 'Medication',
+        typeIcon: 'syringe',
+        title: [name, dose, route].filter(Boolean).join(' · ') || name,
+        summary: 'Just logged · awaiting sync',
+        chips: [],
+        at: nowIso,
+        recordedAt: nowIso,
+        structured: {
+          name, dose, route, frequency, condition,
+          medClass: 'administered',
+          actor: null,
+        },
+      },
+      ...prev,
+    ]));
+    return fetch(`${API_BASE}/api/v1/record/log-administration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        patientId: PATIENT_ID,
+        prescriptionId: rxEvent.id || null,
+        name, dose, route, frequency, condition,
+        administeredAtIso: nowIso,
+      }),
+    }).then((r) => {
+      if (!r.ok) {
+        // Roll back the optimistic row on server failure.
+        setEvents((prev) => prev.filter((e) => e.id !== synthId));
+        return false;
+      }
+      // Refresh from canonical source so dedup + IDs settle.
+      loadTimeline();
+      return true;
+    }).catch(() => {
+      setEvents((prev) => prev.filter((e) => e.id !== synthId));
+      return false;
+    });
+  }, [loadTimeline]);
+
+  // dayCounts is defined further down, after dayBucketFor (which depends on
+  // sortMode + activeIso). It used to live here but TDZ'd against
+  // dayBucketFor on render — moving it preserved the value, removed the
+  // ReferenceError that was blanking the page.
+
+  // For category filters that have nested items inside round Compositions
+  // (meds / vitals / symptoms / plan), expand each round's detail array into
+  // synthetic per-fact rows so the user actually sees the items they captured.
+  // Without this expansion the count chip on the FilterBar would say "12 meds"
+  // but the page would be empty because the round itself has category='rounds'.
+  const filtered = useMemo(() => {
+    if (filter === 'all') return events;
+    // Uploads tab: surface every uploaded file regardless of whether a
+    // Composition consumed it. Standalone uploads come from `events`;
+    // suppressed-by-composition uploads come from the sidecar
+    // `linkedUploads` shipped by /context. Each linked row carries
+    // `coveredByComposition` + `linkedCompositionId` so the card can
+    // offer a "Linked to round →" jump.
+    if (filter === 'uploads') {
+      const standalone = events.filter((e) => e.category === 'uploads');
+      const merged = [...standalone, ...linkedUploads];
+      const seen = new Set();
+      const out = [];
+      for (const ev of merged) {
+        const k = ev.id || ev.url || JSON.stringify(ev);
+        if (seen.has(k)) continue;
+        seen.add(k);
+        out.push(ev);
+      }
+      out.sort((a, b) => {
+        const ta = Date.parse(a.recordedAt || a.at || '') || 0;
+        const tb = Date.parse(b.recordedAt || b.at || '') || 0;
+        return tb - ta;
+      });
+      return out;
+    }
+    // Symptoms / Vitals: collapse per-round. Standalone (non-composition)
+    // rows of the matching category stay one card each. For each round
+    // (composition-like row) with non-empty details[filter], emit ONE
+    // synthetic event whose body lists every item as a pill grid
+    // (`pillItems`).
+    if (filter === 'symptoms' || filter === 'vitals') {
+      const out = [];
+      const seenContent = new Set();
+      // Standalone facts: matching category but NOT a composition/round.
+      const standalone = events
+        .filter((e) => e.category === filter && e.kind !== 'composition' && e.fhirResourceType !== 'Composition')
+        .slice()
+        .sort((a, b) => (Date.parse(b.recordedAt || b.at || '') || 0) - (Date.parse(a.recordedAt || a.at || '') || 0));
+      const factKey = (ev) => {
+        const t = String(ev.title || '').toLowerCase().trim();
+        const at = ev.at ? new Date(ev.at).toISOString().slice(0, 16) : '';
+        return `${t}|${at}`;
+      };
+      for (const ev of standalone) {
+        const ck = factKey(ev);
+        if (seenContent.has(ck)) continue;
+        seenContent.add(ck);
+        out.push(ev);
+      }
+      // Round collapse: one card per round.
+      const isRound = (ev) => ev.kind === 'composition'
+        || ev.fhirResourceType === 'Composition'
+        || ev.category === 'rounds';
+      for (const ev of events) {
+        if (!isRound(ev)) continue;
+        const items = ev.details && Array.isArray(ev.details[filter]) ? ev.details[filter] : null;
+        if (!items || items.length === 0) continue;
+        const chipIcon = filter === 'symptoms' ? 'activity' : 'heart-pulse';
+        const noun = filter === 'symptoms' ? 'symptom' : 'vital';
+        const collapsedId = `${ev.id || 'evt'}::collapse-${filter}`;
+        out.push({
+          ...ev,
+          id: collapsedId,
+          parentId: ev.id,
+          category: filter,
+          typeLabel: filter === 'symptoms' ? 'Symptoms recorded' : 'Vitals recorded',
+          typeIcon: chipIcon,
+          title: ev.title,
+          summary: '',
+          chips: [{
+            label: `${items.length} ${noun}${items.length === 1 ? '' : 's'}`,
+            icon: chipIcon, variant: 'neutral',
+          }],
+          pillItems: items,
+          details: null,
+          bodyExtra: null,
+          structured: null,
+          parentTitle: null,
+          parentTypeLabel: null,
+        });
+      }
+      out.sort((a, b) => {
+        const ta = Date.parse(activeIso(a) || '') || 0;
+        const tb = Date.parse(activeIso(b) || '') || 0;
+        return tb - ta;
+      });
+      return out;
+    }
+    const expandable = new Set(['meds', 'plan', 'tests']);
+    if (!expandable.has(filter)) {
+      return events.filter(e => e.category === filter);
+    }
+    // Plan items that look like investigations get surfaced under the
+    // Tests tab. The schema doesn't have a dedicated `tests` slot yet
+    // (BACKLOG.md), so we keyword-match on common Indian-ward orders so
+    // the tab isn't perpetually empty.
+    const TEST_RE = /\b(cbc|hb|haemoglobin|hemoglobin|lft|kft|rft|electrolytes|sodium|potassium|creatinine|urea|sugar|fbs|rbs|ppbs|hba1c|tsh|t3|t4|crp|esr|wbc|platelets|coag|inr|ptt|ecg|ekg|x[- ]?ray|chest x|ct|mri|usg|ultrasound|scan|abg|urine|stool|culture|biopsy|panel|lab|test|investigation)\b/i;
+    const out = [];
+    const seenIds = new Set();
+    // Content-based dedup so a standalone fact mirror (from session-store)
+    // doesn't render alongside the synthetic row expanded from its parent
+    // round's details — those are the same physical fact.
+    const seenContent = new Set();
+    const contentKey = (ev) => {
+      if (filter === 'meds') {
+        const s = ev.structured || {};
+        const name = String(s.name || ev.title || '').toLowerCase().trim();
+        const dose = String(s.dose || '').toLowerCase().trim();
+        const cls  = String(s.medClass || '').toLowerCase().trim();
+        const at   = ev.at ? new Date(ev.at).toISOString().slice(0, 16) : '';
+        return `${name}|${dose}|${cls}|${at}`;
+      }
+      if (filter === 'vitals') {
+        const s = ev.structured || {};
+        const k = String(s.kind || s.type || ev.title || '').toLowerCase().trim();
+        const v = String(s.value ?? '').toLowerCase().trim();
+        const at = ev.at ? new Date(ev.at).toISOString().slice(0, 16) : '';
+        return `${k}|${v}|${at}`;
+      }
+      const t = String(ev.title || '').toLowerCase().trim();
+      const at = ev.at ? new Date(ev.at).toISOString().slice(0, 16) : '';
+      return `${t}|${at}`;
+    };
+    // 1. Any standalone per-fact rows that already match this category.
+    // We process the events array in order (server gives us newest-first by
+    // `at`) but ALSO want the dedup to keep the row with the most recent
+    // `recordedAt`, because in 'When recorded' mode the user is asking
+    // "what's the most recent activity for this fact?". A Pantocid DSR
+    // uploaded twice in one day should sit at the LATER upload time, not
+    // the earlier one. We do this by sorting first by recordedAt desc,
+    // THEN deduping — the first hit wins is the freshest one.
+    const sortedForDedup = events
+      .filter((e) => e.category === filter)
+      .slice()
+      .sort((a, b) => {
+        const ta = Date.parse(a.recordedAt || a.at || '') || 0;
+        const tb = Date.parse(b.recordedAt || b.at || '') || 0;
+        return tb - ta;
+      });
+    for (const ev of sortedForDedup) {
+      const ck = contentKey(ev);
+      if (seenContent.has(ck)) continue;
+      seenContent.add(ck);
+      out.push(ev);
+      if (ev.id) seenIds.add(ev.id);
+    }
+    // 2. Expand each round/note's `details[filter]` into synthetic rows.
+    // For `tests`, look inside `details.plan` and keep only plan items
+    // whose label/sub mentions a recognisable lab or imaging test.
+    for (const ev of events) {
+      const sourceKey = filter === 'tests' ? 'plan' : filter;
+      let items = ev.details && Array.isArray(ev.details[sourceKey]) ? ev.details[sourceKey] : null;
+      if (filter === 'tests' && items) {
+        items = items.filter((it) => {
+          const t = `${it?.label || ''} ${it?.sub || ''} ${it?.structured?.text || ''}`;
+          return TEST_RE.test(t);
+        });
+      }
+      if (!items || items.length === 0) continue;
+      items.forEach((item, idx) => {
+        const synthId = `${ev.id || 'evt'}::${filter}::${idx}`;
+        if (seenIds.has(synthId)) return;
+        seenIds.add(synthId);
+        // For meds we rebuild the title as a structured one-liner so the
+        // user sees the AI's interpretation ("Paracetamol 500 mg PO TDS")
+        // up top, with the speaker's natural phrase below it. For vitals /
+        // symptoms / plan the existing label already reads cleanly.
+        let synthTitle = item.label || ev.title;
+        let naturalPhrase = null;
+        if (filter === 'meds' && item.structured) {
+          const s = item.structured;
+          const parts = [];
+          if (s.name) parts.push(s.name);
+          if (s.dose) parts.push(s.dose);
+          if (s.route) parts.push(String(s.route).toUpperCase());
+          if (s.frequency) parts.push(String(s.frequency).toUpperCase());
+          if (parts.length) synthTitle = parts.join(' · ');
+          naturalPhrase = (s.natural && s.natural.trim()) ? s.natural : (item.label || null);
+        }
+        const synthEvent = {
+          ...ev,
+          id: synthId,
+          category: filter,
+          typeLabel: filter === 'meds' ? 'Medication'
+            : filter === 'vitals' ? 'Vital'
+            : filter === 'symptoms' ? 'Symptom'
+            : 'Plan',
+          typeIcon: item.icon || ev.typeIcon,
+          title: synthTitle,
+          summary: item.sub || '',
+          chips: [],
+          details: null,
+          bodyExtra: null,
+          // Natural phrase the speaker used — rendered as italic in EventCard
+          // so reviewers see both the AI's structured interpretation and the
+          // raw words side-by-side, matching the verification principle.
+          naturalPhrase,
+          structured: item.structured || null,
+          parentTitle: ev.title,
+          parentTypeLabel: ev.typeLabel,
+          parentId: ev.id,
+        };
+        // Skip if a session-store mirror already added the same fact.
+        const ck = contentKey(synthEvent);
+        if (seenContent.has(ck)) return;
+        seenContent.add(ck);
+        out.push(synthEvent);
+      });
+    }
+    out.sort((a, b) => {
+      const ta = Date.parse(activeIso(a) || '') || 0;
+      const tb = Date.parse(activeIso(b) || '') || 0;
+      return tb - ta;
+    });
+    return out;
+  }, [filter, events, sortMode, linkedUploads]);
+
+  // Day-group key derived from the *active* timestamp so the toggle
+  // re-buckets everything correctly. Buckets:
+  //   today      — same calendar day as now
+  //   yesterday  — calendar day before today
+  //   older      — within the last 7 days but not today/yesterday
+  //   historical — anything older than 7 days (e.g. an uploaded prescription
+  //                from 2024 jumps into this bucket in 'effective' sort).
+  const dayBucketFor = (ev) => {
+    const iso = activeIso(ev);
+    if (!iso) return 'older';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return 'older';
+    const now = new Date();
+    const startOf = (x) => { const c = new Date(x); c.setHours(0,0,0,0); return c.getTime(); };
+    const diffDays = Math.round((startOf(now) - startOf(d)) / 86400000);
+    if (diffDays <= 0) return 'today';
+    if (diffDays === 1) return 'yesterday';
+    if (diffDays <= 7) return 'older';
+    return 'historical';
+  };
+  const dayCounts = useMemo(() => {
+    const dc = { today: 0, yesterday: 0, older: 0, historical: 0 };
+    events.forEach((e) => { dc[dayBucketFor(e)] = (dc[dayBucketFor(e)] || 0) + 1; });
+    return dc;
+  }, [events, sortMode]);
+  const grouped = useMemo(() => {
+    const order = ['today', 'yesterday', 'older', 'historical'];
+    const g = { today: [], yesterday: [], older: [], historical: [] };
+    filtered.forEach((e) => { g[dayBucketFor(e)].push(e); });
+    // Within each bucket, sort by the *active* timestamp descending so
+    // 'When recorded' puts the most recent activity first (a 03:29 upload
+    // sits above a 00:58 upload, even though both share the same backdated
+    // `at`), and 'When it happened' puts the most recent clinical event
+    // first. The array we receive is server-sorted by `at` desc, which
+    // is the wrong key in 'recorded' mode and breaks tie-ordering when
+    // many rows share the same `at`.
+    for (const k of order) {
+      g[k].sort((a, b) => {
+        const ta = Date.parse(activeIso(a)) || 0;
+        const tb = Date.parse(activeIso(b)) || 0;
+        return tb - ta;
+      });
+    }
+    return order.filter((k) => g[k].length > 0).map((k) => ({ key: k, events: g[k] }));
+  }, [filtered, sortMode]);
+
+  const todayLabel = useMemo(() => {
+    const d = new Date();
+    return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  }, [events.length]);
+
+  // Per-bucket labels. Earlier days fall back to whatever calendar date the
+  // first event in the bucket actually sits on so the user sees, e.g.,
+  // "Earlier · 24 May 2024" when an uploaded prescription buckets back there.
+  const groupLabel = (group) => {
+    if (group.key === 'today')     return { label: `Day ${profile?.admissionDay || ''}`.trim(), sub: `Today · ${todayLabel}` };
+    if (group.key === 'yesterday') {
+      const dy = profile?.admissionDay ? profile.admissionDay - 1 : null;
+      return { label: dy ? `Day ${dy}` : 'Yesterday', sub: 'Yesterday' };
+    }
+    if (group.key === 'older') {
+      const first = group.events[0];
+      const lab = formatDateFromIso(activeIso(first));
+      return { label: 'This week', sub: lab };
+    }
+    // historical — bucket may span multiple days; annotate with the first
+    // event's date so the user knows what year they're looking at.
+    const first = group.events[0];
+    const lab = formatDateFromIso(activeIso(first));
+    return {
+      label: sortMode === 'effective' ? 'Earlier history' : 'Earlier entries',
+      sub: lab,
+    };
+  };
+
+  const jumpTo = (dayKey) => {
+    setActiveDay(dayKey);
+    const el = scrollRef.current?.querySelector(`[data-day-anchor="${dayKey}"]`);
+    if (el && scrollRef.current) {
+      scrollRef.current.scrollTo({ top: el.offsetTop - 8, behavior: 'smooth' });
+    }
+  };
+
+  // Jump to a specific Composition row from anywhere in the page (used by
+  // the Uploads tab's "Linked to round →" button). Switches the filter to
+  // 'rounds' so the target is guaranteed to be in the rendered list, then
+  // waits one tick for layout before scrolling.
+  useEffect(() => {
+    window.healtherJumpToEvent = (eventId) => {
+      if (!eventId) return;
+      setFilter('rounds');
+      setTimeout(() => {
+        const safe = String(eventId).replace(/[^A-Za-z0-9_-]+/g, '-');
+        const el = document.getElementById(`evt-${safe}`);
+        if (el && typeof el.scrollIntoView === 'function') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.style.transition = 'box-shadow 600ms ease-out';
+          el.style.boxShadow = '0 0 0 3px var(--primary-200, #BFDFEB)';
+          setTimeout(() => { el.style.boxShadow = ''; }, 1200);
+        }
+      }, 80);
+    };
+    return () => { delete window.healtherJumpToEvent; };
+  }, [setFilter]);
+
+  // Track which day is in view
+  useEffect(() => {
+    const scroller = scrollRef.current;
+    if (!scroller) return;
+    const onScroll = () => {
+      const anchors = ['today', 'yesterday', 'older', 'historical'].map(k => ({
+        key: k, el: scroller.querySelector(`[data-day-anchor="${k}"]`),
+      })).filter(a => a.el);
+      const top = scroller.scrollTop;
+      let current = anchors[0]?.key || 'today';
+      for (const a of anchors) {
+        if (a.el.offsetTop - 40 <= top) current = a.key;
+      }
+      setActiveDay(current);
+    };
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    return () => scroller.removeEventListener('scroll', onScroll);
+  }, [grouped]);
+
+  return (
+    <>
+      <PatientHeader profile={profile}/>
+      <FilterBar active={filter} setActive={setFilter} counts={counts}/>
+
+      <div style={{ flex: 1, display: 'flex', minHeight: 0, position: 'relative' }}>
+        <QuickCaptureFAB/>
+        {/* Main scroll column */}
+        <div ref={scrollRef} className="scroll" style={{ flex: 1, padding: '18px 28px 48px' }}>
+          <div style={{
+            fontSize: 22, fontWeight: 600, color: 'var(--text-primary)',
+            letterSpacing: '-0.01em', marginBottom: 4,
+          }}>Timeline</div>
+          <div style={{
+            fontSize: 14, color: 'var(--text-tertiary)', fontWeight: 500, marginBottom: 16,
+          }}>{events.length} events · newest first · auto-refreshes after sign-off</div>
+
+          <QuickNoteComposer patientId={PATIENT_ID} onSaved={loadTimeline}/>
+
+          {filter === 'meds' && (
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: 12,
+              margin: '4px 0 16px 0',
+            }}>
+              <MedsViewToggle value={medsView} onChange={setMedsView}/>
+              <div style={{
+                fontSize: 12, color: 'var(--text-tertiary)', fontWeight: 500,
+              }}>
+                {medsView === 'table'
+                  ? 'Dense roster of every active prescription'
+                  : 'Centred rail · Rx on the left, doses given on the right'}
+              </div>
+            </div>
+          )}
+
+          {filter === 'meds' && medsView === 'table' ? (
+            <MedsTable events={events} upcomingByName={upcomingByName}/>
+          ) : (
+          <>
+          {grouped.length === 0 && (
+            useSplitRail ? (
+              <div style={{
+                position: 'relative', padding: '60px 0',
+                display: 'grid', gridTemplateColumns: '1fr 28px 1fr',
+                color: 'var(--text-tertiary)',
+              }}>
+                <div style={{ textAlign: 'right', paddingRight: 18 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase',
+                    letterSpacing: '0.08em', color: 'var(--text-tertiary)' }}>
+                    {filter === 'meds' ? 'Prescribed' : 'Ordered'}
+                  </div>
+                  <div style={{ marginTop: 4, fontSize: 13 }}>
+                    Nothing here yet
+                  </div>
+                </div>
+                <div style={{
+                  position: 'relative', display: 'flex', justifyContent: 'center',
+                }}>
+                  <div style={{
+                    position: 'absolute', top: 0, bottom: 0,
+                    left: '50%', width: 2, transform: 'translateX(-50%)',
+                    background: 'var(--border-subtle)',
+                  }}/>
+                  <div style={{
+                    position: 'relative', zIndex: 1,
+                    width: 14, height: 14, borderRadius: 999,
+                    background: 'var(--bg-canvas)',
+                    border: '2px solid var(--border-default)', marginTop: 18,
+                  }}/>
+                </div>
+                <div style={{ textAlign: 'left', paddingLeft: 18 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase',
+                    letterSpacing: '0.08em', color: 'var(--text-tertiary)' }}>
+                    {filter === 'meds' ? 'Administered' : 'Resulted'}
+                  </div>
+                  <div style={{ marginTop: 4, fontSize: 13 }}>
+                    Nothing here yet
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div style={{
+                padding: 40, textAlign: 'center', color: 'var(--text-tertiary)',
+                border: '1px dashed var(--border-default)', borderRadius: 12,
+              }}>
+                No events match this filter yet.
+              </div>
+            )
+          )}
+
+          {grouped.map((group, gi) => {
+            const meta = groupLabel(group);
+            // Historical bucket gets the "outside this admission" visual
+            // treatment: a darker sunken background, a left accent rail
+            // tinted in the muted-text colour, and the section header
+            // re-styled to read as a divider rather than a day label.
+            // The cue lives once at the top of the bucket — individual
+            // rows keep their normal card chrome so they stay scannable.
+            const isHistorical = group.key === 'historical';
+            return (
+              <div
+                key={group.key}
+                data-day-anchor={group.key}
+                style={isHistorical ? {
+                  background: 'var(--bg-subtle)',
+                  borderRadius: 14,
+                  marginTop: 24,
+                  padding: '4px 18px 16px 18px',
+                  borderLeft: '3px solid var(--border-default)',
+                  position: 'relative',
+                } : null}
+              >
+                {isHistorical ? (
+                  <HistoricalBandHeader label={meta.label} sublabel={meta.sub}/>
+                ) : useSplitRail ? (
+                  <SplitDaySectionHeader label={meta.label} sublabel={meta.sub}/>
+                ) : (
+                  <DaySectionHeader label={meta.label} sublabel={meta.sub}/>
+                )}
+                {group.events.map((e, i) => (
+                  <TimelineRow
+                    key={e.id}
+                    event={e}
+                    layout={useSplitRail && !isHistorical ? 'split-rail' : 'left-rail'}
+                    filter={filter}
+                    upcomingInfo={filter === 'meds' ? upcomingFor(e) : undefined}
+                    onLogDose={filter === 'meds' ? logDose : undefined}
+                    sortMode={sortMode}
+                    activeIso={activeIso(e)}
+                    altIso={altIso(e)}
+                    activeTime={formatTimeFromIso(activeIso(e))}
+                    activeDayLabel={(() => {
+                      const iso = activeIso(e);
+                      if (!iso) return '';
+                      const d = new Date(iso);
+                      if (Number.isNaN(d.getTime())) return '';
+                      const now = new Date();
+                      const sameDay = d.toDateString() === now.toDateString();
+                      return sameDay ? 'Today' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+                    })()}
+                    activeDayEmphasis={(() => {
+                      const iso = activeIso(e);
+                      if (!iso) return false;
+                      const d = new Date(iso);
+                      if (Number.isNaN(d.getTime())) return false;
+                      return d.toDateString() === new Date().toDateString();
+                    })()}
+                    showDivergenceChip={hasTimeDivergence(e)}
+                    isLast={gi === grouped.length - 1 && i === group.events.length - 1}/>
+                ))}
+              </div>
+            );
+          })}
+          </>
+          )}
+        </div>
+
+        {/* Right rail */}
+        <JumpRail
+          activeDay={activeDay}
+          onJump={jumpTo}
+          counts={dayCounts}
+          events={events}
+          sortMode={sortMode}
+          onSortChange={setSortMode}/>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

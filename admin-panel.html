@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Healther IPD — Admin Panel</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  --bg-canvas: #FAFBFC; --bg-surface: #FFFFFF; --bg-subtle: #F3F5F7; --bg-sunken: #EDF0F3;
+  --text-primary: #0F1F2C; --text-secondary: #4A5968; --text-tertiary: #7A8896;
+  --primary-600: #0F6D8C; --primary-700: #0A5570; --primary-50: #EAF5FA;
+  --ai-border: #E8A13D; --ai-bg: #FEF7EC; --ai-text: #8B5A0B; --ai-chip-bg: #FCEBC8;
+  --verified-border: #2E9D6B; --verified-bg: #EAF6F0; --verified-text: #0E5E3A; --verified-chip-bg: #CBE8D7;
+  --warning-600: #C9810F; --critical-600: #C8342B; --critical-bg: #FDECEA;
+  --border-subtle: #E3E8ED; --border-default: #CDD5DD;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+html, body { margin: 0; height: 100%; background: #0F1F2C; font-family: var(--font-sans); color: var(--text-primary); }
+.frame { width: 1440px; min-height: 900px; margin: 0 auto; background: var(--bg-canvas); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+.t-num { font-variant-numeric: tabular-nums; }
+.thin-scroll::-webkit-scrollbar { width: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 4px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+*:focus-visible { outline: 2px solid var(--primary-600); outline-offset: 2px; border-radius: inherit; }
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+</head>
+<body>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+  <div class="frame" data-screen-label="Admin Panel · 1440x900">
+    <div id="root" style="display:flex;flex-direction:column;flex:1;min-height:900px;"></div>
+  </div>
+  <script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+const API_BASE = (typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined) ? window.__HEALTHER_FHIR_BASE__ : '';
+
+function HIcon({ name, size = 20, strokeWidth = 1.75, color, style }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const pn = name.split('-').map(p => p[0].toUpperCase() + p.slice(1)).join('');
+      const icon = window.lucide.icons[pn];
+      if (icon) {
+        const svg = window.lucide.createElement(icon);
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} style={{ display: 'inline-flex', color: color || 'currentColor', lineHeight: 0, ...style }} />;
+}
+
+function StatePill({ state, label }) {
+  const palettes = {
+    pass: { bg: 'var(--verified-bg)', fg: 'var(--verified-text)', bd: '#BEE0CD', icon: 'check-circle' },
+    warn: { bg: 'var(--ai-bg)', fg: 'var(--ai-text)', bd: '#F3D799', icon: 'alert-circle' },
+    fail: { bg: 'var(--critical-bg)', fg: 'var(--critical-600)', bd: '#F4B9B4', icon: 'x-circle' },
+  };
+  const p = palettes[state] || palettes.warn;
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: 6,
+      height: 22, padding: '0 10px', borderRadius: 999,
+      background: p.bg, color: p.fg, border: `1px solid ${p.bd}`,
+      fontSize: 11, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase',
+    }}>
+      <HIcon name={p.icon} size={12} strokeWidth={2.25} />
+      {label || state}
+    </span>
+  );
+}
+
+function Header({ tab, onTab, providers }) {
+  const tabs = [
+    { id: 'overview', label: 'Usage analytics', icon: 'bar-chart-3' },
+    { id: 'audit',    label: 'Audit log',       icon: 'shield-check' },
+    { id: 'devices',  label: 'Devices & compliance', icon: 'tablet' },
+  ];
+  return (
+    <div style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-subtle)', flexShrink: 0 }}>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '14px 28px',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+          <a href="./index.html" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            color: 'var(--text-tertiary)', textDecoration: 'none',
+            fontSize: 13, fontWeight: 600,
+          }}>
+            <HIcon name="arrow-left" size={16} /> Healther IPD
+          </a>
+          <div style={{ width: 1, height: 28, background: 'var(--border-subtle)' }} />
+          <div>
+            <div style={{ fontSize: 20, fontWeight: 700 }}>Admin web panel</div>
+            <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontWeight: 600 }}>
+              Hospital · Universal Hospital pilot · pilot-1 environment
+            </div>
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <StatePill state={providers?.medplumConnected ? 'pass' : 'warn'} label={providers?.medplumConnected ? 'Medplum live' : 'Medplum offline'} />
+          <StatePill state={providers?.openai ? 'pass' : 'warn'} label="OpenAI" />
+          <StatePill state={providers?.anthropic ? 'pass' : 'warn'} label="Anthropic" />
+          <StatePill state={providers?.deepgram ? 'pass' : 'warn'} label="Deepgram" />
+        </div>
+      </div>
+      <div style={{ display: 'flex', gap: 6, padding: '0 24px' }}>
+        {tabs.map((t) => {
+          const active = tab === t.id;
+          return (
+            <button key={t.id} onClick={() => onTab(t.id)} style={{
+              padding: '12px 14px', border: 0, background: 'transparent',
+              fontFamily: 'inherit', fontSize: 13, fontWeight: 600,
+              color: active ? 'var(--primary-700)' : 'var(--text-secondary)',
+              borderBottom: `2px solid ${active ? 'var(--primary-600)' : 'transparent'}`,
+              cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6,
+              marginBottom: -1,
+            }}>
+              <HIcon name={t.icon} size={14} strokeWidth={2.25} />
+              {t.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function MetricCard({ label, value, sub, tone = 'neutral', icon }) {
+  const palettes = {
+    neutral: { bg: 'var(--bg-surface)', fg: 'var(--text-primary)', accent: 'var(--primary-600)' },
+    info:    { bg: 'var(--primary-50)', fg: 'var(--primary-700)', accent: 'var(--primary-600)' },
+    ai:      { bg: 'var(--ai-bg)', fg: 'var(--ai-text)', accent: 'var(--ai-border)' },
+    ok:      { bg: 'var(--verified-bg)', fg: 'var(--verified-text)', accent: 'var(--verified-border)' },
+  };
+  const p = palettes[tone];
+  return (
+    <div style={{
+      background: p.bg, borderRadius: 14, padding: '18px 20px',
+      border: '1px solid var(--border-subtle)',
+      borderLeft: `4px solid ${p.accent}`,
+      display: 'flex', flexDirection: 'column', gap: 6,
+      minHeight: 110,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          {label}
+        </div>
+        {icon && <HIcon name={icon} size={16} color={p.accent} strokeWidth={2} />}
+      </div>
+      <div className="t-num" style={{ fontSize: 30, fontWeight: 700, color: p.fg, lineHeight: 1.1, letterSpacing: '-0.01em' }}>
+        {value}
+      </div>
+      {sub && <div style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 500 }}>{sub}</div>}
+    </div>
+  );
+}
+
+function OverviewTab({ metrics }) {
+  if (!metrics) {
+    return <div style={{ padding: 28, color: 'var(--text-tertiary)' }}>Loading metrics…</div>;
+  }
+  const a = metrics.activity || {};
+  const ai = metrics.ai || {};
+  const ad = metrics.adoption || {};
+  const lastEvent = ai.lastEventAt ? new Date(ai.lastEventAt).toLocaleString('en-GB') : '—';
+  return (
+    <div style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16 }}>
+        <MetricCard label="Beds active" tone="info" icon="bed-double"
+          value={`${ad.bedsActive ?? '—'} / ${ad.bedsConfigured ?? '—'}`}
+          sub={`Ward ${metrics.ward?.code || ''} · ${ad.utilisationPct ?? '—'}% utilisation`} />
+        <MetricCard label="Signed events" tone="ok" icon="signature"
+          value={a.signedCompositions ?? 0}
+          sub={`${a.uploads ?? 0} uploads · ${a.timelineEventsBaseline ?? 0} baseline events`} />
+        <MetricCard label="AI extractions" tone="ai" icon="sparkles"
+          value={(a.extractedObservations || 0) + (a.extractedMedications || 0) + (a.extractedSymptoms || 0)}
+          sub={`${a.extractedMedications || 0} meds · ${a.extractedObservations || 0} vitals · ${a.extractedSymptoms || 0} symptoms`} />
+        <MetricCard label="Approval rate" tone="neutral" icon="check-circle"
+          value={ai.approvalRatePct == null ? '—' : `${ai.approvalRatePct}%`}
+          sub={`Suggestion rate ${ai.suggestionRatePerBed ?? 0} / bed`} />
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }}>
+        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 14, padding: '18px 22px' }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 14 }}>
+            Activity by category
+          </div>
+          <ActivityBars
+            data={[
+              { label: 'Vitals',     value: a.extractedObservations || 0, tone: 'ok' },
+              { label: 'Medications',value: a.extractedMedications || 0,  tone: 'ai' },
+              { label: 'Symptoms',   value: a.extractedSymptoms || 0,     tone: 'ai' },
+              { label: 'Plan items', value: a.extractedPlanItems || 0,    tone: 'info' },
+              { label: 'Compositions',value: a.signedCompositions || 0,   tone: 'ok' },
+              { label: 'Uploads',    value: a.uploads || 0,               tone: 'info' },
+            ]}
+          />
+        </div>
+        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 14, padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            Latest activity
+          </div>
+          <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+            Last clinical event recorded:
+            <div className="t-num" style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-primary)', marginTop: 4 }}>{lastEvent}</div>
+          </div>
+          <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
+            Provider stack:
+            <ul style={{ margin: '6px 0 0', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <li>FHIR backend · {metrics.providers?.medplumConnected ? 'Medplum (live)' : 'Local bundle (offline)'}</li>
+              <li>Extraction LLM · {metrics.providers?.openai ? 'OpenAI key configured' : 'OpenAI missing'}</li>
+              <li>Summary LLM · {metrics.providers?.anthropic ? 'Anthropic key configured' : 'Anthropic missing'}</li>
+              <li>STT · {metrics.providers?.deepgram ? 'Deepgram key configured' : 'Deepgram missing'}</li>
+            </ul>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
+            Asof {new Date(metrics.asOf).toLocaleString('en-GB')}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ActivityBars({ data }) {
+  const max = Math.max(1, ...data.map((d) => d.value));
+  const palettes = {
+    ok:   { fg: 'var(--verified-text)', bg: 'var(--verified-chip-bg)' },
+    ai:   { fg: 'var(--ai-text)',       bg: 'var(--ai-chip-bg)' },
+    info: { fg: 'var(--primary-700)',   bg: 'var(--primary-50)' },
+  };
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      {data.map((d) => {
+        const p = palettes[d.tone] || palettes.info;
+        const pct = Math.round((d.value / max) * 100);
+        return (
+          <div key={d.label}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>{d.label}</div>
+              <div className="t-num" style={{ fontSize: 12, fontWeight: 700, color: p.fg }}>{d.value}</div>
+            </div>
+            <div style={{ height: 8, background: 'var(--bg-subtle)', borderRadius: 999, overflow: 'hidden' }}>
+              <div style={{
+                width: `${Math.max(3, pct)}%`, height: '100%',
+                background: p.fg, opacity: 0.85,
+                borderRadius: 999, transition: 'width 240ms ease-out',
+              }} />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function AuditTab({ data, query, onQuery }) {
+  if (!data) return <div style={{ padding: 28, color: 'var(--text-tertiary)' }}>Loading audit log…</div>;
+  const filtered = data.events.filter((e) => {
+    if (!query) return true;
+    const q = query.toLowerCase();
+    return [e.action, e.actor, e.subject, e.title].filter(Boolean).some((s) => String(s).toLowerCase().includes(q));
+  });
+  const exportCsv = () => {
+    const rows = [['at', 'actor', 'role', 'action', 'outcome', 'subject', 'title', 'source']];
+    for (const e of filtered) {
+      rows.push([e.at, e.actor, e.actorRole, e.action, e.outcome, e.subject, e.title || '', e.source]);
+    }
+    const csv = rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `healther-audit-${Date.now()}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  };
+  return (
+    <div style={{ padding: '20px 28px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <input value={query} onChange={(e) => onQuery(e.target.value)} placeholder="Search by actor, action, subject…" style={{
+          height: 38, flex: 1, padding: '0 14px',
+          borderRadius: 10, border: '1px solid var(--border-default)',
+          background: 'var(--bg-sunken)', fontFamily: 'inherit', fontSize: 14,
+        }} />
+        <button onClick={exportCsv} style={{
+          height: 38, padding: '0 16px', borderRadius: 10,
+          border: '1px solid var(--primary-600)', background: 'var(--primary-600)', color: '#fff',
+          fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer',
+          display: 'inline-flex', alignItems: 'center', gap: 6,
+        }}>
+          <HIcon name="download" size={14} /> Export CSV
+        </button>
+      </div>
+      <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
+        {filtered.length} of {data.total} events · source: {data.source} · refreshed {new Date(data.asOf).toLocaleTimeString('en-GB')}
+      </div>
+      <div className="thin-scroll" style={{
+        background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 14,
+        overflow: 'auto', maxHeight: 540,
+      }}>
+        <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, fontSize: 13 }}>
+          <thead>
+            <tr style={{ background: 'var(--bg-subtle)', textAlign: 'left' }}>
+              <th style={thStyle}>Time</th>
+              <th style={thStyle}>Actor</th>
+              <th style={thStyle}>Action</th>
+              <th style={thStyle}>Subject</th>
+              <th style={thStyle}>Outcome</th>
+              <th style={thStyle}>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((e) => (
+              <tr key={`${e.id}-${e.at}`} style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                <td className="t-num" style={tdStyle}>{e.at ? new Date(e.at).toLocaleString('en-GB') : '—'}</td>
+                <td style={tdStyle}>
+                  <div style={{ fontWeight: 600 }}>{e.actor}</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{e.actorRole}</div>
+                </td>
+                <td style={tdStyle}>
+                  <div style={{ fontWeight: 600 }}>{e.action}</div>
+                  {e.title && <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{e.title}</div>}
+                </td>
+                <td className="t-num" style={tdStyle}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{e.subject || '—'}</span>
+                </td>
+                <td style={tdStyle}>
+                  <StatePill state={e.outcome === 'Verified' || e.outcome === 'Success' ? 'pass' : 'warn'} label={e.outcome || '—'} />
+                </td>
+                <td style={tdStyle}>
+                  <span style={{
+                    fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 999,
+                    background: e.source === 'medplum' ? 'var(--primary-50)' : 'var(--bg-subtle)',
+                    color: e.source === 'medplum' ? 'var(--primary-700)' : 'var(--text-secondary)',
+                    textTransform: 'uppercase', letterSpacing: '0.04em',
+                  }}>{e.source}</span>
+                </td>
+              </tr>
+            ))}
+            {filtered.length === 0 && (
+              <tr><td colSpan={6} style={{ padding: 32, textAlign: 'center', color: 'var(--text-tertiary)' }}>
+                No events match this filter.
+              </td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+const thStyle = { padding: '10px 14px', fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.06em' };
+const tdStyle = { padding: '12px 14px', verticalAlign: 'top' };
+
+function DevicesTab({ data }) {
+  if (!data) return <div style={{ padding: 28, color: 'var(--text-tertiary)' }}>Loading device fleet…</div>;
+  return (
+    <div style={{ padding: '24px 28px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+      <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 14, padding: '18px 22px' }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 14 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            Bedside tablet fleet
+          </div>
+          <div className="t-num" style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+            {data.summary.online} online · {data.summary.offline} offline · {data.summary.consentCovered} consent on file
+          </div>
+        </div>
+        <div className="thin-scroll" style={{ maxHeight: 520, overflow: 'auto' }}>
+          {data.devices.map((d) => (
+            <div key={d.deviceId} style={{
+              display: 'grid', gridTemplateColumns: '70px 1fr 110px 110px',
+              gap: 12, alignItems: 'center',
+              padding: '10px 4px', borderTop: '1px solid var(--border-subtle)',
+            }}>
+              <div className="t-num" style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)' }}>{d.bed}</div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: 13, fontWeight: 600 }}>{d.patientName || 'Unassigned'}</div>
+                <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
+                  {d.deviceId} · firmware {d.firmwareVersion}
+                </div>
+              </div>
+              <div className="t-num" style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
+                {d.lastSeen ? new Date(d.lastSeen).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '—'}
+                {d.minutesSinceLastEvent != null && <div>· {d.minutesSinceLastEvent} min</div>}
+              </div>
+              <div>
+                <StatePill state={d.online ? 'pass' : 'warn'} label={d.online ? 'Online' : 'Offline'} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 14, padding: '18px 22px' }}>
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 14 }}>
+          Compliance checklist
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {data.compliance.map((c) => (
+            <div key={c.id} style={{
+              border: '1px solid var(--border-subtle)', borderRadius: 12,
+              padding: '12px 14px',
+              display: 'grid', gridTemplateColumns: '1fr auto', gap: 12, alignItems: 'flex-start',
+              background: c.state === 'pass' ? 'var(--verified-bg)' : c.state === 'warn' ? 'var(--ai-bg)' : 'var(--critical-bg)',
+              borderLeft: `4px solid ${c.state === 'pass' ? 'var(--verified-border)' : c.state === 'warn' ? 'var(--ai-border)' : 'var(--critical-600)'}`,
+            }}>
+              <div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>{c.label}</div>
+                {c.detail && <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 4 }}>{c.detail}</div>}
+              </div>
+              <StatePill state={c.state === 'pass' ? 'pass' : c.state === 'warn' ? 'warn' : 'fail'} label={c.state} />
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 18, fontSize: 11, color: 'var(--text-tertiary)' }}>
+          Compliance frame · DPDP Act 2023 + IEC 62304 inspired controls. Pilot scope.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [tab, setTab] = useState('overview');
+  const [metrics, setMetrics] = useState(null);
+  const [audit, setAudit] = useState(null);
+  const [devices, setDevices] = useState(null);
+  const [providers, setProviders] = useState(null);
+  const [query, setQuery] = useState('');
+
+  const loadAll = () => {
+    fetch(`${API_BASE}/api/v1/health`).then((r) => r.ok ? r.json() : null).then((j) => {
+      if (!j) return;
+      setProviders({
+        medplumConnected: j.medplumConnected,
+        openai: j.openai, anthropic: j.anthropic, deepgram: j.deepgram,
+      });
+    }).catch(() => {});
+    fetch(`${API_BASE}/healther/v1/usage/metrics`).then((r) => r.ok ? r.json() : null).then(setMetrics).catch(() => {});
+    fetch(`${API_BASE}/healther/v1/audit/recent?limit=200`).then((r) => r.ok ? r.json() : null).then(setAudit).catch(() => {});
+    fetch(`${API_BASE}/healther/v1/devices/status`).then((r) => r.ok ? r.json() : null).then(setDevices).catch(() => {});
+  };
+
+  useEffect(() => {
+    loadAll();
+    const id = setInterval(loadAll, 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <>
+      <Header tab={tab} onTab={setTab} providers={providers} />
+      <div style={{ flex: 1, minHeight: 0, overflow: 'auto' }} className="thin-scroll">
+        {tab === 'overview' && <OverviewTab metrics={metrics} />}
+        {tab === 'audit' && <AuditTab data={audit} query={query} onQuery={setQuery} />}
+        {tab === 'devices' && <DevicesTab data={devices} />}
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

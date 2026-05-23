@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healther IPD — Design system tile</title>
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    html, body { margin: 0; min-height: 100%; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+    h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .lede { color: var(--text-secondary); font-size: 15px; margin-bottom: 32px; max-width: 640px; line-height: 1.5; }
+    section { margin-bottom: 40px; }
+    .sec-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 16px; }
+    .grid { display: grid; gap: 16px; }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 800px) { .grid.cols-2 { grid-template-columns: 1fr; } }
+    .swatch { border-radius: 12px; padding: 16px; border: 1px solid var(--border-subtle); font-size: 13px; }
+    .swatch .hex { font-variant-numeric: tabular-nums; color: var(--text-tertiary); font-size: 12px; margin-top: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .type-ramp > div { margin-bottom: 10px; }
+    .btn-demo {
+      height: 44px; padding: 0 16px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      font-family: inherit; cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--primary-600); color: #fff; }
+    .btn-secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-default); }
+    .btn-ghost { background: transparent; color: var(--text-primary); }
+    .btn-disabled { opacity: 0.45; pointer-events: none; }
+    .card-ai {
+      border-radius: 14px; padding: 20px; border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--ai-border); background: var(--ai-bg);
+    }
+    .card-verified {
+      border-radius: 14px; padding: 20px; border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--verified-border); background: var(--verified-bg);
+    }
+    .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999;
+      font-size: 12px; font-weight: 600; }
+    .chip-ai { background: var(--ai-chip-bg); color: var(--ai-text); }
+    .chip-ver { background: var(--verified-chip-bg); color: var(--verified-text); }
+    .banner-warn {
+      padding: 12px 16px; border-radius: 10px; background: #FCEBC8; color: var(--warning-600);
+      font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+    }
+    .banner-crit {
+      padding: 12px 16px; border-radius: 10px; background: var(--critical-bg); color: var(--critical-600);
+      font-size: 14px; font-weight: 600;
+    }
+    .rec {
+      width: 56px; height: 56px; border-radius: 999; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 600; color: #fff; background: var(--critical-600); box-shadow: 0 0 0 0 rgba(217,48,37,0.5);
+      animation: pulseRec 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseRec { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    .input-demo {
+      height: 44px; border-radius: 10px; border: 1px solid var(--border-default); padding: 0 14px;
+      font-size: 15px; width: 100%; max-width: 320px; font-family: inherit; background: var(--bg-surface);
+    }
+    .input-demo:focus { outline: 2px solid var(--primary-600); outline-offset: 1px; border-color: var(--primary-600); }
+    .input-err { border-color: var(--critical-600); }
+    .empty {
+      border: 1px dashed var(--border-default); border-radius: 12px; padding: 40px; text-align: center;
+      color: var(--text-tertiary); font-size: 15px;
+    }
+    .loading { display: flex; gap: 12px; align-items: center; color: var(--text-secondary); font-size: 14px; }
+    .skel { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--bg-subtle), var(--bg-sunken), var(--bg-subtle)); background-size: 200% 100%; animation: sh 1.2s ease infinite; }
+    @keyframes sh { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Design system tile</h1>
+    <p class="lede">Calm Clinical — every component state in one place. Tokens from <code>colors_and_type.css</code> and <code>DESIGN_SYSTEM.md</code>.</p>
+
+    <section>
+      <div class="sec-title">Color tokens</div>
+      <div class="grid cols-2">
+        <div class="swatch" style="background: var(--primary-600); color: #fff;">
+          Primary 600
+          <div class="hex" style="color: rgba(255,255,255,0.85);">#0F6D8C</div>
+        </div>
+        <div class="swatch" style="background: var(--bg-surface);">
+          Surface / canvas pair
+          <div class="hex">#FFFFFF on #FAFBFC</div>
+        </div>
+        <div class="swatch" style="background: var(--ai-bg); border-left: 4px solid var(--ai-border);">
+          AI draft surface
+          <div class="hex">#FEF7EC · border #E8A13D</div>
+        </div>
+        <div class="swatch" style="background: var(--verified-bg); border-left: 4px solid var(--verified-border);">
+          Verified surface
+          <div class="hex">#EAF6F0 · border #2E9D6B</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title">Typography</div>
+      <div class="type-ramp">
+        <div style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em;">Heading · 28 / 600</div>
+        <div style="font-size: 18px; font-weight: 600;">Section · 18 / 600</div>
+        <div style="font-size: 15px; color: var(--text-secondary); line-height: 1.5;">Body secondary — readable at arm’s length on a 10&quot; bedside tablet (minimum 16px in production).</div>
+        <div style="font-size: 13px; color: var(--text-tertiary);">Meta · 13 · tertiary</div>
+        <div style="font-size: 15px;" class="t-deva">Hinglish sample: मरीज़ स्थिर है · SpO₂ 96%</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title">Buttons</div>
+      <div class="row">
+        <button type="button" class="btn-demo btn-primary">Primary</button>
+        <button type="button" class="btn-demo btn-secondary">Secondary</button>
+        <button type="button" class="btn-demo btn-ghost">Tertiary</button>
+        <button type="button" class="btn-demo btn-primary btn-disabled" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title">AI draft vs verified cards</div>
+      <div class="grid cols-2">
+        <div class="card-ai">
+          <span class="chip chip-ai">✨ AI draft</span>
+          <div style="margin-top: 12px; font-weight: 600; font-size: 16px;">Structured extraction pending review</div>
+          <div style="margin-top: 6px; font-size: 14px; color: var(--text-secondary);">Amber left border + soft tint — never mistaken for signed content.</div>
+        </div>
+        <div class="card-verified">
+          <span class="chip chip-ver">Signed · lock</span>
+          <div style="margin-top: 12px; font-weight: 600; font-size: 16px;">Approved note on record</div>
+          <div style="margin-top: 6px; font-size: 14px; color: var(--text-secondary);">Green border + signature metadata.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title">Alerts & recording</div>
+      <div class="grid" style="gap: 12px;">
+        <div class="banner-warn">Warning — review labs before next dose</div>
+        <div class="banner-crit">Critical alert placeholder (use sparingly)</div>
+        <div class="row" style="margin-top: 8px;">
+          <span class="rec"></span>
+          <span style="font-size: 14px; color: var(--text-secondary);">Record control · 56px target · pulse</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title">Chips</div>
+      <div class="row">
+        <span class="chip chip-ai">AI draft</span>
+        <span class="chip chip-ver">Verified</span>
+        <span class="chip" style="background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-subtle);">Neutral</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title">Inputs</div>
+      <div class="grid" style="gap: 12px;">
+        <input class="input-demo" type="text" placeholder="Default" aria-label="Demo default">
+        <input class="input-demo input-err" type="text" value="Error state" aria-label="Demo error">
+        <input class="input-demo btn-disabled" type="text" placeholder="Disabled" disabled aria-label="Demo disabled">
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title">Empty & loading</div>
+      <div class="grid cols-2">
+        <div class="empty">No events match this filter yet.</div>
+        <div class="loading">
+          <div style="width: 120px; flex: 1;"><div class="skel" style="width:100%; margin-bottom:8px;"></div><div class="skel" style="width:70%;"></div></div>
+          <span>Loading state</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

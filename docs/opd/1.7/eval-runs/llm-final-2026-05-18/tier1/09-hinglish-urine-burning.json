@@ -1,0 +1,1358 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-eval-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier1"
+  ],
+  "elapsedMs": 21361.66,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 21361.6,
+    "byTier": {
+      "tier1": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 21361.6,
+        "prompts": 2,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "medium": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "hinglish-urine-burning",
+        "tier": "tier1",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": [
+          "urinary symptom words are not a first-class heuristic chief-complaint vocabulary yet"
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "hinglish-urine-burning",
+      "title": "Hinglish urinary burning and frequency",
+      "lang": "hinglish",
+      "garbleLevel": "medium",
+      "tier": "tier1",
+      "elapsedMs": 21361.6,
+      "labElapsedMs": 21361.15,
+      "inputChars": 375,
+      "promptSummary": {
+        "suggested": 2,
+        "deferred": 0,
+        "blocked": 0,
+        "skippedNoGap": 0,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 95,
+          "transcript": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+          "elapsedMs": 0.09,
+          "followup": {
+            "prompt": "Aapne personal details batayi. Chahein to name, age, phone, ya locality add kar dein.",
+            "tier": "tier1",
+            "dimension": "personal",
+            "card": "personal_information",
+            "reason": "Patient introduced personal; grouped neutral completion prompt.",
+            "language": "hinglish",
+            "step": 1,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier1",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted",
+              "dimension": "personal",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [
+                "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 92,
+          "transcript": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+          "elapsedMs": 0.12,
+          "followup": {
+            "prompt": "Aapne pain bataya. Chahein to add kar dein ki kab start hua, kitna severe hai, ya kis se badhta hai.",
+            "tier": "tier1",
+            "dimension": "pain",
+            "card": "chief_complaint",
+            "reason": "Patient introduced pain; grouped neutral completion prompt.",
+            "language": "hinglish",
+            "step": 2,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier1",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted",
+              "dimension": "pain",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [
+                "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 64,
+          "transcript": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 64,
+          "transcript": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 56,
+          "transcript": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 15,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Priya",
+          "29",
+          "burning",
+          "teen din",
+          "frequency",
+          "cranberry",
+          "pani kam"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Priya",
+            "captured": true
+          },
+          {
+            "expected": "29",
+            "captured": true
+          },
+          {
+            "expected": "burning",
+            "captured": true
+          },
+          {
+            "expected": "teen din",
+            "captured": true
+          },
+          {
+            "expected": "frequency",
+            "captured": true
+          },
+          {
+            "expected": "cranberry",
+            "captured": true
+          },
+          {
+            "expected": "pani kam",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": [
+          "urinary symptom words are not a first-class heuristic chief-complaint vocabulary yet"
+        ]
+      },
+      "captured": {
+        "textHits": [
+          "Priya",
+          "29",
+          "burning",
+          "teen din",
+          "frequency",
+          "cranberry",
+          "pani kam"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Priya",
+            "captured": true
+          },
+          {
+            "expected": "29",
+            "captured": true
+          },
+          {
+            "expected": "burning",
+            "captured": true
+          },
+          {
+            "expected": "teen din",
+            "captured": true
+          },
+          {
+            "expected": "frequency",
+            "captured": true
+          },
+          {
+            "expected": "cranberry",
+            "captured": true
+          },
+          {
+            "expected": "pani kam",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai."
+          },
+          {
+            "step": 2,
+            "transcript": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha."
+          },
+          {
+            "step": 3,
+            "transcript": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai."
+          },
+          {
+            "step": 4,
+            "transcript": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi."
+          },
+          {
+            "step": 5,
+            "transcript": "IT job, pani kam, sleep six hour, alcohol no smoking no."
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "verifierOk": true,
+        "verifierWarningCount": 1,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 1,
+        "provenanceCounts": {
+          "organic": 6
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Priya Nair",
+          "age": "29",
+          "sex": null,
+          "phone": null,
+          "locality": "Koramangala",
+          "text": "Priya Nair · 29 years · Koramangala",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Priya Nair",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "29",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "locality",
+              "value": "Koramangala",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Burning sensation during urination.",
+          "doctor": "Burning sensation during urination.",
+          "patient": "Urine pass karte time burning burning hota hai.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Burning sensation during urination.",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "doctor",
+              "value": "Burning sensation during urination.",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "patient",
+              "value": "Urine pass karte time burning burning hota hai.",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "Patient reports experiencing frequent urination for the past teen din. There is a halka pain in the lower pet, but no fever. The patient mentions having consumed less pani recently.",
+          "structured": {
+            "onset": "teen din se",
+            "location": "lower pet",
+            "character": "halka pain",
+            "severity": null,
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": "bar bar urine aa raha",
+            "timing": null
+          },
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "teen din se",
+              "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.location",
+              "value": "lower pet",
+              "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "halka pain",
+              "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "bar bar urine aa raha",
+              "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "allergy nahi",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+              "since": null,
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.4,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+              "quote": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.4",
+              "quote": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 0.45,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+              "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.45",
+              "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "mother",
+              "condition": "sugar"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "mother",
+              "quote": "mother ko sugar hai.",
+              "sentenceId": "s4",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "sugar",
+              "quote": "mother ko sugar hai.",
+              "sentenceId": "s4",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "mother ko sugar hai.",
+              "sentenceId": "s4",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "mother ko sugar hai.",
+              "sentenceId": "s4",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "never",
+          "alcohol": "no",
+          "exercise": null,
+          "sleep": "six hour",
+          "diet": null,
+          "work": "IT job",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "never",
+              "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "alcohol",
+              "value": "no",
+              "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "six hour",
+              "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "IT job",
+              "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+              "sentenceId": "s6",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 1,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Priya Nair",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "29",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "locality",
+            "value": "Koramangala",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Burning sensation during urination.",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Burning sensation during urination.",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Urine pass karte time burning burning hota hai.",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Mera naam Priya Nair, age 29, area Koramangala, urine pass karte time burning burning hota hai.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "teen din se",
+            "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.location",
+            "value": "lower pet",
+            "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "halka pain",
+            "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "bar bar urine aa raha",
+            "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "teen din se hai, bar bar urine aa raha, lower pet pain halka, fever nahi, pani kam piya tha.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+            "quote": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.4",
+            "quote": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "past diabetes no, pregnancy no, surgery no. mother ko sugar hai.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+            "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.45",
+            "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "abhi koi medicine nahi, cranberry packet liya bas, allergy nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "mother",
+            "quote": "mother ko sugar hai.",
+            "sentenceId": "s4",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "sugar",
+            "quote": "mother ko sugar hai.",
+            "sentenceId": "s4",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "mother ko sugar hai.",
+            "sentenceId": "s4",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "mother ko sugar hai.",
+            "sentenceId": "s4",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "never",
+            "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "alcohol",
+            "value": "no",
+            "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "six hour",
+            "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "IT job",
+            "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "IT job, pani kam, sleep six hour, alcohol no smoking no.",
+            "sentenceId": "s6",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [
+          {
+            "card": "past_conditions",
+            "severity": "medium",
+            "message": "Low confidence extracted card."
+          }
+        ],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [
+          "past_conditions"
+        ],
+        "evidenceCoverage": {
+          "personal_information": 5,
+          "chief_complaint": 5,
+          "history_present_illness": 6,
+          "allergies": 2,
+          "past_conditions": 3,
+          "current_medications": 3,
+          "family_history": 4,
+          "lifestyle": 6,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [
+          {
+            "severity": "medium",
+            "code": "pain-dimension-missing",
+            "message": "Pain is present but timing/severity/modifier details are not clearly stated.",
+            "card": "history_present_illness"
+          }
+        ],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          },
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "1 clinical sense issue(s) found."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 94,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "heuristic-fallback"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "heuristic-fallback"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 994,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 794,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier1",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  html, body { margin:0; padding:24px; background:#FFFFFF; font-family:var(--font-sans); }
+  .label { font:500 11px/1 var(--font-sans); letter-spacing:0.08em; text-transform:uppercase; color:#7A8896; margin-bottom:16px; }
+  .row { display:flex; flex-direction:column; gap:14px; }
+  .info-chip {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 12px; border-radius:8px;
+    background:#F3F5F7; border:1px solid #CDD5DD;
+    font:400 13px/1.3 var(--font-sans); color:#4A5968;
+    width:max-content;
+  }
+  .local-chip {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 14px; border-radius:999px;
+    background:#F3F5F7;
+    font:400 13px/1 var(--font-sans); color:#4A5968;
+    width:max-content;
+  }
+</style></head>
+<body>
+  <div class="label">Inline state chips — quiet, never alarming</div>
+  <div class="row">
+    <div class="info-chip">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7A8896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      Doctor's input takes precedence
+    </div>
+    <div class="local-chip">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7A8896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/></svg>
+      Saved on your phone — will upload when connected
+    </div>
+  </div>
+</body></html>

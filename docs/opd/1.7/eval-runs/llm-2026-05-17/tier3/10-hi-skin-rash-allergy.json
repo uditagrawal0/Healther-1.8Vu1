@@ -1,0 +1,1296 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-eval-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier3"
+  ],
+  "elapsedMs": 11811.88,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 93,
+    "totalElapsedMs": 11811.83,
+    "byTier": {
+      "tier3": {
+        "count": 1,
+        "avgScore": 93,
+        "avgElapsedMs": 11811.83,
+        "prompts": 2,
+        "blocked": 0,
+        "deferred": 0
+      }
+    },
+    "byGarble": {
+      "low": {
+        "count": 1,
+        "avgScore": 93
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "hi-skin-rash-allergy",
+        "tier": "tier3",
+        "score": 93,
+        "missingCards": [
+          "past_conditions"
+        ],
+        "missingTextHits": [],
+        "expectedWeaknesses": [
+          "rash/itching cues are weak in the current fallback router"
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "hi-skin-rash-allergy",
+      "title": "Hindi skin rash after food exposure",
+      "lang": "hi",
+      "garbleLevel": "low",
+      "tier": "tier3",
+      "elapsedMs": 11811.83,
+      "labElapsedMs": 11811.56,
+      "inputChars": 382,
+      "promptSummary": {
+        "suggested": 2,
+        "deferred": 0,
+        "blocked": 0,
+        "skippedNoGap": 0,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 71,
+          "transcript": "mera naam Meena Jain hai age 34, skin pe daane aur itching aa rahi hai.",
+          "elapsedMs": 0.05,
+          "followup": {
+            "prompt": "आपने personal details बताईं। चाहें तो नाम, उम्र, फोन, या इलाका जो छूट गया हो, जोड़ दें।",
+            "tier": "tier3",
+            "dimension": "personal",
+            "card": "personal_information",
+            "reason": "Patient introduced personal; model-proposed lab prompt passed safety.",
+            "language": "hi",
+            "step": 1,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted_tier3",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier3",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted_tier3",
+              "dimension": "personal",
+              "proposedBy": "model-proposed-lab-heuristic",
+              "protocol": null,
+              "reasons": [
+                "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 97,
+          "transcript": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "personal",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 2,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 79,
+          "transcript": "past allergy dust se hoti thi, surgery nahi. sister ko bhi allergy problem hai.",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": "Is knee pain ke liye jo detail important lage add karein, jaise injury, swelling, ya standing/walking se change.",
+            "tier": "tier3",
+            "dimension": "pain",
+            "card": "chief_complaint",
+            "reason": "Patient introduced pain; model-proposed lab prompt passed safety.",
+            "language": "hinglish",
+            "step": 3,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted_tier3",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier3",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted_tier3",
+              "dimension": "pain",
+              "proposedBy": "model-proposed-lab-heuristic",
+              "protocol": null,
+              "reasons": [
+                "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 77,
+          "transcript": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash.",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 54,
+          "transcript": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        }
+      ],
+      "score": 93,
+      "misses": {
+        "score": 93,
+        "totalChecks": 15,
+        "failedChecks": 1,
+        "missingCards": [
+          "past_conditions"
+        ],
+        "capturedTextHits": [
+          "Meena",
+          "34",
+          "daane",
+          "itching",
+          "prawns",
+          "cetirizine",
+          "sister"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Meena",
+            "captured": true
+          },
+          {
+            "expected": "34",
+            "captured": true
+          },
+          {
+            "expected": "daane",
+            "captured": true
+          },
+          {
+            "expected": "itching",
+            "captured": true
+          },
+          {
+            "expected": "prawns",
+            "captured": true
+          },
+          {
+            "expected": "cetirizine",
+            "captured": true
+          },
+          {
+            "expected": "sister",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": [
+          "rash/itching cues are weak in the current fallback router"
+        ]
+      },
+      "captured": {
+        "textHits": [
+          "Meena",
+          "34",
+          "daane",
+          "itching",
+          "prawns",
+          "cetirizine",
+          "sister"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Meena",
+            "captured": true
+          },
+          {
+            "expected": "34",
+            "captured": true
+          },
+          {
+            "expected": "daane",
+            "captured": true
+          },
+          {
+            "expected": "itching",
+            "captured": true
+          },
+          {
+            "expected": "prawns",
+            "captured": true
+          },
+          {
+            "expected": "cetirizine",
+            "captured": true
+          },
+          {
+            "expected": "sister",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "mera naam Meena Jain hai age 34, skin pe daane aur itching aa rahi hai."
+          },
+          {
+            "step": 2,
+            "transcript": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal."
+          },
+          {
+            "step": 3,
+            "transcript": "past allergy dust se hoti thi, surgery nahi. sister ko bhi allergy problem hai."
+          },
+          {
+            "step": 4,
+            "transcript": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash."
+          },
+          {
+            "step": 5,
+            "transcript": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi."
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 0,
+        "provenanceCounts": {
+          "organic": 6
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "present",
+          "past_conditions": "not_provided",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Meena Jain",
+          "age": "34",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Meena Jain · 34 years",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Meena Jain",
+              "quote": "mera naam Meena Jain hai age 34",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "34",
+              "quote": "mera naam Meena Jain hai age 34",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "mera naam Meena Jain hai age 34",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "mera naam Meena Jain hai age 34",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Skin rash and itching.",
+          "doctor": "Skin rash and itching.",
+          "patient": "skin pe daane aur itching aa rahi hai.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Skin rash and itching.",
+              "quote": "skin pe daane aur itching aa rahi hai.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.5
+            },
+            {
+              "field": "doctor",
+              "value": "Skin rash and itching.",
+              "quote": "skin pe daane aur itching aa rahi hai.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.5
+            },
+            {
+              "field": "patient",
+              "value": "skin pe daane aur itching aa rahi hai.",
+              "quote": "skin pe daane aur itching aa rahi hai.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "skin pe daane aur itching aa rahi hai.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "skin pe daane aur itching aa rahi hai.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "Kal raat prawns khane ke baad itching start hua. Itching zyada hai, lekin face swelling nahi aur breathing normal hai.",
+          "structured": {
+            "onset": "kal raat prawns khane ke baad",
+            "location": null,
+            "character": "itching",
+            "severity": "zyada",
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": "face swelling nahi, breathing normal",
+            "timing": null
+          },
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "kal raat prawns khane ke baad",
+              "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "itching",
+              "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.severity",
+              "value": "zyada",
+              "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "face swelling nahi, breathing normal",
+              "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [
+            {
+              "name": "dust",
+              "reaction": null
+            }
+          ],
+          "text": "past allergy dust se hoti thi",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "dust",
+              "quote": "past allergy dust se hoti thi, surgery nahi.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "past allergy dust se hoti thi, surgery nahi.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "past allergy dust se hoti thi, surgery nahi.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [],
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "cetirizine",
+              "dose": "ek tablet",
+              "frequency": null,
+              "indication": null
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "cetirizine",
+              "quote": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].dose",
+              "value": "ek tablet",
+              "quote": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "sister",
+              "condition": "allergy problem"
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "sister",
+              "quote": "sister ko bhi allergy problem hai.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "allergy problem",
+              "quote": "sister ko bhi allergy problem hai.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "sister ko bhi allergy problem hai.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "sister ko bhi allergy problem hai.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "never",
+          "alcohol": "nahi",
+          "exercise": null,
+          "sleep": "thik",
+          "diet": null,
+          "work": "teacher ka kaam",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "never",
+              "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "alcohol",
+              "value": "nahi",
+              "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "thik",
+              "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "teacher ka kaam",
+              "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0.9,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Meena Jain",
+            "quote": "mera naam Meena Jain hai age 34",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "34",
+            "quote": "mera naam Meena Jain hai age 34",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "mera naam Meena Jain hai age 34",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "mera naam Meena Jain hai age 34",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Skin rash and itching.",
+            "quote": "skin pe daane aur itching aa rahi hai.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.5,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Skin rash and itching.",
+            "quote": "skin pe daane aur itching aa rahi hai.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.5,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "skin pe daane aur itching aa rahi hai.",
+            "quote": "skin pe daane aur itching aa rahi hai.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "skin pe daane aur itching aa rahi hai.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "skin pe daane aur itching aa rahi hai.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "kal raat prawns khane ke baad",
+            "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "itching",
+            "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.severity",
+            "value": "zyada",
+            "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "face swelling nahi, breathing normal",
+            "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "kal raat prawns khane ke baad start hua, itching zyada hai, face swelling nahi, breathing normal.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "items[0].name",
+            "value": "dust",
+            "quote": "past allergy dust se hoti thi, surgery nahi.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "past allergy dust se hoti thi, surgery nahi.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "past allergy dust se hoti thi, surgery nahi.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "cetirizine",
+            "quote": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].dose",
+            "value": "ek tablet",
+            "quote": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "cetirizine ek tablet li, penicillin allergy nahi pata, prawns se shayad rash.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "sister",
+            "quote": "sister ko bhi allergy problem hai.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "allergy problem",
+            "quote": "sister ko bhi allergy problem hai.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "sister ko bhi allergy problem hai.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "sister ko bhi allergy problem hai.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "never",
+            "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "alcohol",
+            "value": "nahi",
+            "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "thik",
+            "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "teacher ka kaam",
+            "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "teacher ka kaam, sleep thik, alcohol nahi, smoke nahi.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 6,
+          "allergies": 3,
+          "past_conditions": 0,
+          "current_medications": 4,
+          "family_history": 4,
+          "lifestyle": 6,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [],
+        "checks": [
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "Clinical sense checks passed for this lab run."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 96,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 996,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 796,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier3",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted_tier3"
+      }
+    }
+  ]
+}

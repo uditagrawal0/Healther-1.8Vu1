@@ -1,0 +1,76 @@
+---
+description: For Healther OPD, the design-system HTML/JSX mockups ARE the UI. Never rewrite them — wire them.
+alwaysApply: true
+---
+
+# OPD UI: mockups are the source of truth
+
+The user shipped `frontend/opd-design-system/` (HTML + JSX + screenshots + ui_kits). Those mockups define every layout, spacing, animation, chip, card, color. **The agent's job is to wire data in, not to rebuild them.**
+
+## Hard rules
+
+1. **Never rewrite a JSX mockup as plain HTML.** If you find yourself converting `consult-shell.jsx` → `consult.html` from scratch: stop. Use the mockup HTML (Babel + JSX) and override the data-providing functions.
+2. **Never invent a new screen.** Every patient/doctor/reception screen has a corresponding mockup in `frontend/opd-design-system/` or `frontend/opd-design-system/ui_kits/`. Find it first.
+3. **Never render raw JSON.** If you see `{"items":[],"confidence":1,"status":"present"}` in the UI, your renderer is wrong. The mockups have explicit `<Filled>` / `<BulletList>` / `<Missing>` primitives — use them.
+4. **Never hide STT feedback.** The IPD reference is `frontend/Live Capture.html` (and `frontend/AI Event Summary Review.html`). Recording must show: live waveform/bar animation, pulsing red ring on mic, interim transcript ticker, "just added" amber-glow on new events, final-transcript settle animation. Copy those CSS keyframes (`pulseRec`, `pulseRing`, `barWave`, `caretBlink`, `justAdded`).
+5. **Never relocate the language toggle by default.** Mockups place it inside specific headers (e.g., intake landing top-right). Do not float a global pill on top of a designed header — it overlaps existing chrome (see the bug where it covered "General Medicine").
+6. **Doctor Screen 6 is the 3-column consult** (`OPD Consult View.html` = consult-shell + consult-intake + consult-live + consult-draft + consult-app). The 4-phase tablet (`ui_kits/doctor_consult/`) is a parallel variant exposed at `/healther/opd/doctor/consult-tablet/:id` — same backend, different layout for 10″ tablet ergonomics. Both must work, both share the same `/api/v1/opd/view/encounter/:id` adapter.
+
+## How to wire a mockup
+
+```html
+<!-- 1. Use the mockup HTML verbatim as the page shell. -->
+<script type="text/babel" src="/frontend/opd-design-system/consult-shell.jsx"></script>
+<script type="text/babel" src="/frontend/opd-design-system/consult-intake.jsx"></script>
+...
+
+<!-- 2. Inject real data BEFORE the mockup scripts via a tiny adapter. -->
+<script type="text/babel" data-presets="react">
+  // Override the hard-coded "Suman" demo data with a fetch.
+  window.__OPD_DATA__ = await fetch('/api/v1/opd/encounters/X/consult').then(r => r.json());
+</script>
+```
+
+The mockups already reference `window.T` / `window.Icon` / `window.IntakeColumn`. Don't replicate them — let the JSX define them and consume them.
+
+## When you genuinely must edit a mockup
+
+You need explicit user permission. Even then, edit the JSX in place (preserve the design language), don't create a parallel HTML file.
+
+## Reference files (read before editing OPD UI)
+
+- **`docs/opd/OPD_WORKFLOW.md` — the authoritative wiring diagram. Read this first.** Each of the 10 screens has: route, state-machine entry, backend endpoints, what triggers the next screen.
+- `frontend/opd-design-system/spec/Calm-Clinical.md` — design spec
+- `frontend/opd-design-system/colors_and_type.css` — tokens
+- `frontend/opd-design-system/SKILL.md` — design rules
+- `frontend/Live Capture.html` — IPD STT reference (waveform, pulse ring, interim text)
+- `frontend/opd-design-system/screenshots/` — rendered references
+
+## Canonical screen → mockup mapping
+
+| Screen | Route | Mockup file |
+|---|---|---|
+| 1 — Intake Landing | `/healther/opd/intake?token=…` | `OPD Intake Landing.html` |
+| 2 — Intake Form (5 steps) | `/healther/opd/intake/step/:n?token=…` | `OPD Intake Step 2.html` (the step state lives in the JSX) |
+| 3 — Intake Review | `/healther/opd/intake/review?token=…` | `OPD Intake Review.html` |
+| 4 — Patient Portal | `/healther/opd/portal?token=…` | `Patient Summary.html` |
+| 5 — Doctor Queue | `/healther/opd/doctor/queue` | `Doctor OPD Queue.html` |
+| 6 — Consult View (canonical) | `/healther/opd/doctor/consult/:id` | `OPD Consult View.html` (3-column) |
+| 6′ — Consult Tablet (variant) | `/healther/opd/doctor/consult-tablet/:id` | `ui_kits/doctor_consult/index.html` (4-phase) |
+| 7 — Prescription Writer | `/healther/opd/doctor/consult/:id/prescription` | `Prescription Writer.html` |
+| 8 — Photo Prescription Flow | `/healther/opd/doctor/consult/:id/paper` | `Photo Prescription Flow.html` |
+| 9 — Reception Queue | `/healther/opd/reception/queue` | `Reception OPD Queue.html` |
+| 10 — Tablet-at-Reception | `/healther/opd/reception/tablet-intake/:encounterId` | `Tablet Intake Step 3.html` |
+
+The mockups self-bootstrap by reading `window.location.search` (see updated `OPD Consult View.html` for the pattern). The backend exposes:
+
+- `GET /api/v1/opd/view/queue/today` — shape consumed by `queue.jsx`
+- `GET /api/v1/opd/view/reception/today` — shape consumed by reception queue
+- `GET /api/v1/opd/view/encounter/:id` — shape consumed by every consult/intake JSX
+- `GET /api/v1/opd/view/portal/:token` — shape consumed by `summary.jsx`
+
+The adapter NEVER returns objects to be JSON-stringified into the UI. Pre-format everything (medications → `[{ name, dose, frequency, duration }]`, allergies → `[{ name }]`, family_history → `[{ relation, condition }]`, etc.) so the JSX renders via existing `<RxRow>` / `<Filled>` / `<BulletList>` primitives.
+
+## Diagnostic page
+
+`/healther/opd/health` is the operator's view: system checks, per-screen reachability, per-API health, recent encounters, live stderr tail, reset/test buttons. Open this when something looks off, before pinging anyone.

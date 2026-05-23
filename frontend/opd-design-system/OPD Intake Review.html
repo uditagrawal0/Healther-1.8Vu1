@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<title>Healther OPD — OPD Intake · Step 5 (Review)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" />
+<style>
+  :root {
+    --bg-canvas:#FAFBFC; --bg-surface:#FFFFFF; --bg-subtle:#F3F5F7; --bg-sunken:#EDF0F3;
+    --text-primary:#0F1F2C; --text-secondary:#4A5968; --text-tertiary:#7A8896; --text-disabled:#B4BEC8;
+    --primary-50:#EAF5FA; --primary-100:#D6EDF5; --primary-500:#1689AE; --primary-600:#0F6D8C; --primary-700:#0A5570;
+    --ai-border:#E8A13D; --ai-bg:#FEF7EC; --ai-text:#8B5A0B; --ai-chip-bg:#FCEBC8;
+    --verified-bg:#EAF6F0; --verified-border:#2E9D6B; --verified-text:#0E5E3A;
+    --warning-bg:#FFF4E0; --warning-600:#C9810F;
+    --critical-bg:#FDECEA; --critical-600:#C8342B; --critical-text:#7A1E18;
+    --info-bg:#E8F1FB; --info-600:#2D6FBF;
+    --recording:#D93025;
+    --border-subtle:#E3E8ED; --border-default:#CDD5DD;
+    --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-xl:20px; --radius-full:999px;
+    --shadow-sm: 0 1px 2px rgba(15,31,44,0.06);
+    --shadow-md: 0 4px 12px rgba(15,31,44,0.08);
+    --shadow-lg: 0 12px 32px rgba(15,31,44,0.12);
+    --font-en:"Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    --font-hi:"Noto Sans Devanagari","Inter",sans-serif;
+  }
+  html, body { margin:0; height:100%; background:#EDF0F3; }
+  body { display:flex; align-items:center; justify-content:center; padding:32px 16px; min-height:100vh; box-sizing:border-box; font-family: var(--font-en); }
+  body[data-lang="hi"] { font-family: var(--font-hi); }
+  * { box-sizing: border-box; }
+  button { font-family: inherit; }
+  @keyframes mc-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes mc-check-pop {
+    0%   { transform: scale(0.4); opacity: 0; }
+    60%  { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  /* Per-card record pill — opens a transcript sheet anchored to the
+     pill in the top-right of each review section. */
+  @keyframes cardPillSheet {
+    from { opacity: 0; transform: scale(0.82) translateY(-6px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes cardSpin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mc-anim { animation: none !important; }
+  }
+</style>
+</head>
+<body data-lang="hi">
+  <div id="app"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script>
+    // Babel order-deterministic loader (same pattern as Step 2).
+    (async () => {
+      const params = window.location.search;
+      const files = ['tweaks-panel.jsx', 'intake-review.jsx'];
+      for (const f of files) {
+        const src = await (await fetch(f + params)).text();
+        const s = document.createElement('script');
+        s.type = 'text/babel';
+        s.textContent = src;
+        document.head.appendChild(s);
+      }
+      Babel.transformScriptTags();
+    })();
+  </script>
+</body>
+</html>

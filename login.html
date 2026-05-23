@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Healther IPD — Sign in</title>
+  <link rel="stylesheet" href="/colors_and_type.css">
+  <style>
+    html, body {
+      margin: 0; height: 100%;
+      background: radial-gradient(ellipse at 50% 30%, #1a3242 0%, #0F1F2C 60%, #0a1620 100%);
+      font-family: var(--font-sans, system-ui);
+      color: #e8edf2;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .card {
+      width: 100%; max-width: 420px;
+      background: #141b23;
+      border: 1px solid #2a3440;
+      border-radius: 16px;
+      padding: 36px 32px 28px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 22px;
+    }
+    .logo .mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-600, #0F6D8C) 0%, #134e6f 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; letter-spacing: 0.06em;
+      color: #fff;
+    }
+    .logo .name {
+      font-size: 14px; font-weight: 700; letter-spacing: 0.01em;
+    }
+    .logo .name small {
+      display: block; font-size: 11px; font-weight: 500;
+      color: #8b99a7; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-top: 2px;
+    }
+    h1 {
+      font-size: 22px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em;
+    }
+    p.subtitle {
+      margin: 0 0 22px; font-size: 13px; line-height: 20px; color: #8b99a7;
+    }
+    label {
+      display: block;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      color: #8b99a7; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    input[type="password"] {
+      width: 100%; box-sizing: border-box;
+      height: 44px; padding: 0 14px;
+      background: #0F1F2C; color: #e8edf2;
+      border: 1px solid #2f3a46; border-radius: 10px;
+      font-family: inherit; font-size: 15px; font-weight: 500;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+    input[type="password"]:focus {
+      outline: none;
+      border-color: var(--primary-600, #0F6D8C);
+      box-shadow: 0 0 0 3px rgba(15,109,140,0.25);
+    }
+    button[type="submit"] {
+      width: 100%; height: 46px; margin-top: 18px;
+      background: var(--primary-600, #0F6D8C); color: #fff;
+      border: 1px solid var(--primary-600, #0F6D8C); border-radius: 10px;
+      font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+    button[type="submit"]:hover { background: var(--primary-700, #0A5570); }
+    button[type="submit"]:disabled { opacity: 0.6; cursor: progress; }
+    .err {
+      display: none;
+      background: #2a1212; border: 1px solid #6b2a2a;
+      color: #ffc6c0; font-size: 13px; font-weight: 600;
+      padding: 10px 12px; border-radius: 8px; margin-top: 14px;
+    }
+    .err.show { display: block; }
+    .footer {
+      margin-top: 22px; padding-top: 16px;
+      border-top: 1px solid #2a3440;
+      font-size: 11px; color: #6f7b87; text-align: center; line-height: 18px;
+    }
+    .footer a { color: #8b99a7; text-decoration: none; }
+    .footer a:hover { color: #c8d3dd; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Sign in">
+    <div class="logo">
+      <span class="mark" aria-hidden="true">H</span>
+      <div class="name">
+        Healther IPD
+        <small>Bedside workspace</small>
+      </div>
+    </div>
+    <h1>Sign in</h1>
+    <p class="subtitle">
+      Enter the ward password to unlock this tablet. The password is shared
+      across all bedside tablets in your ward; rotate it weekly with the lead
+      nurse.
+    </p>
+
+    <form id="loginForm" autocomplete="off" novalidate>
+      <label for="pw">Ward password</label>
+      <input type="password" id="pw" name="password"
+             placeholder="••••••••" autofocus required
+             autocomplete="current-password" inputmode="text"/>
+      <button type="submit" id="submitBtn">Unlock</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+
+    <div class="footer">
+      Healther IPD pilot · v1.8 · session valid for 12 hours
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('loginForm');
+      const pw = document.getElementById('pw');
+      const btn = document.getElementById('submitBtn');
+      const err = document.getElementById('err');
+
+      function nextUrl() {
+        try {
+          const u = new URLSearchParams(window.location.search).get('next');
+          if (!u) return '/';
+          // Only allow same-origin redirects.
+          if (u.startsWith('/') && !u.startsWith('//')) return u;
+          return '/';
+        } catch { return '/'; }
+      }
+
+      function showErr(msg) {
+        err.textContent = msg;
+        err.classList.add('show');
+      }
+      function clearErr() {
+        err.classList.remove('show');
+        err.textContent = '';
+      }
+
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        clearErr();
+        btn.disabled = true;
+        btn.textContent = 'Unlocking…';
+        try {
+          const r = await fetch('/api/v1/auth/login', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: pw.value }),
+          });
+          if (!r.ok) {
+            const j = await r.json().catch(() => ({}));
+            const code = j && j.error;
+            if (code === 'invalid_password') {
+              showErr('Wrong password. Check with the lead nurse, or wait 30 seconds and try again.');
+            } else {
+              showErr('Sign-in failed. Try again, or contact support.');
+            }
+            return;
+          }
+          window.location.replace(nextUrl());
+        } catch (e) {
+          showErr('Network error. Check Wi-Fi and retry.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Unlock';
+        }
+      });
+
+      // If we're already authenticated, skip the form.
+      fetch('/api/v1/auth/status', { credentials: 'include' })
+        .then((r) => r.json())
+        .then((j) => {
+          if (j && j.authed) window.location.replace(nextUrl());
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

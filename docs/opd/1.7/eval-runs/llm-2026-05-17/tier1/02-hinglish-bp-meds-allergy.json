@@ -1,0 +1,1450 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-eval-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier1"
+  ],
+  "elapsedMs": 14001.1,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 87,
+    "totalElapsedMs": 14000.95,
+    "byTier": {
+      "tier1": {
+        "count": 1,
+        "avgScore": 87,
+        "avgElapsedMs": 14000.95,
+        "prompts": 0,
+        "blocked": 0,
+        "deferred": 1
+      }
+    },
+    "byGarble": {
+      "low": {
+        "count": 1,
+        "avgScore": 87
+      }
+    },
+    "issueCounts": [
+      {
+        "problem": "Chief complaint or problem details were not consistently separated.",
+        "count": 1
+      }
+    ],
+    "rectificationCounts": [
+      {
+        "rectification": "Pass step/question context into the model prompts, allow multi-card routing, and add eval examples for this symptom family.",
+        "count": 1
+      }
+    ],
+    "weakest": [
+      {
+        "caseId": "hinglish-bp-meds-allergy",
+        "tier": "tier1",
+        "score": 87,
+        "missingCards": [
+          "history_present_illness"
+        ],
+        "missingTextHits": [
+          "42"
+        ],
+        "expectedWeaknesses": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "hinglish-bp-meds-allergy",
+      "title": "Hinglish BP follow-up, medication and allergy",
+      "lang": "hinglish",
+      "garbleLevel": "low",
+      "tier": "tier1",
+      "elapsedMs": 14000.95,
+      "labElapsedMs": 14000.39,
+      "inputChars": 454,
+      "promptSummary": {
+        "suggested": 0,
+        "deferred": 1,
+        "blocked": 0,
+        "skippedNoGap": 4,
+        "repeated": 0
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 104,
+          "transcript": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+          "elapsedMs": 0.16,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "covered-by-upcoming-script-step",
+            "deferredTo": {
+              "step": 2,
+              "title": "Problem details",
+              "reason": "Step 2 already asks about pain."
+            },
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 97,
+          "transcript": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+          "elapsedMs": 0.03,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 2,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 85,
+          "transcript": "BP hypertension 3 years se, diabetes nahi. father ko BP tha aur heart attack hua tha.",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 84,
+          "transcript": "Telmisartan 40 mg morning, amlodipine five mg night. Sulfa allergy se rash hota hai.",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 80,
+          "transcript": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+          "elapsedMs": 0.09,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        }
+      ],
+      "score": 87,
+      "misses": {
+        "score": 87,
+        "totalChecks": 15,
+        "failedChecks": 2,
+        "missingCards": [
+          "history_present_illness"
+        ],
+        "capturedTextHits": [
+          "Asha",
+          "Telmisartan",
+          "40 mg",
+          "Sulfa",
+          "rash",
+          "six hours"
+        ],
+        "missingTextHits": [
+          "42"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Asha",
+            "captured": true
+          },
+          {
+            "expected": "42",
+            "captured": false
+          },
+          {
+            "expected": "Telmisartan",
+            "captured": true
+          },
+          {
+            "expected": "40 mg",
+            "captured": true
+          },
+          {
+            "expected": "Sulfa",
+            "captured": true
+          },
+          {
+            "expected": "rash",
+            "captured": true
+          },
+          {
+            "expected": "six hours",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": []
+      },
+      "captured": {
+        "textHits": [
+          "Asha",
+          "Telmisartan",
+          "40 mg",
+          "Sulfa",
+          "rash",
+          "six hours"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Asha",
+            "captured": true
+          },
+          {
+            "expected": "42",
+            "captured": false
+          },
+          {
+            "expected": "Telmisartan",
+            "captured": true
+          },
+          {
+            "expected": "40 mg",
+            "captured": true
+          },
+          {
+            "expected": "Sulfa",
+            "captured": true
+          },
+          {
+            "expected": "rash",
+            "captured": true
+          },
+          {
+            "expected": "six hours",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem."
+          },
+          {
+            "step": 2,
+            "transcript": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said."
+          },
+          {
+            "step": 3,
+            "transcript": "BP hypertension 3 years se, diabetes nahi. father ko BP tha aur heart attack hua tha."
+          },
+          {
+            "step": 4,
+            "transcript": "Telmisartan 40 mg morning, amlodipine five mg night. Sulfa allergy se rash hota hai."
+          },
+          {
+            "step": 5,
+            "transcript": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no."
+          }
+        ]
+      },
+      "analysis": [
+        {
+          "problem": "Chief complaint or problem details were not consistently separated.",
+          "likelyCause": "The model router/extractor did not preserve enough structure for this card, often because step context, compound sentences, or multi-card facts were under-specified.",
+          "rectification": "Pass step/question context into the model prompts, allow multi-card routing, and add eval examples for this symptom family."
+        }
+      ],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02627,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 1,
+        "clinicalOk": true,
+        "clinicalIssueCount": 0,
+        "provenanceCounts": {
+          "organic": 7
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "not_provided",
+          "allergies": "present",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Asha Sharma",
+          "age": "forty two",
+          "sex": null,
+          "phone": "9988776655",
+          "locality": null,
+          "text": "Asha Sharma · forty two years · 9988776655",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Asha Sharma",
+              "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+              "sentenceId": "s1",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "forty two",
+              "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+              "sentenceId": "s1",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "phone",
+              "value": "9988776655",
+              "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+              "sentenceId": "s1",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+              "sentenceId": "s1",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+              "sentenceId": "s1",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Headache, mild, subah se",
+          "doctor": "Headache, mild, subah se",
+          "patient": "Headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Headache, mild, subah se",
+              "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "doctor",
+              "value": "Headache, mild, subah se",
+              "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "patient",
+              "value": "Headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+              "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": null,
+          "structured": {
+            "onset": null,
+            "location": null,
+            "character": null,
+            "severity": null,
+            "duration": null,
+            "aggravating": null,
+            "relieving": null,
+            "associated": null,
+            "timing": null
+          },
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        },
+        "allergies": {
+          "items": [
+            {
+              "name": "Sulfa",
+              "reaction": "rash"
+            }
+          ],
+          "text": "Sulfa allergy se rash hota hai.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "Sulfa",
+              "quote": "Sulfa allergy se rash hota hai.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].reaction",
+              "value": "rash",
+              "quote": "Sulfa allergy se rash hota hai.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Sulfa allergy se rash hota hai.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Sulfa allergy se rash hota hai.",
+              "sentenceId": "s6",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "BP hypertension",
+              "since": "3 years se",
+              "status": "active"
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "BP hypertension",
+              "quote": "BP hypertension 3 years se, diabetes nahi.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].since",
+              "value": "3 years se",
+              "quote": "BP hypertension 3 years se, diabetes nahi.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "BP hypertension 3 years se, diabetes nahi.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "BP hypertension 3 years se, diabetes nahi.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "Telmisartan",
+              "dose": "40 mg",
+              "frequency": "morning",
+              "indication": null
+            },
+            {
+              "name": "amlodipine",
+              "dose": "five mg",
+              "frequency": "night",
+              "indication": null
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "Telmisartan",
+              "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].dose",
+              "value": "40 mg",
+              "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].frequency",
+              "value": "morning",
+              "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].name",
+              "value": "amlodipine",
+              "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].dose",
+              "value": "five mg",
+              "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].frequency",
+              "value": "night",
+              "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "father",
+              "condition": "BP"
+            },
+            {
+              "relation": "father",
+              "condition": "heart attack"
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "father",
+              "quote": "father ko BP tha aur heart attack hua tha.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "BP",
+              "quote": "father ko BP tha aur heart attack hua tha.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].relation",
+              "value": "father",
+              "quote": "father ko BP tha aur heart attack hua tha.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].condition",
+              "value": "heart attack",
+              "quote": "father ko BP tha aur heart attack hua tha.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "father ko BP tha aur heart attack hua tha.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "father ko BP tha aur heart attack hua tha.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "no",
+          "alcohol": "no",
+          "exercise": "walk week me do din",
+          "sleep": "six hours",
+          "diet": null,
+          "work": "office sitting job",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "no",
+              "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+              "sentenceId": "s7",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "alcohol",
+              "value": "no",
+              "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+              "sentenceId": "s7",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "exercise",
+              "value": "walk week me do din",
+              "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+              "sentenceId": "s7",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "six hours",
+              "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+              "sentenceId": "s7",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "office sitting job",
+              "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+              "sentenceId": "s7",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+              "sentenceId": "s7",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+              "sentenceId": "s7",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0.9,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Asha Sharma",
+            "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+            "sentenceId": "s1",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "forty two",
+            "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+            "sentenceId": "s1",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "phone",
+            "value": "9988776655",
+            "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+            "sentenceId": "s1",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+            "sentenceId": "s1",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "My name is Asha Sharma, age forty two, mobile 9988776655, today BP follow up and light headache problem.",
+            "sentenceId": "s1",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Headache, mild, subah se",
+            "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Headache, mild, subah se",
+            "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+            "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "headache subah se hai mild, pain three by ten, rest se better, no vomiting no fever patient said.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [],
+        "allergies": [
+          {
+            "field": "items[0].name",
+            "value": "Sulfa",
+            "quote": "Sulfa allergy se rash hota hai.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].reaction",
+            "value": "rash",
+            "quote": "Sulfa allergy se rash hota hai.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Sulfa allergy se rash hota hai.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Sulfa allergy se rash hota hai.",
+            "sentenceId": "s6",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "BP hypertension",
+            "quote": "BP hypertension 3 years se, diabetes nahi.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].since",
+            "value": "3 years se",
+            "quote": "BP hypertension 3 years se, diabetes nahi.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "BP hypertension 3 years se, diabetes nahi.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "BP hypertension 3 years se, diabetes nahi.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "Telmisartan",
+            "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].dose",
+            "value": "40 mg",
+            "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].frequency",
+            "value": "morning",
+            "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].name",
+            "value": "amlodipine",
+            "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].dose",
+            "value": "five mg",
+            "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].frequency",
+            "value": "night",
+            "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "Telmisartan 40 mg morning, amlodipine five mg night.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "father",
+            "quote": "father ko BP tha aur heart attack hua tha.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "BP",
+            "quote": "father ko BP tha aur heart attack hua tha.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].relation",
+            "value": "father",
+            "quote": "father ko BP tha aur heart attack hua tha.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].condition",
+            "value": "heart attack",
+            "quote": "father ko BP tha aur heart attack hua tha.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "father ko BP tha aur heart attack hua tha.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "father ko BP tha aur heart attack hua tha.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "no",
+            "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+            "sentenceId": "s7",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "alcohol",
+            "value": "no",
+            "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+            "sentenceId": "s7",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "exercise",
+            "value": "walk week me do din",
+            "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+            "sentenceId": "s7",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "six hours",
+            "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+            "sentenceId": "s7",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "office sitting job",
+            "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+            "sentenceId": "s7",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+            "sentenceId": "s7",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "office sitting job, walk week me do din, sleep six hours, alcohol no smoking no.",
+            "sentenceId": "s7",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [
+          {
+            "card": "history_present_illness",
+            "dimension": "history details",
+            "reason": "Transcript mentions timing/modifier but HPI is empty."
+          }
+        ],
+        "retryCards": [
+          "history_present_illness"
+        ],
+        "evidenceCoverage": {
+          "personal_information": 5,
+          "chief_complaint": 5,
+          "history_present_illness": 0,
+          "allergies": 4,
+          "past_conditions": 4,
+          "current_medications": 8,
+          "family_history": 6,
+          "lifestyle": 7,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          }
+        ],
+        "summary": "Clinical sense checks passed for this lab run."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 114,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 1014,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 814,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02627,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier1",
+        "reason": "no-safe-gap-detected",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted"
+      }
+    }
+  ]
+}

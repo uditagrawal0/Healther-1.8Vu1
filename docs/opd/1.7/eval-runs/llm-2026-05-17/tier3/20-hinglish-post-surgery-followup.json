@@ -1,0 +1,1382 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-eval-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier3"
+  ],
+  "elapsedMs": 11863.17,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 87,
+    "totalElapsedMs": 11863.14,
+    "byTier": {
+      "tier3": {
+        "count": 1,
+        "avgScore": 87,
+        "avgElapsedMs": 11863.14,
+        "prompts": 1,
+        "blocked": 0,
+        "deferred": 1
+      }
+    },
+    "byGarble": {
+      "high": {
+        "count": 1,
+        "avgScore": 87
+      }
+    },
+    "issueCounts": [
+      {
+        "problem": "Allergy status was not always captured.",
+        "count": 1
+      }
+    ],
+    "rectificationCounts": [
+      {
+        "rectification": "Always run an allergy-status post-pass over Q4 and require one of present, absent, unknown, with evidence and reaction when present.",
+        "count": 1
+      }
+    ],
+    "weakest": [
+      {
+        "caseId": "hinglish-post-surgery-followup",
+        "tier": "tier3",
+        "score": 87,
+        "missingCards": [
+          "family_history",
+          "allergies"
+        ],
+        "missingTextHits": [],
+        "expectedWeaknesses": [
+          "recent surgery can be split across chief complaint, HPI, and past condition but heuristic mode picks one route per sentence"
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "hinglish-post-surgery-followup",
+      "title": "Hinglish post-surgery follow-up",
+      "lang": "hinglish",
+      "garbleLevel": "high",
+      "tier": "tier3",
+      "elapsedMs": 11863.14,
+      "labElapsedMs": 11862.96,
+      "inputChars": 356,
+      "promptSummary": {
+        "suggested": 1,
+        "deferred": 1,
+        "blocked": 0,
+        "skippedNoGap": 0,
+        "repeated": 3
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 76,
+          "transcript": "naam Mohan Lal age 63, stitch area me pain hai, operation ke baad follow up.",
+          "elapsedMs": 0.04,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "covered-by-upcoming-script-step",
+            "deferredTo": {
+              "step": 2,
+              "title": "Problem details",
+              "reason": "Step 2 already asks about pain."
+            },
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 100,
+          "transcript": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": "Is knee pain ke liye jo detail important lage add karein, jaise injury, swelling, ya standing/walking se change.",
+            "tier": "tier3",
+            "dimension": "pain",
+            "card": "chief_complaint",
+            "reason": "Patient introduced pain; model-proposed lab prompt passed safety.",
+            "language": "hinglish",
+            "step": 2,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted_tier3",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier3",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted_tier3",
+              "dimension": "pain",
+              "proposedBy": "model-proposed-lab-heuristic",
+              "protocol": null,
+              "reasons": [
+                "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 3 permits model-proposed questions only when the safety judge can justify them from transcript/protocol context."
+            ],
+            "blockedAlternatives": []
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 51,
+          "transcript": "BP purana, hernia surgery recent, father ko BP tha.",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 77,
+          "transcript": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 48,
+          "transcript": "retired, rest kar raha, walking kam, sleep okay.",
+          "elapsedMs": 0,
+          "followup": {
+            "prompt": null,
+            "tier": "tier3",
+            "dimension": "pain",
+            "reason": "already-asked-or-skipped",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 5,
+            "provenanceIfAnswered": "agent_prompted_tier3"
+          }
+        }
+      ],
+      "score": 87,
+      "misses": {
+        "score": 87,
+        "totalChecks": 15,
+        "failedChecks": 2,
+        "missingCards": [
+          "family_history",
+          "allergies"
+        ],
+        "capturedTextHits": [
+          "Mohan",
+          "63",
+          "operation",
+          "two weeks",
+          "amlodipine",
+          "antibiotic",
+          "retired"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Mohan",
+            "captured": true
+          },
+          {
+            "expected": "63",
+            "captured": true
+          },
+          {
+            "expected": "operation",
+            "captured": true
+          },
+          {
+            "expected": "two weeks",
+            "captured": true
+          },
+          {
+            "expected": "amlodipine",
+            "captured": true
+          },
+          {
+            "expected": "antibiotic",
+            "captured": true
+          },
+          {
+            "expected": "retired",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": [
+          "recent surgery can be split across chief complaint, HPI, and past condition but heuristic mode picks one route per sentence"
+        ]
+      },
+      "captured": {
+        "textHits": [
+          "Mohan",
+          "63",
+          "operation",
+          "two weeks",
+          "amlodipine",
+          "antibiotic",
+          "retired"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Mohan",
+            "captured": true
+          },
+          {
+            "expected": "63",
+            "captured": true
+          },
+          {
+            "expected": "operation",
+            "captured": true
+          },
+          {
+            "expected": "two weeks",
+            "captured": true
+          },
+          {
+            "expected": "amlodipine",
+            "captured": true
+          },
+          {
+            "expected": "antibiotic",
+            "captured": true
+          },
+          {
+            "expected": "retired",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "naam Mohan Lal age 63, stitch area me pain hai, operation ke baad follow up."
+          },
+          {
+            "step": 2,
+            "transcript": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi."
+          },
+          {
+            "step": 3,
+            "transcript": "BP purana, hernia surgery recent, father ko BP tha."
+          },
+          {
+            "step": 4,
+            "transcript": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no."
+          },
+          {
+            "step": 5,
+            "transcript": "retired, rest kar raha, walking kam, sleep okay."
+          }
+        ]
+      },
+      "analysis": [
+        {
+          "problem": "Allergy status was not always captured.",
+          "likelyCause": "The model either treated allergy text as medication context or did not emit an explicit absent/present allergy status from Q4.",
+          "rectification": "Always run an allergy-status post-pass over Q4 and require one of present, absent, unknown, with evidence and reaction when present."
+        }
+      ],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 1,
+        "provenanceCounts": {
+          "organic": 5
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "not_provided",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "not_provided",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Mohan Lal",
+          "age": "63",
+          "sex": null,
+          "phone": null,
+          "locality": null,
+          "text": "Mohan Lal · 63 years",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Mohan Lal",
+              "quote": "naam Mohan Lal age 63",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "63",
+              "quote": "naam Mohan Lal age 63",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "naam Mohan Lal age 63",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "naam Mohan Lal age 63",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Pain in stitch area",
+          "doctor": "Pain in stitch area",
+          "patient": "stitch area me pain hai, operation ke baad follow up.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Pain in stitch area",
+              "quote": "stitch area me pain hai, operation ke baad follow up.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.75
+            },
+            {
+              "field": "doctor",
+              "value": "Pain in stitch area",
+              "quote": "stitch area me pain hai, operation ke baad follow up.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.75
+            },
+            {
+              "field": "patient",
+              "value": "stitch area me pain hai, operation ke baad follow up.",
+              "quote": "stitch area me pain hai, operation ke baad follow up.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "stitch area me pain hai, operation ke baad follow up.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "stitch area me pain hai, operation ke baad follow up.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "Patient underwent hernia operation two weeks ago. Currently experiencing mild pain, which is aggravated by walking. There is no fever or discharge.",
+          "structured": {
+            "onset": "two weeks pehle",
+            "location": "hernia",
+            "character": "pain",
+            "severity": "mild",
+            "duration": null,
+            "aggravating": "walking se pull hota",
+            "relieving": null,
+            "associated": "fever nahi discharge nahi",
+            "timing": null
+          },
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "two weeks pehle",
+              "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.location",
+              "value": "hernia",
+              "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "pain",
+              "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.severity",
+              "value": "mild",
+              "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.aggravating",
+              "value": "walking se pull hota",
+              "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.associated",
+              "value": "fever nahi discharge nahi",
+              "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+              "sentenceId": "s2",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": null,
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "BP",
+              "since": "purana",
+              "status": "unknown"
+            },
+            {
+              "condition": "hernia surgery",
+              "since": "recent",
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "BP",
+              "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].since",
+              "value": "purana",
+              "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].condition",
+              "value": "hernia surgery",
+              "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].since",
+              "value": "recent",
+              "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+              "sentenceId": "s3",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "amlodipine",
+              "dose": "5 mg",
+              "frequency": "daily",
+              "indication": null
+            },
+            {
+              "name": "pain tablet",
+              "dose": null,
+              "frequency": "SOS",
+              "indication": null
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "amlodipine",
+              "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].dose",
+              "value": "5 mg",
+              "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].frequency",
+              "value": "daily",
+              "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].name",
+              "value": "pain tablet",
+              "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].frequency",
+              "value": "SOS",
+              "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+              "sentenceId": "s4",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [],
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        },
+        "lifestyle": {
+          "smoking": null,
+          "alcohol": null,
+          "exercise": "walking kam",
+          "sleep": "sleep okay",
+          "diet": null,
+          "work": "retired, rest kar raha",
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "exercise",
+              "value": "walking kam",
+              "quote": "retired, rest kar raha, walking kam, sleep okay.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "sleep okay",
+              "quote": "retired, rest kar raha, walking kam, sleep okay.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "retired, rest kar raha",
+              "quote": "retired, rest kar raha, walking kam, sleep okay.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "retired, rest kar raha, walking kam, sleep okay.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "retired, rest kar raha, walking kam, sleep okay.",
+              "sentenceId": "s5",
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 1,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Mohan Lal",
+            "quote": "naam Mohan Lal age 63",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "63",
+            "quote": "naam Mohan Lal age 63",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "naam Mohan Lal age 63",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "naam Mohan Lal age 63",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Pain in stitch area",
+            "quote": "stitch area me pain hai, operation ke baad follow up.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.75,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Pain in stitch area",
+            "quote": "stitch area me pain hai, operation ke baad follow up.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.75,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "stitch area me pain hai, operation ke baad follow up.",
+            "quote": "stitch area me pain hai, operation ke baad follow up.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "stitch area me pain hai, operation ke baad follow up.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "stitch area me pain hai, operation ke baad follow up.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "two weeks pehle",
+            "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.location",
+            "value": "hernia",
+            "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "pain",
+            "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.severity",
+            "value": "mild",
+            "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.aggravating",
+            "value": "walking se pull hota",
+            "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.associated",
+            "value": "fever nahi discharge nahi",
+            "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "operation hernia ka two weeks pehle hua, pain mild, walking se pull hota, fever nahi discharge nahi.",
+            "sentenceId": "s2",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "BP",
+            "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].since",
+            "value": "purana",
+            "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].condition",
+            "value": "hernia surgery",
+            "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].since",
+            "value": "recent",
+            "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "BP purana, hernia surgery recent, father ko BP tha.",
+            "sentenceId": "s3",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "amlodipine",
+            "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].dose",
+            "value": "5 mg",
+            "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].frequency",
+            "value": "daily",
+            "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].name",
+            "value": "pain tablet",
+            "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].frequency",
+            "value": "SOS",
+            "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "amlodipine 5 mg daily, antibiotic course khatam, pain tablet SOS, allergy no.",
+            "sentenceId": "s4",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [],
+        "lifestyle": [
+          {
+            "field": "exercise",
+            "value": "walking kam",
+            "quote": "retired, rest kar raha, walking kam, sleep okay.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "sleep okay",
+            "quote": "retired, rest kar raha, walking kam, sleep okay.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "retired, rest kar raha",
+            "quote": "retired, rest kar raha, walking kam, sleep okay.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "retired, rest kar raha, walking kam, sleep okay.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "retired, rest kar raha, walking kam, sleep okay.",
+            "sentenceId": "s5",
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 4,
+          "chief_complaint": 5,
+          "history_present_illness": 8,
+          "allergies": 0,
+          "past_conditions": 6,
+          "current_medications": 7,
+          "family_history": 0,
+          "lifestyle": 5,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [
+          {
+            "severity": "medium",
+            "code": "pain-dimension-missing",
+            "message": "Pain is present but timing/severity/modifier details are not clearly stated.",
+            "card": "history_present_illness"
+          }
+        ],
+        "checks": [
+          {
+            "code": "chief-present",
+            "message": "Chief complaint exists for a pain/problem transcript."
+          },
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "1 clinical sense issue(s) found."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 89,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 989,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 789,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02626,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier3",
+        "dimension": "pain",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted_tier3"
+      }
+    }
+  ]
+}

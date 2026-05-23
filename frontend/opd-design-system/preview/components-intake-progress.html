@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  html, body { margin:0; padding:24px; background:#FFFFFF; font-family:var(--font-sans); }
+  .label { font:500 11px/1 var(--font-sans); letter-spacing:0.08em; text-transform:uppercase; color:#7A8896; margin-bottom:18px; }
+  .progress { display:flex; align-items:center; gap:4px; }
+  .step {
+    display:inline-flex; align-items:center; justify-content:center;
+    height:28px; padding:0 12px; border-radius:999px;
+    font:600 13px/1 var(--font-sans);
+    border:1px solid transparent;
+  }
+  .step.filled  { background:#0F6D8C; color:#FFFFFF; }
+  .step.current { background:#EAF5FA; color:#0A5570; border-color:#0F6D8C; }
+  .step.empty   { background:#FAFBFC; color:#7A8896; border-color:#CDD5DD; }
+  .conn { flex:1; height:1px; background:#E3E8ED; min-width:18px; }
+</style></head>
+<body>
+  <div class="label">Intake progress bar — 5 steps</div>
+  <div class="progress">
+    <span class="step filled">1 · You</span>
+    <span class="conn"></span>
+    <span class="step filled">2 · Symptoms</span>
+    <span class="conn"></span>
+    <span class="step current">3 · History</span>
+    <span class="conn"></span>
+    <span class="step empty">4 · Meds</span>
+    <span class="conn"></span>
+    <span class="step empty">5 · Review</span>
+  </div>
+</body></html>

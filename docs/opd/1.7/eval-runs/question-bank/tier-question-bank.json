@@ -1,0 +1,2630 @@
+{
+  "ok": true,
+  "summary": {
+    "version": "opd-agentic-live-tier-question-bank-1.7.0",
+    "count": 120,
+    "byTier": {
+      "tier1": {
+        "count": 40,
+        "totalSeconds": 711,
+        "avgSeconds": 17.8,
+        "totalMinutes": 11.9
+      },
+      "tier2": {
+        "count": 40,
+        "totalSeconds": 676,
+        "avgSeconds": 16.9,
+        "totalMinutes": 11.3
+      },
+      "tier3": {
+        "count": 40,
+        "totalSeconds": 707,
+        "avgSeconds": 17.7,
+        "totalMinutes": 11.8
+      }
+    }
+  },
+  "instances": [
+    {
+      "id": "tier1-01-knee-pain",
+      "tier": "tier1",
+      "caseKey": "knee-pain",
+      "lang": "hinglish",
+      "dimension": "pain",
+      "context": "Patient mentioned knee pain.",
+      "question": "Aapne knee pain bataya. Chahein to kab start hua, severity, ya kis se badhta hai add kar dein.",
+      "mockAnswer": "paanch din se hai, seven out of ten, stairs se badhta, rest se thoda better.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness"
+      ],
+      "timing": {
+        "readSeconds": 7,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 20
+      }
+    },
+    {
+      "id": "tier1-02-bp-meds-allergy",
+      "tier": "tier1",
+      "caseKey": "bp-meds-allergy",
+      "lang": "hinglish",
+      "dimension": "medicines",
+      "context": "Patient mentioned BP medicines.",
+      "question": "Aapne medicines batayi. Dose, timing, ya reason yaad ho to add kar dein.",
+      "mockAnswer": "telmisartan 40 mg morning, amlodipine 5 mg night, sulfa allergy se rash hota hai.",
+      "targetCards": [
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-03-child-fever-cough",
+      "tier": "tier1",
+      "caseKey": "child-fever-cough",
+      "lang": "hi",
+      "dimension": "chief_complaint",
+      "context": "Caregiver mentioned child fever/cough.",
+      "question": "बुखार/खांसी के बारे में कब से है और कितना है जोड़ सकते हैं।",
+      "mockAnswer": "दो दिन से fever है, dry cough है, paracetamol syrup 5 ml दिया, allergy nahi hai.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-04-low-back-pain",
+      "tier": "tier1",
+      "caseKey": "low-back-pain",
+      "lang": "en",
+      "dimension": "pain",
+      "context": "Patient mentioned low back pain.",
+      "question": "You mentioned back pain. Add when it started, severity, and what changes it if you want.",
+      "mockAnswer": "started ten days after lifting suitcase, seven by ten, worse sitting, no leg numbness.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-05-urine-burning",
+      "tier": "tier1",
+      "caseKey": "urine-burning",
+      "lang": "hinglish",
+      "dimension": "urinary",
+      "context": "Patient mentioned burning urination.",
+      "question": "Urine burning ke baare mein kab se hai aur kitna frequent hai add kar dein.",
+      "mockAnswer": "teen din se burning hai, bar bar urine, fever nahi, cranberry liya, allergy nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-06-skin-rash-food",
+      "tier": "tier1",
+      "caseKey": "skin-rash-food",
+      "lang": "hi",
+      "dimension": "allergy",
+      "context": "Patient mentioned rash/itching.",
+      "question": "आपने rash/itching बताया। कब शुरू हुआ और किससे बढ़ा जोड़ सकते हैं।",
+      "mockAnswer": "prawns ke baad itching rash hua, swelling nahi, cetirizine li, dust allergy pehle thi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "allergies",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-07-asthma-wheeze",
+      "tier": "tier1",
+      "caseKey": "asthma-wheeze",
+      "lang": "en",
+      "dimension": "respiratory",
+      "context": "Patient mentioned wheeze/cough.",
+      "question": "You mentioned wheeze or cough. Add when it started and what makes it worse if you want.",
+      "mockAnswer": "since last night, cold air triggers, salbutamol two puffs helped, father asthma, dust exposure.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 7,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier1-08-headache-migraine",
+      "tier": "tier1",
+      "caseKey": "headache-migraine",
+      "lang": "hinglish",
+      "dimension": "headache",
+      "context": "Patient mentioned headache.",
+      "question": "Aapne headache bataya. Kab se, severity, aur kis se badhta/better hota hai add kar dein.",
+      "mockAnswer": "left side headache kal se, light se badhta, nausea thoda, migraine history mother ko bhi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier1-09-menstrual-cramps",
+      "tier": "tier1",
+      "caseKey": "menstrual-cramps",
+      "lang": "hi",
+      "dimension": "pain",
+      "context": "Patient mentioned period cramps.",
+      "question": "Period pain ke baare mein duration, severity, aur relief kya hota hai add kar sakte hain.",
+      "mockAnswer": "first day severe cramps, heavy bleeding, hot water relief, anemia pehle tha, mother fibroid.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-10-diabetes-tingling",
+      "tier": "tier1",
+      "caseKey": "diabetes-tingling",
+      "lang": "en",
+      "dimension": "chronic_followup",
+      "context": "Patient mentioned diabetes and foot tingling.",
+      "question": "You mentioned diabetes follow-up and tingling. Add when tingling started and what changes it if you want.",
+      "mockAnswer": "diabetes twelve years, tingling three months worse night, metformin 1000 twice, insulin 12 units, mother diabetes.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 7,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 20
+      }
+    },
+    {
+      "id": "tier1-11-ankle-injury",
+      "tier": "tier1",
+      "caseKey": "ankle-injury",
+      "lang": "hinglish",
+      "dimension": "injury",
+      "context": "Patient mentioned ankle injury.",
+      "question": "Ankle pain/swelling ke baare mein kab hua aur kis se badhta hai add kar dein.",
+      "mockAnswer": "stairs se twist hua, swelling hai, weight dalne mein pain, ice se relief, aspirin se acidity.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier1-12-thyroid-fatigue",
+      "tier": "tier1",
+      "caseKey": "thyroid-fatigue",
+      "lang": "hi",
+      "dimension": "chronic_followup",
+      "context": "Patient mentioned thyroid and fatigue.",
+      "question": "Thyroid follow-up aur thakan ke baare mein duration aur medicine timing add kar dein.",
+      "mockAnswer": "hypothyroid 5 saal, thyroxine 50 mcg subah, thakan two months, mother thyroid.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-13-anxiety-sleep",
+      "tier": "tier1",
+      "caseKey": "anxiety-sleep",
+      "lang": "en",
+      "dimension": "sleep_stress",
+      "context": "Patient mentioned anxiety/sleep.",
+      "question": "You mentioned anxiety or sleep trouble. Add duration and what triggers it if you want.",
+      "mockAnswer": "one month, before meetings, sleep four hours, coffee three cups, sister anxiety, melatonin once.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "family_history",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-14-ear-pain-discharge",
+      "tier": "tier1",
+      "caseKey": "ear-pain-discharge",
+      "lang": "hi",
+      "dimension": "ent",
+      "context": "Patient mentioned ear pain/discharge.",
+      "question": "Kaan dard/discharge ke baare mein kab se hai aur kya badla add kar dein.",
+      "mockAnswer": "teen din se kaan dard, discharge, hearing kam, old ear drops use kiya, factory noise.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier1-15-gastritis-allergy",
+      "tier": "tier1",
+      "caseKey": "gastritis-allergy",
+      "lang": "en",
+      "dimension": "gi",
+      "context": "Patient mentioned acidity/burning.",
+      "question": "You mentioned acidity or burning. Add duration and what triggers it if you want.",
+      "mockAnswer": "two weeks, spicy food worse, pantoprazole 40 morning, diclofenac causes lip swelling.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-16-post-surgery-followup",
+      "tier": "tier1",
+      "caseKey": "post-surgery-followup",
+      "lang": "hinglish",
+      "dimension": "post_op",
+      "context": "Patient mentioned post-surgery pain.",
+      "question": "Operation ke baad pain ke baare mein duration aur severity add kar dein.",
+      "mockAnswer": "hernia surgery two weeks pehle, mild pain, fever discharge nahi, antibiotic course khatam, allergy no.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-17-dental-pain",
+      "tier": "tier1",
+      "caseKey": "dental-pain",
+      "lang": "hi",
+      "dimension": "dental",
+      "context": "Patient mentioned dental pain.",
+      "question": "Daant pain ke baare mein kab se hai aur kis se badhta hai add kar dein.",
+      "mockAnswer": "right side daant pain char din, gum swelling, cold water se sharp, combiflam liya, penicillin rash.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier1-18-chest-tightness-acidity",
+      "tier": "tier1",
+      "caseKey": "chest-tightness-acidity",
+      "lang": "en",
+      "dimension": "chest_burning",
+      "context": "Patient mentioned chest burning after meals.",
+      "question": "You mentioned chest burning. Add timing and relation to meals if you want.",
+      "mockAnswer": "after meals for two weeks, no exertion relation, antacid helps, no breathlessness, pantoprazole started.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-19-vomiting-diarrhea",
+      "tier": "tier1",
+      "caseKey": "vomiting-diarrhea",
+      "lang": "hinglish",
+      "dimension": "gi",
+      "context": "Patient mentioned vomiting/loose motions.",
+      "question": "Vomiting/loose motions ke baare mein kab se aur kitni baar hai add karein.",
+      "mockAnswer": "kal raat se vomiting three times, loose motion five times, fever nahi, ORS liya, allergy no.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-20-eye-redness",
+      "tier": "tier1",
+      "caseKey": "eye-redness",
+      "lang": "hi",
+      "dimension": "eye",
+      "context": "Patient mentioned red eye.",
+      "question": "Aankh redness ke baare mein kab se hai aur pain/vision change hai kya add karein.",
+      "mockAnswer": "do din se left eye red, discharge sticky, vision normal, old eye drop use kiya.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier1-21-pregnancy-nausea",
+      "tier": "tier1",
+      "caseKey": "pregnancy-nausea",
+      "lang": "en",
+      "dimension": "pregnancy",
+      "context": "Patient mentioned nausea in pregnancy.",
+      "question": "You mentioned nausea. Add duration and pregnancy weeks if you want.",
+      "mockAnswer": "nine weeks pregnant, vomiting morning twice, can drink water, folic acid daily, no allergies.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-22-shoulder-pain-work",
+      "tier": "tier1",
+      "caseKey": "shoulder-pain-work",
+      "lang": "hinglish",
+      "dimension": "pain",
+      "context": "Patient mentioned shoulder pain.",
+      "question": "Shoulder pain ke baare mein kab se hai aur movement se badhta hai kya add kar dein.",
+      "mockAnswer": "right shoulder pain three weeks, overhead movement se badhta, laptop work long, painkiller nahi liya.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 7,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 20
+      }
+    },
+    {
+      "id": "tier1-23-leg-cramps-night",
+      "tier": "tier1",
+      "caseKey": "leg-cramps-night",
+      "lang": "hi",
+      "dimension": "pain",
+      "context": "Patient mentioned night leg cramps.",
+      "question": "Leg cramps ke baare mein kab se aur raat/din ka pattern add karein.",
+      "mockAnswer": "raat ko calf cramps ek mahine se, walking ok, diabetes nahi, sleep toot jata.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-24-dizziness-bp",
+      "tier": "tier1",
+      "caseKey": "dizziness-bp",
+      "lang": "en",
+      "dimension": "dizziness",
+      "context": "Patient mentioned dizziness.",
+      "question": "You mentioned dizziness. Add when it happens and what improves it if you want.",
+      "mockAnswer": "three days, standing suddenly makes dizzy, BP tablet morning, no fainting, water intake low.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-25-neck-pain-screen",
+      "tier": "tier1",
+      "caseKey": "neck-pain-screen",
+      "lang": "hinglish",
+      "dimension": "pain",
+      "context": "Patient mentioned neck pain.",
+      "question": "Neck pain ke baare mein kab se hai aur screen/work relation add karein.",
+      "mockAnswer": "two weeks se neck pain, laptop work 9 hours, stiffness morning, arm tingling nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-26-weight-loss-appetite",
+      "tier": "tier1",
+      "caseKey": "weight-loss-appetite",
+      "lang": "en",
+      "dimension": "constitutional",
+      "context": "Patient mentioned weight loss.",
+      "question": "You mentioned weight loss. Add duration and appetite change if you want.",
+      "mockAnswer": "lost five kg in two months, appetite low, no fever, thyroid test pending, no medicines.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-27-constipation",
+      "tier": "tier1",
+      "caseKey": "constipation",
+      "lang": "hi",
+      "dimension": "gi",
+      "context": "Patient mentioned constipation.",
+      "question": "Constipation ke baare mein kab se hai aur stool frequency add karein.",
+      "mockAnswer": "do hafte se, stool 3 din me ek baar, pani kam, fiber kam, medicine nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-28-hand-numbness",
+      "tier": "tier1",
+      "caseKey": "hand-numbness",
+      "lang": "en",
+      "dimension": "neuro",
+      "context": "Patient mentioned hand numbness.",
+      "question": "You mentioned hand numbness. Add when it started and which side if you want.",
+      "mockAnswer": "right hand numbness two weeks, no weakness, typing work, diabetes no, neck mild stiff.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-29-fever-bodyache",
+      "tier": "tier1",
+      "caseKey": "fever-bodyache",
+      "lang": "hinglish",
+      "dimension": "fever",
+      "context": "Patient mentioned fever/body ache.",
+      "question": "Fever/body ache ke baare mein kab se hai aur temperature ya severity add kar dein.",
+      "mockAnswer": "fever two days, 101, body ache, crocin liya, allergy no, travel nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-30-hypertension-followup",
+      "tier": "tier1",
+      "caseKey": "hypertension-followup",
+      "lang": "en",
+      "dimension": "chronic_followup",
+      "context": "Patient came for BP follow-up.",
+      "question": "You mentioned BP follow-up. Add medicines and recent readings if you want.",
+      "mockAnswer": "BP 150/90 last week, telmisartan 40 morning, missed two doses, father BP, salty diet.",
+      "targetCards": [
+        "past_conditions",
+        "current_medications",
+        "family_history",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-31-medicine-refill",
+      "tier": "tier1",
+      "caseKey": "medicine-refill",
+      "lang": "hi",
+      "dimension": "medicines",
+      "context": "Patient came for refill.",
+      "question": "Dawai refill ke liye medicine names/dose/timing add kar dein.",
+      "mockAnswer": "metformin 500 twice sugar ke liye, atorva 10 night, no allergy, dose miss kabhi kabhi.",
+      "targetCards": [
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-32-allergy-only",
+      "tier": "tier1",
+      "caseKey": "allergy-only",
+      "lang": "en",
+      "dimension": "allergy",
+      "context": "Patient mainly reports allergy history.",
+      "question": "You mentioned allergy. Add allergen and reaction if you want.",
+      "mockAnswer": "penicillin causes rash and lip swelling, last happened 2 years ago, cetirizine helped.",
+      "targetCards": [
+        "allergies",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier1-33-family-risk",
+      "tier": "tier1",
+      "caseKey": "family-risk",
+      "lang": "hinglish",
+      "dimension": "family_history",
+      "context": "Patient mentioned family illness.",
+      "question": "Family history ke baare mein relation aur condition add kar dein.",
+      "mockAnswer": "father heart attack 52 age, mother diabetes, mujhe BP 3 years se.",
+      "targetCards": [
+        "family_history",
+        "past_conditions"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier1-34-sleep-apnea-snore",
+      "tier": "tier1",
+      "caseKey": "sleep-apnea-snore",
+      "lang": "en",
+      "dimension": "sleep",
+      "context": "Patient mentioned snoring and sleepiness.",
+      "question": "You mentioned sleep trouble. Add sleep duration and daytime symptoms if you want.",
+      "mockAnswer": "snoring loud six months, daytime sleepy, BP high, alcohol weekends, sleep 6 hours.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-35-smoking-cough",
+      "tier": "tier1",
+      "caseKey": "smoking-cough",
+      "lang": "hi",
+      "dimension": "respiratory",
+      "context": "Patient mentioned cough and smoking.",
+      "question": "Khansi ke baare mein duration aur smoking details add kar dein.",
+      "mockAnswer": "khansi 3 weeks, sputum white, smoking 10 cigarettes daily, fever nahi, cough syrup liya.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-36-alcohol-gastritis",
+      "tier": "tier1",
+      "caseKey": "alcohol-gastritis",
+      "lang": "hinglish",
+      "dimension": "gi",
+      "context": "Patient mentioned gastritis and alcohol.",
+      "question": "Acidity ke saath alcohol/diet relation add kar dein.",
+      "mockAnswer": "weekend alcohol ke baad burning, spicy food worse, antacid helped, vomiting blood nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 3,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 15
+      }
+    },
+    {
+      "id": "tier1-37-post-vaccine-fever",
+      "tier": "tier1",
+      "caseKey": "post-vaccine-fever",
+      "lang": "en",
+      "dimension": "fever",
+      "context": "Patient mentioned fever after vaccine.",
+      "question": "You mentioned fever after vaccine. Add when vaccine was taken and temperature if you want.",
+      "mockAnswer": "vaccine yesterday, fever 100, arm sore, paracetamol 500 taken, no allergies.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-38-fall-elder",
+      "tier": "tier1",
+      "caseKey": "fall-elder",
+      "lang": "hi",
+      "dimension": "injury",
+      "context": "Elder patient mentioned fall.",
+      "question": "Girne ke baare mein kab hua aur kahan pain hai add karein.",
+      "mockAnswer": "kal bathroom me slip hua, hip pain, walking painful, ecosprin leta hu, beta caregiver.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "additional_information"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier1-39-work-stress-bp",
+      "tier": "tier1",
+      "caseKey": "work-stress-bp",
+      "lang": "en",
+      "dimension": "lifestyle",
+      "context": "Patient linked BP to work stress.",
+      "question": "You mentioned work stress. Add sleep/work pattern and BP medicines if you want.",
+      "mockAnswer": "work 12 hours, sleep 5 hours, coffee 4 cups, BP 150/95, amlodipine 5 mg, father BP.",
+      "targetCards": [
+        "past_conditions",
+        "current_medications",
+        "family_history",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier1-40-travel-diarrhea",
+      "tier": "tier1",
+      "caseKey": "travel-diarrhea",
+      "lang": "hinglish",
+      "dimension": "gi",
+      "context": "Patient mentioned diarrhea after travel.",
+      "question": "Travel ke baad loose motions ke baare mein kab se aur kitni baar hai add karein.",
+      "mockAnswer": "Goa trip ke baad loose motion six times, fever nahi, blood nahi, ORS liya, allergy no.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier2-01-knee-pain",
+      "tier": "tier2",
+      "caseKey": "knee-pain",
+      "lang": "hinglish",
+      "dimension": "pain",
+      "context": "Patient mentioned knee pain.",
+      "question": "Knee pain ke liye, agar relevant ho, injury, swelling, ya weight daalne mein dikkat add kar sakte hain.",
+      "mockAnswer": "paanch din se hai, seven out of ten, stairs se badhta, rest se thoda better.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness"
+      ],
+      "timing": {
+        "readSeconds": 7,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 20
+      }
+    },
+    {
+      "id": "tier2-02-bp-meds-allergy",
+      "tier": "tier2",
+      "caseKey": "bp-meds-allergy",
+      "lang": "hinglish",
+      "dimension": "medicines",
+      "context": "Patient mentioned BP medicines.",
+      "question": "Medicines ke liye dose, timing, frequency, aur kisliye lete hain add kar sakte hain.",
+      "mockAnswer": "telmisartan 40 mg morning, amlodipine 5 mg night, sulfa allergy se rash hota hai.",
+      "targetCards": [
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier2-03-child-fever-cough",
+      "tier": "tier2",
+      "caseKey": "child-fever-cough",
+      "lang": "hi",
+      "dimension": "chief_complaint",
+      "context": "Caregiver mentioned child fever/cough.",
+      "question": "अगर लागू हो तो fever duration, cough type, breathing difficulty, medicine given बताएं।",
+      "mockAnswer": "दो दिन से fever है, dry cough है, paracetamol syrup 5 ml दिया, allergy nahi hai.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier2-04-low-back-pain",
+      "tier": "tier2",
+      "caseKey": "low-back-pain",
+      "lang": "en",
+      "dimension": "pain",
+      "context": "Patient mentioned low back pain.",
+      "question": "For back pain, if relevant, add injury/lifting, leg radiation, numbness, or trouble walking.",
+      "mockAnswer": "started ten days after lifting suitcase, seven by ten, worse sitting, no leg numbness.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-05-urine-burning",
+      "tier": "tier2",
+      "caseKey": "urine-burning",
+      "lang": "hinglish",
+      "dimension": "urinary",
+      "context": "Patient mentioned burning urination.",
+      "question": "Urinary protocol ke liye burning duration, frequency, fever, lower abdominal pain, pregnancy if relevant add karein.",
+      "mockAnswer": "teen din se burning hai, bar bar urine, fever nahi, cranberry liya, allergy nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier2-06-skin-rash-food",
+      "tier": "tier2",
+      "caseKey": "skin-rash-food",
+      "lang": "hi",
+      "dimension": "allergy",
+      "context": "Patient mentioned rash/itching.",
+      "question": "Rash protocol ke liye trigger, swelling, breathing change, medicine/food exposure, reaction batayein.",
+      "mockAnswer": "prawns ke baad itching rash hua, swelling nahi, cetirizine li, dust allergy pehle thi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "allergies",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-07-asthma-wheeze",
+      "tier": "tier2",
+      "caseKey": "asthma-wheeze",
+      "lang": "en",
+      "dimension": "respiratory",
+      "context": "Patient mentioned wheeze/cough.",
+      "question": "Respiratory protocol: duration, breathlessness, inhaler use, triggers, fever if relevant.",
+      "mockAnswer": "since last night, cold air triggers, salbutamol two puffs helped, father asthma, dust exposure.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-08-headache-migraine",
+      "tier": "tier2",
+      "caseKey": "headache-migraine",
+      "lang": "hinglish",
+      "dimension": "headache",
+      "context": "Patient mentioned headache.",
+      "question": "Headache details: duration, severity, vomiting, light sensitivity, previous migraine if relevant.",
+      "mockAnswer": "left side headache kal se, light se badhta, nausea thoda, migraine history mother ko bhi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier2-09-menstrual-cramps",
+      "tier": "tier2",
+      "caseKey": "menstrual-cramps",
+      "lang": "hi",
+      "dimension": "pain",
+      "context": "Patient mentioned period cramps.",
+      "question": "Menstrual-pain protocol: cycle timing, bleeding amount, severity, relief, past anemia if relevant.",
+      "mockAnswer": "first day severe cramps, heavy bleeding, hot water relief, anemia pehle tha, mother fibroid.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-10-diabetes-tingling",
+      "tier": "tier2",
+      "caseKey": "diabetes-tingling",
+      "lang": "en",
+      "dimension": "chronic_followup",
+      "context": "Patient mentioned diabetes and foot tingling.",
+      "question": "Diabetes follow-up protocol: duration, medicines, foot symptoms, wounds, family history, lifestyle.",
+      "mockAnswer": "diabetes twelve years, tingling three months worse night, metformin 1000 twice, insulin 12 units, mother diabetes.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier2-11-ankle-injury",
+      "tier": "tier2",
+      "caseKey": "ankle-injury",
+      "lang": "hinglish",
+      "dimension": "injury",
+      "context": "Patient mentioned ankle injury.",
+      "question": "Injury protocol: mechanism, swelling, ability to bear weight, medicine taken, allergy.",
+      "mockAnswer": "stairs se twist hua, swelling hai, weight dalne mein pain, ice se relief, aspirin se acidity.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier2-12-thyroid-fatigue",
+      "tier": "tier2",
+      "caseKey": "thyroid-fatigue",
+      "lang": "hi",
+      "dimension": "chronic_followup",
+      "context": "Patient mentioned thyroid and fatigue.",
+      "question": "Thyroid protocol: duration, symptoms, thyroxine dose/timing, family history, adherence.",
+      "mockAnswer": "hypothyroid 5 saal, thyroxine 50 mcg subah, thakan two months, mother thyroid.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 15
+      }
+    },
+    {
+      "id": "tier2-13-anxiety-sleep",
+      "tier": "tier2",
+      "caseKey": "anxiety-sleep",
+      "lang": "en",
+      "dimension": "sleep_stress",
+      "context": "Patient mentioned anxiety/sleep.",
+      "question": "Sleep/stress protocol: duration, sleep hours, triggers, caffeine/alcohol, current medicines.",
+      "mockAnswer": "one month, before meetings, sleep four hours, coffee three cups, sister anxiety, melatonin once.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "family_history",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-14-ear-pain-discharge",
+      "tier": "tier2",
+      "caseKey": "ear-pain-discharge",
+      "lang": "hi",
+      "dimension": "ent",
+      "context": "Patient mentioned ear pain/discharge.",
+      "question": "ENT protocol: duration, discharge, hearing change, fever, drops used, allergy.",
+      "mockAnswer": "teen din se kaan dard, discharge, hearing kam, old ear drops use kiya, factory noise.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-15-gastritis-allergy",
+      "tier": "tier2",
+      "caseKey": "gastritis-allergy",
+      "lang": "en",
+      "dimension": "gi",
+      "context": "Patient mentioned acidity/burning.",
+      "question": "GI protocol: meal relation, spicy food, antacid response, medicine allergy, past ulcer.",
+      "mockAnswer": "two weeks, spicy food worse, pantoprazole 40 morning, diclofenac causes lip swelling.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-16-post-surgery-followup",
+      "tier": "tier2",
+      "caseKey": "post-surgery-followup",
+      "lang": "hinglish",
+      "dimension": "post_op",
+      "context": "Patient mentioned post-surgery pain.",
+      "question": "Post-op protocol: surgery date/type, pain, fever/discharge, medicines, allergy.",
+      "mockAnswer": "hernia surgery two weeks pehle, mild pain, fever discharge nahi, antibiotic course khatam, allergy no.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 3,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-17-dental-pain",
+      "tier": "tier2",
+      "caseKey": "dental-pain",
+      "lang": "hi",
+      "dimension": "dental",
+      "context": "Patient mentioned dental pain.",
+      "question": "Dental protocol: duration, swelling, chewing/cold trigger, pain medicine, antibiotic allergy.",
+      "mockAnswer": "right side daant pain char din, gum swelling, cold water se sharp, combiflam liya, penicillin rash.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-18-chest-tightness-acidity",
+      "tier": "tier2",
+      "caseKey": "chest-tightness-acidity",
+      "lang": "en",
+      "dimension": "chest_burning",
+      "context": "Patient mentioned chest burning after meals.",
+      "question": "Clinic protocol: meal relation, exertion relation, severity, antacid response, past acidity.",
+      "mockAnswer": "after meals for two weeks, no exertion relation, antacid helps, no breathlessness, pantoprazole started.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-19-vomiting-diarrhea",
+      "tier": "tier2",
+      "caseKey": "vomiting-diarrhea",
+      "lang": "hinglish",
+      "dimension": "gi",
+      "context": "Patient mentioned vomiting/loose motions.",
+      "question": "GI infection protocol: duration, frequency, fever, oral intake, medicine taken, allergy.",
+      "mockAnswer": "kal raat se vomiting three times, loose motion five times, fever nahi, ORS liya, allergy no.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier2-20-eye-redness",
+      "tier": "tier2",
+      "caseKey": "eye-redness",
+      "lang": "hi",
+      "dimension": "eye",
+      "context": "Patient mentioned red eye.",
+      "question": "Eye protocol: duration, discharge, pain, vision change, contact lens, drops used.",
+      "mockAnswer": "do din se left eye red, discharge sticky, vision normal, old eye drop use kiya.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier2-21-pregnancy-nausea",
+      "tier": "tier2",
+      "caseKey": "pregnancy-nausea",
+      "lang": "en",
+      "dimension": "pregnancy",
+      "context": "Patient mentioned nausea in pregnancy.",
+      "question": "Pregnancy intake protocol: weeks, vomiting frequency, intake, medicines, allergies, past pregnancy history.",
+      "mockAnswer": "nine weeks pregnant, vomiting morning twice, can drink water, folic acid daily, no allergies.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-22-shoulder-pain-work",
+      "tier": "tier2",
+      "caseKey": "shoulder-pain-work",
+      "lang": "hinglish",
+      "dimension": "pain",
+      "context": "Patient mentioned shoulder pain.",
+      "question": "Shoulder protocol: injury, range of movement, weakness/numbness if noticed, work trigger, medicine.",
+      "mockAnswer": "right shoulder pain three weeks, overhead movement se badhta, laptop work long, painkiller nahi liya.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier2-23-leg-cramps-night",
+      "tier": "tier2",
+      "caseKey": "leg-cramps-night",
+      "lang": "hi",
+      "dimension": "pain",
+      "context": "Patient mentioned night leg cramps.",
+      "question": "Cramps protocol: duration, night pattern, walking pain, medicines, diabetes/thyroid history.",
+      "mockAnswer": "raat ko calf cramps ek mahine se, walking ok, diabetes nahi, sleep toot jata.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-24-dizziness-bp",
+      "tier": "tier2",
+      "caseKey": "dizziness-bp",
+      "lang": "en",
+      "dimension": "dizziness",
+      "context": "Patient mentioned dizziness.",
+      "question": "Dizziness protocol: duration, position relation, BP medicines, fainting, vomiting, allergy.",
+      "mockAnswer": "three days, standing suddenly makes dizzy, BP tablet morning, no fainting, water intake low.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-25-neck-pain-screen",
+      "tier": "tier2",
+      "caseKey": "neck-pain-screen",
+      "lang": "hinglish",
+      "dimension": "pain",
+      "context": "Patient mentioned neck pain.",
+      "question": "Neck protocol: duration, stiffness, arm symptoms if noticed, work posture, medicine.",
+      "mockAnswer": "two weeks se neck pain, laptop work 9 hours, stiffness morning, arm tingling nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-26-weight-loss-appetite",
+      "tier": "tier2",
+      "caseKey": "weight-loss-appetite",
+      "lang": "en",
+      "dimension": "constitutional",
+      "context": "Patient mentioned weight loss.",
+      "question": "Weight-loss protocol: amount/time, appetite, fever, diabetes/thyroid history, medicines.",
+      "mockAnswer": "lost five kg in two months, appetite low, no fever, thyroid test pending, no medicines.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions"
+      ],
+      "timing": {
+        "readSeconds": 3,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-27-constipation",
+      "tier": "tier2",
+      "caseKey": "constipation",
+      "lang": "hi",
+      "dimension": "gi",
+      "context": "Patient mentioned constipation.",
+      "question": "Constipation protocol: duration, frequency, pain/blood if noticed, diet/water, medicines.",
+      "mockAnswer": "do hafte se, stool 3 din me ek baar, pani kam, fiber kam, medicine nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-28-hand-numbness",
+      "tier": "tier2",
+      "caseKey": "hand-numbness",
+      "lang": "en",
+      "dimension": "neuro",
+      "context": "Patient mentioned hand numbness.",
+      "question": "Hand symptom protocol: side, duration, weakness if noticed, neck pain, diabetes, work posture.",
+      "mockAnswer": "right hand numbness two weeks, no weakness, typing work, diabetes no, neck mild stiff.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-29-fever-bodyache",
+      "tier": "tier2",
+      "caseKey": "fever-bodyache",
+      "lang": "hinglish",
+      "dimension": "fever",
+      "context": "Patient mentioned fever/body ache.",
+      "question": "Fever protocol: duration, temperature, cough/cold, rash, medicines, allergy.",
+      "mockAnswer": "fever two days, 101, body ache, crocin liya, allergy no, travel nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 3,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 14
+      }
+    },
+    {
+      "id": "tier2-30-hypertension-followup",
+      "tier": "tier2",
+      "caseKey": "hypertension-followup",
+      "lang": "en",
+      "dimension": "chronic_followup",
+      "context": "Patient came for BP follow-up.",
+      "question": "BP protocol: medicines, readings, missed doses, symptoms, family history, lifestyle.",
+      "mockAnswer": "BP 150/90 last week, telmisartan 40 morning, missed two doses, father BP, salty diet.",
+      "targetCards": [
+        "past_conditions",
+        "current_medications",
+        "family_history",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-31-medicine-refill",
+      "tier": "tier2",
+      "caseKey": "medicine-refill",
+      "lang": "hi",
+      "dimension": "medicines",
+      "context": "Patient came for refill.",
+      "question": "Medication reconciliation protocol: each medicine name, dose, timing, reason, allergy/reaction.",
+      "mockAnswer": "metformin 500 twice sugar ke liye, atorva 10 night, no allergy, dose miss kabhi kabhi.",
+      "targetCards": [
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-32-allergy-only",
+      "tier": "tier2",
+      "caseKey": "allergy-only",
+      "lang": "en",
+      "dimension": "allergy",
+      "context": "Patient mainly reports allergy history.",
+      "question": "Allergy protocol: allergen, reaction, severity, last episode, medicine taken.",
+      "mockAnswer": "penicillin causes rash and lip swelling, last happened 2 years ago, cetirizine helped.",
+      "targetCards": [
+        "allergies",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-33-family-risk",
+      "tier": "tier2",
+      "caseKey": "family-risk",
+      "lang": "hinglish",
+      "dimension": "family_history",
+      "context": "Patient mentioned family illness.",
+      "question": "Family-history protocol: relation, condition, age if known, multiple relatives, patient disease history.",
+      "mockAnswer": "father heart attack 52 age, mother diabetes, mujhe BP 3 years se.",
+      "targetCards": [
+        "family_history",
+        "past_conditions"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-34-sleep-apnea-snore",
+      "tier": "tier2",
+      "caseKey": "sleep-apnea-snore",
+      "lang": "en",
+      "dimension": "sleep",
+      "context": "Patient mentioned snoring and sleepiness.",
+      "question": "Sleep protocol: snoring, pauses if noticed, daytime sleepiness, weight change, alcohol, BP.",
+      "mockAnswer": "snoring loud six months, daytime sleepy, BP high, alcohol weekends, sleep 6 hours.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-35-smoking-cough",
+      "tier": "tier2",
+      "caseKey": "smoking-cough",
+      "lang": "hi",
+      "dimension": "respiratory",
+      "context": "Patient mentioned cough and smoking.",
+      "question": "Respiratory protocol: cough duration, sputum, smoking, breathlessness, fever, medicine.",
+      "mockAnswer": "khansi 3 weeks, sputum white, smoking 10 cigarettes daily, fever nahi, cough syrup liya.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-36-alcohol-gastritis",
+      "tier": "tier2",
+      "caseKey": "alcohol-gastritis",
+      "lang": "hinglish",
+      "dimension": "gi",
+      "context": "Patient mentioned gastritis and alcohol.",
+      "question": "GI protocol: alcohol frequency, meal trigger, medicines, vomiting/blood if noticed, allergy.",
+      "mockAnswer": "weekend alcohol ke baad burning, spicy food worse, antacid helped, vomiting blood nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-37-post-vaccine-fever",
+      "tier": "tier2",
+      "caseKey": "post-vaccine-fever",
+      "lang": "en",
+      "dimension": "fever",
+      "context": "Patient mentioned fever after vaccine.",
+      "question": "Vaccine reaction protocol: vaccine timing, fever, local swelling, medicine, allergy history.",
+      "mockAnswer": "vaccine yesterday, fever 100, arm sore, paracetamol 500 taken, no allergies.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier2-38-fall-elder",
+      "tier": "tier2",
+      "caseKey": "fall-elder",
+      "lang": "hi",
+      "dimension": "injury",
+      "context": "Elder patient mentioned fall.",
+      "question": "Fall protocol: mechanism, pain site, walking, head injury if already noticed, medicines, family/caregiver.",
+      "mockAnswer": "kal bathroom me slip hua, hip pain, walking painful, ecosprin leta hu, beta caregiver.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "additional_information"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-39-work-stress-bp",
+      "tier": "tier2",
+      "caseKey": "work-stress-bp",
+      "lang": "en",
+      "dimension": "lifestyle",
+      "context": "Patient linked BP to work stress.",
+      "question": "BP/lifestyle protocol: work stress, sleep, caffeine, alcohol, BP readings, medicines.",
+      "mockAnswer": "work 12 hours, sleep 5 hours, coffee 4 cups, BP 150/95, amlodipine 5 mg, father BP.",
+      "targetCards": [
+        "past_conditions",
+        "current_medications",
+        "family_history",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier2-40-travel-diarrhea",
+      "tier": "tier2",
+      "caseKey": "travel-diarrhea",
+      "lang": "hinglish",
+      "dimension": "gi",
+      "context": "Patient mentioned diarrhea after travel.",
+      "question": "Travel diarrhea protocol: travel/food exposure, frequency, fever, blood if noticed, hydration, medicine, allergy.",
+      "mockAnswer": "Goa trip ke baad loose motion six times, fever nahi, blood nahi, ORS liya, allergy no.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-01-knee-pain",
+      "tier": "tier3",
+      "caseKey": "knee-pain",
+      "lang": "hinglish",
+      "dimension": "pain",
+      "context": "Patient mentioned knee pain.",
+      "question": "Knee pain ke baare mein jo detail doctor ke liye useful ho add karein: start, severity, injury, swelling, walking/standing change.",
+      "mockAnswer": "paanch din se hai, seven out of ten, stairs se badhta, rest se thoda better.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness"
+      ],
+      "timing": {
+        "readSeconds": 8,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 21
+      }
+    },
+    {
+      "id": "tier3-02-bp-meds-allergy",
+      "tier": "tier3",
+      "caseKey": "bp-meds-allergy",
+      "lang": "hinglish",
+      "dimension": "medicines",
+      "context": "Patient mentioned BP medicines.",
+      "question": "Har medicine ke liye naam, dose, timing, missed dose, aur side reaction/allergy if any batayein.",
+      "mockAnswer": "telmisartan 40 mg morning, amlodipine 5 mg night, sulfa allergy se rash hota hai.",
+      "targetCards": [
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-03-child-fever-cough",
+      "tier": "tier3",
+      "caseKey": "child-fever-cough",
+      "lang": "hi",
+      "dimension": "chief_complaint",
+      "context": "Caregiver mentioned child fever/cough.",
+      "question": "Child ke fever/cough ke liye temperature, duration, cough type, breathing, intake, medicine, allergy sab short mein batayein.",
+      "mockAnswer": "दो दिन से fever है, dry cough है, paracetamol syrup 5 ml दिया, allergy nahi hai.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 7,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 20
+      }
+    },
+    {
+      "id": "tier3-04-low-back-pain",
+      "tier": "tier3",
+      "caseKey": "low-back-pain",
+      "lang": "en",
+      "dimension": "pain",
+      "context": "Patient mentioned low back pain.",
+      "question": "Tell the useful back-pain story: trigger, duration, severity, radiation, numbness/weakness if already noticed, and work posture.",
+      "mockAnswer": "started ten days after lifting suitcase, seven by ten, worse sitting, no leg numbness.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-05-urine-burning",
+      "tier": "tier3",
+      "caseKey": "urine-burning",
+      "lang": "hinglish",
+      "dimension": "urinary",
+      "context": "Patient mentioned burning urination.",
+      "question": "Urine symptoms ka short detail batayein: burning, frequency, pain, fever, fluid intake, medicines, allergy.",
+      "mockAnswer": "teen din se burning hai, bar bar urine, fever nahi, cranberry liya, allergy nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-06-skin-rash-food",
+      "tier": "tier3",
+      "caseKey": "skin-rash-food",
+      "lang": "hi",
+      "dimension": "allergy",
+      "context": "Patient mentioned rash/itching.",
+      "question": "Skin reaction ke liye exposure, rash location, itching, swelling, breathing, medicine taken, allergy history batayein.",
+      "mockAnswer": "prawns ke baad itching rash hua, swelling nahi, cetirizine li, dust allergy pehle thi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "allergies",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-07-asthma-wheeze",
+      "tier": "tier3",
+      "caseKey": "asthma-wheeze",
+      "lang": "en",
+      "dimension": "respiratory",
+      "context": "Patient mentioned wheeze/cough.",
+      "question": "Add wheeze story: onset, trigger, breathlessness, inhaler response, asthma history, smoking/dust exposure.",
+      "mockAnswer": "since last night, cold air triggers, salbutamol two puffs helped, father asthma, dust exposure.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-08-headache-migraine",
+      "tier": "tier3",
+      "caseKey": "headache-migraine",
+      "lang": "hinglish",
+      "dimension": "headache",
+      "context": "Patient mentioned headache.",
+      "question": "Headache story batayein: side, duration, severity, triggers, associated symptoms, previous migraine, medicine taken.",
+      "mockAnswer": "left side headache kal se, light se badhta, nausea thoda, migraine history mother ko bhi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-09-menstrual-cramps",
+      "tier": "tier3",
+      "caseKey": "menstrual-cramps",
+      "lang": "hi",
+      "dimension": "pain",
+      "context": "Patient mentioned period cramps.",
+      "question": "Cramps ke liye cycle day, pain severity, bleeding, relief, anemia/surgery/family history, medicines batayein.",
+      "mockAnswer": "first day severe cramps, heavy bleeding, hot water relief, anemia pehle tha, mother fibroid.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-10-diabetes-tingling",
+      "tier": "tier3",
+      "caseKey": "diabetes-tingling",
+      "lang": "en",
+      "dimension": "chronic_followup",
+      "context": "Patient mentioned diabetes and foot tingling.",
+      "question": "Tell the diabetes follow-up story: sugar duration, medicines, foot tingling/wounds, family history, walking, diet, allergy.",
+      "mockAnswer": "diabetes twelve years, tingling three months worse night, metformin 1000 twice, insulin 12 units, mother diabetes.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier3-11-ankle-injury",
+      "tier": "tier3",
+      "caseKey": "ankle-injury",
+      "lang": "hinglish",
+      "dimension": "injury",
+      "context": "Patient mentioned ankle injury.",
+      "question": "Ankle injury story: twist/fall, timing, swelling, walking/weight bearing, ice/medicine, past fracture, allergy.",
+      "mockAnswer": "stairs se twist hua, swelling hai, weight dalne mein pain, ice se relief, aspirin se acidity.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-12-thyroid-fatigue",
+      "tier": "tier3",
+      "caseKey": "thyroid-fatigue",
+      "lang": "hi",
+      "dimension": "chronic_followup",
+      "context": "Patient mentioned thyroid and fatigue.",
+      "question": "Thyroid story batayein: diagnosis duration, symptoms, thyroxine dose, timing, missed doses, family history, lifestyle.",
+      "mockAnswer": "hypothyroid 5 saal, thyroxine 50 mcg subah, thakan two months, mother thyroid.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "family_history",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-13-anxiety-sleep",
+      "tier": "tier3",
+      "caseKey": "anxiety-sleep",
+      "lang": "en",
+      "dimension": "sleep_stress",
+      "context": "Patient mentioned anxiety/sleep.",
+      "question": "Tell the sleep/anxiety story: duration, triggers, sleep hours, palpitations if noticed, caffeine, medicine, family history.",
+      "mockAnswer": "one month, before meetings, sleep four hours, coffee three cups, sister anxiety, melatonin once.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "family_history",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-14-ear-pain-discharge",
+      "tier": "tier3",
+      "caseKey": "ear-pain-discharge",
+      "lang": "hi",
+      "dimension": "ent",
+      "context": "Patient mentioned ear pain/discharge.",
+      "question": "Ear problem story batayein: pain duration, discharge, hearing, fever, drops/medicine, work noise, allergy.",
+      "mockAnswer": "teen din se kaan dard, discharge, hearing kam, old ear drops use kiya, factory noise.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-15-gastritis-allergy",
+      "tier": "tier3",
+      "caseKey": "gastritis-allergy",
+      "lang": "en",
+      "dimension": "gi",
+      "context": "Patient mentioned acidity/burning.",
+      "question": "Acidity story: duration, meal trigger, severity, antacid/medicine, allergy reaction, diet, tea/alcohol.",
+      "mockAnswer": "two weeks, spicy food worse, pantoprazole 40 morning, diclofenac causes lip swelling.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier3-16-post-surgery-followup",
+      "tier": "tier3",
+      "caseKey": "post-surgery-followup",
+      "lang": "hinglish",
+      "dimension": "post_op",
+      "context": "Patient mentioned post-surgery pain.",
+      "question": "Post-surgery follow-up: surgery type/date, pain, fever/discharge, antibiotic/pain medicine, BP/diabetes, allergy.",
+      "mockAnswer": "hernia surgery two weeks pehle, mild pain, fever discharge nahi, antibiotic course khatam, allergy no.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-17-dental-pain",
+      "tier": "tier3",
+      "caseKey": "dental-pain",
+      "lang": "hi",
+      "dimension": "dental",
+      "context": "Patient mentioned dental pain.",
+      "question": "Dental story: tooth side, duration, gum swelling, chewing/cold trigger, medicine taken, allergy reaction.",
+      "mockAnswer": "right side daant pain char din, gum swelling, cold water se sharp, combiflam liya, penicillin rash.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-18-chest-tightness-acidity",
+      "tier": "tier3",
+      "caseKey": "chest-tightness-acidity",
+      "lang": "en",
+      "dimension": "chest_burning",
+      "context": "Patient mentioned chest burning after meals.",
+      "question": "Chest burning story: after meals/exertion, duration, severity, breathlessness if already noticed, antacid response, medicines.",
+      "mockAnswer": "after meals for two weeks, no exertion relation, antacid helps, no breathlessness, pantoprazole started.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-19-vomiting-diarrhea",
+      "tier": "tier3",
+      "caseKey": "vomiting-diarrhea",
+      "lang": "hinglish",
+      "dimension": "gi",
+      "context": "Patient mentioned vomiting/loose motions.",
+      "question": "Vomiting/diarrhea story: onset, frequency, fever, hydration, food exposure, medicines, allergy.",
+      "mockAnswer": "kal raat se vomiting three times, loose motion five times, fever nahi, ORS liya, allergy no.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-20-eye-redness",
+      "tier": "tier3",
+      "caseKey": "eye-redness",
+      "lang": "hi",
+      "dimension": "eye",
+      "context": "Patient mentioned red eye.",
+      "question": "Eye problem story: redness, discharge, pain, vision, contact lens, drops/medicine, allergy.",
+      "mockAnswer": "do din se left eye red, discharge sticky, vision normal, old eye drop use kiya.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-21-pregnancy-nausea",
+      "tier": "tier3",
+      "caseKey": "pregnancy-nausea",
+      "lang": "en",
+      "dimension": "pregnancy",
+      "context": "Patient mentioned nausea in pregnancy.",
+      "question": "Pregnancy nausea story: weeks, vomiting frequency, hydration, medicines, allergies, prior pregnancy/surgery.",
+      "mockAnswer": "nine weeks pregnant, vomiting morning twice, can drink water, folic acid daily, no allergies.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-22-shoulder-pain-work",
+      "tier": "tier3",
+      "caseKey": "shoulder-pain-work",
+      "lang": "hinglish",
+      "dimension": "pain",
+      "context": "Patient mentioned shoulder pain.",
+      "question": "Shoulder story: side, duration, movement limit, injury/work trigger, pain severity, medicines, past/family context.",
+      "mockAnswer": "right shoulder pain three weeks, overhead movement se badhta, laptop work long, painkiller nahi liya.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-23-leg-cramps-night",
+      "tier": "tier3",
+      "caseKey": "leg-cramps-night",
+      "lang": "hi",
+      "dimension": "pain",
+      "context": "Patient mentioned night leg cramps.",
+      "question": "Leg cramps story: duration, timing, walking relation, medicines, chronic disease, sleep impact.",
+      "mockAnswer": "raat ko calf cramps ek mahine se, walking ok, diabetes nahi, sleep toot jata.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-24-dizziness-bp",
+      "tier": "tier3",
+      "caseKey": "dizziness-bp",
+      "lang": "en",
+      "dimension": "dizziness",
+      "context": "Patient mentioned dizziness.",
+      "question": "Dizziness story: timing, position, BP/sugar history, medicines, fainting if any, hydration, allergy.",
+      "mockAnswer": "three days, standing suddenly makes dizzy, BP tablet morning, no fainting, water intake low.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-25-neck-pain-screen",
+      "tier": "tier3",
+      "caseKey": "neck-pain-screen",
+      "lang": "hinglish",
+      "dimension": "pain",
+      "context": "Patient mentioned neck pain.",
+      "question": "Neck pain story: duration, stiffness, work/screen posture, arm tingling if already noticed, medicines, sleep.",
+      "mockAnswer": "two weeks se neck pain, laptop work 9 hours, stiffness morning, arm tingling nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-26-weight-loss-appetite",
+      "tier": "tier3",
+      "caseKey": "weight-loss-appetite",
+      "lang": "en",
+      "dimension": "constitutional",
+      "context": "Patient mentioned weight loss.",
+      "question": "Weight change story: amount/time, appetite, fever/night sweats if already noticed, chronic illness, medicines, lifestyle.",
+      "mockAnswer": "lost five kg in two months, appetite low, no fever, thyroid test pending, no medicines.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier3-27-constipation",
+      "tier": "tier3",
+      "caseKey": "constipation",
+      "lang": "hi",
+      "dimension": "gi",
+      "context": "Patient mentioned constipation.",
+      "question": "Constipation story: duration, stool frequency, pain/blood if already noticed, diet/water, medicines, activity.",
+      "mockAnswer": "do hafte se, stool 3 din me ek baar, pani kam, fiber kam, medicine nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-28-hand-numbness",
+      "tier": "tier3",
+      "caseKey": "hand-numbness",
+      "lang": "en",
+      "dimension": "neuro",
+      "context": "Patient mentioned hand numbness.",
+      "question": "Hand numbness story: side, duration, weakness if already noticed, neck pain, diabetes, work/repetitive use, medicines.",
+      "mockAnswer": "right hand numbness two weeks, no weakness, typing work, diabetes no, neck mild stiff.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-29-fever-bodyache",
+      "tier": "tier3",
+      "caseKey": "fever-bodyache",
+      "lang": "hinglish",
+      "dimension": "fever",
+      "context": "Patient mentioned fever/body ache.",
+      "question": "Fever story: duration, measured temp, associated symptoms, medicine taken, allergy, exposure/travel.",
+      "mockAnswer": "fever two days, 101, body ache, crocin liya, allergy no, travel nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier3-30-hypertension-followup",
+      "tier": "tier3",
+      "caseKey": "hypertension-followup",
+      "lang": "en",
+      "dimension": "chronic_followup",
+      "context": "Patient came for BP follow-up.",
+      "question": "BP follow-up story: readings, medicines/doses, missed doses, symptoms, family history, salt/exercise/alcohol.",
+      "mockAnswer": "BP 150/90 last week, telmisartan 40 morning, missed two doses, father BP, salty diet.",
+      "targetCards": [
+        "past_conditions",
+        "current_medications",
+        "family_history",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-31-medicine-refill",
+      "tier": "tier3",
+      "caseKey": "medicine-refill",
+      "lang": "hi",
+      "dimension": "medicines",
+      "context": "Patient came for refill.",
+      "question": "Medicine refill details: name, dose, timing, indication, missed doses, allergy, side effects if any.",
+      "mockAnswer": "metformin 500 twice sugar ke liye, atorva 10 night, no allergy, dose miss kabhi kabhi.",
+      "targetCards": [
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 19
+      }
+    },
+    {
+      "id": "tier3-32-allergy-only",
+      "tier": "tier3",
+      "caseKey": "allergy-only",
+      "lang": "en",
+      "dimension": "allergy",
+      "context": "Patient mainly reports allergy history.",
+      "question": "Allergy story: allergen, reaction, timing, severity, medicine taken, other allergies.",
+      "mockAnswer": "penicillin causes rash and lip swelling, last happened 2 years ago, cetirizine helped.",
+      "targetCards": [
+        "allergies",
+        "current_medications"
+      ],
+      "timing": {
+        "readSeconds": 4,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier3-33-family-risk",
+      "tier": "tier3",
+      "caseKey": "family-risk",
+      "lang": "hinglish",
+      "dimension": "family_history",
+      "context": "Patient mentioned family illness.",
+      "question": "Family risk story: which relatives, conditions, age/early disease if known, your own conditions, lifestyle.",
+      "mockAnswer": "father heart attack 52 age, mother diabetes, mujhe BP 3 years se.",
+      "targetCards": [
+        "family_history",
+        "past_conditions"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-34-sleep-apnea-snore",
+      "tier": "tier3",
+      "caseKey": "sleep-apnea-snore",
+      "lang": "en",
+      "dimension": "sleep",
+      "context": "Patient mentioned snoring and sleepiness.",
+      "question": "Sleep story: snoring, sleep hours, daytime sleepiness, witnessed pauses if any, BP/weight/alcohol.",
+      "mockAnswer": "snoring loud six months, daytime sleepy, BP high, alcohol weekends, sleep 6 hours.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "past_conditions",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-35-smoking-cough",
+      "tier": "tier3",
+      "caseKey": "smoking-cough",
+      "lang": "hi",
+      "dimension": "respiratory",
+      "context": "Patient mentioned cough and smoking.",
+      "question": "Cough story: duration, sputum, smoking amount, breathlessness/fever if noticed, medicines, work exposure.",
+      "mockAnswer": "khansi 3 weeks, sputum white, smoking 10 cigarettes daily, fever nahi, cough syrup liya.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-36-alcohol-gastritis",
+      "tier": "tier3",
+      "caseKey": "alcohol-gastritis",
+      "lang": "hinglish",
+      "dimension": "gi",
+      "context": "Patient mentioned gastritis and alcohol.",
+      "question": "Acidity story: alcohol/diet trigger, duration, pain/burning, medicine, vomiting/blood if already noticed, allergy.",
+      "mockAnswer": "weekend alcohol ke baad burning, spicy food worse, antacid helped, vomiting blood nahi.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 17
+      }
+    },
+    {
+      "id": "tier3-37-post-vaccine-fever",
+      "tier": "tier3",
+      "caseKey": "post-vaccine-fever",
+      "lang": "en",
+      "dimension": "fever",
+      "context": "Patient mentioned fever after vaccine.",
+      "question": "Post-vaccine story: vaccine/time, fever temp, arm swelling, medicine taken, allergy/reaction history.",
+      "mockAnswer": "vaccine yesterday, fever 100, arm sore, paracetamol 500 taken, no allergies.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 6,
+        "bufferSeconds": 5,
+        "totalSeconds": 16
+      }
+    },
+    {
+      "id": "tier3-38-fall-elder",
+      "tier": "tier3",
+      "caseKey": "fall-elder",
+      "lang": "hi",
+      "dimension": "injury",
+      "context": "Elder patient mentioned fall.",
+      "question": "Fall story: when/how, injury site, walking ability, medicines like blood thinner, caregiver, past falls.",
+      "mockAnswer": "kal bathroom me slip hua, hip pain, walking painful, ecosprin leta hu, beta caregiver.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "additional_information"
+      ],
+      "timing": {
+        "readSeconds": 6,
+        "answerSeconds": 7,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-39-work-stress-bp",
+      "tier": "tier3",
+      "caseKey": "work-stress-bp",
+      "lang": "en",
+      "dimension": "lifestyle",
+      "context": "Patient linked BP to work stress.",
+      "question": "Work-stress story: work hours, sleep, caffeine/alcohol, BP readings, medicine adherence, family history.",
+      "mockAnswer": "work 12 hours, sleep 5 hours, coffee 4 cups, BP 150/95, amlodipine 5 mg, father BP.",
+      "targetCards": [
+        "past_conditions",
+        "current_medications",
+        "family_history",
+        "lifestyle"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    },
+    {
+      "id": "tier3-40-travel-diarrhea",
+      "tier": "tier3",
+      "caseKey": "travel-diarrhea",
+      "lang": "hinglish",
+      "dimension": "gi",
+      "context": "Patient mentioned diarrhea after travel.",
+      "question": "Travel diarrhea story: destination/food, onset, frequency, fever/blood if already noticed, hydration, medicines, allergy.",
+      "mockAnswer": "Goa trip ke baad loose motion six times, fever nahi, blood nahi, ORS liya, allergy no.",
+      "targetCards": [
+        "chief_complaint",
+        "history_present_illness",
+        "current_medications",
+        "allergies"
+      ],
+      "timing": {
+        "readSeconds": 5,
+        "answerSeconds": 8,
+        "bufferSeconds": 5,
+        "totalSeconds": 18
+      }
+    }
+  ]
+}

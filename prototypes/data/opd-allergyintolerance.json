@@ -1,0 +1,4839 @@
+{
+  "allergyintolerance-1002d6f0": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-7ae84e06-e4a7-487e-b397-d12123ec1df6"
+    },
+    "recordedDate": "2026-05-15T09:10:01.732Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8d29af8b"
+      }
+    ],
+    "_encounterId": "opd-7ae84e06-e4a7-487e-b397-d12123ec1df6",
+    "id": "allergyintolerance-1002d6f0",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:10:01.733Z"
+    }
+  },
+  "allergyintolerance-6a449010": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-1678c4fa-76ba-466b-9882-07410598cdfe"
+    },
+    "recordedDate": "2026-05-15T09:10:21.429Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-efdca3b7"
+      }
+    ],
+    "_encounterId": "opd-1678c4fa-76ba-466b-9882-07410598cdfe",
+    "id": "allergyintolerance-6a449010",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:10:21.430Z"
+    }
+  },
+  "allergyintolerance-b72cd187": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b88d6ce6-9338-424a-bea5-aa50e0445b00"
+    },
+    "recordedDate": "2026-05-15T09:10:33.675Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-7c1a7957"
+      }
+    ],
+    "_encounterId": "opd-b88d6ce6-9338-424a-bea5-aa50e0445b00",
+    "id": "allergyintolerance-b72cd187",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:10:33.676Z"
+    }
+  },
+  "allergyintolerance-97027ddc": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-ff0d42a9-92d4-4bc3-aa21-92723a1e8051"
+    },
+    "recordedDate": "2026-05-15T09:29:06.133Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b02a1a78"
+      }
+    ],
+    "_encounterId": "opd-ff0d42a9-92d4-4bc3-aa21-92723a1e8051",
+    "id": "allergyintolerance-97027ddc",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:29:06.135Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-97027ddc"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-97027ddc"
+  },
+  "allergyintolerance-7c147a86": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-d93fac76-e17c-450e-bf40-4b3d3d9b1043"
+    },
+    "recordedDate": "2026-05-15T09:29:22.631Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-e801d26e"
+      }
+    ],
+    "_encounterId": "opd-d93fac76-e17c-450e-bf40-4b3d3d9b1043",
+    "id": "allergyintolerance-7c147a86",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:29:22.633Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-7c147a86"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-7c147a86"
+  },
+  "allergyintolerance-ce2786bd": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-4ddbd07f-6585-4b11-8018-08856d4751af"
+    },
+    "recordedDate": "2026-05-15T09:29:50.409Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-a42ab35d"
+      }
+    ],
+    "_encounterId": "opd-4ddbd07f-6585-4b11-8018-08856d4751af",
+    "id": "allergyintolerance-ce2786bd",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:29:50.412Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-ce2786bd"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-ce2786bd"
+  },
+  "allergyintolerance-9e9ca318": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-5565b131-a88f-4b52-a8d5-4acac6b324f6"
+    },
+    "recordedDate": "2026-05-15T09:31:04.404Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-fc68101d"
+      }
+    ],
+    "_encounterId": "opd-5565b131-a88f-4b52-a8d5-4acac6b324f6",
+    "id": "allergyintolerance-9e9ca318",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:31:04.406Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-9e9ca318"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-9e9ca318"
+  },
+  "allergyintolerance-12ad6eca": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-eb96dcd0-6a2e-4775-b8eb-45a2cd79af92"
+    },
+    "recordedDate": "2026-05-15T09:31:18.763Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-3aee047e"
+      }
+    ],
+    "_encounterId": "opd-eb96dcd0-6a2e-4775-b8eb-45a2cd79af92",
+    "id": "allergyintolerance-12ad6eca",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:31:18.764Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-12ad6eca"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-12ad6eca"
+  },
+  "allergyintolerance-1a6eb31e": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2fc7e242-c404-48b3-b80a-fbde2c62ce85"
+    },
+    "recordedDate": "2026-05-15T09:31:28.059Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-dfb89a3d"
+      }
+    ],
+    "_encounterId": "opd-2fc7e242-c404-48b3-b80a-fbde2c62ce85",
+    "id": "allergyintolerance-1a6eb31e",
+    "meta": {
+      "lastUpdated": "2026-05-15T09:31:28.061Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-1a6eb31e"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-1a6eb31e"
+  },
+  "allergyintolerance-8458f44c": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-1529d000-5a26-4437-ac12-b46299f64cbd"
+    },
+    "recordedDate": "2026-05-15T10:01:38.514Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5809b430"
+      }
+    ],
+    "_encounterId": "opd-1529d000-5a26-4437-ac12-b46299f64cbd",
+    "id": "allergyintolerance-8458f44c",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:01:38.516Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-8458f44c"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-8458f44c"
+  },
+  "allergyintolerance-5f4a3fe8": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-553796ea-a62d-4088-8d5d-e463da45009a"
+    },
+    "recordedDate": "2026-05-15T10:01:50.506Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-7795b677"
+      }
+    ],
+    "_encounterId": "opd-553796ea-a62d-4088-8d5d-e463da45009a",
+    "id": "allergyintolerance-5f4a3fe8",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:01:50.508Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-5f4a3fe8"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-5f4a3fe8"
+  },
+  "allergyintolerance-13331e2e": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-fcb7f6a5-2d6e-463c-9bf0-2b2c0ad8d1b1"
+    },
+    "recordedDate": "2026-05-15T10:02:03.522Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-efcf18fb"
+      }
+    ],
+    "_encounterId": "opd-fcb7f6a5-2d6e-463c-9bf0-2b2c0ad8d1b1",
+    "id": "allergyintolerance-13331e2e",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:02:03.525Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-13331e2e"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-13331e2e"
+  },
+  "allergyintolerance-21f086cc": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9ed6a640-1972-4f5e-96f2-7722d3c24856"
+    },
+    "recordedDate": "2026-05-15T10:06:47.336Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-1a530e85"
+      }
+    ],
+    "_encounterId": "opd-9ed6a640-1972-4f5e-96f2-7722d3c24856",
+    "id": "allergyintolerance-21f086cc",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:06:47.339Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-21f086cc"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-21f086cc"
+  },
+  "allergyintolerance-798887cc": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f7a3ee03-6808-4334-a525-48f947beb0ca"
+    },
+    "recordedDate": "2026-05-15T10:06:59.242Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-f8fdc435"
+      }
+    ],
+    "_encounterId": "opd-f7a3ee03-6808-4334-a525-48f947beb0ca",
+    "id": "allergyintolerance-798887cc",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:06:59.244Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-798887cc"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-798887cc"
+  },
+  "allergyintolerance-18efe12f": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-833ce2b9-3ecf-4ae9-b286-4fff650e9abc"
+    },
+    "recordedDate": "2026-05-15T10:07:11.947Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-f0d48675"
+      }
+    ],
+    "_encounterId": "opd-833ce2b9-3ecf-4ae9-b286-4fff650e9abc",
+    "id": "allergyintolerance-18efe12f",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:07:11.950Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-18efe12f"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-18efe12f"
+  },
+  "allergyintolerance-e8da0a7d": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-430147fe-c0ff-41fb-b28c-eeee413eb590"
+    },
+    "recordedDate": "2026-05-15T10:54:09.583Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-925805c5"
+      }
+    ],
+    "_encounterId": "opd-430147fe-c0ff-41fb-b28c-eeee413eb590",
+    "id": "allergyintolerance-e8da0a7d",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:54:09.585Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-e8da0a7d"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-e8da0a7d"
+  },
+  "allergyintolerance-f76daefc": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-ece39ec8-9577-466d-a9ff-4b803d9a1536"
+    },
+    "recordedDate": "2026-05-15T10:54:22.570Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ee9b9648"
+      }
+    ],
+    "_encounterId": "opd-ece39ec8-9577-466d-a9ff-4b803d9a1536",
+    "id": "allergyintolerance-f76daefc",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:54:22.573Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-f76daefc"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-f76daefc"
+  },
+  "allergyintolerance-64b898e7": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-31922a4b-bb89-445e-a4f3-f7dbf81077d8"
+    },
+    "recordedDate": "2026-05-15T10:54:36.708Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-4d2f5316"
+      }
+    ],
+    "_encounterId": "opd-31922a4b-bb89-445e-a4f3-f7dbf81077d8",
+    "id": "allergyintolerance-64b898e7",
+    "meta": {
+      "lastUpdated": "2026-05-15T10:54:36.710Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-64b898e7"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-64b898e7"
+  },
+  "allergyintolerance-7f1e1e28": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-13247b7c-cc0c-4d71-927f-620db2308d92"
+    },
+    "recordedDate": "2026-05-15T11:14:39.564Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-4624e716"
+      }
+    ],
+    "_encounterId": "opd-13247b7c-cc0c-4d71-927f-620db2308d92",
+    "id": "allergyintolerance-7f1e1e28",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:14:39.566Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-7f1e1e28"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-7f1e1e28"
+  },
+  "allergyintolerance-b008f52b": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f0915422-bbf3-484e-aa11-22901c78a2fc"
+    },
+    "recordedDate": "2026-05-15T11:14:50.577Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ba87b7b3"
+      }
+    ],
+    "_encounterId": "opd-f0915422-bbf3-484e-aa11-22901c78a2fc",
+    "id": "allergyintolerance-b008f52b",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:14:50.579Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-b008f52b"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-b008f52b"
+  },
+  "allergyintolerance-e0d1969b": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-c693b515-484e-4f17-841e-aa76c80f3443"
+    },
+    "recordedDate": "2026-05-15T11:15:01.474Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ebbdf772"
+      }
+    ],
+    "_encounterId": "opd-c693b515-484e-4f17-841e-aa76c80f3443",
+    "id": "allergyintolerance-e0d1969b",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:15:01.477Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-e0d1969b"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-e0d1969b"
+  },
+  "allergyintolerance-23744cad": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-e7b2754f-08c0-4600-b0aa-0b179ec8adb6"
+    },
+    "recordedDate": "2026-05-15T11:56:52.533Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-390da8bf"
+      }
+    ],
+    "_encounterId": "opd-e7b2754f-08c0-4600-b0aa-0b179ec8adb6",
+    "id": "allergyintolerance-23744cad",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:56:52.536Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-23744cad"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-23744cad"
+  },
+  "allergyintolerance-9adbb576": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-1e058fef-3172-40e2-9795-52afa8f6a8d0"
+    },
+    "recordedDate": "2026-05-15T11:57:03.248Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-2f86cc39"
+      }
+    ],
+    "_encounterId": "opd-1e058fef-3172-40e2-9795-52afa8f6a8d0",
+    "id": "allergyintolerance-9adbb576",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:57:03.250Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-9adbb576"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-9adbb576"
+  },
+  "allergyintolerance-349ea2d3": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8feedc17-aea3-49e5-b2e4-1ab7531d82d0"
+    },
+    "recordedDate": "2026-05-15T11:57:15.314Z",
+    "code": {
+      "text": "No known drug allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-0f4a5d25"
+      }
+    ],
+    "_encounterId": "opd-8feedc17-aea3-49e5-b2e4-1ab7531d82d0",
+    "id": "allergyintolerance-349ea2d3",
+    "meta": {
+      "lastUpdated": "2026-05-15T11:57:15.315Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-349ea2d3"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-349ea2d3"
+  },
+  "allergyintolerance-993dbf1c": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-75ab225d"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b9278869-29a8-439f-9505-026086a0bc7d"
+    },
+    "recordedDate": "2026-05-15T13:08:52.701Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-700fef0f"
+      }
+    ],
+    "_encounterId": "opd-b9278869-29a8-439f-9505-026086a0bc7d",
+    "id": "allergyintolerance-993dbf1c",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:08:52.705Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-993dbf1c"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-993dbf1c"
+  },
+  "allergyintolerance-94b0ff47": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-a266e0f4"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b0acdbe0-1eb1-4419-99f8-364f597777f9"
+    },
+    "recordedDate": "2026-05-15T13:09:05.280Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-67e99ce0"
+      }
+    ],
+    "_encounterId": "opd-b0acdbe0-1eb1-4419-99f8-364f597777f9",
+    "id": "allergyintolerance-94b0ff47",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:09:05.284Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-94b0ff47"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-94b0ff47"
+  },
+  "allergyintolerance-2ac55fc1": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-a3f27ee3-b9b2-4e54-82cc-c5c5044a7027"
+    },
+    "recordedDate": "2026-05-15T13:09:25.977Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-34699bf6"
+      }
+    ],
+    "_encounterId": "opd-a3f27ee3-b9b2-4e54-82cc-c5c5044a7027",
+    "id": "allergyintolerance-2ac55fc1",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:09:25.980Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-2ac55fc1"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-2ac55fc1"
+  },
+  "allergyintolerance-e2eacfc0": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9e73fd82-28aa-4642-b992-0dcf2af0a76c"
+    },
+    "recordedDate": "2026-05-15T13:09:39.448Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-80c0ad20"
+      }
+    ],
+    "_encounterId": "opd-9e73fd82-28aa-4642-b992-0dcf2af0a76c",
+    "id": "allergyintolerance-e2eacfc0",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:09:39.451Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-e2eacfc0"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-e2eacfc0"
+  },
+  "allergyintolerance-8b44ae74": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-4592a38b-70d0-4845-a6eb-6ce476cd9c8b"
+    },
+    "recordedDate": "2026-05-15T13:09:50.762Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-d3513fc7"
+      }
+    ],
+    "_encounterId": "opd-4592a38b-70d0-4845-a6eb-6ce476cd9c8b",
+    "id": "allergyintolerance-8b44ae74",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:09:50.766Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-8b44ae74"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-8b44ae74"
+  },
+  "allergyintolerance-2c8de813": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-96a08e00"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8ed85577-fd8c-48b6-be29-061fe4111d71"
+    },
+    "recordedDate": "2026-05-15T13:09:59.109Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-d38a5098"
+      }
+    ],
+    "_encounterId": "opd-8ed85577-fd8c-48b6-be29-061fe4111d71",
+    "id": "allergyintolerance-2c8de813",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:09:59.112Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-2c8de813"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-2c8de813"
+  },
+  "allergyintolerance-1b3d5536": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-96a08e00"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8ed85577-fd8c-48b6-be29-061fe4111d71"
+    },
+    "recordedDate": "2026-05-15T13:10:04.360Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-cfe01dbf"
+      }
+    ],
+    "_encounterId": "opd-8ed85577-fd8c-48b6-be29-061fe4111d71",
+    "id": "allergyintolerance-1b3d5536",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:10:04.363Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-1b3d5536"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-1b3d5536"
+  },
+  "allergyintolerance-e7e88d54": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-fc4c347f"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8bd3e8fd-5c84-447d-8ad3-ac5b33ffd214"
+    },
+    "recordedDate": "2026-05-15T13:10:08.857Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-e06edb79"
+      }
+    ],
+    "_encounterId": "opd-8bd3e8fd-5c84-447d-8ad3-ac5b33ffd214",
+    "id": "allergyintolerance-e7e88d54",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:10:08.860Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-e7e88d54"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-e7e88d54"
+  },
+  "allergyintolerance-0c2cf676": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8f05c674-10bd-40ed-a6cf-3691674743b4"
+    },
+    "recordedDate": "2026-05-15T13:11:24.759Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ce489e4b"
+      }
+    ],
+    "_encounterId": "opd-8f05c674-10bd-40ed-a6cf-3691674743b4",
+    "id": "allergyintolerance-0c2cf676",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:11:26.293Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-0c2cf676"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-0c2cf676"
+  },
+  "allergyintolerance-29d6430d": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8f05c674-10bd-40ed-a6cf-3691674743b4"
+    },
+    "recordedDate": "2026-05-15T13:11:35.110Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-feffd535"
+      }
+    ],
+    "_encounterId": "opd-8f05c674-10bd-40ed-a6cf-3691674743b4",
+    "id": "allergyintolerance-29d6430d",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:11:36.161Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-29d6430d"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-29d6430d"
+  },
+  "allergyintolerance-d4a3ca84": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-68d341ab"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2954a410-d7cf-4775-9687-298d97300386"
+    },
+    "recordedDate": "2026-05-15T13:12:51.250Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-2edf0ee4"
+      }
+    ],
+    "_encounterId": "opd-2954a410-d7cf-4775-9687-298d97300386",
+    "id": "allergyintolerance-d4a3ca84",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:12:51.251Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-d4a3ca84"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-d4a3ca84"
+  },
+  "allergyintolerance-73e62bc1": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-78ad0543"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8a26f129-9785-4d38-b6e5-861118e05f5b"
+    },
+    "recordedDate": "2026-05-15T13:13:02.648Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-016a14db"
+      }
+    ],
+    "_encounterId": "opd-8a26f129-9785-4d38-b6e5-861118e05f5b",
+    "id": "allergyintolerance-73e62bc1",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:13:02.650Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-73e62bc1"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-73e62bc1"
+  },
+  "allergyintolerance-5911fa9a": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-64bd7e93-c792-4148-b908-0a19e1bec6e0"
+    },
+    "recordedDate": "2026-05-15T13:13:29.767Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-72098e29"
+      }
+    ],
+    "_encounterId": "opd-64bd7e93-c792-4148-b908-0a19e1bec6e0",
+    "id": "allergyintolerance-5911fa9a",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:13:29.770Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-5911fa9a"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-5911fa9a"
+  },
+  "allergyintolerance-bcd6b9bc": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-0324a07e-6d45-4b74-8187-8b3932d822a7"
+    },
+    "recordedDate": "2026-05-15T13:13:38.193Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-21019043"
+      }
+    ],
+    "_encounterId": "opd-0324a07e-6d45-4b74-8187-8b3932d822a7",
+    "id": "allergyintolerance-bcd6b9bc",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:13:38.196Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-bcd6b9bc"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-bcd6b9bc"
+  },
+  "allergyintolerance-60b4b49d": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-54cd165d-eb1e-4e4e-b672-b6a1359a3abc"
+    },
+    "recordedDate": "2026-05-15T13:13:54.688Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-393caeb8"
+      }
+    ],
+    "_encounterId": "opd-54cd165d-eb1e-4e4e-b672-b6a1359a3abc",
+    "id": "allergyintolerance-60b4b49d",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:13:54.691Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-60b4b49d"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-60b4b49d"
+  },
+  "allergyintolerance-20701985": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-8489d1ff"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-c40e0df7-128e-446e-a4a1-85b492a50da5"
+    },
+    "recordedDate": "2026-05-15T13:14:03.322Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ed5349b5"
+      }
+    ],
+    "_encounterId": "opd-c40e0df7-128e-446e-a4a1-85b492a50da5",
+    "id": "allergyintolerance-20701985",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:14:03.326Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-20701985"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-20701985"
+  },
+  "allergyintolerance-743adc80": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-8489d1ff"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-c40e0df7-128e-446e-a4a1-85b492a50da5"
+    },
+    "recordedDate": "2026-05-15T13:14:07.240Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-f868f80a"
+      }
+    ],
+    "_encounterId": "opd-c40e0df7-128e-446e-a4a1-85b492a50da5",
+    "id": "allergyintolerance-743adc80",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:14:07.241Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-743adc80"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-743adc80"
+  },
+  "allergyintolerance-031c47e9": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-c9861a8c"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b5b58512-7fa6-41bc-928f-4fad837589d6"
+    },
+    "recordedDate": "2026-05-15T13:14:15.604Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-94e56441"
+      }
+    ],
+    "_encounterId": "opd-b5b58512-7fa6-41bc-928f-4fad837589d6",
+    "id": "allergyintolerance-031c47e9",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:14:15.606Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-031c47e9"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-031c47e9"
+  },
+  "allergyintolerance-9bb924f7": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-e8f70f53-027b-49d6-83a4-d9fbdd7f2f1a"
+    },
+    "recordedDate": "2026-05-15T13:36:47.539Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5d22e946"
+      }
+    ],
+    "_encounterId": "opd-e8f70f53-027b-49d6-83a4-d9fbdd7f2f1a",
+    "id": "allergyintolerance-9bb924f7",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:36:47.549Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-9bb924f7"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-9bb924f7"
+  },
+  "allergyintolerance-19351c7f": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b4438e5d-13f5-4da3-b8d5-66b3b6108d57"
+    },
+    "recordedDate": "2026-05-15T13:37:00.200Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-28baa1b5"
+      }
+    ],
+    "_encounterId": "opd-b4438e5d-13f5-4da3-b8d5-66b3b6108d57",
+    "id": "allergyintolerance-19351c7f",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:37:00.210Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-19351c7f"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-19351c7f"
+  },
+  "allergyintolerance-a5f7c075": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-08e50e57"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-e5ea2422-cfd5-4a08-8dfb-42aaa798f88b"
+    },
+    "recordedDate": "2026-05-15T13:37:12.525Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-27de8b36"
+      }
+    ],
+    "_encounterId": "opd-e5ea2422-cfd5-4a08-8dfb-42aaa798f88b",
+    "id": "allergyintolerance-a5f7c075",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:37:12.533Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-a5f7c075"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-a5f7c075"
+  },
+  "allergyintolerance-20b8a9ff": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-bbc552d3"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9c66029f-8d30-4529-b444-a3cd2cbb4787"
+    },
+    "recordedDate": "2026-05-15T13:37:23.063Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-18076446"
+      }
+    ],
+    "_encounterId": "opd-9c66029f-8d30-4529-b444-a3cd2cbb4787",
+    "id": "allergyintolerance-20b8a9ff",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:37:23.072Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-20b8a9ff"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-20b8a9ff"
+  },
+  "allergyintolerance-12375a68": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-6c9299ee-c003-45a0-b523-9ebdcab3ef51"
+    },
+    "recordedDate": "2026-05-15T13:37:46.728Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-f6527c42"
+      }
+    ],
+    "_encounterId": "opd-6c9299ee-c003-45a0-b523-9ebdcab3ef51",
+    "id": "allergyintolerance-12375a68",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:37:46.736Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-12375a68"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-12375a68"
+  },
+  "allergyintolerance-e7dc1373": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-6001f63e-1687-43e7-9835-53c357435865"
+    },
+    "recordedDate": "2026-05-15T13:37:59.221Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b039085e"
+      }
+    ],
+    "_encounterId": "opd-6001f63e-1687-43e7-9835-53c357435865",
+    "id": "allergyintolerance-e7dc1373",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:37:59.230Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-e7dc1373"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-e7dc1373"
+  },
+  "allergyintolerance-721ec790": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-339744be-b17a-41e6-8c0f-91de064ffbde"
+    },
+    "recordedDate": "2026-05-15T13:38:07.942Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-a8c18130"
+      }
+    ],
+    "_encounterId": "opd-339744be-b17a-41e6-8c0f-91de064ffbde",
+    "id": "allergyintolerance-721ec790",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:38:07.950Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-721ec790"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-721ec790"
+  },
+  "allergyintolerance-679a2ec2": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-885fc32a"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-31157af0-4531-44c7-9945-0ead42a234ba"
+    },
+    "recordedDate": "2026-05-15T13:38:19.846Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-cc53bbda"
+      }
+    ],
+    "_encounterId": "opd-31157af0-4531-44c7-9945-0ead42a234ba",
+    "id": "allergyintolerance-679a2ec2",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:38:19.855Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-679a2ec2"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-679a2ec2"
+  },
+  "allergyintolerance-c261172d": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-885fc32a"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-31157af0-4531-44c7-9945-0ead42a234ba"
+    },
+    "recordedDate": "2026-05-15T13:38:23.156Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5f47ade5"
+      }
+    ],
+    "_encounterId": "opd-31157af0-4531-44c7-9945-0ead42a234ba",
+    "id": "allergyintolerance-c261172d",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:38:23.163Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-c261172d"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-c261172d"
+  },
+  "allergyintolerance-5a93cbeb": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-02b5c217"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-a3d921e2-2cc9-4b26-99af-526d023858b6"
+    },
+    "recordedDate": "2026-05-15T13:38:27.250Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-1130acd0"
+      }
+    ],
+    "_encounterId": "opd-a3d921e2-2cc9-4b26-99af-526d023858b6",
+    "id": "allergyintolerance-5a93cbeb",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:38:27.259Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-5a93cbeb"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-5a93cbeb"
+  },
+  "allergyintolerance-e2137521": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9feeae48-b087-464b-912c-23c70005b792"
+    },
+    "recordedDate": "2026-05-15T13:40:35.380Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8672a748"
+      }
+    ],
+    "_encounterId": "opd-9feeae48-b087-464b-912c-23c70005b792",
+    "id": "allergyintolerance-e2137521",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:40:36.596Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-e2137521"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-e2137521"
+  },
+  "allergyintolerance-75b79f69": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-93cbe497-78c7-49fb-ab0f-6a37d7f3e44d"
+    },
+    "recordedDate": "2026-05-15T13:42:06.160Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-c3bcd13f"
+      }
+    ],
+    "_encounterId": "opd-93cbe497-78c7-49fb-ab0f-6a37d7f3e44d",
+    "id": "allergyintolerance-75b79f69",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:42:17.788Z",
+      "tag": [
+        {
+          "system": "http://healther.io/CodeSystem/opd-tag",
+          "code": "patient-deleted"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-75b79f69"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-75b79f69",
+    "status": "entered-in-error"
+  },
+  "allergyintolerance-feef03e0": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-93cbe497-78c7-49fb-ab0f-6a37d7f3e44d"
+    },
+    "recordedDate": "2026-05-15T13:42:14.935Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-c3bcd13f"
+      }
+    ],
+    "_encounterId": "opd-93cbe497-78c7-49fb-ab0f-6a37d7f3e44d",
+    "id": "allergyintolerance-feef03e0",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:42:21.018Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-feef03e0"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-feef03e0"
+  },
+  "allergyintolerance-3105eb56": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663"
+    },
+    "recordedDate": "2026-05-15T13:42:56.599Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-adb4d62a"
+      }
+    ],
+    "_encounterId": "opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663",
+    "id": "allergyintolerance-3105eb56",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:43:24.049Z",
+      "tag": [
+        {
+          "system": "http://healther.io/CodeSystem/opd-tag",
+          "code": "patient-deleted"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-3105eb56"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-3105eb56",
+    "status": "entered-in-error"
+  },
+  "allergyintolerance-6b6ac246": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663"
+    },
+    "recordedDate": "2026-05-15T13:43:07.625Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-adb4d62a"
+      }
+    ],
+    "_encounterId": "opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663",
+    "id": "allergyintolerance-6b6ac246",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:43:24.576Z",
+      "tag": [
+        {
+          "system": "http://healther.io/CodeSystem/opd-tag",
+          "code": "patient-deleted"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-6b6ac246"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-6b6ac246",
+    "status": "entered-in-error"
+  },
+  "allergyintolerance-b8649ff5": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663"
+    },
+    "recordedDate": "2026-05-15T13:43:19.538Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-adb4d62a"
+      }
+    ],
+    "_encounterId": "opd-fd693ef7-d7bd-4e70-a81d-fb7c4610d663",
+    "id": "allergyintolerance-b8649ff5",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:43:32.937Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-b8649ff5"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-b8649ff5"
+  },
+  "allergyintolerance-3cb037a3": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b8d301b8-28e3-4072-982a-54e3d58f8cc6"
+    },
+    "recordedDate": "2026-05-15T13:53:14.054Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-33fa0a17"
+      }
+    ],
+    "_encounterId": "opd-b8d301b8-28e3-4072-982a-54e3d58f8cc6",
+    "id": "allergyintolerance-3cb037a3",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:53:15.193Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-3cb037a3"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-3cb037a3"
+  },
+  "allergyintolerance-4e280f41": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f01843df-5c5a-4519-85d5-915114601012"
+    },
+    "recordedDate": "2026-05-15T13:55:16.106Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8df94c95"
+      }
+    ],
+    "_encounterId": "opd-f01843df-5c5a-4519-85d5-915114601012",
+    "id": "allergyintolerance-4e280f41",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:55:17.214Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-4e280f41"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-4e280f41"
+  },
+  "allergyintolerance-18496db5": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-39110b59-bce0-4dff-85d7-ca774612fafa"
+    },
+    "recordedDate": "2026-05-15T13:56:08.441Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-988b926c"
+      }
+    ],
+    "_encounterId": "opd-39110b59-bce0-4dff-85d7-ca774612fafa",
+    "id": "allergyintolerance-18496db5",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:56:09.507Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-18496db5"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-18496db5"
+  },
+  "allergyintolerance-39951d87": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b5e4528e-5a70-4c28-b904-ed524c1c158f"
+    },
+    "recordedDate": "2026-05-15T13:58:10.465Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-308c6b85"
+      }
+    ],
+    "_encounterId": "opd-b5e4528e-5a70-4c28-b904-ed524c1c158f",
+    "id": "allergyintolerance-39951d87",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:58:11.524Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-39951d87"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-39951d87"
+  },
+  "allergyintolerance-6baba013": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-b5e4528e-5a70-4c28-b904-ed524c1c158f"
+    },
+    "recordedDate": "2026-05-15T13:58:28.989Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-e92c9dfc"
+      }
+    ],
+    "_encounterId": "opd-b5e4528e-5a70-4c28-b904-ed524c1c158f",
+    "id": "allergyintolerance-6baba013",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:58:30.120Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-6baba013"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-6baba013"
+  },
+  "allergyintolerance-3a2e87ec": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b"
+    },
+    "recordedDate": "2026-05-15T13:59:20.858Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5cf9ddf2"
+      }
+    ],
+    "_encounterId": "opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b",
+    "id": "allergyintolerance-3a2e87ec",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:59:22.003Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-3a2e87ec"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-3a2e87ec"
+  },
+  "allergyintolerance-625dc91c": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b"
+    },
+    "recordedDate": "2026-05-15T13:59:44.846Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b568adf3"
+      }
+    ],
+    "_encounterId": "opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b",
+    "id": "allergyintolerance-625dc91c",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:59:46.952Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-625dc91c"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-625dc91c"
+  },
+  "allergyintolerance-81c2d83a": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b"
+    },
+    "recordedDate": "2026-05-15T13:59:53.119Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-55d818c1"
+      }
+    ],
+    "_encounterId": "opd-9621c7cc-1a73-4dad-9a6d-f59a29d6ff9b",
+    "id": "allergyintolerance-81c2d83a",
+    "meta": {
+      "lastUpdated": "2026-05-15T13:59:54.174Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-81c2d83a"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-81c2d83a"
+  },
+  "allergyintolerance-1f9c8a01": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-7902afbe"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-5adc1e85-de1f-47c5-a6d1-4e26605a9852"
+    },
+    "recordedDate": "2026-05-15T14:04:10.771Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-699cfeb0"
+      }
+    ],
+    "_encounterId": "opd-5adc1e85-de1f-47c5-a6d1-4e26605a9852",
+    "id": "allergyintolerance-1f9c8a01",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:04:10.779Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-1f9c8a01"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-1f9c8a01"
+  },
+  "allergyintolerance-cc0fb11c": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-45599ecf"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-539c396f-f66d-41b0-a699-7240563572f1"
+    },
+    "recordedDate": "2026-05-15T14:04:27.181Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-c3416989"
+      }
+    ],
+    "_encounterId": "opd-539c396f-f66d-41b0-a699-7240563572f1",
+    "id": "allergyintolerance-cc0fb11c",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:04:27.188Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-cc0fb11c"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-cc0fb11c"
+  },
+  "allergyintolerance-c8b12f56": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f3fdf2bc-fe29-453f-9860-ce4141ea19cb"
+    },
+    "recordedDate": "2026-05-15T14:04:47.936Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-536251ec"
+      }
+    ],
+    "_encounterId": "opd-f3fdf2bc-fe29-453f-9860-ce4141ea19cb",
+    "id": "allergyintolerance-c8b12f56",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:04:47.943Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-c8b12f56"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-c8b12f56"
+  },
+  "allergyintolerance-5540dd2d": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-3f5f6655-bfab-4a97-99fc-1b1f9e8103ef"
+    },
+    "recordedDate": "2026-05-15T14:04:58.615Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5043ddcb"
+      }
+    ],
+    "_encounterId": "opd-3f5f6655-bfab-4a97-99fc-1b1f9e8103ef",
+    "id": "allergyintolerance-5540dd2d",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:04:58.622Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-5540dd2d"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-5540dd2d"
+  },
+  "allergyintolerance-41f0beb1": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-452e8404-6b68-45ba-b4d9-f44c760ee05b"
+    },
+    "recordedDate": "2026-05-15T14:05:10.616Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b7263ef4"
+      }
+    ],
+    "_encounterId": "opd-452e8404-6b68-45ba-b4d9-f44c760ee05b",
+    "id": "allergyintolerance-41f0beb1",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:05:10.624Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-41f0beb1"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-41f0beb1"
+  },
+  "allergyintolerance-709a57f9": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-ab65952d"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-81b30bf3-e7c6-45e9-ab71-4b0fee2c1cb5"
+    },
+    "recordedDate": "2026-05-15T14:05:20.520Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-7d86d6ea"
+      }
+    ],
+    "_encounterId": "opd-81b30bf3-e7c6-45e9-ab71-4b0fee2c1cb5",
+    "id": "allergyintolerance-709a57f9",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:05:20.527Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-709a57f9"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-709a57f9"
+  },
+  "allergyintolerance-363f39fa": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-ab65952d"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-81b30bf3-e7c6-45e9-ab71-4b0fee2c1cb5"
+    },
+    "recordedDate": "2026-05-15T14:05:23.889Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-da108f13"
+      }
+    ],
+    "_encounterId": "opd-81b30bf3-e7c6-45e9-ab71-4b0fee2c1cb5",
+    "id": "allergyintolerance-363f39fa",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:05:23.896Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-363f39fa"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-363f39fa"
+  },
+  "allergyintolerance-f3bfe553": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-7f3c3b34"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-90c47638-d97b-4ae1-b5f4-25f715bf36b1"
+    },
+    "recordedDate": "2026-05-15T14:05:28.050Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-68be7c83"
+      }
+    ],
+    "_encounterId": "opd-90c47638-d97b-4ae1-b5f4-25f715bf36b1",
+    "id": "allergyintolerance-f3bfe553",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:05:28.059Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-f3bfe553"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-f3bfe553"
+  },
+  "allergyintolerance-ddd51425": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-67ef3a74-bf14-4101-b6c4-6ed2f8e46cfa"
+    },
+    "recordedDate": "2026-05-15T14:07:22.200Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-0b8b3294"
+      }
+    ],
+    "_encounterId": "opd-67ef3a74-bf14-4101-b6c4-6ed2f8e46cfa",
+    "id": "allergyintolerance-ddd51425",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:07:23.272Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-ddd51425"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-ddd51425"
+  },
+  "allergyintolerance-fd6884da": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-7a159e26-f67a-4cb6-9975-4ebaa10cfed7"
+    },
+    "recordedDate": "2026-05-15T14:08:26.287Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-8d52938e"
+      }
+    ],
+    "_encounterId": "opd-7a159e26-f67a-4cb6-9975-4ebaa10cfed7",
+    "id": "allergyintolerance-fd6884da",
+    "meta": {
+      "lastUpdated": "2026-05-15T14:08:27.378Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-fd6884da"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-fd6884da"
+  },
+  "allergyintolerance-33c221d4": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-3594b0c4"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-dcdb66ef-f87f-47b1-a7e1-b848b8516d27"
+    },
+    "recordedDate": "2026-05-16T12:15:15.495Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-4d60785b"
+      }
+    ],
+    "_encounterId": "opd-dcdb66ef-f87f-47b1-a7e1-b848b8516d27",
+    "id": "allergyintolerance-33c221d4",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:15:15.502Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-33c221d4"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-33c221d4"
+  },
+  "allergyintolerance-ca939a47": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-14bbec5d"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-a8afe49a-8a64-4b5d-a708-37791a0ccde6"
+    },
+    "recordedDate": "2026-05-16T12:15:25.076Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-a31830dc"
+      }
+    ],
+    "_encounterId": "opd-a8afe49a-8a64-4b5d-a708-37791a0ccde6",
+    "id": "allergyintolerance-ca939a47",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:15:25.081Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-ca939a47"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-ca939a47"
+  },
+  "allergyintolerance-202f87d7": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-d95784b9-1586-4c20-b05c-92460ca99067"
+    },
+    "recordedDate": "2026-05-16T12:15:50.262Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-b8baf212"
+      }
+    ],
+    "_encounterId": "opd-d95784b9-1586-4c20-b05c-92460ca99067",
+    "id": "allergyintolerance-202f87d7",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:15:50.270Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-202f87d7"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-202f87d7"
+  },
+  "allergyintolerance-91718fed": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-5e2e20bc-6b03-4489-a6a3-2f7b0f592eda"
+    },
+    "recordedDate": "2026-05-16T12:16:02.856Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-a0f0784d"
+      }
+    ],
+    "_encounterId": "opd-5e2e20bc-6b03-4489-a6a3-2f7b0f592eda",
+    "id": "allergyintolerance-91718fed",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:16:02.865Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-91718fed"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-91718fed"
+  },
+  "allergyintolerance-3e0d7720": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-473eea69-a0e8-4431-b7f4-f280011e4c59"
+    },
+    "recordedDate": "2026-05-16T12:16:11.141Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-6052dbcf"
+      }
+    ],
+    "_encounterId": "opd-473eea69-a0e8-4431-b7f4-f280011e4c59",
+    "id": "allergyintolerance-3e0d7720",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:16:11.150Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-3e0d7720"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-3e0d7720"
+  },
+  "allergyintolerance-a64a4cdb": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-42bb22c1"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f06aeb76-4874-422e-9f7e-dd31e83bff8d"
+    },
+    "recordedDate": "2026-05-16T12:16:20.074Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-6e736e8c"
+      }
+    ],
+    "_encounterId": "opd-f06aeb76-4874-422e-9f7e-dd31e83bff8d",
+    "id": "allergyintolerance-a64a4cdb",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:16:20.082Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-a64a4cdb"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-a64a4cdb"
+  },
+  "allergyintolerance-b7bcd15f": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-42bb22c1"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f06aeb76-4874-422e-9f7e-dd31e83bff8d"
+    },
+    "recordedDate": "2026-05-16T12:16:22.616Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-d2a74c7f"
+      }
+    ],
+    "_encounterId": "opd-f06aeb76-4874-422e-9f7e-dd31e83bff8d",
+    "id": "allergyintolerance-b7bcd15f",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:16:22.626Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-b7bcd15f"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-b7bcd15f"
+  },
+  "allergyintolerance-a11080b9": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-295c8baf"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-0078cd76-aa47-46af-b438-a33f831ca781"
+    },
+    "recordedDate": "2026-05-16T12:16:26.466Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-f682df5f"
+      }
+    ],
+    "_encounterId": "opd-0078cd76-aa47-46af-b438-a33f831ca781",
+    "id": "allergyintolerance-a11080b9",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:16:26.474Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-a11080b9"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-a11080b9"
+  },
+  "allergyintolerance-044d94b0": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8370db89-e13a-45bf-99d1-929602946016"
+    },
+    "recordedDate": "2026-05-16T12:17:45.672Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-5a142b4f"
+      }
+    ],
+    "_encounterId": "opd-8370db89-e13a-45bf-99d1-929602946016",
+    "id": "allergyintolerance-044d94b0",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:17:47.016Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-044d94b0"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-044d94b0"
+  },
+  "allergyintolerance-ba641d2c": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-4e0cb631-80a5-49fc-8088-d36aa42c7ceb"
+    },
+    "recordedDate": "2026-05-16T12:19:03.201Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-48159ada"
+      }
+    ],
+    "_encounterId": "opd-4e0cb631-80a5-49fc-8088-d36aa42c7ceb",
+    "id": "allergyintolerance-ba641d2c",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:19:04.477Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-ba641d2c"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-ba641d2c"
+  },
+  "allergyintolerance-4f035fbc": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:19:30.184Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ff117a0c"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "allergyintolerance-4f035fbc",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:19:31.234Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-4f035fbc"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-4f035fbc"
+  },
+  "allergyintolerance-9f8273ec": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:19:52.030Z",
+    "code": {
+      "text": "dust"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-28dd13a4"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "allergyintolerance-9f8273ec",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:19:53.537Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-9f8273ec"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-9f8273ec"
+  },
+  "allergyintolerance-0e512b69": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:20:03.277Z",
+    "code": {
+      "text": "dust"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-e7b8f112"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "allergyintolerance-0e512b69",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:20:04.303Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-0e512b69"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-0e512b69"
+  },
+  "allergyintolerance-5db1afbf": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:20:05.169Z",
+    "code": {
+      "text": "dust"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-09c9ac61"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "allergyintolerance-5db1afbf",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:20:13.472Z",
+      "tag": [
+        {
+          "system": "http://healther.io/CodeSystem/opd-tag",
+          "code": "patient-deleted"
+        }
+      ]
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-5db1afbf"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-5db1afbf",
+    "status": "entered-in-error"
+  },
+  "allergyintolerance-5a8620c4": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "active"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "unconfirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4"
+    },
+    "recordedDate": "2026-05-16T12:20:10.890Z",
+    "code": {
+      "text": "dust"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-09c9ac61"
+      }
+    ],
+    "_encounterId": "opd-2cd280b0-5bec-4f0e-97d3-91e61d0f8ee4",
+    "id": "allergyintolerance-5a8620c4",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:20:16.973Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-5a8620c4"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-5a8620c4"
+  },
+  "allergyintolerance-fd9c0aea": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-18f39f33-712c-4d7a-a3d2-554a92b64f1f"
+    },
+    "recordedDate": "2026-05-16T12:38:33.782Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-3e3d5453"
+      }
+    ],
+    "_encounterId": "opd-18f39f33-712c-4d7a-a3d2-554a92b64f1f",
+    "id": "allergyintolerance-fd9c0aea",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:38:34.801Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-fd9c0aea"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-fd9c0aea"
+  },
+  "allergyintolerance-f75f3bbb": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-f97fb01c-01aa-42f0-a04a-60051f6439f2"
+    },
+    "recordedDate": "2026-05-16T12:40:20.744Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ec20b2a2"
+      }
+    ],
+    "_encounterId": "opd-f97fb01c-01aa-42f0-a04a-60051f6439f2",
+    "id": "allergyintolerance-f75f3bbb",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:40:21.787Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-f75f3bbb"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-f75f3bbb"
+  },
+  "allergyintolerance-27640774": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-d940df82-c78a-4ff9-ac37-dbc8b5900628"
+    },
+    "recordedDate": "2026-05-16T12:42:20.636Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-90abf1b6"
+      }
+    ],
+    "_encounterId": "opd-d940df82-c78a-4ff9-ac37-dbc8b5900628",
+    "id": "allergyintolerance-27640774",
+    "meta": {
+      "lastUpdated": "2026-05-16T12:42:21.682Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-27640774"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-27640774"
+  },
+  "allergyintolerance-e8e8470a": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8202fe6a-61d6-4373-ac66-3082276edff3"
+    },
+    "recordedDate": "2026-05-16T13:43:50.332Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-65fbe2b4"
+      }
+    ],
+    "_encounterId": "opd-8202fe6a-61d6-4373-ac66-3082276edff3",
+    "id": "allergyintolerance-e8e8470a",
+    "meta": {
+      "lastUpdated": "2026-05-16T13:43:51.369Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-e8e8470a"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-e8e8470a"
+  },
+  "allergyintolerance-cd13ade9": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8202fe6a-61d6-4373-ac66-3082276edff3"
+    },
+    "recordedDate": "2026-05-16T13:44:15.098Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-e1d5ba3e"
+      }
+    ],
+    "_encounterId": "opd-8202fe6a-61d6-4373-ac66-3082276edff3",
+    "id": "allergyintolerance-cd13ade9",
+    "meta": {
+      "lastUpdated": "2026-05-16T13:44:16.138Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-cd13ade9"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-cd13ade9"
+  },
+  "allergyintolerance-6ae71b75": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-8202fe6a-61d6-4373-ac66-3082276edff3"
+    },
+    "recordedDate": "2026-05-16T13:44:27.233Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ef314657"
+      }
+    ],
+    "_encounterId": "opd-8202fe6a-61d6-4373-ac66-3082276edff3",
+    "id": "allergyintolerance-6ae71b75",
+    "meta": {
+      "lastUpdated": "2026-05-16T13:44:28.288Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-6ae71b75"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-6ae71b75"
+  },
+  "allergyintolerance-427306f6": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-e6c0f9ce"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-45140483-9ff3-4f8f-bb18-1a464718b301"
+    },
+    "recordedDate": "2026-05-16T14:00:55.857Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-eb469ecd"
+      }
+    ],
+    "_encounterId": "opd-45140483-9ff3-4f8f-bb18-1a464718b301",
+    "id": "allergyintolerance-427306f6",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:00:55.868Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-427306f6"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-427306f6"
+  },
+  "allergyintolerance-71b18187": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-cec4c938"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-a118a2f8-ab3e-45b7-859b-3445437722ba"
+    },
+    "recordedDate": "2026-05-16T14:01:07.909Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-6707bbcf"
+      }
+    ],
+    "_encounterId": "opd-a118a2f8-ab3e-45b7-859b-3445437722ba",
+    "id": "allergyintolerance-71b18187",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:01:07.919Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-71b18187"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-71b18187"
+  },
+  "allergyintolerance-e0172105": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-ac811248-5701-4082-b6fa-b7ed5a6a7d16"
+    },
+    "recordedDate": "2026-05-16T14:01:34.226Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-ca32a82d"
+      }
+    ],
+    "_encounterId": "opd-ac811248-5701-4082-b6fa-b7ed5a6a7d16",
+    "id": "allergyintolerance-e0172105",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:01:34.238Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-e0172105"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-e0172105"
+  },
+  "allergyintolerance-a2419bfb": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-2e1fd23b-2491-46f3-82c4-a719d3f12e17"
+    },
+    "recordedDate": "2026-05-16T14:01:46.383Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-410f6db6"
+      }
+    ],
+    "_encounterId": "opd-2e1fd23b-2491-46f3-82c4-a719d3f12e17",
+    "id": "allergyintolerance-a2419bfb",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:01:46.394Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-a2419bfb"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-a2419bfb"
+  },
+  "allergyintolerance-b4eb1c23": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-suman-demo"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-ae948dee-884c-4ffb-9f8f-12078afd417d"
+    },
+    "recordedDate": "2026-05-16T14:01:58.754Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-902cff87"
+      }
+    ],
+    "_encounterId": "opd-ae948dee-884c-4ffb-9f8f-12078afd417d",
+    "id": "allergyintolerance-b4eb1c23",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:01:58.761Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-b4eb1c23"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-b4eb1c23"
+  },
+  "allergyintolerance-e0911a62": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-0d3ac992"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-64ccfb52-9533-4c45-899f-8b8c58e4f536"
+    },
+    "recordedDate": "2026-05-16T14:02:09.476Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-3f200658"
+      }
+    ],
+    "_encounterId": "opd-64ccfb52-9533-4c45-899f-8b8c58e4f536",
+    "id": "allergyintolerance-e0911a62",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:02:09.486Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-e0911a62"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-e0911a62"
+  },
+  "allergyintolerance-d3d40be5": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-0d3ac992"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-64ccfb52-9533-4c45-899f-8b8c58e4f536"
+    },
+    "recordedDate": "2026-05-16T14:02:13.606Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-c5bfbfed"
+      }
+    ],
+    "_encounterId": "opd-64ccfb52-9533-4c45-899f-8b8c58e4f536",
+    "id": "allergyintolerance-d3d40be5",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:02:13.616Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-d3d40be5"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-d3d40be5"
+  },
+  "allergyintolerance-2bdf77d7": {
+    "resourceType": "AllergyIntolerance",
+    "clinicalStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code": "inactive"
+        }
+      ]
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code": "confirmed"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/pat-dce70dc1"
+    },
+    "encounter": {
+      "reference": "Encounter/opd-d01e27b4-a7b4-4009-9151-3356e17e3f38"
+    },
+    "recordedDate": "2026-05-16T14:02:18.885Z",
+    "code": {
+      "text": "No known allergies"
+    },
+    "_derivedFrom": [
+      {
+        "reference": "Composition/composition-11f2da05"
+      }
+    ],
+    "_encounterId": "opd-d01e27b4-a7b4-4009-9151-3356e17e3f38",
+    "id": "allergyintolerance-2bdf77d7",
+    "meta": {
+      "lastUpdated": "2026-05-16T14:02:18.891Z"
+    },
+    "identifier": [
+      {
+        "system": "https://healther.io/opd/resource-slug",
+        "value": "allergyintolerance-2bdf77d7"
+      }
+    ],
+    "_opdSlug": "allergyintolerance-2bdf77d7"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "attendingId": "arvind-sharma",
+  "list": [
+    {
+      "id": "arvind-sharma",
+      "displayName": "Dr. Arvind Sharma",
+      "role": "Attending · General Medicine"
+    },
+    {
+      "id": "meera-iyer",
+      "displayName": "Dr. Meera Iyer",
+      "role": "Pulmonology consult"
+    },
+    {
+      "id": "rohan-mehta",
+      "displayName": "Dr. Rohan Mehta",
+      "role": "Junior resident"
+    }
+  ]
+}

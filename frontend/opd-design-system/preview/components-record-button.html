@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  html, body { margin:0; padding:24px; background:#FFFFFF; font-family:var(--font-sans); }
+  .label { font:500 11px/1 var(--font-sans); letter-spacing:0.08em; text-transform:uppercase; color:#7A8896; margin-bottom:18px; }
+  .rec-btn { width:88px; height:88px; border-radius:999px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .col { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .label-sm { font:500 12px/1 var(--font-sans); color:#4A5968; text-align:center; }
+  .row { display:flex; gap:48px; align-items:center; justify-content:center; }
+  @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(217,48,37,0.55), 0 12px 32px rgba(15,31,44,0.12); } 70% { box-shadow: 0 0 0 18px rgba(217,48,37,0), 0 12px 32px rgba(15,31,44,0.12); } 100% { box-shadow: 0 0 0 0 rgba(217,48,37,0), 0 12px 32px rgba(15,31,44,0.12); } }
+</style></head>
+<body>
+  <div class="label">Record button — default · recording · paused</div>
+  <div class="row">
+    <div class="col">
+      <div class="rec-btn" style="background:#0F6D8C; box-shadow:0 4px 12px rgba(15,31,44,0.12);">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </div>
+      <div class="label-sm">Start round recording</div>
+    </div>
+    <div class="col">
+      <div class="rec-btn" style="background:#FFFFFF; border:3px solid #D93025; animation: pulse-ring 1.6s infinite;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#D93025" stroke="none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+      </div>
+      <div class="label-sm" style="color:#D93025;">Recording — tap to stop</div>
+    </div>
+    <div class="col">
+      <div class="rec-btn" style="background:#FFFFFF; border:3px solid #E8A13D;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#8B5A0B" stroke="none"><rect x="7" y="5" width="3" height="14"/><rect x="14" y="5" width="3" height="14"/></svg>
+      </div>
+      <div class="label-sm" style="color:#8B5A0B;">Paused</div>
+    </div>
+  </div>
+</body></html>

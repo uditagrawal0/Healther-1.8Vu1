@@ -1,0 +1,378 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healther IPD — Patient context</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+:root {
+  --bg-canvas: #FAFBFC; --bg-surface: #FFFFFF; --bg-subtle: #F3F5F7;
+  --text-primary: #0F1F2C; --text-secondary: #4A5968; --text-tertiary: #7A8896;
+  --primary-600: #0F6D8C; --primary-50: #EAF5FA; --primary-700: #0A5570;
+  --verified-border: #2E9D6B; --verified-chip-bg: #CBE8D7; --verified-text: #0E5E3A;
+  --critical-bg: #FDECEA; --critical-600: #C8342B;
+  --ai-border: #E8A13D; --ai-text: #8B5A0B; --ai-bg: #FEF7EC;
+  --warning-600: #C9810F;
+  --border-subtle: #E3E8ED; --border-default: #CDD5DD;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+html, body { margin: 0; height: 100%; background: #0F1F2C; font-family: var(--font-sans); color: var(--text-primary); }
+.frame { width: 1280px; height: 100%; min-height: 560px; max-height: 800px; margin: 0 auto; background: var(--bg-canvas); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); display: flex; flex-direction: column; }
+.thin-scroll::-webkit-scrollbar { width: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 4px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+</head>
+<body>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+  <div class="frame" data-screen-label="Patient context · 1280x800">
+    <div id="root" style="display:flex;flex-direction:column;height:100%;"></div>
+  </div>
+  <script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+const API_BASE = typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined ? window.__HEALTHER_FHIR_BASE__ : '';
+const PATIENT_ID = (typeof window !== 'undefined' && window.__HEALTHER_PATIENT_ID__) || 'ramesh-kumar-sharma';
+
+function HIcon({ name, size = 20, strokeWidth = 1.75, color }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const pn = name.split('-').map(p => p[0].toUpperCase()+p.slice(1)).join('');
+      const icon = window.lucide.icons[pn];
+      if (icon) {
+        const svg = window.lucide.createElement(icon);
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} style={{ display:'inline-flex', color: color || 'currentColor', lineHeight:0 }}/>;
+}
+
+// Neutral placeholder — no real demo patient leaks while /context loads.
+const PLACEHOLDER = {
+  displayName: 'Loading patient…', initials: '', ageYears: null, sex: null,
+  mrn: null, bedLabel: null, wardLabel: null,
+  admissionDay: null, admissionDateLabel: null,
+  primaryCondition: null, attending: null, allergyLabel: null,
+};
+
+function PatientHeader({ p, loaded }) {
+  const dash = (v) => (v == null || v === '' ? '—' : v);
+  const ageSex = loaded ? `${dash(p.ageYears)} / ${dash(p.sex)}` : '—';
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      padding: '18px 28px', background: 'var(--bg-surface)', borderBottom: '1px solid var(--border-subtle)', gap: 24,
+      opacity: loaded ? 1 : 0.7,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 24, minWidth: 0 }}>
+        <div style={{
+          width: 56, height: 56, borderRadius: 999, background: 'var(--primary-50)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: 'var(--primary-700)', fontWeight: 600, fontSize: 20, flex: 'none',
+        }}>{p.initials || '·'}</div>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontSize: 28, fontWeight: 600, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>{p.displayName}</div>
+          <div style={{ marginTop: 4, display: 'flex', gap: 16, fontSize: 14, color: 'var(--text-secondary)', fontVariantNumeric: 'tabular-nums', flexWrap: 'wrap' }}>
+            <span>{ageSex}</span><span>·</span>
+            <span>MRN {dash(p.mrn)}</span><span>·</span>
+            <span>{dash(p.bedLabel)} · {dash(p.wardLabel)}</span><span>·</span>
+            <span>Day {dash(p.admissionDay)} · Admitted {dash(p.admissionDateLabel)}</span>
+          </div>
+          <div style={{ marginTop: 6, fontSize: 13, color: 'var(--text-tertiary)', fontWeight: 500, minHeight: '1em' }}>
+            {loaded ? `${dash(p.primaryCondition)} · Attending: ${dash(p.attending)}` : '\u00A0'}
+          </div>
+        </div>
+      </div>
+      {loaded && p.allergyLabel ? (
+        <div style={{
+          display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 12px 6px 8px',
+          background: 'var(--critical-bg)', border: '1px solid #F4B9B4', borderRadius: 999,
+          color: 'var(--critical-600)', fontSize: 13, fontWeight: 600,
+        }}>
+          <HIcon name="alert-triangle" size={16} strokeWidth={2.25}/>
+          Allergy · {p.allergyLabel}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+const VITAL_META = {
+  blood_pressure:   { title: 'Blood pressure', icon: 'heart', color: '#C8342B' },
+  heart_rate:       { title: 'Heart rate', icon: 'heart-pulse', color: '#0F6D8C' },
+  spo2:             { title: 'SpO₂', icon: 'activity', color: '#2E9D6B' },
+  temperature_c:    { title: 'Temperature', icon: 'thermometer', color: '#C9810F' },
+  respiratory_rate: { title: 'Respiratory rate', icon: 'wind', color: '#8B5A0B' },
+  glucose:          { title: 'Glucose', icon: 'droplet', color: '#0F6D8C' },
+  pain:             { title: 'Pain', icon: 'alert-circle', color: '#C8342B' },
+  weight:           { title: 'Weight', icon: 'scale', color: '#4A5968' },
+};
+
+function ClockPill() {
+  const [t, setT] = useState(new Date());
+  useEffect(() => { const id = setInterval(() => setT(new Date()), 30000); return () => clearInterval(id); }, []);
+  const time = t.toTimeString().slice(0, 5);
+  const date = t.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  return (
+    <div style={{
+      display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 12px',
+      background: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)', borderRadius: 999,
+      fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', fontVariantNumeric: 'tabular-nums',
+    }}>
+      <HIcon name="clock" size={14}/> {time} · {date}
+    </div>
+  );
+}
+
+function timeAgo(iso) {
+  if (!iso) return '';
+  const ms = Date.now() - new Date(iso).getTime();
+  if (ms < 60_000) return 'just now';
+  const m = Math.floor(ms / 60_000);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  const d = Math.floor(h / 24);
+  return `${d}d ago`;
+}
+
+function VitalCard({ k, v }) {
+  const meta = VITAL_META[k] || { title: v.label, icon: 'activity', color: '#4A5968' };
+  const value = v.value == null
+    ? '—'
+    : k === 'blood_pressure' && v.valueDiastolic != null
+      ? `${v.value}/${v.valueDiastolic}`
+      : `${v.value}`;
+  return (
+    <div style={{
+      background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 12,
+      padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 12,
+    }}>
+      <div style={{
+        width: 36, height: 36, borderRadius: 10, background: 'var(--bg-subtle)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', color: meta.color,
+      }}>
+        <HIcon name={meta.icon} size={18} color={meta.color}/>
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-tertiary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{meta.title}</div>
+        <div style={{ fontSize: 18, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{value} <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--text-tertiary)' }}>{v.unit || ''}</span></div>
+      </div>
+      <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{timeAgo(v.at)}</div>
+    </div>
+  );
+}
+
+function MedRow({ m }) {
+  const sub = [m.dose, m.route, m.frequency].filter(Boolean).join(' · ');
+  const actionColor = m.action === 'start' ? 'var(--verified-text)'
+    : m.action === 'stop' ? 'var(--critical-600)'
+    : m.action === 'change' ? 'var(--ai-text)'
+    : 'var(--text-tertiary)';
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0',
+      borderTop: '1px solid var(--border-subtle)',
+    }}>
+      <HIcon name="pill" size={16} color="var(--ai-text)"/>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 14, fontWeight: 600 }}>{m.name || m.text}</div>
+        {sub && <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{sub}</div>}
+      </div>
+      <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: actionColor, letterSpacing: '0.05em' }}>{m.action || ''}</div>
+      <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{timeAgo(m.at)}</div>
+    </div>
+  );
+}
+
+function SymptomRow({ s }) {
+  const sev = Number(s.severity);
+  const sevColor = sev >= 7 ? '#C8342B' : sev >= 4 ? '#C9810F' : '#2E9D6B';
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0',
+      borderTop: '1px solid var(--border-subtle)',
+    }}>
+      <HIcon name="thermometer" size={16} color="#C9810F"/>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 14, fontWeight: 600, textTransform: 'capitalize' }}>{s.name || s.text}</div>
+        {s.onset && <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{s.onset}</div>}
+      </div>
+      {Number.isFinite(sev) && (
+        <div style={{
+          fontSize: 11, fontWeight: 700, color: sevColor,
+          padding: '2px 8px', borderRadius: 999, background: 'var(--bg-subtle)',
+        }}>{sev}/10</div>
+      )}
+      <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{timeAgo(s.at)}</div>
+    </div>
+  );
+}
+
+function PlanRow({ p }) {
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0',
+      borderTop: '1px solid var(--border-subtle)',
+    }}>
+      <HIcon name="clipboard" size={16} color="var(--primary-600)"/>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 14, fontWeight: 600 }}>{p.text}</div>
+        {(p.category || p.dueIn) && (
+          <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
+            {p.category ? `${p.category} · ` : ''}{p.dueIn ? `due ${p.dueIn}` : ''}
+          </div>
+        )}
+      </div>
+      <div style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>{timeAgo(p.at)}</div>
+    </div>
+  );
+}
+
+function Section({ title, count, children, icon, accent }) {
+  return (
+    <div style={{
+      background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 14,
+      padding: '14px 18px', borderLeft: `4px solid ${accent || 'var(--primary-600)'}`,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+        {icon && <HIcon name={icon} size={16} color={accent || 'var(--primary-600)'}/>}
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-tertiary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{title}</div>
+        {count != null && (
+          <span style={{
+            marginLeft: 'auto', fontSize: 11, fontWeight: 700, color: 'var(--text-secondary)',
+            padding: '2px 8px', borderRadius: 999, background: 'var(--bg-subtle)',
+          }}>{count}</span>
+        )}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function App() {
+  const [data, setData] = useState(null);
+
+  const load = React.useCallback(() => {
+    fetch(`${API_BASE}/healther/v1/patient/${encodeURIComponent(PATIENT_ID)}/context`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (j) setData(j); })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    load();
+    const onMsg = (ev) => {
+      const m = ev.data;
+      if (m && (m.type === 'healther:refresh' || m.type === 'healther:record-updated')) load();
+    };
+    const onVis = () => { if (!document.hidden) load(); };
+    window.addEventListener('message', onMsg);
+    window.addEventListener('focus', load);
+    document.addEventListener('visibilitychange', onVis);
+    const id = setInterval(load, 30000);
+    return () => {
+      window.removeEventListener('message', onMsg);
+      window.removeEventListener('focus', load);
+      document.removeEventListener('visibilitychange', onVis);
+      clearInterval(id);
+    };
+  }, [load]);
+
+  const loaded = !!(data && data.header);
+  const p = loaded ? { ...PLACEHOLDER, ...data.header } : PLACEHOLDER;
+  const summary = data?.summary || {};
+  const latestVitals = summary.latestVitals || {};
+  const meds = summary.activeMeds || [];
+  const symptoms = summary.activeSymptoms || [];
+  const plan = summary.planItems || [];
+  const counts = summary.counts || {};
+  const vitalKeys = Object.keys(latestVitals);
+
+  return (
+    <>
+      <PatientHeader p={p} loaded={loaded}/>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '8px 28px', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-surface)',
+      }}>
+        <div style={{ fontSize: 12, color: 'var(--text-tertiary)', fontWeight: 600 }}>
+          Live patient context · pulled from session + Medplum · refreshes after every sign-off
+        </div>
+        <ClockPill/>
+      </div>
+
+      <div className="thin-scroll" style={{ flex: 1, overflow: 'auto', padding: '20px 28px', display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 16 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <Section title={`Latest vitals · ${vitalKeys.length}`} icon="activity" accent="var(--verified-border)">
+            {vitalKeys.length === 0
+              ? <div style={{ fontSize: 13, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>No vitals captured yet. Record a round mentioning BP / HR / SpO₂ and sign off — they’ll appear here.</div>
+              : <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                  {vitalKeys.map((k) => <VitalCard key={k} k={k} v={latestVitals[k]}/>)}
+                </div>}
+          </Section>
+
+          <Section title={`Active medications · ${meds.length}`} icon="pill" accent="var(--ai-border)">
+            {meds.length === 0
+              ? <div style={{ fontSize: 13, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>None recorded in session yet.</div>
+              : meds.map((m, i) => <MedRow key={(m.name || '') + i} m={m}/>)}
+          </Section>
+
+          <Section title={`Symptoms · ${symptoms.length}`} icon="thermometer" accent="#C9810F">
+            {symptoms.length === 0
+              ? <div style={{ fontSize: 13, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>None recorded yet.</div>
+              : symptoms.map((s, i) => <SymptomRow key={(s.name || '') + i} s={s}/>)}
+          </Section>
+
+          <Section title={`Plan · ${plan.length}`} icon="clipboard" accent="var(--primary-600)">
+            {plan.length === 0
+              ? <div style={{ fontSize: 13, color: 'var(--text-tertiary)', fontStyle: 'italic' }}>No open plan items.</div>
+              : plan.map((p, i) => <PlanRow key={(p.text || '') + i} p={p}/>)}
+          </Section>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <Section title="Active problem" icon="stethoscope" accent="var(--verified-border)">
+            <div style={{ fontSize: 16, fontWeight: 600 }}>{p.primaryCondition || '—'}</div>
+            <div style={{ marginTop: 6, fontSize: 13, color: 'var(--text-secondary)' }}>
+              Day {p.admissionDay || '—'} · admitted {p.admissionDateLabel || '—'}
+            </div>
+          </Section>
+          <Section title="Location" icon="map-pin" accent="var(--primary-600)">
+            <div style={{ fontSize: 16, fontWeight: 600 }}>{p.bedLabel || '—'}</div>
+            <div style={{ marginTop: 4, fontSize: 13, color: 'var(--text-secondary)' }}>{p.wardLabel || '—'}</div>
+          </Section>
+          <Section title="Care team" icon="user-round" accent="var(--primary-600)">
+            <div style={{ fontSize: 14, fontWeight: 600 }}>{p.attending || '—'}</div>
+            <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{p.attendingRole || 'Attending'}</div>
+          </Section>
+          <Section title={`This admission · ${counts.rounds || 0} rounds`} icon="layers" accent="var(--text-secondary)">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', rowGap: 6, fontSize: 12, color: 'var(--text-secondary)' }}>
+              <div>Vitals</div><div style={{ textAlign: 'right', fontWeight: 700 }}>{counts.vitals || 0}</div>
+              <div>Symptoms</div><div style={{ textAlign: 'right', fontWeight: 700 }}>{counts.symptoms || 0}</div>
+              <div>Meds</div><div style={{ textAlign: 'right', fontWeight: 700 }}>{counts.meds || 0}</div>
+              <div>Plan items</div><div style={{ textAlign: 'right', fontWeight: 700 }}>{counts.plan || 0}</div>
+              <div>Notes</div><div style={{ textAlign: 'right', fontWeight: 700 }}>{counts.notes || 0}</div>
+              <div>Uploads</div><div style={{ textAlign: 'right', fontWeight: 700 }}>{counts.uploads || 0}</div>
+            </div>
+          </Section>
+        </div>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

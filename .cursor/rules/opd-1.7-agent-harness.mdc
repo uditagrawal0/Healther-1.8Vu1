@@ -1,0 +1,18 @@
+---
+description: OPD 1.7 agent harness and agentic-live safety rules
+globs: docs/opd/1.7/**,server/opd/agent-harness/**,server/opd/intake*.mjs,frontend/opd-design-system/intake*.jsx
+alwaysApply: false
+---
+
+# OPD 1.7 Agent Harness
+
+- Treat Agentic Live as the parent 1.7 lab experience.
+- Treat Agent Harness as the internal quality engine: transcript assembly, routing, card extraction, evidence, verification, retries, audit, provenance, prompt safety, clinical sense, and Medplum-ready output.
+- Preserve patient verbatim in the original language/script. Translate only for doctor-facing summaries.
+- Every final clinical fact should be backed by source evidence or marked low confidence.
+- Never invent medications, allergies, diagnoses, severity scores, durations, laterality, or red flags.
+- Tier 1 suggestions must be neutral completion prompts about dimensions the patient already introduced.
+- Tier 2 suggestions may only use clinician-authored protocol allow-lists.
+- Tier 3 suggestions must be approved by Prompt Safety Judge and show why the prompt is allowed.
+- The Live agent must not suggest unmentioned symptoms, imply diagnoses, or ask questions that change pre-test probability without tier/protocol support.
+- Prompted answers must be labeled separately from organic patient speech.

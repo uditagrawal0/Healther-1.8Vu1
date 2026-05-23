@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Healther OPD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="/frontend/opd-design-system/colors_and_type.css" />
+<style>
+  html, body { margin: 0; background: var(--bg-canvas); font-family: "Inter", system-ui, sans-serif; color: var(--text-primary); min-height: 100vh; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 60px 24px 80px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 48px; }
+  .brand-id { display: flex; align-items: center; gap: 14px; }
+  .brand-mark { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--primary-500), var(--primary-700)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+  .brand-text { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 13px; color: var(--text-tertiary); font-weight: 500; margin-top: 2px; }
+  .brand-home {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 40px; padding: 0 16px; border-radius: 10px;
+    background: var(--bg-surface); border: 1px solid var(--border-default);
+    color: var(--text-primary); font-size: 13px; font-weight: 600;
+    text-decoration: none; transition: background 0.15s, border-color 0.15s;
+  }
+  .brand-home:hover { background: var(--bg-subtle); border-color: var(--primary-600); color: var(--primary-700); }
+  .brand-home svg { display: block; }
+  h1 { font-size: 34px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .lede { font-size: 16px; color: var(--text-secondary); margin-bottom: 36px; max-width: 540px; line-height: 1.55; }
+
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-bottom: 32px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+  .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 24px; box-shadow: 0 1px 3px rgba(15,31,44,0.04); display: flex; flex-direction: column; }
+  .card h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  .card .desc { color: var(--text-secondary); font-size: 14px; line-height: 1.55; margin-bottom: 16px; flex: 1; }
+
+  .demo-card { background: linear-gradient(180deg, var(--primary-50) 0%, var(--bg-surface) 100%); border-color: var(--primary-100); }
+  .demo-card .ai-badge { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--ai-bg); border: 1px solid var(--ai-border); color: var(--ai-text); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px; align-self: flex-start; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; border: 0; font-family: inherit; text-decoration: none; }
+  .btn-primary { background: var(--primary-600); color: #fff; }
+  .btn-primary:hover { background: var(--primary-700); }
+  .btn-primary:disabled { background: var(--text-disabled); cursor: not-allowed; }
+  .btn-secondary { background: transparent; color: var(--primary-700); border: 1px solid var(--primary-100); }
+  .btn-secondary:hover { background: var(--primary-50); }
+
+  .surfaces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 720px) { .surfaces { grid-template-columns: 1fr; } }
+  .surface { display: flex; align-items: flex-start; gap: 14px; padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: var(--text-primary); transition: background 0.15s; }
+  .surface:hover { background: var(--bg-subtle); border-color: var(--border-default); }
+  .surface .ico { width: 40px; height: 40px; border-radius: 10px; background: var(--primary-50); color: var(--primary-700); display: flex; align-items: center; justify-content: center; flex: none; }
+  .surface .t { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .surface .s { font-size: 12px; color: var(--text-tertiary); line-height: 1.45; }
+
+  .demo-output { margin-top: 16px; padding: 14px; background: var(--verified-bg); border: 1px solid var(--verified-border); border-radius: 10px; font-size: 13px; color: var(--verified-text); }
+  .demo-output strong { display: block; margin-bottom: 8px; }
+  .demo-output a { color: var(--verified-text); text-decoration: underline; word-break: break-all; }
+  .demo-output .row { margin: 6px 0; }
+  .demo-output .actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .demo-output .actions .btn { height: 38px; padding: 0 14px; font-size: 13px; }
+
+  .new-pt-form { display: none; margin-top: 16px; padding: 16px; background: var(--bg-sunken); border: 1px solid var(--border-subtle); border-radius: 10px; }
+  .new-pt-form.open { display: block; }
+  .new-pt-form .field { margin-bottom: 10px; }
+  .new-pt-form label { display: block; font-size: 11px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .new-pt-form input { width: 100%; padding: 9px 10px; border: 1px solid var(--border-default); border-radius: 8px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
+  .new-pt-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .footer-note { margin-top: 40px; font-size: 12px; color: var(--text-tertiary); text-align: center; }
+  .footer-note a { color: var(--primary-600); }
+  .err { color: var(--critical-text); background: var(--critical-bg); padding: 8px 10px; border-radius: 6px; font-size: 13px; margin-top: 10px; }
+  .pending { display: inline-flex; gap: 8px; align-items: center; color: var(--text-secondary); margin-top: 10px; font-size: 13px; }
+  .spinner { width: 14px; height: 14px; border: 2px solid var(--border-subtle); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 28px; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .stat .lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-tertiary); }
+  .stat .val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .stat .sub { font-size: 12px; color: var(--text-secondary); }
+  .stats-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -8px 0 12px; }
+  .stats-summary { font-size: 14px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .stats-summary strong { color: var(--text-primary); font-weight: 600; }
+  .stats-actions { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-tertiary); }
+  .stats-refresh { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-default); background: var(--bg-surface); color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .stats-refresh:hover { background: var(--bg-subtle); }
+  .stats-refresh:disabled { opacity: 0.6; cursor: not-allowed; }
+  .stats-ts { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="brand-id">
+      <div class="brand-mark">H</div>
+      <div>
+        <div class="brand-text">Healther OPD</div>
+        <div class="brand-sub">Outpatient department · City Hospital, Jodhpur</div>
+      </div>
+    </div>
+    <a class="brand-home" href="/index.html" title="Back to OPD / IPD selector" aria-label="Home — OPD / IPD selector">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11.5 12 4l9 7.5"/>
+        <path d="M5 10v10h14V10"/>
+        <path d="M10 20v-6h4v6"/>
+      </svg>
+      <span>Home</span>
+    </a>
+  </div>
+
+  <h1>Today's OPD, ready in one click.</h1>
+  <p class="lede">Voice-first patient intake. AI-prepared notes for the doctor. Signed prescription on WhatsApp. Pick a starting point.</p>
+
+  <div class="stats-bar">
+    <div id="stats-summary" class="stats-summary">Loading live counts…</div>
+    <div class="stats-actions">
+      <span class="stats-ts">Last updated <span id="stats-ts">—</span></span>
+      <button id="stats-refresh" class="stats-refresh" type="button">Refresh now</button>
+    </div>
+  </div>
+  <div class="stats" id="stats-grid">
+    <div class="stat"><div class="lbl">Seen today</div><div class="val" id="stat-encounters">—</div><div class="sub">Encounters opened</div></div>
+    <div class="stat"><div class="lbl">Ready</div><div class="val" id="stat-ready">—</div><div class="sub">Intake done · waiting</div></div>
+    <div class="stat"><div class="lbl">In consult</div><div class="val" id="stat-inConsult">—</div><div class="sub">Doctor with patient</div></div>
+    <div class="stat"><div class="lbl">Signed today</div><div class="val" id="stat-prescribed">—</div><div class="sub">Prescription sent</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card demo-card">
+      <div class="ai-badge">▸ Demo</div>
+      <h2>Run the Suman Devi demo</h2>
+      <div class="desc">One click and you'll have an appointment booked, intake submitted, AI extraction complete, and the doctor's queue showing her as <strong>READY</strong>. Then click into the consult to sign.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btn-demo-ready" class="btn btn-primary">Run quick demo (READY)</button>
+        <button id="btn-demo-fresh" class="btn btn-secondary">Live demo (fresh link)</button>
+      </div>
+      <div id="demo-output" class="demo-output" style="display:none"></div>
+      <div id="demo-pending" class="pending" style="display:none"><span class="spinner"></span><span id="demo-pending-text">Setting up demo…</span></div>
+      <div id="demo-error" class="err" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <h2>Create new patient</h2>
+      <div class="desc">Book an appointment manually. We'll issue a magic link you can open as the patient to fill the intake.</div>
+      <button id="btn-new-pt" class="btn btn-primary">+ New appointment</button>
+      <form id="new-pt-form" class="new-pt-form">
+        <div class="field"><label>Patient name</label><input id="pt-name" placeholder="e.g., Anil Patel" required /></div>
+        <div class="row2">
+          <div class="field"><label>Age</label><input id="pt-age" type="number" placeholder="42" /></div>
+          <div class="field"><label>Sex</label><input id="pt-sex" placeholder="M / F" /></div>
+        </div>
+        <div class="field"><label>Phone</label><input id="pt-phone" placeholder="+91 98XXX XXXXX" /></div>
+        <div class="field"><label>Appointment</label><input id="pt-time" type="datetime-local" required /></div>
+        <div class="row2">
+          <div class="field"><label>Doctor</label><input id="pt-doctor" value="Dr. Arvind Sharma" /></div>
+          <div class="field"><label>Department</label><input id="pt-dept" value="General Medicine" /></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="submit" class="btn btn-primary">Create + send link</button>
+          <button type="button" id="btn-cancel-new" class="btn btn-secondary">Cancel</button>
+        </div>
+        <div id="recent-creations" style="display:none;margin-top:14px"></div>
+        <div id="new-pt-output" class="demo-output" style="display:none"></div>
+        <div id="new-pt-error" class="err" style="display:none"></div>
+      </form>
+    </div>
+  </div>
+
+  <h2 style="font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-tertiary);margin:32px 0 14px">Open a surface directly</h2>
+  <div class="surfaces">
+    <a class="surface" href="/healther/opd/reception/queue">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div><div class="t">Reception</div><div class="s">Today's queue · add walk-ins · resend magic links</div></div>
+    </a>
+    <a class="surface" href="/healther/opd/doctor/queue">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div><div class="t">Doctor</div><div class="s">Today's patients · 3-pane consult · sign Rx</div></div>
+    </a>
+    <a class="surface" href="/api/v1/opd/demo/links">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+      <div><div class="t">Magic links console</div><div class="s">All active patient links (stand-in for WhatsApp)</div></div>
+    </a>
+    <a class="surface" href="/healther/opd/health" style="border:1px solid var(--ai-border, #fde68a); background:#fffbeb">
+      <div class="ico" style="color:#92400e"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg></div>
+      <div><div class="t">Diagnostic</div><div class="s">What's working, what's broken — per-screen + per-API health</div></div>
+    </a>
+  </div>
+
+  <p class="footer-note">Tests: <a href="javascript:void(0)" onclick="alert('Run: npm run smoke')">npm run smoke</a> · End-to-end: <code>npm run demo:suman</code> · Source: <code>server/opd/</code> + <code>frontend/opd/</code></p>
+</div>
+
+<script>
+async function callSeed(mode) {
+  const r = await fetch('/api/v1/opd/_seed-demo', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mode }),
+  });
+  const text = await r.text();
+  let data; try { data = JSON.parse(text); } catch (_) { data = { error: text }; }
+  if (!r.ok) {
+    const msg = data.error || ('HTTP ' + r.status);
+    const e = new Error(msg); e.status = r.status; e.data = data; throw e;
+  }
+  return data;
+}
+
+async function runSeed(mode, label) {
+  const out = document.getElementById('demo-output');
+  const err = document.getElementById('demo-error');
+  const pending = document.getElementById('demo-pending');
+  const pendingText = document.getElementById('demo-pending-text');
+  out.style.display = 'none'; err.style.display = 'none';
+  pending.style.display = 'inline-flex';
+  pendingText.textContent = label;
+  document.getElementById('btn-demo-ready').disabled = true;
+  document.getElementById('btn-demo-fresh').disabled = true;
+  let actualMode = mode;
+  let data;
+  try {
+    // Soft progress so the user knows AI extraction can take 10-20s.
+    if (mode === 'ready') {
+      let ticks = 0;
+      const tick = setInterval(() => {
+        ticks++;
+        if (ticks < 6) pendingText.textContent = label + ' (filling intake…)';
+        else if (ticks < 12) pendingText.textContent = label + ' (running AI extraction…)';
+        else pendingText.textContent = label + ' (still working… OpenAI can take 20s)';
+      }, 1500);
+      try { data = await callSeed('ready'); } finally { clearInterval(tick); }
+    } else {
+      data = await callSeed(mode);
+    }
+  } catch (e) {
+    // If the "ready" mode fails (e.g. AI rate limit), automatically fall back
+    // to a fresh-link demo so the user is never stuck on a blank screen.
+    if (mode === 'ready') {
+      pendingText.textContent = 'AI extraction failed — falling back to fresh-link demo…';
+      try {
+        data = await callSeed('fresh-link');
+        actualMode = 'fresh-link';
+      } catch (e2) {
+        err.innerHTML =
+          '<strong>Failed: ' + (e.message || 'unknown') + '</strong>' +
+          '<div style="margin-top:6px;font-size:12px">Open <a href="/healther/opd/health">Diagnostic page</a> to see what backend pieces are unhealthy.</div>';
+        err.style.display = 'block';
+        pending.style.display = 'none';
+        document.getElementById('btn-demo-ready').disabled = false;
+        document.getElementById('btn-demo-fresh').disabled = false;
+        return;
+      }
+    } else {
+      err.innerHTML =
+        '<strong>Failed: ' + (e.message || 'unknown') + '</strong>' +
+        '<div style="margin-top:6px;font-size:12px">Open <a href="/healther/opd/health">Diagnostic page</a> to see what backend pieces are unhealthy.</div>';
+      err.style.display = 'block';
+      pending.style.display = 'none';
+      document.getElementById('btn-demo-ready').disabled = false;
+      document.getElementById('btn-demo-fresh').disabled = false;
+      return;
+    }
+  }
+  const stateLabel = actualMode === 'ready' ? 'READY' : 'DRAFT';
+  const stateHint = actualMode === 'ready'
+    ? 'Intake is filled and AI-extracted — the doctor can open this encounter straight away.'
+    : 'No intake yet — open the magic link to walk through the 5-step intake from scratch.';
+  out.innerHTML =
+    '<strong>' + (data.reused ? 'Reusing existing demo encounter' : '✓ Demo ready') +
+    ' · state: <code>' + stateLabel + '</code></strong>' +
+    '<div class="row">' + stateHint + '</div>' +
+    '<div class="row"><strong style="display:inline">Patient:</strong> Suman Devi (42 F)</div>' +
+    '<div class="row"><strong style="display:inline">Encounter:</strong> <code>' + data.encounterId + '</code></div>' +
+    '<div class="row"><strong style="display:inline">Magic link:</strong> <a href="' + data.link + '" target="_blank">' + data.link.slice(0, 70) + '…</a></div>' +
+    '<div class="actions">' +
+      (actualMode === 'ready'
+        ? '<a class="btn btn-primary" href="/healther/opd/doctor/consult/' + encodeURIComponent(data.encounterId) + '">Open consult (doctor) →</a>'
+        : '<a class="btn btn-primary" href="' + data.link + '" target="_blank">Start intake (patient) →</a>') +
+    '<a class="btn btn-secondary" href="/healther/opd/doctor/queue">Doctor\'s queue →</a>' +
+    '<a class="btn btn-secondary" href="/healther/opd/reception/queue">Reception queue →</a>' +
+    '<a class="btn btn-secondary" href="' + data.link + '" target="_blank">Open as patient →</a>' +
+    '</div>';
+  out.style.display = 'block';
+  pending.style.display = 'none';
+  document.getElementById('btn-demo-ready').disabled = false;
+  document.getElementById('btn-demo-fresh').disabled = false;
+}
+document.getElementById('btn-demo-ready').onclick = () => runSeed('ready', 'Booking · filling intake · running AI extraction…');
+document.getElementById('btn-demo-fresh').onclick = () => runSeed('fresh-link', 'Booking demo appointment…');
+
+// New patient
+function setNow() {
+  const d = new Date(Date.now() + 30 * 60 * 1000);
+  d.setSeconds(0, 0);
+  // Round to nearest 5 minutes so the picker shows clean times.
+  const m = d.getMinutes();
+  d.setMinutes(Math.round(m / 5) * 5);
+  document.getElementById('pt-time').value = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+function prefillPhone() {
+  const p = document.getElementById('pt-phone');
+  if (!p.value || p.value.trim() === '') p.value = '+91 ';
+}
+document.getElementById('btn-new-pt').onclick = () => {
+  document.getElementById('new-pt-form').classList.add('open');
+  document.getElementById('btn-new-pt').style.display = 'none';
+  setNow();
+  prefillPhone();
+  document.getElementById('pt-name').focus();
+};
+document.getElementById('btn-cancel-new').onclick = () => {
+  document.getElementById('new-pt-form').classList.remove('open');
+  document.getElementById('btn-new-pt').style.display = '';
+};
+
+// Live stats — fetch /api/v1/opd/view/stats on load + every 10s.
+async function fetchStats() {
+  const btn = document.getElementById('stats-refresh');
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/v1/opd/view/stats', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    const t = (data && data.today) || {};
+    const setN = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = String(n == null ? 0 : n); };
+    setN('stat-encounters', t.encounters || 0);
+    setN('stat-ready', t.ready || 0);
+    setN('stat-inConsult', t.inConsult || 0);
+    setN('stat-prescribed', t.prescribed || 0);
+    const summary = document.getElementById('stats-summary');
+    if (summary) {
+      summary.innerHTML =
+        '<strong>' + (t.encounters || 0) + ' seen today</strong>' +
+        ' · ' + (t.ready || 0) + ' ready' +
+        ' · ' + (t.inConsult || 0) + ' in consult' +
+        ' · ' + (t.prescribed || 0) + ' signed today';
+    }
+    const ts = document.getElementById('stats-ts');
+    if (ts) {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      const ss = String(d.getSeconds()).padStart(2, '0');
+      ts.textContent = hh + ':' + mm + ':' + ss;
+    }
+  } catch (e) {
+    const summary = document.getElementById('stats-summary');
+    if (summary) summary.textContent = 'Live counts unavailable (' + (e.message || 'error') + ')';
+  } finally {
+    btn.disabled = false;
+  }
+}
+document.getElementById('stats-refresh').onclick = fetchStats;
+fetchStats();
+setInterval(fetchStats, 10000);
+
+document.getElementById('new-pt-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('new-pt-error');
+  const out = document.getElementById('new-pt-output');
+  out.style.display = 'none'; err.style.display = 'none';
+  const body = {
+    name: document.getElementById('pt-name').value,
+    age: document.getElementById('pt-age').value,
+    sex: document.getElementById('pt-sex').value,
+    phone: document.getElementById('pt-phone').value,
+    appointment_iso: new Date(document.getElementById('pt-time').value).toISOString(),
+    doctor_id: 'sharma',
+    doctor_name: document.getElementById('pt-doctor').value,
+    department: document.getElementById('pt-dept').value,
+  };
+  try {
+    const r = await fetch('/api/v1/opd/appointments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await r.json();
+    if (!r.ok) {
+      if (data.error === 'feature-disabled') throw new Error(`OPD is disabled. Set ${data.flag || 'FEATURE_OPD_ENABLED'}=1 in .env and restart \`npm run dev\`.`);
+      throw new Error(data.error || ('HTTP ' + r.status));
+    }
+    const consultHref = '/healther/opd/doctor/consult/' + encodeURIComponent(data.encounter.id);
+    const patientName = data.patient && data.patient.name && data.patient.name[0] ? data.patient.name[0].text : '(patient)';
+    out.innerHTML = `
+      <strong>✓ Appointment created</strong>
+      <div class="row"><strong style="display:inline">Patient:</strong> ${patientName}</div>
+      <div class="row"><strong style="display:inline">Encounter:</strong> <code>${data.encounter.id}</code></div>
+      <div class="row"><strong style="display:inline">Magic link:</strong> <a href="${data.link}" target="_blank">${data.link.slice(0, 60)}…</a></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="${data.link}" target="_blank" data-action="open-patient">Open as patient →</a>
+        <a class="btn btn-primary" href="${consultHref}" data-action="open-doctor">Open as doctor →</a>
+        <a class="btn btn-secondary" href="/healther/opd/reception/queue" data-action="open-reception">Open reception queue →</a>
+      </div>`;
+    out.style.display = 'block';
+    rememberCreation({
+      name: patientName,
+      encounterId: data.encounter.id,
+      link: data.link,
+      consultHref,
+      createdAt: new Date().toISOString(),
+    });
+    renderRecent();
+  } catch (ex) {
+    err.textContent = 'Failed: ' + ex.message; err.style.display = 'block';
+  }
+};
+
+// ── Recent creations (sessionStorage, last 5) ────────────────────────
+const RECENT_KEY = 'healther.opd.hub.recent';
+function rememberCreation(entry) {
+  let list = [];
+  try { list = JSON.parse(sessionStorage.getItem(RECENT_KEY) || '[]'); } catch (_) {}
+  list.unshift(entry);
+  list = list.slice(0, 5);
+  try { sessionStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (_) {}
+}
+function loadRecent() {
+  try { return JSON.parse(sessionStorage.getItem(RECENT_KEY) || '[]'); } catch (_) { return []; }
+}
+function renderRecent() {
+  const host = document.getElementById('recent-creations');
+  if (!host) return;
+  const list = loadRecent();
+  if (!list.length) { host.style.display = 'none'; return; }
+  host.style.display = 'block';
+  host.innerHTML =
+    '<div style="font:600 11px/1 var(--font-sans,Inter);color:var(--text-tertiary);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px">Recent creations · this session</div>' +
+    '<div style="display:flex;flex-direction:column;gap:6px">' +
+    list.map(it => (
+      '<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px;font-size:13px">' +
+      '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><strong>' + it.name + '</strong> · <code style="font-size:11px;color:var(--text-tertiary)">' + it.encounterId + '</code></span>' +
+      '<a href="' + it.consultHref + '" style="color:var(--primary-700);text-decoration:none;font-weight:600">Doctor →</a>' +
+      '<a href="' + it.link + '" target="_blank" style="color:var(--primary-700);text-decoration:none;font-weight:600">Patient →</a>' +
+      '</div>'
+    )).join('') +
+    '</div>';
+}
+renderRecent();
+</script>
+</body>
+</html>

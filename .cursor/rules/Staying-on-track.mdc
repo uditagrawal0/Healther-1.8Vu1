@@ -1,0 +1,8 @@
+---
+description: 
+alwaysApply: true
+---
+
+reference @PROJECT_CHARTER.md to stay on track
+The HTML slides that I have created as the mockups use them for the front end and link the backend that we'll be creating to this frontend.
+Design language shouldnt change

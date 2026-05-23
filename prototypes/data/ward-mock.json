@@ -1,0 +1,31 @@
+{
+  "wardName": "General Medicine · Ward 3B",
+  "wardCode": "GM-3B",
+  "bedCount": 24,
+  "beds": [
+    { "bedId": "bed-01", "bedNumber": 1, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-02", "bedNumber": 2, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-03", "bedNumber": 3, "patientId": "demo-neha-verma", "displayName": "Neha Verma", "status": "occupied", "flag": "vitals" },
+    { "bedId": "bed-04", "bedNumber": 4, "patientId": "demo-rajesh-iyer", "displayName": "Rajesh Iyer", "status": "occupied", "flag": null },
+    { "bedId": "bed-05", "bedNumber": 5, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-06", "bedNumber": 6, "patientId": "demo-anita-desai", "displayName": "Anita Desai", "status": "occupied", "flag": "approval" },
+    { "bedId": "bed-07", "bedNumber": 7, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-08", "bedNumber": 8, "patientId": "demo-vikram-singh", "displayName": "Vikram Singh", "status": "occupied", "flag": null },
+    { "bedId": "bed-09", "bedNumber": 9, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-10", "bedNumber": 10, "patientId": "demo-sunita-naik", "displayName": "Sunita Naik", "status": "occupied", "flag": null },
+    { "bedId": "bed-11", "bedNumber": 11, "patientId": "demo-kiran-pillai", "displayName": "Kiran Pillai", "status": "occupied", "flag": "vitals" },
+    { "bedId": "bed-12", "bedNumber": 12, "patientId": "ramesh-kumar-sharma", "displayName": "Ramesh Kumar Sharma", "status": "occupied", "flag": "approval", "isDemoHero": true },
+    { "bedId": "bed-13", "bedNumber": 13, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-14", "bedNumber": 14, "patientId": "demo-mohammed-ansari", "displayName": "Mohammed Ansari", "status": "occupied", "flag": null },
+    { "bedId": "GM-3B-15", "bedNumber": 15, "patientId": "bhaskar-grewal-demo", "displayName": "Bhaskar Grewal", "status": "occupied", "flag": null },
+    { "bedId": "bed-16", "bedNumber": 16, "patientId": "demo-lakshmi-menon", "displayName": "Lakshmi Menon", "status": "occupied", "flag": null },
+    { "bedId": "bed-17", "bedNumber": 17, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-18", "bedNumber": 18, "patientId": "demo-deepak-rao", "displayName": "Deepak Rao", "status": "occupied", "flag": "vitals" },
+    { "bedId": "bed-19", "bedNumber": 19, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-20", "bedNumber": 20, "patientId": "demo-pooja-shah", "displayName": "Pooja Shah", "status": "occupied", "flag": null },
+    { "bedId": "bed-21", "bedNumber": 21, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-22", "bedNumber": 22, "patientId": "demo-amit-bose", "displayName": "Amit Bose", "status": "occupied", "flag": null },
+    { "bedId": "bed-23", "bedNumber": 23, "patientId": null, "displayName": null, "status": "empty", "flag": null },
+    { "bedId": "bed-24", "bedNumber": 24, "patientId": "demo-sarah-thomas", "displayName": "Sarah Thomas", "status": "occupied", "flag": null }
+  ]
+}

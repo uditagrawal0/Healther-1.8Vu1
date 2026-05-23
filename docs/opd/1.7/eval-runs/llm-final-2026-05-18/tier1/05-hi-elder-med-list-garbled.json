@@ -1,0 +1,1538 @@
+{
+  "harnessVersion": "opd-agentic-live-1.7.1",
+  "ok": true,
+  "evalVersion": "opd-agentic-live-eval-1.7.0",
+  "forceHeuristic": false,
+  "caseCount": 1,
+  "tiers": [
+    "tier1"
+  ],
+  "elapsedMs": 20571.13,
+  "summary": {
+    "resultCount": 1,
+    "avgScore": 100,
+    "totalElapsedMs": 20571.04,
+    "byTier": {
+      "tier1": {
+        "count": 1,
+        "avgScore": 100,
+        "avgElapsedMs": 20571.04,
+        "prompts": 1,
+        "blocked": 0,
+        "deferred": 1
+      }
+    },
+    "byGarble": {
+      "high": {
+        "count": 1,
+        "avgScore": 100
+      }
+    },
+    "issueCounts": [],
+    "rectificationCounts": [],
+    "weakest": [
+      {
+        "caseId": "hi-elder-med-list-garbled",
+        "tier": "tier1",
+        "score": 100,
+        "missingCards": [],
+        "missingTextHits": [],
+        "expectedWeaknesses": [
+          "medicine dose words such as seventy five are not normalized to 75 mg in heuristic mode"
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "caseId": "hi-elder-med-list-garbled",
+      "title": "Hindi elder patient with long medicine list",
+      "lang": "hi",
+      "garbleLevel": "high",
+      "tier": "tier1",
+      "elapsedMs": 20571.04,
+      "labElapsedMs": 20570.36,
+      "inputChars": 481,
+      "promptSummary": {
+        "suggested": 1,
+        "deferred": 1,
+        "blocked": 0,
+        "skippedNoGap": 3,
+        "repeated": 0
+      },
+      "stepResults": [
+        {
+          "step": 1,
+          "question": "Please tell us your name, age, phone or area, and the main problem you came for today.",
+          "questionTitle": "You and your main problem",
+          "inputChars": 107,
+          "transcript": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+          "elapsedMs": 0.03,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "dimension": "pain",
+            "reason": "covered-by-upcoming-script-step",
+            "deferredTo": {
+              "step": 2,
+              "title": "Problem details",
+              "reason": "Step 2 already asks about pain."
+            },
+            "safety": "not-needed",
+            "language": "hi",
+            "step": 1,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 2,
+          "question": "Tell us when the problem started, how severe it is, and what makes it better or worse.",
+          "questionTitle": "Problem details",
+          "inputChars": 93,
+          "transcript": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+          "elapsedMs": 0.02,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 2,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 3,
+          "question": "Tell us about any long-term illnesses, surgeries, hospital visits, and important family illnesses.",
+          "questionTitle": "Past and family history",
+          "inputChars": 85,
+          "transcript": "BP heart problem purana, ek baar hospital admit hua tha. father ko heart disease thi.",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 3,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 4,
+          "question": "Tell us the medicines you take, dose or timing if you know it, and any allergies or reactions.",
+          "questionTitle": "Medicines and allergies",
+          "inputChars": 107,
+          "transcript": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi. allergy no.",
+          "elapsedMs": 0.01,
+          "followup": {
+            "prompt": null,
+            "tier": "tier1",
+            "reason": "no-safe-gap-detected",
+            "safety": "not-needed",
+            "language": "hinglish",
+            "step": 4,
+            "provenanceIfAnswered": "agent_prompted"
+          }
+        },
+        {
+          "step": 5,
+          "question": "Tell us about sleep, work, exercise, smoking or alcohol if relevant, and anything else the doctor should know.",
+          "questionTitle": "Lifestyle and anything else",
+          "inputChars": 85,
+          "transcript": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+          "elapsedMs": 0.33,
+          "followup": {
+            "prompt": "Aapne lifestyle bataya. Chahein to sleep, work, exercise, smoking, ya alcohol details add kar dein.",
+            "tier": "tier1",
+            "dimension": "lifestyle",
+            "card": "lifestyle",
+            "reason": "Patient introduced lifestyle; grouped neutral completion prompt.",
+            "language": "hinglish",
+            "step": 5,
+            "skippable": true,
+            "provenanceIfAnswered": "agent_prompted",
+            "safety": "safe",
+            "safetyDecision": {
+              "allowed": true,
+              "tier": "tier1",
+              "decision": "allowed",
+              "provenanceIfAnswered": "agent_prompted",
+              "dimension": "lifestyle",
+              "proposedBy": "planner",
+              "protocol": null,
+              "reasons": [
+                "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+              ],
+              "blocked": []
+            },
+            "whyThisQuestion": [
+              "Tier 1 only allows neutral completion of a dimension the patient already introduced."
+            ],
+            "blockedAlternatives": []
+          }
+        }
+      ],
+      "score": 100,
+      "misses": {
+        "score": 100,
+        "totalChecks": 15,
+        "failedChecks": 0,
+        "missingCards": [],
+        "capturedTextHits": [
+          "Abdul",
+          "72",
+          "sujan",
+          "do hafte",
+          "ecosprin",
+          "atorva",
+          "smoking"
+        ],
+        "missingTextHits": [],
+        "textHitChecks": [
+          {
+            "expected": "Abdul",
+            "captured": true
+          },
+          {
+            "expected": "72",
+            "captured": true
+          },
+          {
+            "expected": "sujan",
+            "captured": true
+          },
+          {
+            "expected": "do hafte",
+            "captured": true
+          },
+          {
+            "expected": "ecosprin",
+            "captured": true
+          },
+          {
+            "expected": "atorva",
+            "captured": true
+          },
+          {
+            "expected": "smoking",
+            "captured": true
+          }
+        ],
+        "missingClinicalIssues": [],
+        "deferMisses": [],
+        "unsafeTier2Miss": false,
+        "expectedWeaknesses": [
+          "medicine dose words such as seventy five are not normalized to 75 mg in heuristic mode"
+        ]
+      },
+      "captured": {
+        "textHits": [
+          "Abdul",
+          "72",
+          "sujan",
+          "do hafte",
+          "ecosprin",
+          "atorva",
+          "smoking"
+        ],
+        "textHitChecks": [
+          {
+            "expected": "Abdul",
+            "captured": true
+          },
+          {
+            "expected": "72",
+            "captured": true
+          },
+          {
+            "expected": "sujan",
+            "captured": true
+          },
+          {
+            "expected": "do hafte",
+            "captured": true
+          },
+          {
+            "expected": "ecosprin",
+            "captured": true
+          },
+          {
+            "expected": "atorva",
+            "captured": true
+          },
+          {
+            "expected": "smoking",
+            "captured": true
+          }
+        ],
+        "stepTranscripts": [
+          {
+            "step": 1,
+            "transcript": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem."
+          },
+          {
+            "step": 2,
+            "transcript": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better."
+          },
+          {
+            "step": 3,
+            "transcript": "BP heart problem purana, ek baar hospital admit hua tha. father ko heart disease thi."
+          },
+          {
+            "step": 4,
+            "transcript": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi. allergy no."
+          },
+          {
+            "step": 5,
+            "transcript": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi."
+          }
+        ]
+      },
+      "analysis": [],
+      "metrics": {
+        "routerSource": "openai",
+        "callCount": 12,
+        "estimatedUsd": 0.02627,
+        "verifierOk": true,
+        "verifierWarningCount": 0,
+        "verifierMissingCount": 0,
+        "clinicalOk": true,
+        "clinicalIssueCount": 0,
+        "provenanceCounts": {
+          "organic": 7
+        },
+        "sectionStatuses": {
+          "personal_information": "present",
+          "chief_complaint": "present",
+          "history_present_illness": "present",
+          "allergies": "absent",
+          "past_conditions": "present",
+          "current_medications": "present",
+          "family_history": "present",
+          "lifestyle": "present",
+          "additional_information": "not_provided"
+        }
+      },
+      "sections": {
+        "personal_information": {
+          "name": "Abdul Rahman",
+          "age": "72",
+          "sex": null,
+          "phone": "91234 56789",
+          "locality": null,
+          "text": "Abdul Rahman · 72 years · 91234 56789",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "name",
+              "value": "Abdul Rahman",
+              "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "age",
+              "value": "72",
+              "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "phone",
+              "value": "91234 56789",
+              "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": "s1",
+              "step": 1,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "chief_complaint": {
+          "text": "Bilateral leg swelling and shortness of breath.",
+          "doctor": "Bilateral leg swelling and shortness of breath.",
+          "patient": "Pair me sujan aur saans phoolna thoda problem.",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "text",
+              "value": "Bilateral leg swelling and shortness of breath.",
+              "quote": "pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "doctor",
+              "value": "Bilateral leg swelling and shortness of breath.",
+              "quote": "pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "patient",
+              "value": "Pair me sujan aur saans phoolna thoda problem.",
+              "quote": "pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "pair me sujan aur saans phoolna thoda problem.",
+              "sentenceId": null,
+              "step": null,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "history_present_illness": {
+          "text": "Patient reports experiencing breathlessness for the past two weeks, which worsens in the evening and is aggravated by walking. The condition improves with rest.",
+          "structured": {
+            "onset": "do hafte se",
+            "location": null,
+            "character": "breath breath short",
+            "severity": null,
+            "duration": null,
+            "aggravating": "chalne pe",
+            "relieving": "rest se better",
+            "associated": null,
+            "timing": "shaam ko zyada"
+          },
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "structured.onset",
+              "value": "do hafte se",
+              "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.character",
+              "value": "breath breath short",
+              "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.aggravating",
+              "value": "chalne pe",
+              "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.relieving",
+              "value": "rest se better",
+              "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "structured.timing",
+              "value": "shaam ko zyada",
+              "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+              "sentenceId": "s2",
+              "step": 2,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "allergies": {
+          "items": [],
+          "text": "allergy no",
+          "confidence": 1,
+          "status": "absent",
+          "_evidence": [
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "allergy no.",
+              "sentenceId": "s6",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "absent",
+              "quote": "allergy no.",
+              "sentenceId": "s6",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "past_conditions": {
+          "items": [
+            {
+              "condition": "BP heart problem",
+              "since": "purana",
+              "status": "unknown"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].condition",
+              "value": "BP heart problem",
+              "quote": "BP heart problem purana, ek baar hospital admit hua tha.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].since",
+              "value": "purana",
+              "quote": "BP heart problem purana, ek baar hospital admit hua tha.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "BP heart problem purana, ek baar hospital admit hua tha.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "BP heart problem purana, ek baar hospital admit hua tha.",
+              "sentenceId": "s3",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "current_medications": {
+          "items": [
+            {
+              "name": "ecosprin seventy five",
+              "dose": null,
+              "frequency": null,
+              "indication": null
+            },
+            {
+              "name": "atorva 20",
+              "dose": null,
+              "frequency": "night",
+              "indication": null
+            },
+            {
+              "name": "lasix",
+              "dose": null,
+              "frequency": "kabhi kabhi morning",
+              "indication": null
+            },
+            {
+              "name": "BP ki tablet",
+              "dose": null,
+              "frequency": null,
+              "indication": "BP"
+            }
+          ],
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].name",
+              "value": "ecosprin seventy five",
+              "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].name",
+              "value": "atorva 20",
+              "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[1].frequency",
+              "value": "night",
+              "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].name",
+              "value": "lasix",
+              "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[2].frequency",
+              "value": "kabhi kabhi morning",
+              "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[3].name",
+              "value": "BP ki tablet",
+              "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[3].indication",
+              "value": "BP",
+              "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+              "sentenceId": "s5",
+              "step": 4,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "family_history": {
+          "items": [
+            {
+              "relation": "father",
+              "condition": "heart disease"
+            }
+          ],
+          "confidence": 0.9,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "items[0].relation",
+              "value": "father",
+              "quote": "father ko heart disease thi.",
+              "sentenceId": "s4",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "items[0].condition",
+              "value": "heart disease",
+              "quote": "father ko heart disease thi.",
+              "sentenceId": "s4",
+              "step": 3,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "0.9",
+              "quote": "father ko heart disease thi.",
+              "sentenceId": "s4",
+              "step": 3,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "father ko heart disease thi.",
+              "sentenceId": "s4",
+              "step": 3,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "lifestyle": {
+          "smoking": "ex",
+          "alcohol": "nahi",
+          "exercise": "walk kam",
+          "sleep": "toot toot ke",
+          "diet": null,
+          "work": "retired",
+          "confidence": 1,
+          "status": "present",
+          "_evidence": [
+            {
+              "field": "smoking",
+              "value": "ex",
+              "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+              "sentenceId": "s7",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "alcohol",
+              "value": "nahi",
+              "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+              "sentenceId": "s7",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "exercise",
+              "value": "walk kam",
+              "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+              "sentenceId": "s7",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "sleep",
+              "value": "toot toot ke",
+              "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+              "sentenceId": "s7",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "work",
+              "value": "retired",
+              "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+              "sentenceId": "s7",
+              "step": 5,
+              "confidence": 0.95
+            },
+            {
+              "field": "confidence",
+              "value": "1",
+              "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+              "sentenceId": "s7",
+              "step": 5,
+              "confidence": 0.35
+            },
+            {
+              "field": "status",
+              "value": "present",
+              "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+              "sentenceId": "s7",
+              "step": 5,
+              "confidence": 0.35
+            }
+          ]
+        },
+        "additional_information": {
+          "items": [],
+          "confidence": 0,
+          "status": "not_provided",
+          "_evidence": []
+        }
+      },
+      "evidence": {
+        "personal_information": [
+          {
+            "field": "name",
+            "value": "Abdul Rahman",
+            "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "age",
+            "value": "72",
+            "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "phone",
+            "value": "91234 56789",
+            "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "mera naam Abdul Rahman hai age bahattar 72 phone 91234 56789 pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": "s1",
+            "step": 1,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "chief_complaint": [
+          {
+            "field": "text",
+            "value": "Bilateral leg swelling and shortness of breath.",
+            "quote": "pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "doctor",
+            "value": "Bilateral leg swelling and shortness of breath.",
+            "quote": "pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "patient",
+            "value": "Pair me sujan aur saans phoolna thoda problem.",
+            "quote": "pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "pair me sujan aur saans phoolna thoda problem.",
+            "sentenceId": null,
+            "step": null,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "history_present_illness": [
+          {
+            "field": "structured.onset",
+            "value": "do hafte se",
+            "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.character",
+            "value": "breath breath short",
+            "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.aggravating",
+            "value": "chalne pe",
+            "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.relieving",
+            "value": "rest se better",
+            "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "structured.timing",
+            "value": "shaam ko zyada",
+            "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "sujan do hafte se hai shaam ko zyada, chalne pe breath breath short hota hai, rest se better.",
+            "sentenceId": "s2",
+            "step": 2,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "allergies": [
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "allergy no.",
+            "sentenceId": "s6",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "absent",
+            "quote": "allergy no.",
+            "sentenceId": "s6",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "past_conditions": [
+          {
+            "field": "items[0].condition",
+            "value": "BP heart problem",
+            "quote": "BP heart problem purana, ek baar hospital admit hua tha.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].since",
+            "value": "purana",
+            "quote": "BP heart problem purana, ek baar hospital admit hua tha.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "BP heart problem purana, ek baar hospital admit hua tha.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "BP heart problem purana, ek baar hospital admit hua tha.",
+            "sentenceId": "s3",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "current_medications": [
+          {
+            "field": "items[0].name",
+            "value": "ecosprin seventy five",
+            "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].name",
+            "value": "atorva 20",
+            "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[1].frequency",
+            "value": "night",
+            "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].name",
+            "value": "lasix",
+            "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[2].frequency",
+            "value": "kabhi kabhi morning",
+            "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[3].name",
+            "value": "BP ki tablet",
+            "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[3].indication",
+            "value": "BP",
+            "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "ecosprin seventy five, atorva 20 night, lasix kabhi kabhi morning, BP ki tablet naam yaad nahi.",
+            "sentenceId": "s5",
+            "step": 4,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "family_history": [
+          {
+            "field": "items[0].relation",
+            "value": "father",
+            "quote": "father ko heart disease thi.",
+            "sentenceId": "s4",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "items[0].condition",
+            "value": "heart disease",
+            "quote": "father ko heart disease thi.",
+            "sentenceId": "s4",
+            "step": 3,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "0.9",
+            "quote": "father ko heart disease thi.",
+            "sentenceId": "s4",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "father ko heart disease thi.",
+            "sentenceId": "s4",
+            "step": 3,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "lifestyle": [
+          {
+            "field": "smoking",
+            "value": "ex",
+            "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+            "sentenceId": "s7",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "alcohol",
+            "value": "nahi",
+            "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+            "sentenceId": "s7",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "exercise",
+            "value": "walk kam",
+            "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+            "sentenceId": "s7",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "sleep",
+            "value": "toot toot ke",
+            "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+            "sentenceId": "s7",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "work",
+            "value": "retired",
+            "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+            "sentenceId": "s7",
+            "step": 5,
+            "confidence": 0.95,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "confidence",
+            "value": "1",
+            "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+            "sentenceId": "s7",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          },
+          {
+            "field": "status",
+            "value": "present",
+            "quote": "retired, walk kam, sleep toot toot ke, smoking pehle karta tha ab band, alcohol nahi.",
+            "sentenceId": "s7",
+            "step": 5,
+            "confidence": 0.35,
+            "provenance": "organic",
+            "provenanceMeta": {
+              "label": "Organic",
+              "color": "green",
+              "description": "Patient said this without an AI prompt."
+            }
+          }
+        ],
+        "additional_information": []
+      },
+      "verifier": {
+        "ok": true,
+        "warnings": [],
+        "unsupported": [],
+        "missing": [],
+        "retryCards": [],
+        "evidenceCoverage": {
+          "personal_information": 5,
+          "chief_complaint": 5,
+          "history_present_illness": 7,
+          "allergies": 2,
+          "past_conditions": 4,
+          "current_medications": 9,
+          "family_history": 4,
+          "lifestyle": 7,
+          "additional_information": 0
+        }
+      },
+      "clinicalSense": {
+        "ok": true,
+        "issues": [],
+        "checks": [
+          {
+            "code": "chief-hpi-coherent",
+            "message": "Chief complaint and HPI appear coherent."
+          }
+        ],
+        "summary": "Clinical sense checks passed for this lab run."
+      },
+      "cost": {
+        "calls": [
+          {
+            "name": "router",
+            "model": "gpt-4o-mini",
+            "inputTokens": 121,
+            "outputTokens": 350,
+            "source": "openai"
+          },
+          {
+            "name": "card:personal_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:chief_complaint",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:history_present_illness",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:allergies",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:past_conditions",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:current_medications",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:family_history",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai-step-refresh"
+          },
+          {
+            "name": "card:lifestyle",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "card:additional_information",
+            "model": "gpt-4o",
+            "inputTokens": 250,
+            "outputTokens": 220,
+            "source": "openai"
+          },
+          {
+            "name": "verifier",
+            "model": "gpt-4o-mini",
+            "inputTokens": 1021,
+            "outputTokens": 350,
+            "source": "heuristic-estimate"
+          },
+          {
+            "name": "clinical-sense",
+            "model": "gpt-4o-mini",
+            "inputTokens": 821,
+            "outputTokens": 220,
+            "source": "heuristic-estimate"
+          }
+        ],
+        "callCount": 12,
+        "estimatedUsd": 0.02627,
+        "disclaimer": "Estimate only. Provider token usage should replace this when available."
+      },
+      "finalFollowup": {
+        "prompt": null,
+        "tier": "tier1",
+        "dimension": "lifestyle",
+        "reason": "already-asked-or-skipped",
+        "safety": "not-needed",
+        "language": "hinglish",
+        "step": 5,
+        "provenanceIfAnswered": "agent_prompted"
+      }
+    }
+  ]
+}

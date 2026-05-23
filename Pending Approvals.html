@@ -1,0 +1,397 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Healther IPD — Pending Approvals</title>
+  <link rel="stylesheet" href="./colors_and_type.css">
+  <style>
+    html, body {
+      margin: 0; height: 100%;
+      background: #0F1F2C;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .frame {
+      width: 390px; height: 844px;
+      background: var(--bg-canvas);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      border-radius: 44px;
+      display: flex; flex-direction: column;
+      position: relative;
+      isolation: isolate;
+    }
+    .notch {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 32px; background: #0F1F2C; border-radius: 999px;
+      z-index: 50; pointer-events: none;
+    }
+    .frame *::-webkit-scrollbar { display: none; }
+    .frame * { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 480px) {
+      html, body { background: var(--bg-canvas); }
+      .frame { width: 100vw; height: 100vh; border-radius: 0; }
+      .notch { display: none; }
+    }
+  </style>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+  <script>window.__HEALTHER_FHIR_BASE__ = window.__HEALTHER_FHIR_BASE__ || '';</script>
+  <script src="/healther-config.js"></script>
+</head>
+<body>
+  <div class="frame" data-screen-label="Doctor Mobile — Pending Approvals 390x844">
+    <div class="notch"></div>
+    <div id="root" style="display:flex;flex-direction:column;height:100%;"></div>
+  </div>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+const API_BASE = (typeof window !== 'undefined' && window.__HEALTHER_FHIR_BASE__ !== undefined) ? window.__HEALTHER_FHIR_BASE__ : '';
+const PRACTITIONER_ID = 'arvind-sharma';
+
+function HIcon({ name, size = 20, strokeWidth = 1.75, color, style }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.lucide && ref.current) {
+      ref.current.innerHTML = '';
+      const pn = name.split('-').map(p => p[0].toUpperCase() + p.slice(1)).join('');
+      const icon = window.lucide.icons[pn];
+      if (icon) {
+        const svg = window.lucide.createElement(icon);
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('stroke-width', strokeWidth);
+        ref.current.appendChild(svg);
+      }
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} aria-hidden="true" style={{ display: 'inline-flex', color: color || 'currentColor', lineHeight: 0, ...style }} />;
+}
+
+function StatusBar() {
+  return (
+    <div style={{
+      height: 44, padding: '0 24px', display: 'flex', alignItems: 'center',
+      justifyContent: 'space-between', background: 'var(--bg-canvas)',
+      fontSize: 15, fontWeight: 600, color: 'var(--text-primary)',
+      fontVariantNumeric: 'tabular-nums', flex: 'none',
+    }}>
+      <span>{new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="none">
+          <rect x="0" y="8"  width="3" height="3" rx="0.5" fill="currentColor"/>
+          <rect x="4.5" y="5.5" width="3" height="5.5" rx="0.5" fill="currentColor"/>
+          <rect x="9" y="3" width="3" height="8" rx="0.5" fill="currentColor"/>
+          <rect x="13.5" y="0" width="3" height="11" rx="0.5" fill="currentColor"/>
+        </svg>
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+          <path d="M7.5 10.2a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zM3.2 6.2a6 6 0 018.6 0l-1.2 1.2a4.3 4.3 0 00-6.2 0L3.2 6.2zM.5 3.5a9.9 9.9 0 0114 0l-1.2 1.2a8.2 8.2 0 00-11.6 0L.5 3.5z" fill="currentColor"/>
+        </svg>
+        <svg width="25" height="11" viewBox="0 0 25 11" fill="none">
+          <rect x="0.5" y="0.5" width="21" height="10" rx="2.5" stroke="currentColor" opacity="0.4"/>
+          <rect x="2" y="2" width="18" height="7" rx="1.5" fill="currentColor"/>
+          <rect x="22.5" y="3.5" width="1.5" height="4" rx="0.5" fill="currentColor" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function Header({ count }) {
+  return (
+    <div style={{
+      flex: 'none', padding: '12px 20px 16px', background: 'var(--bg-canvas)',
+      display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12,
+    }}>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div style={{
+          fontSize: 22, lineHeight: '28px', fontWeight: 600, letterSpacing: '-0.01em',
+          color: 'var(--text-primary)',
+        }}>
+          Pending approvals
+        </div>
+        <div style={{
+          marginTop: 4, fontSize: 14, lineHeight: '20px', color: 'var(--text-secondary)',
+          fontVariantNumeric: 'tabular-nums',
+        }}>
+          {count === 0 ? 'All caught up' : `${count} draft${count === 1 ? '' : 's'} waiting on sign-off`}
+        </div>
+      </div>
+      <button onClick={() => window.location.href = './Patient%20List.html'}
+        aria-label="Back to patients"
+        style={{
+          width: 40, height: 40, borderRadius: 10, border: '1px solid var(--border-subtle)',
+          background: 'var(--bg-surface)', display: 'flex', alignItems: 'center',
+          justifyContent: 'center', cursor: 'pointer', color: 'var(--text-primary)', flex: 'none',
+        }}>
+        <HIcon name="users" size={18} strokeWidth={1.9}/>
+      </button>
+    </div>
+  );
+}
+
+function ageLabel(min) {
+  if (min == null) return '';
+  if (min < 1) return 'just now';
+  if (min < 60) return `${min} min ago`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.floor(h / 24)}d ago`;
+}
+
+function SourceChip({ source, onOpen }) {
+  if (!source || !(source.name || source.url || source.documentReferenceId)) return null;
+  const isImage = (source.mimetype || '').startsWith('image/');
+  return (
+    <span
+      onClick={(e) => {
+        e.stopPropagation();
+        if (source.url) (onOpen ? onOpen(source) : window.open(source.url, '_blank', 'noopener,noreferrer'));
+      }}
+      title={source.name ? `Open ${source.name}` : 'Source attachment'}
+      style={{
+        display: 'inline-flex', alignItems: 'center', gap: 4,
+        padding: '2px 7px', borderRadius: 999,
+        background: 'var(--primary-50)', color: 'var(--primary-700)',
+        border: '1px solid #BFDFEB',
+        fontSize: 10, fontWeight: 700, cursor: source.url ? 'pointer' : 'default',
+        maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+      }}>
+      <HIcon name={isImage ? 'image' : 'paperclip'} size={10} strokeWidth={2}/>
+      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{source.name || 'attachment'}</span>
+    </span>
+  );
+}
+
+function PreviewModal({ source, onClose }) {
+  if (!source) return null;
+  const isImage = (source.mimetype || '').startsWith('image/');
+  return (
+    <div onClick={onClose} style={{
+      position: 'fixed', inset: 0, zIndex: 100,
+      background: 'rgba(15,31,44,0.72)', display: 'flex',
+      alignItems: 'center', justifyContent: 'center', padding: 24,
+    }}>
+      <div onClick={(e) => e.stopPropagation()} style={{
+        background: '#fff', borderRadius: 14, padding: 14, maxWidth: 360, width: '100%',
+        boxShadow: '0 30px 80px rgba(0,0,0,.45)',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+          <HIcon name={isImage ? 'image' : 'file-text'} size={16} style={{ color: 'var(--primary-700)' }}/>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {source.name || 'Source attachment'}
+          </div>
+          <button onClick={onClose} aria-label="Close" style={{
+            width: 28, height: 28, borderRadius: 999, border: '1px solid var(--border-subtle)',
+            background: 'var(--bg-surface)', cursor: 'pointer', color: 'var(--text-primary)',
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <HIcon name="x" size={14}/>
+          </button>
+        </div>
+        {isImage && source.url ? (
+          <img src={source.url} alt="" style={{ display: 'block', width: '100%', borderRadius: 8 }}/>
+        ) : source.url ? (
+          <a href={source.url} target="_blank" rel="noopener noreferrer" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--primary-700)',
+            fontWeight: 700, fontSize: 13, textDecoration: 'none', padding: '10px 12px',
+            borderRadius: 8, background: 'var(--primary-50)', border: '1px solid #BFDFEB',
+          }}>
+            <HIcon name="external-link" size={14}/> Open file
+          </a>
+        ) : (
+          <div style={{ fontSize: 12, color: 'var(--text-tertiary)', padding: '8px 0' }}>
+            No preview URL on this attachment.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PendingRow({ row, onPreview }) {
+  return (
+    <button onClick={() => {
+      const qs = new URLSearchParams({ patient: row.patientId, compositionId: row.compositionId });
+      window.location.href = `${API_BASE}/Quick%20Approve.html?${qs.toString()}`;
+    }} style={{
+      width: '100%', textAlign: 'left', padding: 0, cursor: 'pointer',
+      background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)',
+      borderLeft: '3px solid var(--ai-border)', borderRadius: 12,
+      display: 'flex', alignItems: 'stretch', fontFamily: 'inherit', overflow: 'hidden',
+    }}>
+      <div style={{
+        width: 56, flex: 'none', background: 'var(--ai-bg)', color: 'var(--ai-text)',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+        padding: '12px 0', gap: 2,
+      }}>
+        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', opacity: 0.7 }}>BED</div>
+        <div className="t-num" style={{ fontSize: 18, fontWeight: 700, lineHeight: 1 }}>{row.bed || '—'}</div>
+      </div>
+      <div style={{ flex: 1, minWidth: 0, padding: '12px 12px 12px 14px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+          <div style={{
+            fontSize: 14, fontWeight: 600, color: 'var(--text-primary)',
+            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: 1,
+          }}>{row.patientName}</div>
+          <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 500, flex: 'none' }}>
+            {ageLabel(row.ageMinutes)}
+          </div>
+        </div>
+        <div style={{
+          fontSize: 13, fontWeight: 600, color: 'var(--ai-text)',
+          display: 'inline-flex', alignItems: 'center', gap: 6,
+        }}>
+          <HIcon name={row.typeIcon || 'sparkles'} size={13} strokeWidth={2}/>
+          {row.title || 'AI draft'}
+        </div>
+        {row.summary && (
+          <div style={{
+            fontSize: 12, color: 'var(--text-secondary)', lineHeight: '16px',
+            display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+          }}>{row.summary}</div>
+        )}
+        {row.sourceFile && (
+          <div style={{ marginTop: 4 }}>
+            <SourceChip source={row.sourceFile} onOpen={onPreview}/>
+          </div>
+        )}
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', padding: '0 10px', color: 'var(--text-tertiary)' }}>
+        <HIcon name="chevron-right" size={18}/>
+      </div>
+    </button>
+  );
+}
+
+function BottomTabs({ tab, onSelect, badge }) {
+  const tabs = [
+    { id: 'patients', label: 'Patients', icon: 'users',    badge: null },
+    { id: 'pending',  label: 'Pending',  icon: 'sparkles', badge: badge || null },
+    { id: 'search',   label: 'Search',   icon: 'search',   badge: null },
+    { id: 'profile',  label: 'Profile',  icon: 'user',     badge: null },
+  ];
+  return (
+    <div style={{
+      flex: 'none', background: '#fff', borderTop: '1px solid var(--border-subtle)',
+      paddingBottom: 24,
+    }}>
+      <div style={{ height: 60, display: 'flex' }}>
+        {tabs.map(t => {
+          const active = tab === t.id;
+          return (
+            <button key={t.id} onClick={() => onSelect(t.id)} style={{
+              flex: 1, border: 0, background: 'transparent', cursor: 'pointer',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+              gap: 4, color: active ? 'var(--primary-600)' : 'var(--text-tertiary)',
+              fontFamily: 'inherit', position: 'relative',
+            }}>
+              <div style={{ position: 'relative', lineHeight: 0 }}>
+                <HIcon name={t.icon} size={22} strokeWidth={active ? 2.1 : 1.75}/>
+                {t.badge != null && (
+                  <span style={{
+                    position: 'absolute', top: -6, right: -10,
+                    minWidth: 18, height: 18, padding: '0 5px',
+                    background: 'var(--critical-600)', color: '#fff',
+                    borderRadius: 999, fontSize: 11, fontWeight: 700,
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                    border: '2px solid #fff',
+                    fontVariantNumeric: 'tabular-nums',
+                  }}>{t.badge}</span>
+                )}
+              </div>
+              <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '-0.005em' }}>
+                {t.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 8 }}>
+        <div style={{ width: 134, height: 5, borderRadius: 999, background: '#0F1F2C' }}/>
+      </div>
+    </div>
+  );
+}
+
+function EmptyState() {
+  return (
+    <div style={{
+      margin: '32px 20px', padding: '36px 20px', textAlign: 'center',
+      background: 'var(--verified-bg)', border: '1px solid #BEE0CD',
+      borderRadius: 14,
+    }}>
+      <div style={{
+        width: 56, height: 56, borderRadius: 999, background: '#fff',
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+        color: 'var(--verified-text)', marginBottom: 14,
+      }}>
+        <HIcon name="check-circle" size={28} strokeWidth={2}/>
+      </div>
+      <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--verified-text)' }}>
+        All caught up
+      </div>
+      <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 6, lineHeight: 1.5 }}>
+        No drafts waiting on sign-off across your assigned beds.
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(false);
+  const [preview, setPreview] = useState(null);
+
+  const load = () => {
+    fetch(`${API_BASE}/healther/v1/practitioner/${PRACTITIONER_ID}/pending`)
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (!j) { setError(true); return; } setData(j); setError(false); })
+      .catch(() => setError(true));
+  };
+
+  useEffect(() => {
+    load();
+    const id = setInterval(load, 20000);
+    const onFocus = () => load();
+    window.addEventListener('focus', onFocus);
+    return () => { clearInterval(id); window.removeEventListener('focus', onFocus); };
+  }, []);
+
+  const rows = data?.rows || [];
+
+  return (
+    <>
+      <StatusBar/>
+      <Header count={rows.length}/>
+      <div style={{ flex: 1, overflowY: 'auto', background: 'var(--bg-canvas)' }}>
+        {error && (
+          <div style={{
+            margin: '12px 20px', padding: '10px 12px', borderRadius: 10,
+            background: 'var(--critical-bg)', color: 'var(--critical-600)',
+            border: '1px solid #F4B9B4', fontSize: 12, fontWeight: 600,
+          }}>Backend offline · pending inbox unavailable</div>
+        )}
+        {rows.length === 0 && !error && <EmptyState/>}
+        <div style={{ padding: '8px 20px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {rows.map((row) => (
+            <PendingRow key={`${row.patientId}-${row.compositionId}`} row={row} onPreview={setPreview}/>
+          ))}
+        </div>
+      </div>
+      <BottomTabs tab="pending" badge={rows.length} onSelect={(id) => {
+        if (id === 'patients') window.location.href = './Patient%20List.html';
+        else if (id === 'pending') load();
+        else if (id === 'profile' || id === 'search') {/* placeholder */}
+      }}/>
+      {preview && <PreviewModal source={preview} onClose={() => setPreview(null)}/>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

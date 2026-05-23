@@ -1,0 +1,14 @@
+---
+description: OPD 1.7 cost and audit expectations for agent harness work
+globs: docs/opd/1.7/**,server/opd/agent-harness/**,tests/opd-smoke/**agent**
+alwaysApply: false
+---
+
+# OPD 1.7 Cost And Audit
+
+- Count every LLM-shaped operation per encounter, even when a heuristic fallback is used.
+- Record public mode (`agentic_live`), tier (`tier1`, `tier2`, `tier3`), and harness version with every harness run.
+- Verifier failures, targeted retries, unsupported facts, and dropped claims must be auditable.
+- Prompt safety decisions, clinical sense issues, and provenance counts must be auditable.
+- Cost estimates are guidance only until provider token usage is recorded; keep estimates conservative and visible in diagnostics.
+- Never let cost controls remove safety checks from allergies, medicines, chief complaint, HPI, or evidence verification.

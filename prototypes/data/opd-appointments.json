@@ -1,0 +1,28 @@
+{
+  "appt-604be8ad": {
+    "resourceType": "Appointment",
+    "id": "appt-604be8ad",
+    "status": "booked",
+    "start": "2026-05-16T14:02:40.269Z",
+    "participant": [
+      {
+        "actor": {
+          "reference": "Patient/pat-79163c7f"
+        },
+        "status": "accepted"
+      },
+      {
+        "actor": {
+          "reference": "Practitioner/sharma",
+          "display": "Dr. A"
+        },
+        "status": "accepted"
+      }
+    ],
+    "serviceCategory": [
+      {
+        "text": "GM"
+      }
+    ]
+  }
+}

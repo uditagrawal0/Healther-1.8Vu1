@@ -1,0 +1,154 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "id": "bundle-ramesh-demo",
+  "timestamp": "2026-04-19T10:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:patient-ramesh-kumar-sharma",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "ramesh-kumar-sharma",
+        "meta": { "versionId": "1", "lastUpdated": "2026-04-16T09:00:00Z" },
+        "identifier": [
+          {
+            "use": "usual",
+            "type": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v2-0203", "code": "MR" }] },
+            "system": "urn:healther:demo:hospital",
+            "value": "UH-2026-04-1847"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "text": "Ramesh Kumar Sharma",
+            "family": "Sharma",
+            "given": ["Ramesh", "Kumar"]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-03-15",
+        "extension": [
+          {
+            "url": "http://healther.io/fhir/StructureDefinition/primary-condition-summary",
+            "valueString": "Community-acquired pneumonia"
+          },
+          {
+            "url": "http://healther.io/fhir/StructureDefinition/attending-practitioner-name",
+            "valueString": "Dr. Arvind Sharma"
+          },
+          {
+            "url": "http://healther.io/fhir/StructureDefinition/admission-day",
+            "valueInteger": 3
+          },
+          {
+            "url": "http://healther.io/fhir/StructureDefinition/expected-los-days",
+            "valueInteger": 5
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:location-ward-3b",
+      "resource": {
+        "resourceType": "Location",
+        "id": "ward-3b",
+        "name": "Ward 3B · General Medicine",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/location-physical-type", "code": "wa", "display": "Ward" }]
+        },
+        "partOf": { "reference": "Location/uh-building-a" }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:location-bed-12",
+      "resource": {
+        "resourceType": "Location",
+        "id": "bed-12",
+        "name": "Bed 12",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/location-physical-type", "code": "bd", "display": "Bed" }]
+        },
+        "partOf": { "reference": "Location/ward-3b" }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:practitioner-arvind-sharma",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "arvind-sharma",
+        "name": [{ "use": "official", "text": "Dr. Arvind Sharma", "family": "Sharma", "given": ["Arvind"], "prefix": ["Dr."] }]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:encounter-ramesh-ipd",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-ramesh-2026-04",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": { "reference": "Patient/ramesh-kumar-sharma", "display": "Ramesh Kumar Sharma" },
+        "participant": [
+          {
+            "type": [
+              {
+                "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "code": "ATND", "display": "attender" }]
+              }
+            ],
+            "individual": { "reference": "Practitioner/arvind-sharma", "display": "Dr. Arvind Sharma" }
+          }
+        ],
+        "period": { "start": "2026-04-16T14:00:00+05:30" },
+        "reasonCode": [
+          {
+            "text": "Fever, productive cough, suspected community-acquired pneumonia"
+          }
+        ],
+        "location": [{ "location": { "reference": "Location/bed-12", "display": "Bed 12" }, "status": "active" }]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:condition-cap",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-cap-ramesh",
+        "clinicalStatus": {
+          "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" }]
+        },
+        "verificationStatus": {
+          "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status", "code": "provisional" }]
+        },
+        "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-category", "code": "encounter-diagnosis" }] }],
+        "code": {
+          "text": "Community-acquired pneumonia",
+          "coding": [{ "system": "http://snomed.info/sct", "code": "385093006", "display": "Community acquired pneumonia" }]
+        },
+        "subject": { "reference": "Patient/ramesh-kumar-sharma" },
+        "encounter": { "reference": "Encounter/enc-ramesh-2026-04" },
+        "recordedDate": "2026-04-16"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:allergy-penicillin",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "allergy-penicillin-ramesh",
+        "clinicalStatus": {
+          "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical", "code": "active" }]
+        },
+        "patient": { "reference": "Patient/ramesh-kumar-sharma" },
+        "code": {
+          "coding": [{ "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "7980", "display": "Penicillin" }]
+        },
+        "reaction": [{ "manifestation": [{ "text": "Rash" }] }]
+      }
+    }
+  ]
+}
